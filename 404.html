@@ -40,9 +40,15 @@ for (const folder of folders) {
   break;
 }
 root ||= parts.length > 1 ? `/${parts[0]}/` : "/";
-const [first = "", ...rest] = parts.slice(root.split("/").length - 2);
+let [first = "", ...rest] = parts.slice(root.split("/").length - 2);
+// person-john-colson-4 and story-the-name-4 are the addresses of today, p/john-colson-4 and s/the-name-4 the older ones.
+const now = first.match(/^(person|story)-(.+)$/i);
+if (now) [first, rest] = [now[1][0].toLowerCase(), [now[2]]];
+const other = first.match(/^(place|picture|source|question|document|item|entry|note)-/i);
+if (other) [first, rest] = [other[1].toLowerCase() === "place" ? "places" : "records", []];
 const kind = { p: "p", s: "s" }[first.toLowerCase()];
-const open = (hash = "") => location.replace(root + hash);
+// The part after “#” says what was meant better than a name that is gone.
+const open = (hash = "") => location.replace(root + (location.hash.length > 1 ? location.hash : hash));
 
 // How many letters have to change to turn one into the other
 function apart(a, b) {
@@ -82,7 +88,8 @@ function choose() {
   page.append(Object.assign(document.createElement("a"), { className: "btn primary", href: root, textContent: "Open the family tree" }));
   page.hidden = false;
 }
-if (kind && rest.length) choose();
+if (location.hash.length > 1) open();
+else if (kind && rest.length) choose();
 else {
   const page = PAGES[first.toLowerCase()];
   open(page ? "#" + [page, ...rest.map(encodeURIComponent)].join("/") : "");

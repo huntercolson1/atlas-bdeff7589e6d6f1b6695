@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<title>T. W. Connelly, Family Tree</title>
+<meta name="share-pages" content="1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Family Tree">
+<meta property="og:title" content="T. W. Connelly">
+<meta property="og:description" content="The Pelster, Cummins, Linton and Obermeier families: people, places, stories and records.">
+<meta property="og:url" content="https://huntercolson1.github.io/atlas-bdeff7589e6d6f1b6695/source-sb26">
+<meta property="og:image" content="https://huntercolson1.github.io/atlas-bdeff7589e6d6f1b6695/cards/book-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="T. W. Connelly">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="The Pelster, Cummins, Linton and Obermeier families: people, places, stories and records.">
+<script>if (location.hash.length < 2) history.replaceState(history.state, "", location.pathname + "#records/source/SB26");</script>
+<meta name="apple-mobile-web-app-title" content="Family Tree">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/stix.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="data/family.json?v=dcf87c5522" as="fetch" crossorigin>
+<script type="importmap">{"imports":{"./js/main.js":"./js/main.js?v=dcf87c5522","./js/router.js":"./js/router.js?v=dcf87c5522","./js/path.js":"./js/path.js?v=dcf87c5522","./js/dom.js":"./js/dom.js?v=dcf87c5522","./js/ui.js":"./js/ui.js?v=dcf87c5522","./js/site.js":"./js/site.js?v=dcf87c5522","./js/model.js":"./js/model.js?v=dcf87c5522","./js/names.js":"./js/names.js?v=dcf87c5522","./js/search.js":"./js/search.js?v=dcf87c5522","./js/tree.js":"./js/tree.js?v=dcf87c5522","./js/tree-layout.js":"./js/tree-layout.js?v=dcf87c5522","./js/journey.js":"./js/journey.js?v=dcf87c5522","./js/tree-fan.js":"./js/tree-fan.js?v=dcf87c5522","./js/geo.js":"./js/geo.js?v=dcf87c5522","./js/places.js":"./js/places.js?v=dcf87c5522","./js/places-timeline.js":"./js/places-timeline.js?v=dcf87c5522","./js/people.js":"./js/people.js?v=dcf87c5522","./js/glance.js":"./js/glance.js?v=dcf87c5522","./js/person.js":"./js/person.js?v=dcf87c5522","./js/lifelines.js":"./js/lifelines.js?v=dcf87c5522","./js/stories.js":"./js/stories.js?v=dcf87c5522","./js/art.js":"./js/art.js?v=dcf87c5522","./js/pen.js":"./js/pen.js?v=dcf87c5522","./js/records.js":"./js/records.js?v=dcf87c5522","./js/wall.js":"./js/wall.js?v=dcf87c5522","./js/viewer.js":"./js/viewer.js?v=dcf87c5522","./js/filter.js":"./js/filter.js?v=dcf87c5522","./js/you.js":"./js/you.js?v=dcf87c5522","./js/camera.js":"./js/camera.js?v=dcf87c5522","./js/sheet.js":"./js/sheet.js?v=dcf87c5522","./js/brush.js":"./js/brush.js?v=dcf87c5522","./js/tree-chart.js":"./js/tree-chart.js?v=dcf87c5522","./js/tree-lives.js":"./js/tree-lives.js?v=dcf87c5522","./js/panel.js":"./js/panel.js?v=dcf87c5522","./js/qr.js":"./js/qr.js?v=dcf87c5522","./js/links.js":"./js/links.js?v=dcf87c5522","./js/share.js":"./js/share.js?v=dcf87c5522","./js/print.js":"./js/print.js?v=dcf87c5522","./js/tree-print.js":"./js/tree-print.js?v=dcf87c5522","./js/today.js":"./js/today.js?v=dcf87c5522","./js/how.js":"./js/how.js?v=dcf87c5522","./js/reset.js":"./js/reset.js?v=dcf87c5522"}}</script>
+<script>
+(() => {
+  const pages = {"family":["tree tree-layout tree-chart tree-fan tree-lives tree-print panel brush"],"places":["places places-timeline geo viewer","assets/geo/base.json"],"people":["people viewer"],"person":["person people lifelines stories brush viewer","data/texts.json"],"stories":["stories people viewer","data/texts.json","data/research.json"],"records":["records viewer","data/research.json","data/texts.json"],"search":["search records stories people today viewer","data/texts.json"],"later":["share glance wall journey"]};
+  const asked = new Set();
+  const put = (href, more) => {
+    if (asked.has(href)) return;
+    asked.add(href);
+    const link = Object.assign(document.createElement("link"), { href }, more);
+    if (!performance.getEntriesByName(link.href).length) document.head.append(link);
+  };
+  const fetchFor = (page) => {
+    const [scripts, ...data] = pages[page] || pages.family;
+    for (const name of scripts.split(" ")) put(`js/${name}.js?v=dcf87c5522`, { rel: "modulepreload" });
+    for (const file of data) put(file + "?v=dcf87c5522", { rel: "preload", as: "fetch", crossOrigin: "anonymous" });
+  };
+  const pageOf = (hash) => hash.slice(1).split(/[/?]/)[0];
+  fetchFor(pageOf(location.hash));
+  document.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("[data-search]")) return fetchFor("search");
+    const link = e.target.closest('a[href^="#"]');
+    if (link) fetchFor(pageOf(link.hash));
+  }, { capture: true, passive: true });
+})();
+</script>
+<link rel="stylesheet" href="css/tokens.css?v=dcf87c5522">
+<link rel="stylesheet" href="css/ui.css?v=dcf87c5522">
+<link rel="stylesheet" href="css/shell.css?v=dcf87c5522">
+<link rel="stylesheet" href="css/tree.css?v=dcf87c5522">
+<link rel="stylesheet" href="css/journey.css?v=dcf87c5522">
+<link rel="stylesheet" href="css/places.css?v=dcf87c5522">
+<link rel="stylesheet" href="css/people.css?v=dcf87c5522">
+<link rel="stylesheet" href="css/stories.css?v=dcf87c5522">
+<link rel="stylesheet" href="css/art.css?v=dcf87c5522">
+<link rel="stylesheet" href="css/records.css?v=dcf87c5522">
+<link rel="stylesheet" href="css/wall.css?v=dcf87c5522">
+<link rel="stylesheet" href="css/viewer.css?v=dcf87c5522">
+<link rel="stylesheet" href="css/search.css?v=dcf87c5522">
+<link rel="stylesheet" href="css/share.css?v=dcf87c5522">
+<link rel="stylesheet" href="css/glance.css?v=dcf87c5522">
+<link rel="stylesheet" href="css/how.css?v=dcf87c5522">
+<link rel="stylesheet" href="css/print.css?v=dcf87c5522">
+<link rel="modulepreload" href="js/main.js?v=dcf87c5522">
+<link rel="modulepreload" href="js/router.js?v=dcf87c5522">
+<link rel="modulepreload" href="js/path.js?v=dcf87c5522">
+<link rel="modulepreload" href="js/dom.js?v=dcf87c5522">
+<link rel="modulepreload" href="js/ui.js?v=dcf87c5522">
+<link rel="modulepreload" href="js/site.js?v=dcf87c5522">
+<link rel="modulepreload" href="js/model.js?v=dcf87c5522">
+<link rel="modulepreload" href="js/names.js?v=dcf87c5522">
+<link rel="modulepreload" href="js/art.js?v=dcf87c5522">
+<link rel="modulepreload" href="js/pen.js?v=dcf87c5522">
+<link rel="modulepreload" href="js/filter.js?v=dcf87c5522">
+<link rel="modulepreload" href="js/you.js?v=dcf87c5522">
+<link rel="modulepreload" href="js/camera.js?v=dcf87c5522">
+<link rel="modulepreload" href="js/sheet.js?v=dcf87c5522">
+<link rel="modulepreload" href="js/qr.js?v=dcf87c5522">
+<link rel="modulepreload" href="js/links.js?v=dcf87c5522">
+<link rel="modulepreload" href="js/print.js?v=dcf87c5522">
+<link rel="modulepreload" href="js/how.js?v=dcf87c5522">
+<link rel="modulepreload" href="js/reset.js?v=dcf87c5522">
+</head>
+<body>
+<svg hidden aria-hidden="true"><symbol id="i-archive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1" /> <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /> <path d="M10 12h4" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol><symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol><symbol id="i-corner-down-left" viewBox="0 0 24 24"><path d="M20 4v7a4 4 0 0 1-4 4H4" /> <path d="m9 10-5 5 5 5" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-ellipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1" /> <circle cx="19" cy="12" r="1" /> <circle cx="5" cy="12" r="1" /></symbol><symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-git-branch" viewBox="0 0 24 24"><path d="M15 6a9 9 0 0 0-9 9V3" /> <circle cx="18" cy="6" r="3" /> <circle cx="6" cy="18" r="3" /></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" /> <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" /> <path d="m9 15 6-6" /></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /></symbol><symbol id="i-list-filter" viewBox="0 0 24 24"><path d="M2 5h20" /> <path d="M6 12h12" /> <path d="M9 19h6" /></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol><symbol id="i-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3" /> <path d="M21 8V5a2 2 0 0 0-2-2h-3" /> <path d="M3 16v3a2 2 0 0 0 2 2h3" /> <path d="M16 21h3a2 2 0 0 0 2-2v-3" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="i-quote" viewBox="0 0 24 24"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" /> <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" /></symbol><symbol id="i-rotate-cw" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /></symbol><symbol id="i-route" viewBox="0 0 24 24"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></symbol><symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 2v13" /> <path d="m16 6-4-4-4 4" /> <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /></symbol><symbol id="i-skip-back" viewBox="0 0 24 24"><path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z" /> <path d="M3 20V4" /></symbol><symbol id="i-skip-forward" viewBox="0 0 24 24"><path d="M21 4v16" /> <path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" /></symbol><symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path d="M10 5H3" /> <path d="M12 19H3" /> <path d="M14 3v4" /> <path d="M16 17v4" /> <path d="M21 12h-9" /> <path d="M21 19h-5" /> <path d="M21 5h-7" /> <path d="M8 10v4" /> <path d="M8 12H3" /></symbol><symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-tree" viewBox="0 0 20 20"><path d="M10 17.5V11.5M10 11.5C10 8 5 9 4.5 4M10 11.5C10 8 15 9 15.5 4M10 9V3"/></symbol><symbol id="i-mark" viewBox="0 0 24 24"><path d="M13.8 23.3L13.3 20.4L13.2 18.0L13.3 15.9L13.4 13.8L13.3 11.9A1.5 1.5 0 0 0 10.5 12.1L10.5 13.8L10.2 15.6L9.9 17.8L9.6 20.6L9.7 23.7A2.0 2.0 0 0 0 13.8 23.3ZM13.5 13.3L12.1 10.7L9.9 8.8L7.7 7.4L5.9 5.7L4.6 3.0A1.1 1.1 0 0 0 2.7 3.9L4.0 7.1L6.1 9.3L8.2 10.9L9.8 12.3L10.7 14.6A1.5 1.5 0 0 0 13.5 13.3ZM13.1 15.5L14.1 13.4L15.7 12.1L17.9 10.6L20.1 8.6L21.6 5.5A1.0 1.0 0 0 0 19.8 4.6L18.3 7.2L16.5 8.8L14.3 10.0L12.0 11.8L10.7 14.4A1.4 1.4 0 0 0 13.1 15.5ZM13.2 14.1L13.3 11.3L13.5 8.8L13.6 6.5L13.5 4.1L13.1 1.7A0.9 0.9 0 0 0 11.2 1.9L11.5 4.3L11.4 6.4L11.3 8.7L11.0 11.2L10.8 13.9A1.2 1.2 0 0 0 13.2 14.1Z"/></symbol></svg>
+
+<a class="skip" href="#view" data-skip>Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="#family" data-section="family"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mark"/></svg><span>Family Tree</span></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#family" data-section="family"><svg class="i" aria-hidden="true"><use href="#i-tree"/></svg><span data-word="Tree">Tree</span></a>
+    <a href="#places" data-section="places"><svg class="i" aria-hidden="true"><use href="#i-map-pin"/></svg><span data-word="Places">Places</span></a>
+    <a href="#people" data-section="people"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><span data-word="People">People</span></a>
+    <a href="#stories" data-section="stories"><svg class="i" aria-hidden="true"><use href="#i-book-open"/></svg><span data-word="Stories">Stories</span></a>
+    <a href="#records" data-section="records"><svg class="i" aria-hidden="true"><use href="#i-file-text"/></svg><span data-word="Records">Records</span></a>
+  </nav>
+  <div class="ends">
+    <button class="field find" type="button" data-search aria-label="Search the family" aria-haspopup="dialog" aria-keyshortcuts="/ Meta+K Control+K"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span>Search</span><kbd aria-hidden="true">/</kbd></button>
+    <button class="btn plain you" type="button" data-you aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#i-user-round"/></svg><span>You</span></button>
+  </div>
+</header>
+<nav class="path" id="path" aria-label="Where you are" hidden></nav>
+
+<main id="view" class="view" tabindex="-1" aria-busy="true"></main>
+<div id="layer"></div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<div class="vh" id="say" aria-live="polite"></div>
+
+<script type="module" src="js/main.js?v=dcf87c5522"></script>
+<noscript><p class="noscript">Family Tree needs JavaScript. Turn it on in your browser and open the page again.</p></noscript>
+</body>
+</html>

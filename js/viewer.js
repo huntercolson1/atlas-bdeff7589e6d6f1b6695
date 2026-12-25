@@ -3,7 +3,7 @@
 // Drag, flick, pinch, wheel and double tap come from camera.js. On a phone the words beside the picture are a sheet.
 import { $, $$, clamp, el, html, icon, memory, narrow, raw, say } from "./dom.js";
 import { createCamera, settle } from "./camera.js";
-import { pageLink } from "./links.js";
+import { pageLink, settleAddress } from "./links.js";
 import { P, branchLabel, cutNote, everyone, loadResearch, research, sizeOf, stories, thumbOf, smallOf } from "./model.js";
 import { cap, curl, sentence } from "./names.js";
 import { noted, parse, replace, swap } from "./router.js";
@@ -90,6 +90,7 @@ export async function openImage(file, list, { direct = false, opener = document.
   const other = direct ? pairIn(location.hash) : "";
   // Opened from the search, it takes the place of the search in the history.
   if (!direct) history[history.state?.sheet ? "replaceState" : "pushState"]({ over: true }, "", imageUrl(file));
+  settleAddress();
   // After a refresh, or a link followed before this file had loaded, the page the reader came from is still one step back.
   const cameFrom = direct && !!(history.state?.over || history.state?.from);
   open(list?.length ? [...new Set(list)] : [file], opener, under, direct, cameFrom);
@@ -534,7 +535,7 @@ function record() {
   box.address = setTimeout(() => {
     if (box?.image !== image || location.hash !== was) return;
     const now = address(image.id, box.second?.image.id);
-    if (now !== was) history.replaceState(history.state, "", now);
+    if (now !== was) (history.replaceState(history.state, "", now), settleAddress());
     noted();
   }, 120);
 }
@@ -545,10 +546,11 @@ function together(id) {
   const other = findImage(id);
   if (!other || !box.image) return;
   clearTimeout(box.address);
-  if (box.second) history.replaceState(history.state, "", address(box.image.id, other.id));
+  if (box.second) (history.replaceState(history.state, "", address(box.image.id, other.id)), settleAddress());
   else {
     history.replaceState(history.state, "", address(box.image.id));
     history.pushState({ over: true, pair: true }, "", address(box.image.id, other.id));
+    settleAddress();
     box.paired = true;
   }
   compare(other.id);
@@ -918,6 +920,7 @@ function arrive(e) {
     // Forward, or a typed address: over the page that is already there.
     e.stopImmediatePropagation();
     history.replaceState({ over: true, pair: history.state?.pair }, "");
+    settleAddress();
     const list = listIn($("#view"));
     open(list.includes(id) ? list : [id], null, forwardFrom, false, false);
     fill(id, pairIn(location.hash));

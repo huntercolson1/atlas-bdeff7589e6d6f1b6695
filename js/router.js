@@ -2,6 +2,7 @@
 // An address is #page/part/part?key=value. Every visited page keeps its scroll position and its own state,
 // so Back returns to exactly the same view. The filter lives in the address and travels between pages.
 import { $, $$, html, icon } from "./dom.js";
+import { heard, settleAddress } from "./links.js";
 import { showPath } from "./path.js";
 import { SITE } from "./site.js";
 import { closePopover } from "./ui.js";
@@ -29,6 +30,7 @@ const withParams = (path) => "#" + path + (params.size ? "?" + written() : "");
 const path = () => location.hash.slice(1).split("?")[0];
 const rewrite = (to) => {
   history.replaceState(history.state, "", withParams(to));
+  settleAddress();
   if (current) current.hash = location.hash;
   noted();
   if (current?.view.layout === "app") where();
@@ -68,6 +70,28 @@ let after = null; // where to go when that is done
 let quiet = false;
 let bound = location.hash; // the address the reader asked for last. On a slow connection its page may still be on the way
 export const noted = () => (address = location.hash);
+/* Two entries of the history may stand on different pages (js/links.js). The browser then need not say that the part after “#” has
+   changed as well, so it is said here. Should it say it after all, once is enough. */
+let said = "";
+addEventListener(
+  "hashchange",
+  (e) => {
+    if (e.isTrusted && said && said === e.newURL) e.stopImmediatePropagation();
+    if (e.isTrusted) said = "";
+    Object.assign(heard, { hash: location.hash, page: location.pathname });
+  },
+  true,
+);
+addEventListener("popstate", () => {
+  const [from, to] = [heard.hash, location.href];
+  if (location.hash === from || location.pathname === heard.page) return;
+  setTimeout(() => {
+    if (heard.hash !== from || location.href !== to) return;
+    said = to;
+    dispatchEvent(new HashChangeEvent("hashchange", { oldURL: to.split("#")[0] + from, newURL: to }));
+    setTimeout(() => (said = ""), 300);
+  });
+});
 function visit(hash) {
   bound = hash;
   if (returning) after = () => visit(hash);
@@ -217,6 +241,7 @@ async function draw(turn) {
     const from = current && { title, hash: current.hash };
     history.replaceState({ ...history.state, key, from }, "", withParams(path()));
   }
+  settleAddress();
   closePopover();
   for (const d of document.querySelectorAll("dialog[open]:not(.viewer)")) d.close();
   if (same && current.key === key && back === false) return;
