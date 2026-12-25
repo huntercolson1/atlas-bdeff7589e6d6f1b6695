@@ -37,7 +37,7 @@
   /* Lists closer together than a finger needs them, and nothing left alone at the foot of a page */
   body .pair { min-height: 0; margin-left: 0; margin-right: 0; padding: 2.5pt 0; }
   body .sources { columns: 2; column-gap: 24pt; }
-  .sources li { margin-left: 0; font-size: 9pt; line-height: 12pt; }
+  .sources li, .fold .sources li { margin-left: 0; font-size: 9pt; line-height: 12pt; }
   /* Two columns that may run on to the next page */
   .page.personpage .beside { display: block; columns: 2; column-gap: 24pt; }
   .page.personpage .extra { margin-top: 0; }

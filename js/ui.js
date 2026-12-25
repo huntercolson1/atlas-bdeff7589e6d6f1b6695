@@ -462,9 +462,16 @@ export const personRow = (p, { note, href = "#person/" + p.id, className = "" } 
   html`<a class="pair ${className}" href="${href}" data-id="${p.id}"><span class="name">${curl(p.short)}</span><span>${note || datesOf(p)}</span></a>`;
 export const familyClass = (id) => (familyOf(id) ? "f" + (((familyOf(id) - 1) % 4) + 1) : "");
 export const personLink = (id, text) => html`<a class="name link" href="#person/${id}">${curl(text || P[id].name)}</a>`;
+// Some sources have their whole report where the archive's name belongs. A list shows the name, and the source's own page has the rest.
+const keeper = (where) => {
+  const text = String(where || "");
+  if (text.length <= 90) return text;
+  const name = text.split(/ \(|[.;:] /)[0];
+  return name.length <= 140 ? name : name.slice(0, 120).replace(/[\s,/]+\S*$/, "") + "…";
+};
 export const sourceList = (keys) => {
   const found = [...new Set(keys)].map((k) => research.byId?.[k]).filter(Boolean);
-  return html`<ul class="sources">${found.map((s) => html`<li><a class="link" href="#records/source/${s.id}">${s.title}</a><span class="soft small">${s.where}</span></li>`)}</ul>`;
+  return html`<ul class="sources">${found.map((s) => html`<li><a class="link" href="#records/source/${s.id}">${s.title}</a><span class="soft small">${keeper(s.where)}</span></li>`)}</ul>`;
 };
 export const sourceFold = (keys) => {
   const n = new Set(keys).size;

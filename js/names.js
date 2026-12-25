@@ -414,7 +414,7 @@ function spoken(text, key) {
     ? s.replace(SHOUTED, (word, at) => (at < start ? word : /(?:^|[.!?:]\s+|["“'‘([]|\n)$/.test(s.slice(0, at)) && !/[(\[]$/.test(s.slice(0, at)) ? word[0] + word.slice(1).toLowerCase() : word.toLowerCase()))
     : s;
 }
-// All texts of a loaded file, except what a computer read from a picture, which is shown letter by letter.
+// All texts of a loaded file, except what a computer read from a picture, which is shown letter by letter, and the points of the drawings.
 export const before = new Map(); // a text as it is shown -> as the research has it, for the plain texts that arrive later
 export const was = (text) => before.get(text) ?? text; // as the research has it, which is how _data/display.json and _data/more.json know it
 export function speak(node) {
@@ -425,7 +425,7 @@ export function speak(node) {
         node[key] = plainly.get(hash(value)) ?? spoken(value, key);
         if (node[key] !== value) before.set(node[key], value);
       }
-    } else if (value && typeof value === "object" && key !== "readings") speak(value);
+    } else if (value && typeof value === "object" && key !== "readings" && key !== "drawings") speak(value);
   }
   return node;
 }

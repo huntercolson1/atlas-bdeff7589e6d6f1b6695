@@ -1,7 +1,7 @@
 0 HEAD
 1 SOUR ANTIGRAVITY_GENEALOGY
-2 VERS Round8
-2 NAME Audrey Pelster Colson Verified Tree (Round 8)
+2 VERS Round9
+2 NAME Audrey Pelster Colson Verified Tree (Round 9)
 1 DATE 25 DEC 2026
 1 GEDC
 2 VERS 5.5.1
@@ -9,7 +9,7 @@
 1 CHAR UTF-8
 1 SUBM @SUBM1@
 0 @SUBM1@ SUBM
-1 NAME Private Family Research Archive (Audrey Family History - Round 8)
+1 NAME Private Family Research Archive (Audrey Family History - Round 9)
 0 @I1@ INDI
 1 NAME Audrey Lee Pelster /Colson/
 1 SEX F
@@ -318,7 +318,7 @@
 1 BURI
 2 PLAC St. Cecilia Cemetery, Independence, Kentucky (memorial index)
 1 OCCU Winegrower’s son, farm laborer (1924), Kentucky farmer (1950)
-1 NOTE Ahnentafel #14 | Confidence: Confirmed | Supported: True. Born 20 June 1896 in the Danube vineyard village of Kruckenberg, Bavaria, Alois Obermeier served in III. Battalion, 9. Kompagnie, 11th Bavarian Infantry Regiment ('von der Tann', Regensburg) alongside neighbors from Rettenbach, Kiefenholz, Zeitldorn, Hagenau, and Wiesenfelden—and was severely wounded during the Battle of Morval / Gueudecourt at the Somme (18–26 Sep 1916; Verlustlisten Bayern 315, 
+1 NOTE Ahnentafel #14 | Confidence: Confirmed | Supported: True. Born 20 June 1896 in the Danube vineyard village of Kruckenberg, Bavaria, Alois Obermeier served in III. Battalion, 9. Kompagnie, 11th Bavarian Infantry Regiment ('von der Tann', Regensburg) alongside neighbors from Rettenbach, Kiefenholz, Zeitldorn, Hagenau, and Wiesenfelden—and appears as 'schwer verwundet' (severely wounded) on Verlustlisten Bayern 315 (9 Nov 1916, p. 16151), which lists no dat
 1 SOUR @S_a24@
 1 SOUR @S_a24b@
 1 SOUR @S_a24i@
@@ -372,7 +372,7 @@
 2 DATE 28 Mar 1962 (index) / 29 Mar 1962 (newspaper)
 2 PLAC Covington, Kenton County, Kentucky
 1 OCCU Farm laborer (1925 manifest), homemaker
-1 NOTE Ahnentafel #15 | Confidence: Confirmed | Supported: True. Born around 1895 in Konzell, Bavaria, before her father Jakob Hofmann moved the family to Niederachdorf near the Danube prior to 1900. On December 8, 1925, Balbina (30) and her younger brother Georg (22) sailed from Bremen aboard the SS Republic, a crossing whose index also names William Falkner of Oxford, Mississippi, arriving in New York on December 19 bound for their cousin George Anthony Grips
+1 NOTE Ahnentafel #15 | Confidence: Confirmed | Supported: True. Born on 22 July 1895 in Konzell, Bavaria, before her father Jakob Hofmann moved the family to Niederachdorf near the Danube prior to 1900. On December 8, 1925, Balbina (30) and her younger brother Georg (22) sailed from Bremen aboard the SS Republic, a crossing whose index also names William Falkner of Oxford, Mississippi, arriving in New York on December 19 bound for their cousin George Anthony G
 1 SOUR @S_pod95@
 1 SOUR @S_cover@
 1 SOUR @S_geo@
@@ -593,6 +593,8 @@
 1 SOUR @S_SL6_2@
 1 SOUR @S_SL6_3@
 1 SOUR @S_SL6_4@
+1 SOUR @S_R9B_S09@
+1 SOUR @S_R9B_S10@
 1 FAMS @F12@
 0 @I25@ INDI
 1 NAME Rose Anna “Belle” /Manley/
@@ -820,7 +822,7 @@
 1 BURI
 2 PLAC Valley View Cemetery, Ordway, Crowley County, Colorado (tree lead)
 1 OCCU Wagon maker (1880 Seneca, KS), farmer (Nemaha Co., KS & Crowley Co., CO)
-1 NOTE Ahnentafel #32 | Confidence: Highly probable | Supported: True. Ohio-born son of Hanover immigrants Johann Henry Pelster and Maria Elizabeth Lange. In 1880 (evidence/269.jpg), at age 23, he worked as a single wagon maker boarding with German wagon maker Henry Grollmes (39) in Seneca, Nemaha County, Kansas—drawn by Fr. Emmanuel Hartig's 1878–79 recruitment of German Catholic families to Seneca and St. Benedict. In 1883 he trekked overland from Kansas to Boone C
+1 NOTE Ahnentafel #32 | Confidence: Highly probable | Supported: True. Hanover-born son of Hanover immigrants Johann Henry Pelster and Maria Elizabeth Lange. In 1880 (evidence/269.jpg), at age 23, he worked as a single wagon maker boarding with German wagon maker Henry Grollmes (39) in Seneca, Nemaha County, Kansas—drawn by Fr. Emmanuel Hartig's 1878–79 recruitment of German Catholic families to Seneca and St. Benedict. In 1883 he trekked overland from Kansas to Boon
 1 SOUR @S_PK501@
 1 SOUR @S_PK504@
 1 SOUR @S_PK508@
@@ -875,8 +877,8 @@
 2 PLAC Sisters Hospital, St. Joseph, Buchanan County, Missouri
 1 BURI
 2 PLAC Ashland Cemetery, St. Joseph, Missouri (16 August 1912)
-1 OCCU Railroad switchman, Union Station (St. Joseph)
-1 NOTE Ahnentafel #34 | Confidence: Confirmed | Supported: True. Born at sea on 18 May 1843—Day 16 of the 41-day spring Atlantic crossing of the packet ship François 1er from Le Havre to New York (arrived 12 June 1843)—Martin Franklin Kerner grew up in Pike County, Ohio before settling in St. Joseph, Buchanan County, Missouri. Married to Kentucky-born Sarah Elizabeth Gordon, he worked as a Union Station railroad switchman until his death on 13 August 1912 (his 
+1 OCCU Saddletree maker & House Carpenter (1869–1880 St. Joseph, MO); Union Station railroad switchman
+1 NOTE Ahnentafel #34 | Confidence: Confirmed | Supported: True. Born at sea on 18 May 1843—Day 16 of the 41-day spring Atlantic crossing of the packet ship François 1er from Le Havre to New York (arrived 12 June 1843)—Martin Franklin Kerner grew up in Pike County, Ohio before settling in St. Joseph, Buchanan County, Missouri. Married to Missouri-born Sarah Jane Gordon (35), he worked as a Union Station railroad switchman until his death on 13 August 1912 (his 
 1 SOUR @S_PK501@
 1 SOUR @S_PK505@
 1 SOUR @S_PK506@
@@ -897,6 +899,10 @@
 1 SOUR @S_SR7B_16@
 1 SOUR @S_SR7B_17@
 1 SOUR @S_BIO_S22@
+1 SOUR @S_SR9D_02@
+1 SOUR @S_SR9D_04@
+1 SOUR @S_SR9D_06@
+1 SOUR @S_SR9D_10@
 1 FAMC @F34@
 1 FAMS @F17@
 0 @I35@ INDI
@@ -1103,7 +1109,7 @@
 1 BURI
 2 PLAC San Jacinto Valley Cemetery, San Jacinto, Riverside County, California (Plot P-49, beside Henry A. Lunsford)
 1 OCCU Keeping house (1950)
-1 NOTE Ahnentafel #47 | Confidence: Confirmed | Supported: True. Born 27 September 1888 in Indian Territory (Oklahoma) and orphaned at a young age, Nancy L. Miller was raised by an aunt (a major lead echoed by 76-year-old widowed 'Aunt Mahulda Miller' living in 1910 Shady Point, Oklahoma with Henry Lunsford's brother John). She was married to Henry Albert Lunsford for 62 years, moving with him to San Jacinto, California in 1942 where he worked at historic Pico 
+1 NOTE Ahnentafel #47 | Confidence: Confirmed | Supported: True. Born 27 September 1888 in Indian Territory (Oklahoma) and orphaned at a young age, Nancy L. Miller was raised by an aunt (a major lead echoed by 76-year-old widowed 'Aunt Mahulda Miller' living in 1910 Shady Point, Oklahoma with Henry Lunsford's uncle John W. Lunsford (a FAN-club lead only, not yet proven)). She was married to Henry Albert Lunsford for 62 years, moving with him to San Jacinto, Cal
 1 SOUR @S_Scs7@
 1 SOUR @S_Scs8@
 1 SOUR @S_Sr6_1@
@@ -1409,8 +1415,8 @@
 2 PLAC St. Joseph, Buchanan County, Missouri
 1 BURI
 2 PLAC Mount Mora Cemetery, St. Joseph, Missouri
-1 OCCU Silversmith (1850)
-1 NOTE Ahnentafel #68 | Confidence: Highly probable | Supported: True. Bavarian-born silversmith (1850 Pike County, Ohio) who sailed from Le Havre on 2 May 1843 aboard the 496-ton New York packet ship François 1er (Capt. Ainsworth) with wife Catherine (23), one-year-old Suzanna, and Keller relatives (entered on the manifest as 'John Kumer'). Sixteen days into the 41-day Atlantic crossing—on 18 May 1843—son Martin Franklin Kerner was born at sea, one of the captain's 
+1 OCCU Silversmith (1850 Pike Co., OH); House Carpenter (1869–1880 St. Joseph, MO; $1,500 real estate in 1870)
+1 NOTE Ahnentafel #68 | Confidence: Highly probable | Supported: True. Bavarian-born craftsman (parents both born Bavaria per 1880 census) who sailed from Le Havre on 2 May 1843 aboard the packet ship François 1er with wife Elizabeth Catherine Keller (69), one-year-old Suzanna, and Keller relatives; son Martin Franklin Kerner (34) was born at sea on Day 16 (18 May 1843). After working as a silversmith in Seal Township, Pike County, Ohio (1850), he relocated by 1869 t
 1 SOUR @S_PK505@
 1 SOUR @S_PK511@
 1 SOUR @S_PK515@
@@ -1423,6 +1429,11 @@
 1 SOUR @S_SR7B_17@
 1 SOUR @S_SR8D_09@
 1 SOUR @S_SR8D_13@
+1 SOUR @S_SR9D_01@
+1 SOUR @S_SR9D_03@
+1 SOUR @S_SR9D_05@
+1 SOUR @S_SR9D_12@
+1 SOUR @S_SR9D_13@
 1 FAMS @F34@
 0 @I69@ INDI
 1 NAME Elizabeth Catherine /Keller/
@@ -1436,7 +1447,7 @@
 1 BURI
 2 PLAC Mount Mora Cemetery, St. Joseph, Buchanan County, Missouri (24 Feb 1917)
 1 OCCU Retired household
-1 NOTE Ahnentafel #69 | Confidence: Highly probable | Supported: True. Born in Germany in May 1820, Elizabeth lived with Casper C. Corner in Seal Township, Pike County, Ohio in 1850 and later resided in St. Joseph, Missouri, where she died a widow at age 96 on 22 February 1917 and was buried at Mount Mora Cemetery. Direct visual inspection of her 1917 Missouri death certificate (informant Amelia Sandusky) confirms her father as Jacob Keller (Germany) and her mother's
+1 NOTE Ahnentafel #69 | Confidence: Highly probable | Supported: True. Bavarian-born wife of John Casper Koerner (68) whose 1880 St. Joseph census (Dw. 349, 'Koronel Elizabeth', 60) confirms both of her parents (138/139) were born in Bavaria; lived with daughter Amelia Sandusky and died 24 February 1917, buried beside John Casper at Mount Mora Cemetery.
 1 SOUR @S_PK505@
 1 SOUR @S_PK511@
 1 SOUR @S_PK515@
@@ -1444,6 +1455,8 @@
 1 SOUR @S_PK526@
 1 SOUR @S_SPK616@
 1 SOUR @S_SGCF14@
+1 SOUR @S_SR9D_03@
+1 SOUR @S_SR9D_05@
 1 FAMS @F34@
 0 @I70@ INDI
 1 NAME Wilson C. /Gordon/
@@ -1456,7 +1469,7 @@
 2 PLAC Buchanan County, Missouri
 1 BURI
 2 PLAC Register Cemetery, Buchanan County, Missouri
-1 OCCU Farmer (1880)
+1 OCCU Carpenter (1869 St. Joseph, MO, w s 11th bet Hickory & Pine); farmer & laborer
 1 NOTE Ahnentafel #70 | Confidence: Confirmed | Supported: True. Born in North Carolina about 1810, Wilson C. Gordon moved via Shelby County, Kentucky — where he married Mary Ann Ford (~1839-1840) and where his eldest son Elisha was born in Shelbyville on 23 December 1840 — to Buchanan County, Missouri by June 1844 (birth of son James Wilson Gordon). Direct inspection of Elisha's 1927 death certificate shows 'Salsabury, South Carolina' for Wilson's birthplace, 
 1 SOUR @S_PK506@
 1 SOUR @S_PK512@
@@ -1473,6 +1486,10 @@
 1 SOUR @S_SGCF12@
 1 SOUR @S_SGCF13@
 1 SOUR @S_SR7P1@
+1 SOUR @S_SR9D_02@
+1 SOUR @S_SR9D_04@
+1 SOUR @S_SR9D_07@
+1 SOUR @S_SR9D_10@
 1 FAMC @F70@
 1 FAMS @F35@
 0 @I71@ INDI
@@ -1668,6 +1685,8 @@
 1 SOUR @S_PMG721@
 1 SOUR @S_R8C_S08@
 1 SOUR @S_R8C_S13@
+1 SOUR @S_R9A_S11@
+1 SOUR @S_R9A_S12@
 1 FAMS @F39@
 0 @I79@ INDI
 1 NAME Eliza Jane /Clement/
@@ -1935,18 +1954,22 @@
 1 SEX F
 1 BIRT
 2 DATE about 1818-1820 (1850 age 32; 1860 age 40; 1870 age 52)
-2 PLAC Ohio (1850) or Virginia (1870)
+2 PLAC Ohio County, Virginia (now West Virginia)
 1 DEAT
 2 DATE reported 21 Dec 1887
 2 PLAC Adams County, Ohio (reported)
 1 OCCU farm owner (1860)
-1 NOTE Ahnentafel #111 | Confidence: Confirmed | Supported: True. Newly traced to the 1850 census in Huntington Township, Brown County, Ohio (just across the county line from Sprigg Township), Emeline Vane (age 32) lived with second husband Henry Vane (40, farmer, $3,100 real estate), his elder children, their young Vane children (Sarah E. 3, Eliza Ann 1, Frances M. 6/12), and her three Guthrie children (David 11, Martha J. 9, William 6), next door to Henry's 81
+1 NOTE Ahnentafel #111 | Confidence: Confirmed | Supported: True. Born c. 1818 in Ohio County, Virginia (now West Virginia)—directly resolving why her 1850 census reads 'Ohio' and her 1870 census reads 'Virginia'—and probable daughter of Manchester Presbyterian elder Thomas C. Boyles and Anna (Bonar) Boyles. Beers (1883, Brown Co., p. 236) and Evans & Stivers (1900) document sisters Jane (who named daughters Emeline and Lucinda), Margaret, and Lucinda (Watson, e
 1 SOUR @S_SB9@
 1 SOUR @S_SB6@
 1 SOUR @S_SB24@
 1 SOUR @S_SB12@
 1 SOUR @S_SB25@
 1 SOUR @S_SB27@
+1 SOUR @S_R9B_S05@
+1 SOUR @S_R9B_S06@
+1 SOUR @S_R9B_S07@
+1 SOUR @S_R9B_S08@
 1 FAMS @F55@
 0 @I112@ INDI
 1 NAME Joseph /Obermeier/
@@ -2113,7 +2136,7 @@
 2 DATE between Nov 1850 and Jun 1860
 2 PLAC Buchanan County, Missouri
 1 OCCU Farmer
-1 NOTE Ahnentafel #140 | Confidence: Highly probable | Supported: True. Born c. 1778 in Virginia/North Carolina, Thomas Gordon Jr. married Sarah 'Sally' Creed in Surry County, NC, migrated through Shelby County, Kentucky, and settled in Center Township, Buchanan County, Missouri—where his brother H. G. Gordon was an 1842 pioneer and son Colby C. Gordon was elected Justice of the Peace in August 1850. In November 1850 Thomas was counted twice on the federal census: on 
+1 NOTE Ahnentafel #140 | Confidence: Highly probable | Supported: True. Born c. 1778 in Virginia/North Carolina, Thomas Gordon Jr. married Sarah 'Sally' Creed in Surry County, NC, migrated through Shelby County, Kentucky, and settled in Center Township, Buchanan County, Missouri—where his son H. G. Gordon (b. 1820) was an 1842 pioneer and son Colby C. Gordon was elected Justice of the Peace in August 1850. In November 1850 Thomas was counted twice on the federal censu
 1 SOUR @S_PK527@
 1 SOUR @S_SPK610@
 1 SOUR @S_SPK611@
@@ -2262,7 +2285,7 @@
 2 DATE c. 1797–1799
 2 PLAC Pendleton County, Kentucky
 1 DEAT
-2 DATE between 1850 and 1856
+2 DATE after 1850 (conflicting: Prudence listed widowed in 1856, yet a Francis Clement 63 KY w/ Charity appears 5 houses away in 1860)
 2 PLAC Marion County, Iowa
 1 OCCU Pioneer farmer (320 acres patented Dec 1850); inaugural Judge of Election, Liberty Precinct, Marion County, Iowa
 1 NOTE Ahnentafel #158 | Confidence: Confirmed | Supported: True. Born c. 1798 in Kentucky to Benjamin Clement Jr. and Lucy Bailey (married 1796 in Bourbon County, KY), Francis married Prudence Shaw in Pendleton County, KY (5 Jul 1821) and moved to Liberty Township, Marion County, Iowa in 1846, where he served as one of three inaugural Judges of Election for Liberty Precinct (1881 History, p. 373). On 20 December 1850 at Fairfield, Francis patented 320 acres in 
@@ -2427,7 +2450,7 @@
 2 DATE 10 Jun 1879
 2 PLAC Bradysville (Bradyville), Adams County, Ohio
 1 OCCU Farmer
-1 NOTE Ahnentafel #208 | Confidence: Highly probable | Supported: True. Kentucky-born War of 1812 veteran who enlisted at Newport, Kentucky on 26 August 1813 in Capt. James Sympson’s Company, Col. John Donaldson’s Regiment of Kentucky Mounted Volunteer Militia (serving through the Battle of the Thames campaign until 5 November 1813; federal pension S.C. 1305 and 160 acres of federal bounty land). In July 1814 he married Malinda Shepherd in Winchester, Clark County, Ke
+1 NOTE Ahnentafel #208 | Confidence: Highly probable | Supported: True. Kentucky-born War of 1812 veteran who appears on the official Battle of the Thames Roll of Honor (Bennett H. Young, 1903, p. 220) in Capt. James Simpson's [Sympson's] Clark County Company, Col. John Donaldson's 2nd Regiment, 1st Brigade—reinforcing Col. Richard M. Johnson's 550 men in the decisive 15-minute swamp fight of 5 October 1813 in Upper Canada where Tecumseh fell (ranked musician on pensi
 1 SOUR @S_SB22@
 1 SOUR @S_SB4@
 1 SOUR @S_SB23@
@@ -2443,6 +2466,10 @@
 1 SOUR @S_R8C_S03@
 1 SOUR @S_R8C_S04@
 1 SOUR @S_R8C_S05@
+1 SOUR @S_R9B_S01@
+1 SOUR @S_R9B_S02@
+1 SOUR @S_R9B_S03@
+1 SOUR @S_R9B_S04@
 1 FAMS @F104@
 0 @I209@ INDI
 1 NAME Malinda /Shepherd/
@@ -2464,6 +2491,8 @@
 1 SOUR @S_R8C_S01@
 1 SOUR @S_R8C_S04@
 1 SOUR @S_R8C_S05@
+1 SOUR @S_R9B_S01@
+1 SOUR @S_R9B_S04@
 1 FAMS @F104@
 0 @I224@ INDI
 1 NAME Lorenz /Obermeier/
@@ -2562,7 +2591,7 @@
 1 DEAT
 2 DATE after 22 Sep 1834
 1 OCCU Farmer (colonus) in Rettenbach
-1 NOTE Ahnentafel #234 | Confidence: Confirmed | Supported: True.
+1 NOTE Ahnentafel #234 | Confidence: Confirmed | Supported: True. Farmer (colonus) in Rettenbach, Bavaria, confirmed with wife Anna Maria Senft as father of Anna Maria Stangl (b. 11 Aug 1813) in the 22 September 1834 Wörth an der Donau marriage register.
 1 SOUR @S_SMAT_W10_1834@
 1 FAMS @F117@
 0 @I235@ INDI
@@ -2573,7 +2602,7 @@
 2 PLAC Hagenau, Bavaria
 1 DEAT
 2 DATE after 22 Sep 1834
-1 NOTE Ahnentafel #235 | Confidence: Confirmed | Supported: True.
+1 NOTE Ahnentafel #235 | Confidence: Confirmed | Supported: True. Native of Hagenau, Bavaria, and wife of Rettenbach farmer Georg Stangl, confirmed in daughter Anna Maria Stangl’s 22 September 1834 Wörth an der Donau marriage register.
 1 SOUR @S_SMAT_W10_1834@
 1 FAMS @F117@
 0 @I236@ INDI
@@ -2615,7 +2644,7 @@
 1 DEAT
 2 DATE before 26 Nov 1839
 1 OCCU Half-farmer (semicolonus) in Schweigersried
-1 NOTE Ahnentafel #238 | Confidence: Confirmed | Supported: True.
+1 NOTE Ahnentafel #238 | Confidence: Confirmed | Supported: True. Half-farmer (semicolonus) in Schweigersried, Bavaria, confirmed as deceased father of Anna Maria Semmelmann (b. 27 Jan 1814) in the 26 November 1839 Wörth an der Donau marriage register.
 1 SOUR @S_SMAT_W11_1839@
 1 FAMS @F119@
 0 @I239@ INDI
@@ -2624,7 +2653,7 @@
 1 BIRT
 2 DATE c. 1780s (est.)
 2 PLAC Wetterfeld, Bavaria
-1 NOTE Ahnentafel #239 | Confidence: Confirmed | Supported: True.
+1 NOTE Ahnentafel #239 | Confidence: Confirmed | Supported: True. Native of Wetterfeld, Bavaria, and wife of Schweigersried half-farmer Georg Semmelmann, confirmed in daughter Anna Maria Semmelmann’s 26 November 1839 Wörth an der Donau marriage register.
 1 SOUR @S_SMAT_W11_1839@
 1 FAMS @F119@
 0 @I284@ INDI
@@ -2682,6 +2711,9 @@
 1 NOTE Ahnentafel #294 | Confidence: Highly probable | Supported: True. Son of Botetourt County pioneer George Clear/Clare Sr. (588) and father of Elizabeth (Clare) Stewart (147), proved directly by Botetourt County, Virginia Deed Book 15, pp. 295–296 (11 May 1822), which conveys George Clear Sr.’s 70-acre estate with heirs including '[Caldwell] Steward [Stewart] & Elizabeth, his wife, daughter of John Clear, deceased, who was a son of George Clear, deceased'—explaini
 1 SOUR @S_R8C_S12@
 1 SOUR @S_R8C_S11@
+1 SOUR @S_R9A_S01@
+1 SOUR @S_R9A_S02@
+1 SOUR @S_R9A_S05@
 1 FAMC @F294@
 1 FAMS @F147@
 0 @I316@ INDI
@@ -2809,6 +2841,9 @@
 1 NOTE Ahnentafel #368 | Confidence: Highly probable | Supported: True. Illinois-born farmer enumerated in June 1860 in Mountain Township (P.O. Quito), Polk County, Arkansas (Dw. 195, just three pages from Abraham Lunsford and next door to Henderson Lunsford) with wife Eliza [Gilman] (44, IL), six children at home, and blind 80-year-old mother-in-law Elizabeth Gilman (b. Ohio).
 1 SOUR @S_R8LM02@
 1 SOUR @S_R8LM07@
+1 SOUR @S_R9LGM01@
+1 SOUR @S_R9LGM02@
+1 SOUR @S_R9LGM12@
 1 FAMS @F184@
 0 @I369@ INDI
 1 NAME Eliza [Gilman] /Lunsford/
@@ -2820,6 +2855,7 @@
 2 DATE after 1860
 1 NOTE Ahnentafel #369 | Confidence: Highly probable | Supported: True. Illinois-born wife of James I. Lunsford (368) in 1860 Mountain Township, Polk County, Arkansas (Dw. 195), housing 80-year-old blind Elizabeth Gilman (b. Ohio) and Rebecca Gilman (39, IL).
 1 SOUR @S_R8LM02@
+1 FAMC @F369@
 1 FAMS @F184@
 0 @I450@ INDI
 1 NAME Johann /Parzefal/
@@ -2855,7 +2891,7 @@
 2 PLAC Virginia
 1 DEAT
 2 DATE 1803
-2 PLAC Spartanburg County, South Carolina
+2 PLAC Shelby County, Kentucky (1803 will SGCF09, after migrating from Spartanburg Co., SC)
 1 OCCU Planter / farmer
 1 NOTE Ahnentafel #568 | Confidence: Highly probable | Supported: True. Son of Fairfax County vestryman Thomas Ford (d. 1776), John Ford Sr. stood beside his father on George Washington's own handwritten 25 March 1765 Truro Parish vestry election ballot (receiving 141 votes alongside Col. George Washington and Col. George Mason). Migrating to Spartanburg County, South Carolina, he executed a recorded Power of Attorney appointing his son to sell the Fairfax County land
 1 SOUR @S_SGCF08@
@@ -2904,17 +2940,46 @@
 1 BIRT
 2 DATE c. 1738 (est.)
 1 DEAT
-2 DATE Apr 1790
+2 DATE 5 Mar 1790 (drowned by accident)
 2 PLAC Botetourt County, Virginia
-1 NOTE Ahnentafel #588 | Confidence: Highly probable | Supported: True. Pioneer settler on Glade Creek, Botetourt County, Virginia (d. April 1790) whose 70-acre estate partition in Botetourt Deed Book 15 (pp. 295–296, 11 May 1822) traces sons George, Thomas, Jacob, Daniel (of Somerset, KY), and deceased son John Clear directly to granddaughter Elizabeth (Clare) Stewart (147).
+1 NOTE Ahnentafel #588 | Confidence: Highly probable | Supported: True. Pioneer settler on Glade Creek, Botetourt County, Virginia who drowned by accident on 5 March 1790 (Botetourt County Coroners' Inquisitions, LVA; Will Book A, pp. 115ff.). A hidden February 1797 guardianship record (Summers p. 470, mis-indexed under 'Sinclair') appointing Daniel Kesler guardian of minor sons George, Allen, Jacob, and Daniel Clair proves elder children including John Clare (294) we
 1 SOUR @S_R8C_S12@
+1 SOUR @S_R9A_S01@
+1 SOUR @S_R9A_S02@
+1 SOUR @S_R9A_S03@
+1 SOUR @S_R9A_S04@
 1 FAMS @F294@
 0 @I632@ INDI
 1 NAME Benjamin Clement /Sr./
 1 SEX M
-1 NOTE Ahnentafel #632 | Confidence: Highly probable | Supported: True. Confirmed as father and marriage bondsman of Benjamin Clement Jr. (316) on the 1 November 1796 Bourbon County, Kentucky marriage bond to Lucy Bailey.
+1 DEAT
+2 DATE before Apr 1813
+2 PLAC Harrison County, Kentucky
+1 NOTE Ahnentafel #632 | Confidence: Highly probable | Supported: True. Son of Revolutionary gunpowder maker Capt. Benjamin Clement I (1264) and Susannah Hill (1265), tracked across four counties: sold 510 acres on Little Reed Island Creek, Montgomery Co., VA in March & Sept. 1785 without dower release (proving first wife Mary died before March 1785), married second wife Sarah Bailey in Pittsylvania Co. on 17 April 1786 (surety: brother-in-law Joshua Abston), stood as
 1 SOUR @S_R8C_S06@
+1 SOUR @S_R9A_S06@
+1 SOUR @S_R9A_S07@
+1 SOUR @S_R9A_S10@
+1 SOUR @S_R9A_S13@
+1 FAMC @F632@
 1 FAMS @F316@
+0 @I739@ INDI
+1 NAME Elizabeth /Gilman/
+1 SEX F
+1 BIRT
+2 DATE c. 1780–1785
+2 PLAC Ohio
+1 DEAT
+2 DATE after 1860
+1 NOTE Ahnentafel #739 | Confidence: Highly probable | Supported: True. Ohio-born frontier matriarch traced continuously across three consecutive Arkansas federal censuses (1840 -> 1850 -> 1860) and upgraded to Highly probable (Supported Generation 10). After raising Illinois-born children Susan (~1807), Jacob (~1808), Eliza (~1814–16, m. James Inman Lunsford 16 Jun 1831 Clark Co., AR), and Rebecca (~1820–21), widowed Elisabeth Gilman appeared in 1840 Caddo Twp, Clark
+1 SOUR @S_R8LM02@
+1 SOUR @S_R9LGM03@
+1 SOUR @S_R9LGM04@
+1 SOUR @S_R9LGM05@
+1 SOUR @S_R9LGM06@
+1 SOUR @S_R9LGM07@
+1 SOUR @S_R9LGM12@
+1 FAMS @F369@
 0 @I1136@ INDI
 1 NAME Thomas /Ford/
 1 SEX M
@@ -2947,6 +3012,29 @@
 1 SOUR @S_R7FGC01@
 1 SOUR @S_R7FGC01@
 1 FAMS @F568@
+0 @I1264@ INDI
+1 NAME Capt. Benjamin Clement /I/
+1 SEX M
+1 BIRT
+2 DATE c. 1715 (est.)
+2 PLAC Virginia
+1 DEAT
+2 DATE 1780 (will dated 30 Mar 1780)
+2 PLAC Pittsylvania County, Virginia
+1 OCCU Colonial Virginia planter, militia captain, and Revolutionary War gunpowder/saltpetre manufacturer (Staunton River)
+1 NOTE Ahnentafel #1264 | Confidence: Highly probable | Supported: True. Colonial Virginia planter and militia captain who stands at Generation 10 as a Highly probable Supported ancestor. In September 1758, the Virginia General Assembly (Hening's Statutes, Vol. 7, p. 226) paid Benjamin Clement £3 for caring for a wounded soldier during the French and Indian War. At the outbreak of the American Revolution, Purdie's Virginia Gazette (16 June 1775, Supp. p. 2) documented 
+1 SOUR @S_R9A_S06@
+1 SOUR @S_R9A_S07@
+1 SOUR @S_R9A_S08@
+1 SOUR @S_R9A_S09@
+1 SOUR @S_R9A_S10@
+1 FAMS @F632@
+0 @I1265@ INDI
+1 NAME Susannah /Hill/
+1 SEX F
+1 NOTE Ahnentafel #1265 | Confidence: Highly probable | Supported: True. Wife of Capt. Benjamin Clement I (1264) in Pittsylvania County, Virginia (will dated 30 March 1780, Will Book 11, pp. 115–116).
+1 SOUR @S_R9A_S10@
+1 FAMS @F632@
 0 @F1@ FAM
 1 HUSB @I2@
 1 WIFE @I3@
@@ -3113,6 +3201,9 @@
 1 HUSB @I72@
 1 WIFE @I73@
 1 CHIL @I36@
+0 @F369@ FAM
+1 WIFE @I739@
+1 CHIL @I369@
 0 @F37@ FAM
 1 HUSB @I74@
 1 WIFE @I75@
@@ -3182,6 +3273,10 @@
 0 @F63@ FAM
 1 HUSB @I126@
 1 CHIL @I63@
+0 @F632@ FAM
+1 HUSB @I1264@
+1 WIFE @I1265@
+1 CHIL @I632@
 0 @F7@ FAM
 1 HUSB @I14@
 1 WIFE @I15@
@@ -3518,8 +3613,8 @@
 1 TEXT NARA (T627 roll 249, frame 625) · ED 19-635, sh. 5A, household 109, lines 2–4, enumerated 11 Apr 1940. Willard Pelster (25, MO), wife June (22, MO—matching a 26 Jun 1917 birth two months prior to turning 23), daughter Roberta (1, CA); both 
 1 NOTE URL: https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/ca/los-angeles-county/ed/19-635/m-t0627-00249-00625.jpg
 0 @S_PM604@ SOUR
-1 TITL California Birth Index (1938, 1942, 1947) for Roberta Darlene, Richard Earl, and Gary Dean Pelster
-1 TEXT California Department of Public Health (via CaliforniaBirthIndex.org) · Records 2054422 (1938), 2528954 (1942), 3490488 (1947), Los Angeles County. All three Pelster children born in Los Angeles County record mother's maiden surname as Pric
+1 TITL California Birth Index (Pelster siblings — living details withheld)
+1 TEXT Public index corroborating Pelster sibling cluster (birth years, counties, and record numbers withheld for living privacy).
 1 NOTE URL: https://californiabirthindex.org/birth/richard_earl_pelster_born_1942_2528954
 0 @S_PM605@ SOUR
 1 TITL Rose Hills Memorial Park Online Memorial for Daisy June Pelster (1917–1974)
@@ -3887,6 +3982,130 @@
 1 TITL FamilySearch & WikiTree Collaborative Index Leads — Abraham Lunsford 3rd Marriage (Orlena N. Hinton, 1889), Stephen Lunsford (1781–1846), & William Andrew Scott Disambiguation
 1 TEXT FamilySearch / WikiTree · FamilySearch / WikiTree profiles (Lunsford-4789; James Inman Lunsford; Orlena N. Hinton; William Andrew Scott). 1) Records Abraham Lunsford (1836–1919) marrying Orlena N. Hinton (b. Dec 1849 Franklin Co., AR) on 8 
 1 NOTE URL: https://www.wikitree.com/wiki/Lunsford-4789
+0 @S_R9A_S01@ SOUR
+1 TITL Lewis Preston Summers, Annals of Southwest Virginia, 1769-1800 (Abingdon, VA: 1929), p. 470 — Botetourt County Court Orders (Feb. 1797): Daniel Kesler Appointed Guardian of George, Allen, Jacob, and Daniel Clair, Children of George Clair, D
+1 TEXT Internet Archive (annalsofsouthwes0000lewi, public domain 1929) · p. 470 (leaf 524); mis-indexed under Sinclair on p. 1735. Primary court order abstract proving 588 George Clair/Clare/Clear Sr. died before February 1797 in Botetourt County,
+1 NOTE URL: https://archive.org/details/annalsofsouthwes0000lewi/page/470/mode/1up
+0 @S_R9A_S02@ SOUR
+1 TITL Lewis Preston Summers, Annals of Southwest Virginia, 1769-1800 (1929), pp. 506 & 514 — Botetourt County Marriage Register (1787-1795): George Clair, Thomas Clear, Mary Clear, Margaret Clare, and Sarah Cox
+1 TEXT Internet Archive (annalsofsouthwes0000lewi, public domain 1929) · p. 506 (leaf 560) & p. 514 (leaf 568). Botetourt County marriage register entries documenting: (1) 1787 George Clair m. Susanna Hester [Kesler — 10 July 1787 bond]; (2) 1794 
+1 NOTE URL: https://archive.org/details/annalsofsouthwes0000lewi/page/506/mode/1up
+0 @S_R9A_S03@ SOUR
+1 TITL Botetourt County, Virginia Coroners' Inquisitions (1785-1854), Local Government Records Collection — Inquest on George Clear, Drowned by Accident, 5 March 1790
+1 TEXT Library of Virginia, Archives (Richmond, VA); cited in Cambridge University Press historical scholarship · Entry dated 5 March 1790: 'Botetourt: George Clear, drowned by accident, March 5, 1790' (corroborated by Botetourt Co. Will Book A, p
+1 NOTE URL: https://www.lva.virginia.gov/
+0 @S_R9A_S04@ SOUR
+1 TITL H. J. Eckenrode, List of the Revolutionary Soldiers of Virginia (Special Report of the Department of Archives and History for 1911; Richmond: Virginia State Library, 1912), pp. 97 & 100 — Clare, George (I.P., D 110) and Clements, Benjamin (
+1 TEXT Internet Archive (listofrevolution09virg, public domain 1912) · p. 97 (leaf 199: 'Clare, George, I. P., D 110.') & p. 100 (leaf 205: 'Clements, Benjamin, C. S. 75; War 5, 51.' and 'Clement, Adam (capt. Bedford m.)'). Official Virginia State
+1 NOTE URL: https://archive.org/details/listofrevolution09virg/page/97/mode/1up
+0 @S_R9A_S05@ SOUR
+1 TITL Lewis Preston Summers, Annals of Southwest Virginia, 1769-1800 (1929), p. 947 — Montgomery County Will of George Price (Probated June Court 1799), Witnessed by John Cleare
+1 TEXT Internet Archive (annalsofsouthwes0000lewi, public domain 1929) · p. 947 (leaf 1013). Montgomery County, Virginia will abstract naming 'John Cleare' alongside John Hale and Thomas Hale as subscribing witnesses to George Price's will (probat
+1 NOTE URL: https://archive.org/details/annalsofsouthwes0000lewi/page/947/mode/1up
+0 @S_R9A_S06@ SOUR
+1 TITL 1810 U.S. Federal Census — Harrison County, Kentucky (NARA Microfilm M252, Roll 6, Leaf 334, lower half, lines 6-8): Benjn Clemmons (45+, 4 slaves) Adjacent to Sons John Clemmons and James Clemmons
+1 TEXT National Archives and Records Administration (NARA) / Internet Archive (populationschedu0006unix) · NARA M252 Roll 6, Harrison County, KY, leaf 334 (lines 6-8). Original 1810 census schedule directly proving 632 Benjamin Clement/Clemmons Sr
+1 NOTE URL: https://archive.org/details/populationschedu0006unix/page/n334/mode/1up
+0 @S_R9A_S07@ SOUR
+1 TITL Lewis Preston Summers, Annals of Southwest Virginia, 1769-1800 (1929), pp. 809 & 916 — Montgomery County Court Orders (24 Jan 1786) and Deeds (26 Mar & 13 Sep 1785): Benjamin Clements Selling 510 Acres on Little Reed Island Creek
+1 TEXT Internet Archive (annalsofsouthwes0000lewi, public domain 1929) · p. 809 (leaf 871) & p. 916 (leaf 982). Primary Montgomery County, Virginia records tracing 632 Benjamin Clement Sr. (II) on his Pittsylvania -> Montgomery -> Bourbon/Harrison
+1 NOTE URL: https://archive.org/details/annalsofsouthwes0000lewi/page/916/mode/1up
+0 @S_R9A_S08@ SOUR
+1 TITL William Waller Hening, The Statutes at Large; Being a Collection of All the Laws of Virginia, Vol. 7 (1756-1763; Richmond: 1820), p. 226 (September 1758 — 32d George II): French and Indian War Disbursement to Benjamin Clement
+1 TEXT Internet Archive (statutesatlargeb07virg, public domain 1820) · Vol. 7, p. 226 (leaf 232). Official colonial Virginia legislative statute (Sept. 1758 French and Indian War militia/public claims schedule for Lunenburg/Halifax frontier) recor
+1 NOTE URL: https://archive.org/details/statutesatlargeb07virg/page/226/mode/1up
+0 @S_R9A_S09@ SOUR
+1 TITL The Virginia Gazette (Williamsburg: Alexander Purdie), 16 June 1775, Supplement p. 2 — Contemporary Report on Major Charles Lynch's Bedford/Staunton River Gunpowder Mill and Saltpetre Manufactory
+1 TEXT Internet Archive (per_virginia-gazette-weekly-advertiser_the-virginia-gazette_1775-06-16_20, public domain 1775) · 16 June 1775, Supplement p. 2 (leaf 5, col. 1 bottom). Original 1775 Williamsburg newspaper dispatch reporting that Major Cha
+1 NOTE URL: https://archive.org/details/per_virginia-gazette-weekly-advertiser_the-virginia-gazette_1775-06-16_20/page/n5/mode/1up
+0 @S_R9A_S10@ SOUR
+1 TITL Pittsylvania County, Virginia Will Book 11 (Vol. 2), pp. 115-116 (Will of Capt. Benjamin Clement I, 30 Mar 1780); Pittsylvania Marriage Bond (17 Apr 1786, Benjamin Clement & Sarah Bailey, surety Joshua Abston); Montgomery Co., VA Marriage B
+1 TEXT Pittsylvania County Circuit Court / Montgomery County Circuit Court / Harrison County Court (cited via published Knorr/Williams marriage abstracts, Combs-Families.org, and county probate citations) · Pittsylvania WB 11 pp. 115-116; Pittsylv
+1 NOTE URL: https://kygenweb.net/bourbon/PeaseLP2.html
+0 @S_R9A_S11@ SOUR
+1 TITL 1840 U.S. Federal Census — Brown County, Illinois (Complete County Microfilm Survey: NARA M704, Roll 55, Leaves 90-138), Featuring Leaf 116 Lines 14-16: Wm Briges [William Bridges], Elija[h] Davis, and Ben Davis
+1 TEXT National Archives and Records Administration (NARA) / Internet Archive (populationsc18400055unit) · NARA M704 Roll 55, Brown County, IL, leaves 90-138 (complete county); leaf 116 lines 14-16 saved. Complete page-by-page inspection of every 
+1 NOTE URL: https://archive.org/details/populationsc18400055unit/page/n116/mode/1up
+0 @S_R9A_S12@ SOUR
+1 TITL Combined History of Schuyler and Brown Counties, Illinois (Philadelphia: W. R. Brink & Co., 1882), Lee & Cooperstown Township Pioneer Sketches + Brown County 1850 Federal Census & Public Domain Land Tract Sales
+1 TEXT Internet Archive (combinedhistoryo00wrbr, public domain 1882) & Illinois Genealogy Trails (Brown Co. 1850 Census & Land Sales) · Lee Twp (William J. Davis & Thomas Davis, Sec. 6); Cooperstown Twp (John W. Davis); Brown Co. Land Sales (Willi
+1 NOTE URL: https://archive.org/details/combinedhistoryo00wrbr/mode/1up
+0 @S_R9A_S13@ SOUR
+1 TITL Bourbon County, Kentucky Loose Marriage Papers (1794-1799, Janet Pease Transcriptions: PeaseLP2.html & PeaseLP3.html) & Marion County, Iowa Primary Records (1850 Census p. 376, 1860 Census p. 41, 1881 History p. 790)
+1 TEXT KYGenWeb Bourbon County Archives & NARA M432/M653 (prior rounds ev/) · PeaseLP2.html (1 Nov 1796 Clement-Bailey bond); Marion Co. IA 1850 Dwel. 396-397, 1860 Dwel. 259, 1881 History p. 790. Direct verification of PeaseLP2.html confirms no p
+1 NOTE URL: https://kygenweb.net/bourbon/PeaseLP2.html
+0 @S_R9B_S01@ SOUR
+1 TITL Clark County, Kentucky Marriages — 'MARR: S Surname Marriages: 1796–1850, Clark County, Kentucky' (KYGenWeb Clark County Archives)
+1 TEXT KYGenWeb Clark County, Kentucky (kygenweb.net/clark/marriages/misc.html) · S Surname Marriages 1796–1850 (lines 319–323). Records exact Clark County, Kentucky marriage of SHEPHERD, Malinda to BROOKS, William on 10 June 1815 (refining the el
+1 NOTE URL: https://kygenweb.net/clark/marriages/misc.html
+0 @S_R9B_S02@ SOUR
+1 TITL Bennett Henderson Young, The Battle of the Thames, in which Kentuckians Defeated the British, French, and Indians, October 5, 1813, with a List of the Officers and Privates Who Won the Victory (Filson Club Publication No. 18; Louisville: Jo
+1 TEXT Internet Archive (battleofthamesin00youn) · pp. 38–39 (leaf n77, 2nd Regt. organization), pp. 86–87 (leaves n141–n142, Donaldson's Regt. reinforcing Johnson's battalion in the decisive swamp fight), p. 152–153 (leaf n259, Col. John Donaldso
+1 NOTE URL: https://archive.org/details/battleofthamesin00youn/page/220/mode/1up
+0 @S_R9B_S03@ SOUR
+1 TITL Robert Breckinridge McAfee, History of the Late War in the Western Country (Lexington, KY: Worsley & Smith, 1816)
+1 TEXT Internet Archive (historyoflatewar00inmcaf) · Urbana organization of Gov. Shelby's 11 regiments (including Col. Donaldson's Regiment) and Thames campaign chronicle. Contemporary eyewitness campaign chronicle (written by Capt. Robert B. McAf
+1 NOTE URL: https://archive.org/details/historyoflatewar00inmcaf
+0 @S_R9B_S04@ SOUR
+1 TITL 1810 & 1820 U.S. Censuses — Clark, Bourbon, and Montgomery Counties, Kentucky (NARA M252 Rolls 5, 7, 9 & M33 Rolls 18, 19, 25; direct full-resolution audit)
+1 TEXT NARA / Internet Archive (populationschedu0005unix, populationschedu0007unix, populationschedu0009unix, populationsc18200018unit, populationsc18200019unit, populationsc18200025unit) · 1810 Clark M252-9 n127 & n152 (re-verified); 1820 Clark M
+1 NOTE URL: https://archive.org/details/populationschedu0005unix/page/n116/mode/1up
+0 @S_R9B_S05@ SOUR
+1 TITL W. H. Beers & Co., The History of Brown County, Ohio (Chicago: W. H. Beers & Co., 1883), Biographical Sketches, p. 236 (leaf n941) — John P. Cropper / Handy J. Cropper & Jane Boyls
+1 TEXT Internet Archive (historyofbrownco00morr) · Biographical Sketches (Byrd Twp / Russellville), p. 236 (leaf n941). Published 1883 county biography of John P. Cropper (b. Dec 1832 Adams Co., OH) stating his father Handy J. Cropper (b. Jun 1804
+1 NOTE URL: https://archive.org/details/historyofbrownco00morr/page/n941/mode/1up
+0 @S_R9B_S06@ SOUR
+1 TITL Nelson W. Evans & Emmons B. Stivers, A History of Adams County, Ohio (West Union, OH: E. B. Stivers, 1900) — James H. Connor / Margaret Boyle & Enoch Lawson Watson / Lucinda Boyles biographies
+1 TEXT Internet Archive (ahistoryadamsco00stivgoog) · James H. Connor biography (Margaret Boyle, daughter of Thomas Boyle, Presbyterian elder at Manchester) & William Nelson Watson biography (Lucinda Boyles, b. 22 May 1824, daughter of Thomas and 
+1 NOTE URL: https://archive.org/details/ahistoryadamsco00stivgoog
+0 @S_R9B_S07@ SOUR
+1 TITL 1850 U.S. Census — Sprigg Township, Adams County, Ohio (NARA M432 Roll 657, p. 82 / frame n165, dw./fam. 499, enumerated 14 Aug 1850) — Lawson & Lucinda (Boyles) Watson
+1 TEXT NARA / Internet Archive (populationschedu0657unix) · Sprigg Township, stamped p. 82 (leaf n165), dw. 499 (3 doors from 104 Henry Brooks dw. 496 on n164 and 5 doors from Elijah Kimble dw. 504 on n165). Primary census scan proving Lawson Wats
+1 NOTE URL: https://archive.org/details/populationschedu0657unix/page/n165/mode/1up
+0 @S_R9B_S08@ SOUR
+1 TITL Compiled Genealogies & Probate Abstracts on Thomas C. Boyles (1774–1866), Anne Bonar (1780–1858), William Guthrie (1819–1844), & Katy Emeline Boyles (Guthrie Family Group 15/16; Washington Co., PA Will of Sarah Bonar, 17 May 1836)
+1 TEXT Guthrie Genealogy Blog (guthriegenealogy.blog), WikiTree, and RootsWeb Washington Co., PA / Adams Co., OH abstracts · Guthrie Family Group 15 Branch B / Group 16; Sarah Bonar Will (17 May 1836, Donegal Twp, Washington Co., PA). Secondary co
+1 NOTE URL: https://www.guthriegenealogy.blog/?s=Emeline+Boyles
+0 @S_R9B_S09@ SOUR
+1 TITL The Mt. Sterling Advocate (Mt. Sterling, Montgomery County, Kentucky), Thursday, 17 August 1922, p. 1 — 'M. M. LINTON DEAD' (Obituary of 24 William Linton)
+1 TEXT University of Kentucky Libraries / Kentucky Digital Newspaper Program (KDNP) via Internet Archive (xt7fqz22f255; LCCN sn86069675) · 17 August 1922, p. 1 (leaf n0), col. 6. Primary contemporary obituary (public domain, pre-1931) of 24 Willia
+1 NOTE URL: https://archive.org/details/xt7fqz22f255/page/n0/mode/1up
+0 @S_R9B_S10@ SOUR
+1 TITL The Mt. Sterling Advocate (Mt. Sterling, Montgomery County, Kentucky), Thursday, 14 April 1921, p. 8 — Funeral Notice for Wm. [James William] Manley (son of 50 William & 51 Lydia Mitchell Manley)
+1 TEXT University of Kentucky Libraries / KDNP via Internet Archive (xt7jm61bnc61; LCCN sn86069675) · 14 April 1921, p. 8 (leaf n7). Contemporary newspaper item noting 'Neal Manley and son, Gil, of Ashland, attended the funeral of their father and
+1 NOTE URL: https://archive.org/details/xt7jm61bnc61/page/n7/mode/1up
+0 @S_R9LGM01@ SOUR
+1 TITL 1840 U.S. Federal Census — Fulton Township, Sevier County, Arkansas (Stephen Lunsford, Jas. I. Lunsford, Hugh Griffith, Jacob Miller)
+1 TEXT National Archives and Records Administration (NARA M704, Roll 20) via Internet Archive · NARA M704, Roll 20, Sevier County, AR, Fulton Township, stamped p. 166 / penned p. 5 (images 49–50), Asst. Marshal Geo. Taaffe. Enumerates BOTH Stephen
+1 NOTE URL: https://archive.org/details/populationsc18400020unit/page/n48/mode/1up
+0 @S_R9LGM02@ SOUR
+1 TITL 1840 U.S. Federal Census — Fulton Township, Sevier County, Arkansas (Right-Hand Schedule Totals & HD Crop)
+1 TEXT National Archives and Records Administration (NARA M704, Roll 20) via Internet Archive · NARA M704, Roll 20, Sevier County, AR, Fulton Township, stamped p. 166 / image 50 (right-hand totals) + HD composite crop of image 49. Confirms exact r
+1 NOTE URL: https://archive.org/details/populationsc18400020unit/page/n49/mode/1up
+0 @S_R9LGM03@ SOUR
+1 TITL 1840 U.S. Federal Census — Caddo Township, Clark County, Arkansas (Elisabeth Gilman, George Huckleberry, Calvin Lunsford, Stephen Lunsford [Jr.], James R. Crow)
+1 TEXT National Archives and Records Administration (NARA M704, Roll 17) via Internet Archive · NARA M704, Roll 17, Clark County, AR, Caddo Township, stamped pp. 105–106 (images 217–218). Extraordinary six-line kin cluster (Lines 8–13) in Caddo To
+1 NOTE URL: https://archive.org/details/populationsc18400017unit/page/n216/mode/1up
+0 @S_R9LGM04@ SOUR
+1 TITL 1840 U.S. Federal Census — Caddo Township, Clark County, Arkansas (HD Crop & Right-Hand Page)
+1 TEXT National Archives and Records Administration (NARA M704, Roll 17) via Internet Archive · NARA M704, Roll 17, Clark County, AR, Caddo Township, image 217 HD crop + image 218 right-hand schedule. High-resolution crop of Lines 6–15 (Mary Freem
+1 NOTE URL: https://archive.org/details/populationsc18400017unit/page/n217/mode/1up
+0 @S_R9LGM05@ SOUR
+1 TITL 1850 U.S. Federal Census — Caddo Township, Clark County, Arkansas (Elizabeth Gilman, Rebecca Gibbs, and Jacob Gilman)
+1 TEXT National Archives and Records Administration (NARA M432, Roll 25) via Internet Archive · NARA M432, Roll 25 (7thcensusark0020unit), Clark County, AR, Caddo Township, 27 Nov 1850, stamped p. 412 / image 421, Dw. 244–245, Asst. Marshal Jas. S
+1 NOTE URL: https://archive.org/details/7thcensusark0020unit/page/n420/mode/1up
+0 @S_R9LGM06@ SOUR
+1 TITL 1850 U.S. Federal Census — Caddo Township, Clark County, Arkansas (HD Crop of Elizabeth Gilman, Rebecca Gibbs & Jacob Gilman)
+1 TEXT National Archives and Records Administration (NARA M432, Roll 25) via Internet Archive · NARA M432, Roll 25 (7thcensusark0020unit), image 421, Lines 8–17 HD composite crop. High-resolution crop uniting column headers with Lines 8–17 of Dw. 
+1 NOTE URL: https://archive.org/details/7thcensusark0020unit/page/n420/mode/1up
+0 @S_R9LGM07@ SOUR
+1 TITL 1850 U.S. Federal Census — Caddo Township, Clark County, Arkansas (George Huckleberry & Susan [Gilman] Huckleberry)
+1 TEXT National Archives and Records Administration (NARA M432, Roll 25) via Internet Archive · NARA M432, Roll 25 (7thcensusark0020unit), Clark County, AR, Caddo Township, 21 Nov 1850, image 411, Dw. 165/Fam. 165. Dw. 165/Fam. 165: George Huckleb
+1 NOTE URL: https://archive.org/details/7thcensusark0020unit/page/n410/mode/1up
+0 @S_R9LGM12@ SOUR
+1 TITL Clark County, Arkansas Marriage & Court Indexes (1831 Lunsford–Gilman, 1832 Huckleberry–Gilman, 1842 Gibbs–Gilman, 1843 Gilman–Bolt, 1845 Stephen Lunsford Murder Case)
+1 TEXT ARGenWeb Clark County / Arkansas Genealogical Society / Ouachita Baptist University Clark County Probate Index (1819–1878) · Clark Co., AR Marriages (16 Jun 1831 Eliza Gilman m. James Inman ['Simon'] Lunsford; 17 May 1832 Susan Gilman m. Ge
+1 NOTE URL: https://www.argenweb.net/clark/
 0 @S_SB1@ SOUR
 1 TITL Pension payment cards, Joseph Brooks, Pvt Co. G, 70th Ohio Infantry, certificate 564602
 1 TEXT NARA M850 reel 257, Internet Archive · n457-n460. Pension from 17 Jul 1890 paid through the Louisville, Kentucky agency; raised to $15 from 11 Jan 1909; moved to Columbus Sept 1910, then Washington Jan 1913; next age increase due 7 Jan 1914
@@ -4441,7 +4660,7 @@
 1 NOTE URL: https://genealogytrails.com/mo/buchanan/
 0 @S_SPK614@ SOUR
 1 TITL 1790 U.S. Census — Surry County, North Carolina (Thomas Gordon & 'Crud, Matthew' [Matthew Creed Sr.], p. 186, Col. 1)
-1 TEXT U.S. Census Bureau, Heads of Families at the First Census of the United States Taken in the Year 1790: North Carolina (1908), Surry Co., p. 186, Col. 1: line 21 Gordon, Thomas (1-5-2); line 47 'Crud, Matthew' [Matthew Creed Sr.] (2-2-2, 1 s
+1 TEXT U.S. Census Bureau, Heads of Families at the First Census of the United States Taken in the Year 1790: North Carolina (1908), Surry Co., p. 186, Col. 1: line 21 Gordon, Thomas (1-5-2); line 47 'Crud, Matthew' [Matthew Creed Sr.] (2 M 16+, 0
 1 NOTE URL: https://archive.org/details/headsoffamiliesa03prov/page/186/mode/1up
 0 @S_SPK616@ SOUR
 1 TITL Direct visual verification of Round 5 original Missouri Death Certificates & Census Microfilms
@@ -4472,8 +4691,8 @@
 1 TEXT FamilySearch.org (user-contributed tree — LEADS ONLY) · IDs LRD6-CJC, LRD6-35P, M3BT-6YX, LRDY-YH1, LRDY-B7Q, LRDB-SZN, LXNN-VHT, K87L-5FN, LRDB-QGQ, LRDB-9JL, LRPP-NXT. User tree leads proposing Willard Conrad Pelster (1915–2002) as son of
 1 NOTE URL: https://ancestors.familysearch.org/en/LRD6-CJC/willard-conrad-pelster-1915-2002
 0 @S_SPel14@ SOUR
-1 TITL Prior Codex Paternal Evidence Set (1940 & 1950 NARA Censuses, CA Birth Indexes, LA Directories, Rose Hills)
-1 TEXT NARA / LAPL / CaliforniaBirthIndex / Rose Hills (archived in codex-original/work/paternal/round2) · P21–P33 (1940 CA ED 19-635 sh 5A; 1950 CA ED 19-523 sh 4B; 1950 CA ED 19-646 sh 2; CA Birth Index 1938/1942/1947/1966/1968/1970)
+1 TITL Prior Codex Paternal Evidence Set (1940 & 1950 Censuses, Directories, Rose Hills)
+1 TEXT NARA 1940 & 1950 Los Angeles County censuses, LA directories, and Rose Hills memorials for Willard & Daisy June Pelster and Jacob & Susan Pelster (private living-relative birth index details withheld).
 1 NOTE URL: https://1950census.archives.gov/iiif/2/1950census%2F43290879-California%2F43290879-California-173497%2F43290879-California-173497-0076.jpg/full/full/0/default.jpg
 0 @S_SPel2@ SOUR
 1 TITL Jack Emery Pelster memorial notice, Rose Hills Memorial Park & Mortuary
@@ -4675,9 +4894,49 @@
 1 TITL Secondary Genealogical & Regional Origin Leads (WikiTree Lange-5991 / Pelster-38 & CompGen Rhineland OFB NLF Index) — Unverified German Parish Targets for Pelster, Lange, and Lauxen
 1 TEXT WikiTree & CompGen / Verein für Computergenealogie (web search index summaries only; direct CompGen OFB/GEDBAS scraping blocked by Anubis PoW gate and not bypassed) · WikiTree Lange-5991 (Dümmerlohausen, Damme, Vechta, Oldenburg; Arnold Hei
 1 NOTE URL: https://www.wikitree.com/wiki/Lange-5991
+0 @S_SR9D_01@ SOUR
+1 TITL Wm. Shaw, Saint Joseph City Directory for 1869 (St. Joseph, MO: Wm. Shaw, 1869), p. 108 — Primary Entries for John C., Philip, Martin, and Franklin M. Kerner
+1 TEXT Internet Archive (saintjosephcityd00unse), leaf 195 · 1869 St. Joseph City Directory, p. 108 (IA leaf 195). Directly verified visually from p. 108 (IA leaf 195): lists four contiguous Kerner entries in South St. Joseph (5th Ward, south of O
+1 NOTE URL: https://archive.org/details/saintjosephcityd00unse/page/n195/mode/1up
+0 @S_SR9D_02@ SOUR
+1 TITL Wm. Shaw, Saint Joseph City Directory for 1869 (St. Joseph, MO: Wm. Shaw, 1869), p. 88 & p. 206 — Primary Entries for Wilson C., James W., and William T. Gordon (5th Ward)
+1 TEXT Internet Archive (saintjosephcityd00unse), leaves 155 & 391 · 1869 St. Joseph City Directory, p. 88 (IA leaf 155) & p. 206 Ward Directory (IA leaf 391). Directly verified visually from p. 88 (IA leaf 155): lists three Gordon carpenters livi
+1 NOTE URL: https://archive.org/details/saintjosephcityd00unse/page/n155/mode/1up
+0 @S_SR9D_03@ SOUR
+1 TITL 1870 U.S. Federal Census (Second Enumeration / Recount, 30 Jan 1871), 5th Ward, Saint Joseph, Buchanan County, Missouri — J. C. & Elizabeth Koerner and Phillip & Sarah E. Koerner
+1 TEXT National Archives and Records Administration (M593 Roll 762), via Internet Archive (populationschedu0762unit) · M593 Roll 762, St. Joseph (5th Ward, east of 6th St. / west of center of 11th St., Enos Craig enumerator), p. 61 (stamped 639), 
+1 NOTE URL: https://archive.org/details/populationschedu0762unit/page/n448/mode/1up
+0 @S_SR9D_04@ SOUR
+1 TITL 1870 U.S. Federal Census (Second Enumeration / Recount, 30 Jan 1871), 5th Ward, Saint Joseph, Buchanan County, Missouri — Wilson C. & Mary A. Gordon, Martin & Sarah Kerner (Born Atlantic Ocean!), Elisha F., William T., and James W. Gordon
+1 TEXT National Archives and Records Administration (M593 Roll 762), via Internet Archive (populationschedu0762unit) · M593 Roll 762, St. Joseph (5th Ward, Enos Craig enumerator), pp. 56-57 (stamped 636B-637), Dw. 309-313 / Fam. 319-323 (IA leaves
+1 NOTE URL: https://archive.org/details/populationschedu0762unit/page/n443/mode/1up
+0 @S_SR9D_05@ SOUR
+1 TITL 1880 U.S. Federal Census, Saint Joseph, Buchanan County, Missouri (ED 64, p. 42B, Atchison Street) — John & Elizabeth Koerner (Enumerated 'Koronel') Sharing Dwelling 349 with Daughter Emily [Amelia] & John Sandusky
+1 TEXT National Archives and Records Administration (T9 Roll 675), via Internet Archive (10thcensus0675unit) · T9 Roll 675, SD 7, ED 64, p. 42B, Atchison St., Dw. 349 / Fam. 385-386, lines 30-35, enumerated 12 Jun 1880 by Howard E. Banes (IA leaf 
+1 NOTE URL: https://archive.org/details/10thcensus0675unit/page/n452/mode/1up
+0 @S_SR9D_06@ SOUR
+1 TITL 1880 U.S. Federal Census, Saint Joseph, Buchanan County, Missouri (ED 64, pp. 17A-18B, Ninth Street) — Martin & Sarah Kerner and Brother Philip & Sarah Kerner (Railroad Car Inspector)
+1 TEXT National Archives and Records Administration (T9 Roll 675), via Internet Archive (10thcensus0675unit) · T9 Roll 675, SD 7, ED 64, p. 17A (Dw. 134/Fam. 146, lines 1-7, IA leaf 427) & p. 18B (Dw. 150/Fam. 162, lines 37-42, IA leaf 428), Ninth
+1 NOTE URL: https://archive.org/details/10thcensus0675unit/page/n427/mode/1up
+0 @S_SR9D_07@ SOUR
+1 TITL Northwest Missouri Genealogical Society, 1845-1913 St. Joseph Herald & Daily Gazette Death Notices (1887, 1890, 1891, 1894, 1910, 1912 PDFs) — Exact Death Date & Burial of Wilson C. Gordon (12 Nov 1891, Register Cemetery) and Collateral Ker
+1 TEXT Northwest Missouri Genealogical Society (nwmogenealogy.org) · 1887.pdf p. 14; 1890.pdf p. 11; 1891.pdf p. 14; 1894.pdf p. 8; 1910.pdf p. 24; 1912.pdf p. 29. Newly verified death & burial records from the St. Joseph Herald & Daily Gazette in
+1 NOTE URL: https://nwmogenealogy.org/270-1845-1913-death-notices
+0 @S_SR9D_10@ SOUR
+1 TITL The History of Buchanan County, Missouri (St. Joseph, MO: Union Historical Co., 1881), pp. 331 & 757 — Civil War Border-War Camps in South St. Joseph (1861-1865) and Biography of H. G. Gordon, Sr.
+1 TEXT Internet Archive (historyofbuchana00unio), leaves 339 & 769 · History of Buchanan County, Missouri (1881), p. 331 (IA leaf 339) & p. 757 (IA leaf 769). Directly verified visually from both scanned pages: (1) p. 757 (leaf 769): biography of 
+1 NOTE URL: https://archive.org/details/historyofbuchana00unio/page/n769/mode/1up
+0 @S_SR9D_12@ SOUR
+1 TITL Exhaustive Targeted Microfilm Negative Searches (1860 Seal Twp, Pike Co., OH; 1860 Cleveland 6th Ward; 1880 Rush Twp, Buchanan Co., MO) & 1879 KSGenWeb Richmond Twp Agricultural Roll
+1 TEXT NARA M653 Rolls 1024 & 952; NARA T9 Roll 676 (via Internet Archive); KSGenWeb Nemaha Co. transcription · M653 Roll 1024 (Pike OH, leaves 27-76, 50/50); M653 Roll 952 (Cleveland 6th Ward, leaves 141-185 + wardwide probe); T9 Roll 676 (Rush T
+1 NOTE URL: https://archive.org/details/populationschedu1024unix/page/n27/mode/1up
+0 @S_SR9D_13@ SOUR
+1 TITL Chris L. Rutt, The Daily News' History of Buchanan County and St. Joseph, Mo. (St. Joseph: St. Joseph Publishing Co., 1898), pp. 73, 185, 290 — South St. Joseph Union Depot (1880s), Gordon Pioneers (1842/1850), and Brewmaster Louis Koerner 
+1 TEXT Internet Archive (dailynewshistory00rutt) · Daily News' History of Buchanan County & St. Joseph (1898), Union Depot (6th & Mitchell), Colby Gordon JP (1850), H. G. Gordon (1842), Louis Koerner disambiguation. Provides vital South St. Joseph
+1 NOTE URL: https://archive.org/details/dailynewshistory00rutt
 0 @S_Scs1@ SOUR
-1 TITL California Birth Index, 1928-1962 Variant Scan (BRTH1928.CSV-BRTH1962.CSV)
-1 TEXT Exhaustive 35-year scan (1928-1962) across Cummins, Cummings, Cumming, Commins, Comins, and Cammins + Scott confirms Cherl Gwenn Cummins (1944, Riverside County, CA) is the sole California birth for any Cummins spelling variant with materna
+1 TITL California Birth Index Variant Scan (Cummins/Scott lineage check)
+1 TEXT Systematic surname variant scan confirming maternal surname Scott for Cherl Gwenn Cummins (birth year, county, and private living details withheld).
 1 NOTE URL: https://archive.org/download/brth-1961/Birth/BRTH1944.CSV
 0 @S_Scs10@ SOUR
 1 TITL Sorrells Family Genealogy Database,  Family Group Sheet F49024 (Lead Only)
@@ -4696,8 +4955,8 @@
 1 TEXT Records the marriage of Judith Jenet Cummins and Wallace Bolles on 7 November 1960 in Clark County, Nevada (Instrument #437932), confirming she retained the surname Cummins from 1944 to 1960. Paginated screening of 1930-1948 Cummins (36) an
 1 NOTE URL: https://clerk.clarkcountynv.gov/AcclaimWeb/Marriage/FindMyMarriageRecordSearch
 0 @S_Scs5@ SOUR
-1 TITL Round 4 Cummins Research Findings (Umatilla County OR 2011-2012 & Pelster Sibling Cluster)
-1 TEXT Establishes Cherl Gwenn Cummins (age 66 in May 2011, of Fairview, OR) and the Grass Valley / Nevada County connection of her daughters Rhea L. Pelster (Class of 1984) and Tara M. Pelster (Class of 1986) at Nevada Union High School, 25 miles
+1 TITL Round 4 Cummins Research Findings (living-relative details withheld)
+1 TEXT Research notes linking Cherl Gwenn Cummins and living family members (dates, locations, schools, and marriage details withheld for living privacy).
 1 NOTE URL: https://hermistonherald.com/2011/05/03/courts-may-4-2011/
 0 @S_Scs6@ SOUR
 1 TITL NARA AAD NUMIDENT,  Wanda Lee (Scott) Solomon / Jordan (1932-2001)
@@ -4716,12 +4975,12 @@
 1 TEXT Records Henry A. Lunsford, male, born 26 February 1886 in Oklahoma, died 30 December 1968 in San Bernardino County, California, mother's maiden surname Roland, Oklahoma SSN (area 442).
 1 NOTE URL: https://archive.org/download/dth1960s/DTH1968.CSV
 0 @S_Scummins1@ SOUR
-1 TITL California Birth Index, 1944 (BRTH1944.CSV & californiabirthindex.org)
-1 TEXT California Department of Public Health via Internet Archive (brth-1961) and CaliforniaBirthIndex.org · BRTH1944.CSV; record 2782889. Cherl Gwenn Cummins, female, born 1944 in Riverside County, California; mother's maiden surname Scott. Exha
+1 TITL California Birth Index (living relative — details withheld)
+1 TEXT Public birth index confirms maternal surname Scott for Cherl Gwenn Cummins (birth year, county, and record number withheld for living privacy).
 1 NOTE URL: https://archive.org/download/brth-1961/Birth/BRTH1944.CSV
 0 @S_Scummins2@ SOUR
-1 TITL Courts May 4, 2011 — Umatilla County Marriage Licenses
-1 TEXT Hermiston Herald (Hermiston, Oregon) · Published 3 May 2011 (Courts May 4, 2011). Reports Umatilla County marriage license registered for Jake Clarence Reyolds [Reynolds], 60, of Pendleton and Cherl Gwenn Cummins, 66, of Fairview. Exact age
+1 TITL Oregon County Marriage Index (living relative — details withheld)
+1 TEXT Public index entry referencing Cherl Gwenn Cummins (date, county, spouse, and personal details withheld for living privacy).
 1 NOTE URL: https://hermistonherald.com/2011/05/03/courts-may-4-2011/
 0 @S_Scummins3@ SOUR
 1 TITL Courts Saturday, June 2, 2012 — Umatilla County Divorces
@@ -4960,8 +5219,8 @@
 1 TEXT Book Pondorf004, p. 349, no. 54, 3 November 1822. First November baptism on the left. Catharina of Niederachdorf, daughter of Johann Prandl and Magdalena of Kirchroth.
 1 NOTE URL: https://data.matricula-online.eu/de/deutschland/regensburg/pondorf_donau/Pondorf004/?pg=180
 0 @S_ca@ SOUR
-1 TITL California Birth Index · Orange County
-1 TEXT 1970 · Damian S. Pelster, record 11066274. The maternal surname is Cummins. Public transcription, no father field.
+1 TITL California Birth Index (living relative — details withheld)
+1 TEXT Public birth index confirms maternal surname Cummins for Damian S. Pelster (birth year, county, and record number withheld for living privacy).
 1 NOTE URL: https://californiabirthindex.org/birth/damian_s_pelster_born_1970_11066274
 0 @S_cap@ SOUR
 1 TITL California Birth Index · Pelster entries

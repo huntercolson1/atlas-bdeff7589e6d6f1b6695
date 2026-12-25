@@ -4,7 +4,7 @@
 import { artFor, drawIn, quietArt } from "./art.js";
 import { $, el, html, icon } from "./dom.js";
 import { P, datesOf, familyOf, isStrong, loadResearch, research, sizeOf, stops, stories, thumbOf, loadTexts, texts } from "./model.js";
-import { bare, cap, curl, placeName, plain, plural, words } from "./names.js";
+import { bare, cap, curl, placeName, plain, plural, was, words } from "./names.js";
 import { linker } from "./people.js";
 import { backLink, onParams, params, setParams } from "./router.js";
 import { SITE } from "./site.js";
@@ -54,10 +54,12 @@ const brief = (text, room = 60) =>
     if (doubt) return ` (${doubt.toLowerCase()})`;
     return /\bverify\b/i.test(inside) ? " (not verified)" : inside.length > room ? "" : all;
   });
+// Jobs and service in plain words, from _data/display.json: the research's text -> [the line under the name, what the facts add].
+export const inWords = (text) => SITE.display.facts?.[was(text)];
 export const jobsOf = (p) => factsOf(p, "Work").filter((t) => !/^(?:at home|retired|none|unknown)$/i.test(t));
 export const workOf = (p, most = 3) => {
   const jobs = jobsOf(p);
-  const text = jobs.slice(0, most).map((t) => brief(t, most > 1 ? 60 : 0)).join("; ");
+  const text = jobs.slice(0, most).map((t) => inWords(t)?.[0] || brief(t, most > 1 ? 60 : 0)).join("; ");
   return text && curl(cap(text)) + (jobs.length > most && most > 1 ? "; and more" : "");
 };
 // Only service that a record or the research claims. "No service found" and "not verified" stay among the facts.
@@ -65,6 +67,7 @@ const NOT_SERVED = /\bno\b[^.;]*\b(?:service|record)\b|\bnot (?:been |yet )?(?:v
 export const serviceOf = (p) => {
   const text = factsOf(p, "Military service").filter((t) => !NOT_SERVED.test(t))[0];
   if (!text) return "";
+  if (inWords(text)) return curl(inWords(text)[0]);
   let short = brief(text.replace(/\s+—\s+/g, ", ").replace(/^([^(;]*(?:\([^)]*\)[^(;]*)*);.*$/s, "$1"), 40).replace(/, DAR\b.*$/, "").replace(/[.\s]+$/, "");
   while (short.length > 110 && short.includes(", ")) short = short.slice(0, short.lastIndexOf(", "));
   if (short.lastIndexOf("(") > short.lastIndexOf(")")) short = short.slice(0, short.lastIndexOf("(")).trim(); // never half a bracket

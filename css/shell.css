@@ -153,7 +153,8 @@ html:has(body[data-path="bar"]) { scroll-padding-top: calc(var(--bar) + var(--sa
 @media (hover: hover) { .fold > summary:hover { color: var(--ink); } }
 .fold > summary .i { width: 14px; height: 14px; transition: transform var(--quick); }
 .fold[open] > summary .i { transform: rotate(90deg); }
-.sources li { padding: 4px 0; margin-left: calc(14px + var(--space-1)); } /* under the words of the fold, past its arrow */
+.sources li { padding: 4px 0; }
+.fold .sources li { margin-left: calc(14px + var(--space-1)); } /* under the words of the fold, past its arrow */
 .sources span { display: block; }
 .empty .buttons { margin-top: var(--space-2); }
 .noscript { padding: 40px; }

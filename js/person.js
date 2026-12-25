@@ -9,7 +9,7 @@ import { sameWork, tradesOf } from "./filter.js";
 import { doubtRank, linker, named, relativeName, relativeYears, relativesOf } from "./people.js";
 import { lifeChart, moment } from "./lifelines.js";
 import { SITE } from "./site.js";
-import { artBox, datedWork, essay, isCrop, linesNaming, serviceOf, strip, workOf } from "./stories.js";
+import { artBox, datedWork, essay, inWords, isCrop, linesNaming, serviceOf, strip, workOf } from "./stories.js";
 import { backLink, params, setParams } from "./router.js";
 import { empty, menu, printButton, printPage, sourceFold, sourceList, awaiting, lost } from "./ui.js";
 import { docKey, findImage, isRibbon, picture } from "./viewer.js";
@@ -340,7 +340,7 @@ function facts(p) {
     ["Buried", p.burial],
     ...p.facts,
   ]
-    .map(([label, value]) => [label, words([value].flat())])
+    .map(([label, value]) => [label, words([value].flat().map((v) => inWords(v)?.join(". ") || v))])
     .filter(([, value]) => value.length)
     .map(([label, value]) => html`<div class="detail"><dt>${label}</dt>${value.slice(0, SHOWN).map((v) => html`<dd>${named(placeText(v), p.person)}</dd>`)}${value.length > SHOWN && html`<dd><details class="fold"><summary>${icon("chevron-right")}${value.length - SHOWN} more</summary>${value.slice(SHOWN).map((v) => html`<p>${curl(v)}</p>`)}</details></dd>`}</div>`);
 }
@@ -432,9 +432,11 @@ function sources(p) {
 }
 
 // ---------- Page
+// A long bracket after a date, such as every age in every census, is left for the timeline, which has the date in full.
 const vital = (word, v) => {
   const place = v.place && curl(placeText(v.place));
-  return v.date || place ? html`<p>${word} ${v.date && curl(v.date)}${v.date && place ? ", " : ""}${place}</p>` : "";
+  const date = v.date && String(v.date).replace(/\s*\([^)]{31,}\)/g, "");
+  return date || place ? html`<p>${word} ${date && curl(date)}${date && place ? ", " : ""}${place}</p>` : "";
 };
 // Work that others in the family did too leads to them.
 const linkedWork = (p) => {
