@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="18.0in" height="12.0in"
+     viewBox="0 0 1728 1152"
+     font-family="'FamilySerif', Georgia, 'Times New Roman', serif">
+  <title>Detail 01 — Maternal Grandmother Emilie Lucy Obermeier &amp; Bavarian Danube Ancestors</title>
+  <defs>
+    <pattern id="hatch-olive" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fafaf7"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#465229" stroke-width="1.1" stroke-opacity="0.22"/>
+    </pattern>
+    <pattern id="hatch-russet" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fafaf7"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#96491f" stroke-width="1.1" stroke-opacity="0.24"/>
+    </pattern>
+    <pattern id="hatch-slate" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#fafaf7"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#57574f" stroke-width="0.9" stroke-opacity="0.18"/>
+    </pattern>
+    
+  </defs>
+  <style>
+    text { font-family: 'FamilySerif', Georgia, 'Times New Roman', serif; }
+  </style>
+  <rect x="0" y="0" width="1728" height="1152" fill="#fafaf7"/>
+
+<g id="archival-border">
+  <rect x="42" y="42" width="1644" height="1068" fill="none" stroke="#24231a" stroke-width="2.0" stroke-opacity="0.82"/>
+  <rect x="50" y="50" width="1628" height="1052" fill="none" stroke="#cbcec1" stroke-width="1.0"/>
+  <rect x="42" y="42" width="8" height="8" fill="#fafaf7" stroke="#24231a" stroke-width="1.2" stroke-opacity="0.75"/>
+  <rect x="45" y="45" width="2" height="2" fill="#465229" fill-opacity="0.55"/>
+  <rect x="1678" y="42" width="8" height="8" fill="#fafaf7" stroke="#24231a" stroke-width="1.2" stroke-opacity="0.75"/>
+  <rect x="1681" y="45" width="2" height="2" fill="#465229" fill-opacity="0.55"/>
+  <rect x="42" y="1102" width="8" height="8" fill="#fafaf7" stroke="#24231a" stroke-width="1.2" stroke-opacity="0.75"/>
+  <rect x="45" y="1105" width="2" height="2" fill="#465229" fill-opacity="0.55"/>
+  <rect x="1678" y="1102" width="8" height="8" fill="#fafaf7" stroke="#24231a" stroke-width="1.2" stroke-opacity="0.75"/>
+  <rect x="1681" y="1105" width="2" height="2" fill="#465229" fill-opacity="0.55"/>
+</g>
+<g id="detail-header">
+  <text x="86" y="100" font-size="11.5" font-weight="700" letter-spacing="2.4" fill="#465229">DETAIL CHART 01  ·  MATERNAL GRANDMOTHER LINEAGE (G2–G7)</text>
+  <text x="86" y="138" font-size="31" font-weight="700" letter-spacing="-0.2" fill="#24231a">Emilie Lucy Obermeier &amp; the Bavarian Danube Ancestors</text>
+  <text x="86" y="162" font-size="13.5" font-style="italic" fill="#57574f">From Kenton County, Kentucky back to Kruckenberg, Konzell, Niederachdorf, Auburg, Kirchroth, Gschwellhof &amp; Rettenbach (c. 1760s–2025)</text>
+  <line x1="86" y1="178" x2="1642" y2="178" stroke="#24231a" stroke-width="1.3" stroke-opacity="0.72"/>
+  <line x1="86" y1="182" x2="1642" y2="182" stroke="#cbcec1" stroke-width="0.8"/>
+</g>
+<rect x="86.0" y="192" width="232.0" height="28" rx="2" fill="#f3f3ec" stroke="#dfe1d7" stroke-width="0.8"/>
+<text x="202.0" y="210" text-anchor="middle" font-size="10.2" font-weight="700" letter-spacing="1.1" fill="#465229">G2 · GRANDMOTHER</text>
+<rect x="346.0" y="192" width="248.0" height="28" rx="2" fill="#f3f3ec" stroke="#dfe1d7" stroke-width="0.8"/>
+<text x="470.0" y="210" text-anchor="middle" font-size="10.2" font-weight="700" letter-spacing="1.1" fill="#465229">G3 · IMMIGRANTS</text>
+<rect x="622.0" y="192" width="242.0" height="28" rx="2" fill="#f3f3ec" stroke="#dfe1d7" stroke-width="0.8"/>
+<text x="743.0" y="210" text-anchor="middle" font-size="10.2" font-weight="700" letter-spacing="1.1" fill="#465229">G4 · 2× GREAT</text>
+<rect x="892.0" y="192" width="236.0" height="28" rx="2" fill="#f3f3ec" stroke="#dfe1d7" stroke-width="0.8"/>
+<text x="1010.0" y="210" text-anchor="middle" font-size="10.2" font-weight="700" letter-spacing="1.1" fill="#465229">G5 · 3× GREAT</text>
+<rect x="1156.0" y="192" width="236.0" height="28" rx="2" fill="#f3f3ec" stroke="#dfe1d7" stroke-width="0.8"/>
+<text x="1274.0" y="210" text-anchor="middle" font-size="10.2" font-weight="700" letter-spacing="1.1" fill="#465229">G6 · 4× GREAT</text>
+<rect x="1420.0" y="192" width="222.0" height="28" rx="2" fill="#f3f3ec" stroke="#dfe1d7" stroke-width="0.8"/>
+<text x="1531.0" y="210" text-anchor="middle" font-size="10.2" font-weight="700" letter-spacing="1.1" fill="#465229">G7 · 5× GREAT</text>
+<g id="bavaria-connectors">
+  <path d="M 318.0 665.0 C 332.6 665.0, 332.6 539.0, 346.0 539.0" fill="none" stroke="#465229" stroke-width="1.65" stroke-linecap="round"/>
+  <path d="M 318.0 665.0 C 332.6 665.0, 332.6 890.0, 346.0 890.0" fill="none" stroke="#465229" stroke-width="1.65" stroke-linecap="round"/>
+  <path d="M 594.0 539.0 C 608.6 539.0, 608.6 383.0, 622.0 383.0" fill="none" stroke="#465229" stroke-width="1.65" stroke-linecap="round"/>
+  <path d="M 594.0 539.0 C 608.6 539.0, 608.6 695.0, 622.0 695.0" fill="none" stroke="#465229" stroke-width="1.65" stroke-linecap="round"/>
+  <path d="M 594.0 890.0 C 608.6 890.0, 608.6 890.0, 622.0 890.0" fill="none" stroke="#465229" stroke-width="1.65" stroke-linecap="round"/>
+  <path d="M 864.0 383.0 C 878.6 383.0, 878.6 305.0, 892.0 305.0" fill="none" stroke="#465229" stroke-width="1.65" stroke-linecap="round"/>
+  <path d="M 864.0 383.0 C 878.6 383.0, 878.6 461.0, 892.0 461.0" fill="none" stroke="#465229" stroke-width="1.65" stroke-linecap="round"/>
+  <path d="M 864.0 695.0 C 878.6 695.0, 878.6 617.0, 892.0 617.0" fill="none" stroke="#465229" stroke-width="1.65" stroke-linecap="round"/>
+  <path d="M 864.0 695.0 C 878.6 695.0, 878.6 773.0, 892.0 773.0" fill="none" stroke="#465229" stroke-width="1.35" stroke-dasharray="8,4" stroke-linecap="round"/>
+  <path d="M 1128.0 305.0 C 1142.6 305.0, 1142.6 266.0, 1156.0 266.0" fill="none" stroke="#465229" stroke-width="1.65" stroke-linecap="round"/>
+  <path d="M 1128.0 305.0 C 1142.6 305.0, 1142.6 344.0, 1156.0 344.0" fill="none" stroke="#465229" stroke-width="1.65" stroke-linecap="round"/>
+  <path d="M 1128.0 461.0 C 1142.6 461.0, 1142.6 422.0, 1156.0 422.0" fill="none" stroke="#465229" stroke-width="1.65" stroke-linecap="round"/>
+  <path d="M 1128.0 461.0 C 1142.6 461.0, 1142.6 500.0, 1156.0 500.0" fill="none" stroke="#465229" stroke-width="1.65" stroke-linecap="round"/>
+  <path d="M 1128.0 617.0 C 1142.6 617.0, 1142.6 578.0, 1156.0 578.0" fill="none" stroke="#465229" stroke-width="1.65" stroke-linecap="round"/>
+  <path d="M 1128.0 617.0 C 1142.6 617.0, 1142.6 656.0, 1156.0 656.0" fill="none" stroke="#465229" stroke-width="1.65" stroke-linecap="round"/>
+  <path d="M 1128.0 773.0 C 1142.6 773.0, 1142.6 734.0, 1156.0 734.0" fill="none" stroke="#465229" stroke-width="1.35" stroke-dasharray="8,4" stroke-linecap="round"/>
+  <path d="M 1128.0 773.0 C 1142.6 773.0, 1142.6 812.0, 1156.0 812.0" fill="none" stroke="#465229" stroke-width="1.35" stroke-dasharray="8,4" stroke-linecap="round"/>
+  <path d="M 1392.0 344.0 C 1406.6 344.0, 1406.6 344.0, 1420.0 344.0" fill="none" stroke="#465229" stroke-width="1.65" stroke-linecap="round"/>
+  <path d="M 1392.0 500.0 C 1406.6 500.0, 1406.6 500.0, 1420.0 500.0" fill="none" stroke="#465229" stroke-width="1.65" stroke-linecap="round"/>
+  <path d="M 594.0 890.0 C 608.6 890.0, 608.6 966.0, 622.0 966.0" fill="none" stroke="#7a7a70" stroke-width="1.15" stroke-dasharray="2.2,3.5" stroke-linecap="round"/>
+</g>
+<g id="bavaria-cards">
+<g class="person-card" data-id="7" data-tier="confirmed">
+  <rect x="86.0" y="621.0" width="232.0" height="88.0" rx="3.5" fill="#eef1e6" stroke="#465229" stroke-width="1.5"/>
+  <rect x="86.0" y="621.0" width="4.2" height="88.0" rx="2" fill="#465229"/>
+  <circle cx="86.0" cy="665.0" r="3.2" fill="#465229" stroke="#465229" stroke-width="1.4"/>
+  <text x="99.0" y="640.0" font-size="9.9" font-weight="700" fill="#465229" opacity="0.88">#7</text>
+  <text x="117.1" y="640.0" font-size="13.4" font-weight="700" font-style="normal" fill="#24231a">Emilie Lucy Obermeier</text>
+  <text x="99.0" y="657.5" font-size="10.4" font-style="normal" fill="#57574f">1936–2025</text>
+  <text x="99.0" y="674.0" font-size="9.8" fill="#7a7a70">Kenton County &amp; Independence, Kentucky</text>
+</g>
+<g class="person-card" data-id="14" data-tier="confirmed">
+  <rect x="346.0" y="495.0" width="248.0" height="88.0" rx="3.5" fill="#eef1e6" stroke="#465229" stroke-width="1.5"/>
+  <rect x="346.0" y="495.0" width="4.2" height="88.0" rx="2" fill="#465229"/>
+  <circle cx="346.0" cy="539.0" r="3.2" fill="#465229" stroke="#465229" stroke-width="1.4"/>
+  <text x="359.0" y="514.0" font-size="9.9" font-weight="700" fill="#465229" opacity="0.88">#14</text>
+  <text x="380.1" y="514.0" font-size="13.4" font-weight="700" font-style="normal" fill="#24231a">Alois Obermeier</text>
+  <rect x="552.1" y="502.0" width="32.9" height="13.4" rx="2.2" fill="#fbf1e1" stroke="#d99b52" stroke-width="0.8"/>
+  <text x="568.6" y="512.1" text-anchor="middle" font-size="8.4" font-weight="700" fill="#7a4c12">✦ 1924</text>
+  <rect x="515.1" y="502.0" width="33.0" height="13.4" rx="2.2" fill="#fbf1e1" stroke="#d99b52" stroke-width="0.8"/>
+  <text x="531.6" y="512.1" text-anchor="middle" font-size="8.4" font-weight="700" fill="#7a4c12">★ WWI</text>
+  <text x="359.0" y="531.5" font-size="10.4" font-style="normal" fill="#57574f">1896–1974</text>
+  <text x="359.0" y="548.0" font-size="9.8" fill="#7a7a70">Kruckenberg, Bavaria · Kenton County, KY</text>
+  <text x="359.0" y="564.5" font-size="9.3" font-style="italic" fill="#465229">Bremen→NY 1924 · WWI 1916</text>
+</g>
+<g class="person-card" data-id="15" data-tier="confirmed">
+  <rect x="346.0" y="846.0" width="248.0" height="88.0" rx="3.5" fill="#eef1e6" stroke="#465229" stroke-width="1.5"/>
+  <rect x="346.0" y="846.0" width="4.2" height="88.0" rx="2" fill="#465229"/>
+  <circle cx="346.0" cy="890.0" r="3.2" fill="#465229" stroke="#465229" stroke-width="1.4"/>
+  <text x="359.0" y="865.0" font-size="9.9" font-weight="700" fill="#465229" opacity="0.88">#15</text>
+  <text x="380.1" y="865.0" font-size="13.4" font-weight="700" font-style="normal" fill="#24231a">Balbina Hofmann</text>
+  <rect x="552.1" y="853.0" width="32.9" height="13.4" rx="2.2" fill="#fbf1e1" stroke="#d99b52" stroke-width="0.8"/>
+  <text x="568.6" y="863.1" text-anchor="middle" font-size="8.4" font-weight="700" fill="#7a4c12">✦ 1925</text>
+  <text x="359.0" y="882.5" font-size="10.4" font-style="normal" fill="#57574f">c. 1895–1962</text>
+  <text x="359.0" y="899.0" font-size="9.8" fill="#7a7a70">Konzell &amp; Niederachdorf · Kenton Co., KY</text>
+  <text x="359.0" y="915.5" font-size="9.3" font-style="italic" fill="#465229">Bremen→NY 1925 w/ bro. Georg</text>
+</g>
+<g class="person-card" data-id="28" data-tier="confirmed">
+  <rect x="622.0" y="346.0" width="242.0" height="74.0" rx="3.5" fill="#eef1e6" stroke="#465229" stroke-width="1.5"/>
+  <rect x="622.0" y="346.0" width="4.2" height="74.0" rx="2" fill="#465229"/>
+  <circle cx="622.0" cy="383.0" r="3.2" fill="#465229" stroke="#465229" stroke-width="1.4"/>
+  <text x="634.0" y="363.5" font-size="9.3" font-weight="700" fill="#465229" opacity="0.88">#28</text>
+  <text x="656.6" y="363.5" font-size="12.4" font-weight="700" font-style="normal" fill="#24231a">Johann Evangelist Obermeier</text>
+  <text x="634.0" y="379.0" font-size="9.8" font-style="normal" fill="#57574f">1860–after 1924</text>
+  <text x="634.0" y="394.0" font-size="9.3" fill="#7a7a70">Kruckenberg, Bavaria</text>
+</g>
+<g class="person-card" data-id="29" data-tier="confirmed">
+  <rect x="622.0" y="658.0" width="242.0" height="74.0" rx="3.5" fill="#eef1e6" stroke="#465229" stroke-width="1.5"/>
+  <rect x="622.0" y="658.0" width="4.2" height="74.0" rx="2" fill="#465229"/>
+  <circle cx="622.0" cy="695.0" r="3.2" fill="#465229" stroke="#465229" stroke-width="1.4"/>
+  <text x="634.0" y="675.5" font-size="9.3" font-weight="700" fill="#465229" opacity="0.88">#29</text>
+  <text x="656.6" y="675.5" font-size="12.4" font-weight="700" font-style="normal" fill="#24231a">Maria Schütz</text>
+  <text x="634.0" y="691.0" font-size="9.8" font-style="normal" fill="#57574f">1865–?</text>
+  <text x="634.0" y="706.0" font-size="9.3" fill="#7a7a70">Wörth an der Donau &amp; Kruckenberg, Bavaria</text>
+</g>
+<g class="person-card" data-id="30" data-tier="confirmed">
+  <rect x="622.0" y="853.0" width="242.0" height="74.0" rx="3.5" fill="#eef1e6" stroke="#465229" stroke-width="1.5"/>
+  <rect x="622.0" y="853.0" width="4.2" height="74.0" rx="2" fill="#465229"/>
+  <circle cx="622.0" cy="890.0" r="3.2" fill="#465229" stroke="#465229" stroke-width="1.4"/>
+  <text x="634.0" y="870.5" font-size="9.3" font-weight="700" fill="#465229" opacity="0.88">#30</text>
+  <text x="656.6" y="870.5" font-size="12.4" font-weight="700" font-style="normal" fill="#24231a">Jakob Hofmann</text>
+  <text x="634.0" y="886.0" font-size="9.8" font-style="normal" fill="#57574f">fl. 1895–1925</text>
+  <text x="634.0" y="901.0" font-size="9.3" fill="#7a7a70">Konzell &amp; Niederachdorf, Bavaria</text>
+</g>
+<g class="person-card" data-id="56" data-tier="confirmed">
+  <rect x="892.0" y="269.0" width="236.0" height="72.0" rx="3.5" fill="#eef1e6" stroke="#465229" stroke-width="1.5"/>
+  <rect x="892.0" y="269.0" width="4.2" height="72.0" rx="2" fill="#465229"/>
+  <circle cx="892.0" cy="305.0" r="3.2" fill="#465229" stroke="#465229" stroke-width="1.4"/>
+  <text x="904.0" y="286.5" font-size="9.3" font-weight="700" fill="#465229" opacity="0.88">#56</text>
+  <text x="926.6" y="286.5" font-size="12.4" font-weight="700" font-style="normal" fill="#24231a">Joseph Obermeier</text>
+  <text x="904.0" y="302.0" font-size="9.8" font-style="normal" fill="#57574f">1813–1862</text>
+  <text x="904.0" y="317.0" font-size="9.3" fill="#7a7a70">Kruckenberg, Bavaria</text>
+</g>
+<g class="person-card" data-id="57" data-tier="confirmed">
+  <rect x="892.0" y="425.0" width="236.0" height="72.0" rx="3.5" fill="#eef1e6" stroke="#465229" stroke-width="1.5"/>
+  <rect x="892.0" y="425.0" width="4.2" height="72.0" rx="2" fill="#465229"/>
+  <circle cx="892.0" cy="461.0" r="3.2" fill="#465229" stroke="#465229" stroke-width="1.4"/>
+  <text x="904.0" y="442.5" font-size="9.3" font-weight="700" fill="#465229" opacity="0.88">#57</text>
+  <text x="926.6" y="442.5" font-size="12.4" font-weight="700" font-style="normal" fill="#24231a">Catharina Brandl</text>
+  <text x="904.0" y="458.0" font-size="9.8" font-style="normal" fill="#57574f">born 1822</text>
+  <text x="904.0" y="473.0" font-size="9.3" fill="#7a7a70">Niederachdorf, Bavaria</text>
+</g>
+<g class="person-card" data-id="58" data-tier="confirmed">
+  <rect x="892.0" y="581.0" width="236.0" height="72.0" rx="3.5" fill="#eef1e6" stroke="#465229" stroke-width="1.5"/>
+  <rect x="892.0" y="581.0" width="4.2" height="72.0" rx="2" fill="#465229"/>
+  <circle cx="892.0" cy="617.0" r="3.2" fill="#465229" stroke="#465229" stroke-width="1.4"/>
+  <text x="904.0" y="598.5" font-size="9.3" font-weight="700" fill="#465229" opacity="0.88">#58</text>
+  <text x="926.6" y="598.5" font-size="12.4" font-weight="700" font-style="normal" fill="#24231a">Michael Schütz</text>
+  <text x="904.0" y="614.0" font-size="9.8" font-style="normal" fill="#57574f">born 1835</text>
+  <text x="904.0" y="629.0" font-size="9.3" fill="#7a7a70">Gschwellhof · Pfraumbach</text>
+</g>
+<g class="person-card" data-id="59" data-tier="highly_probable">
+  <rect x="892.0" y="737.0" width="236.0" height="72.0" rx="3.5" fill="#f5f7f0" stroke="#465229" stroke-width="1.15" stroke-dasharray="7,3"/>
+  <line x1="895.2" y1="741.0" x2="895.2" y2="805.0" stroke="#465229" stroke-width="2.2" stroke-dasharray="5,3"/>
+  <circle cx="892.0" cy="773.0" r="3.4" fill="#fafaf7" stroke="#465229" stroke-width="1.5"/>
+  <circle cx="892.0" cy="773.0" r="1.4" fill="#465229"/>
+  <text x="904.0" y="754.5" font-size="9.3" font-weight="700" fill="#465229" opacity="0.88">#59</text>
+  <text x="926.6" y="754.5" font-size="12.4" font-weight="600" font-style="normal" fill="#24231a">Anna Heitzer</text>
+  <rect x="1056.2" y="744.0" width="63.8" height="12.8" rx="2.2" fill="#fafaf7" stroke="#68754a" stroke-width="0.8"/>
+  <text x="1088.1" y="753.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="#465229">HIGHLY PROB.</text>
+  <text x="904.0" y="770.0" font-size="9.8" font-style="normal" fill="#57574f">born 1840</text>
+  <text x="904.0" y="785.0" font-size="9.3" fill="#7a7a70">Vorderzirnberg, Bavaria</text>
+</g>
+<g class="person-card" data-id="112" data-tier="confirmed">
+  <rect x="1156.0" y="233.0" width="236.0" height="66.0" rx="3.5" fill="#eef1e6" stroke="#465229" stroke-width="1.5"/>
+  <rect x="1156.0" y="233.0" width="4.2" height="66.0" rx="2" fill="#465229"/>
+  <circle cx="1156.0" cy="266.0" r="3.2" fill="#465229" stroke="#465229" stroke-width="1.4"/>
+  <text x="1168.0" y="250.5" font-size="9.3" font-weight="700" fill="#465229" opacity="0.88">#112</text>
+  <text x="1191.0" y="250.5" font-size="12.4" font-weight="700" font-style="normal" fill="#24231a">Joseph Obermeier</text>
+  <text x="1168.0" y="266.0" font-size="9.8" font-style="normal" fill="#57574f">fl. 1810–1845</text>
+  <text x="1168.0" y="281.0" font-size="9.3" fill="#7a7a70">Kruckenberg, Bavaria</text>
+</g>
+<g class="person-card" data-id="113" data-tier="confirmed">
+  <rect x="1156.0" y="311.0" width="236.0" height="66.0" rx="3.5" fill="#eef1e6" stroke="#465229" stroke-width="1.5"/>
+  <rect x="1156.0" y="311.0" width="4.2" height="66.0" rx="2" fill="#465229"/>
+  <circle cx="1156.0" cy="344.0" r="3.2" fill="#465229" stroke="#465229" stroke-width="1.4"/>
+  <text x="1168.0" y="328.5" font-size="9.3" font-weight="700" fill="#465229" opacity="0.88">#113</text>
+  <text x="1191.0" y="328.5" font-size="12.4" font-weight="700" font-style="normal" fill="#24231a">Elisabeth Dratzl</text>
+  <text x="1168.0" y="344.0" font-size="9.8" font-style="normal" fill="#57574f">d. before 1845</text>
+  <text x="1168.0" y="359.0" font-size="9.3" fill="#7a7a70">Auburg &amp; Kruckenberg, Bavaria</text>
+</g>
+<g class="person-card" data-id="114" data-tier="confirmed">
+  <rect x="1156.0" y="389.0" width="236.0" height="66.0" rx="3.5" fill="#eef1e6" stroke="#465229" stroke-width="1.5"/>
+  <rect x="1156.0" y="389.0" width="4.2" height="66.0" rx="2" fill="#465229"/>
+  <circle cx="1156.0" cy="422.0" r="3.2" fill="#465229" stroke="#465229" stroke-width="1.4"/>
+  <text x="1168.0" y="406.5" font-size="9.3" font-weight="700" fill="#465229" opacity="0.88">#114</text>
+  <text x="1191.0" y="406.5" font-size="12.4" font-weight="700" font-style="normal" fill="#24231a">Johann Brandl</text>
+  <text x="1168.0" y="422.0" font-size="9.8" font-style="normal" fill="#57574f">fl. 1822–1860</text>
+  <text x="1168.0" y="437.0" font-size="9.3" fill="#7a7a70">Niederachdorf, parish Pondorf, Bavaria</text>
+</g>
+<g class="person-card" data-id="115" data-tier="confirmed">
+  <rect x="1156.0" y="467.0" width="236.0" height="66.0" rx="3.5" fill="#eef1e6" stroke="#465229" stroke-width="1.5"/>
+  <rect x="1156.0" y="467.0" width="4.2" height="66.0" rx="2" fill="#465229"/>
+  <circle cx="1156.0" cy="500.0" r="3.2" fill="#465229" stroke="#465229" stroke-width="1.4"/>
+  <text x="1168.0" y="484.5" font-size="9.3" font-weight="700" fill="#465229" opacity="0.88">#115</text>
+  <text x="1191.0" y="484.5" font-size="12.4" font-weight="700" font-style="normal" fill="#24231a">Magdalena Faerber</text>
+  <text x="1168.0" y="500.0" font-size="9.8" font-style="normal" fill="#57574f">fl. 1822–1845</text>
+  <text x="1168.0" y="515.0" font-size="9.3" fill="#7a7a70">Kirchroth &amp; Niederachdorf, Bavaria</text>
+</g>
+<g class="person-card" data-id="116" data-tier="confirmed">
+  <rect x="1156.0" y="545.0" width="236.0" height="66.0" rx="3.5" fill="#eef1e6" stroke="#465229" stroke-width="1.5"/>
+  <rect x="1156.0" y="545.0" width="4.2" height="66.0" rx="2" fill="#465229"/>
+  <circle cx="1156.0" cy="578.0" r="3.2" fill="#465229" stroke="#465229" stroke-width="1.4"/>
+  <text x="1168.0" y="562.5" font-size="9.3" font-weight="700" fill="#465229" opacity="0.88">#116</text>
+  <text x="1191.0" y="562.5" font-size="12.4" font-weight="700" font-style="normal" fill="#24231a">Martin Schütz</text>
+  <text x="1168.0" y="578.0" font-size="9.8" font-style="normal" fill="#57574f">fl. 1834–1858</text>
+  <text x="1168.0" y="593.0" font-size="9.3" fill="#7a7a70">Gschwellhof, parish Wörth a.d. Donau, Bavaria</text>
+</g>
+<g class="person-card" data-id="117" data-tier="confirmed">
+  <rect x="1156.0" y="623.0" width="236.0" height="66.0" rx="3.5" fill="#eef1e6" stroke="#465229" stroke-width="1.5"/>
+  <rect x="1156.0" y="623.0" width="4.2" height="66.0" rx="2" fill="#465229"/>
+  <circle cx="1156.0" cy="656.0" r="3.2" fill="#465229" stroke="#465229" stroke-width="1.4"/>
+  <text x="1168.0" y="640.5" font-size="9.3" font-weight="700" fill="#465229" opacity="0.88">#117</text>
+  <text x="1191.0" y="640.5" font-size="12.4" font-weight="700" font-style="normal" fill="#24231a">Anna Maria Stangl</text>
+  <text x="1168.0" y="656.0" font-size="9.8" font-style="normal" fill="#57574f">fl. 1834–1858</text>
+  <text x="1168.0" y="671.0" font-size="9.3" fill="#7a7a70">Rettenbach &amp; Gschwellhof, Bavaria</text>
+</g>
+<g class="person-card" data-id="118" data-tier="highly_probable">
+  <rect x="1156.0" y="701.0" width="236.0" height="66.0" rx="3.5" fill="#f5f7f0" stroke="#465229" stroke-width="1.15" stroke-dasharray="7,3"/>
+  <line x1="1159.2" y1="705.0" x2="1159.2" y2="763.0" stroke="#465229" stroke-width="2.2" stroke-dasharray="5,3"/>
+  <circle cx="1156.0" cy="734.0" r="3.4" fill="#fafaf7" stroke="#465229" stroke-width="1.5"/>
+  <circle cx="1156.0" cy="734.0" r="1.4" fill="#465229"/>
+  <text x="1168.0" y="718.5" font-size="9.3" font-weight="700" fill="#465229" opacity="0.88">#118</text>
+  <text x="1191.0" y="718.5" font-size="12.4" font-weight="600" font-style="normal" fill="#24231a">Joseph Heitzer</text>
+  <rect x="1320.2" y="708.0" width="63.8" height="12.8" rx="2.2" fill="#fafaf7" stroke="#68754a" stroke-width="0.8"/>
+  <text x="1352.1" y="717.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="#465229">HIGHLY PROB.</text>
+  <text x="1168.0" y="734.0" font-size="9.8" font-style="normal" fill="#57574f">fl. 1839–1858</text>
+  <text x="1168.0" y="749.0" font-size="9.3" fill="#7a7a70">Wörth an der Donau / Vorderzirnberg, Bavaria</text>
+</g>
+<g class="person-card" data-id="119" data-tier="highly_probable">
+  <rect x="1156.0" y="779.0" width="236.0" height="66.0" rx="3.5" fill="#f5f7f0" stroke="#465229" stroke-width="1.15" stroke-dasharray="7,3"/>
+  <line x1="1159.2" y1="783.0" x2="1159.2" y2="841.0" stroke="#465229" stroke-width="2.2" stroke-dasharray="5,3"/>
+  <circle cx="1156.0" cy="812.0" r="3.4" fill="#fafaf7" stroke="#465229" stroke-width="1.5"/>
+  <circle cx="1156.0" cy="812.0" r="1.4" fill="#465229"/>
+  <text x="1168.0" y="796.5" font-size="9.3" font-weight="700" fill="#465229" opacity="0.88">#119</text>
+  <text x="1191.0" y="796.5" font-size="12.4" font-weight="600" font-style="normal" fill="#24231a">Anna Maria Semmelmann</text>
+  <text x="1168.0" y="812.0" font-size="9.8" font-style="normal" fill="#57574f">d. before 1858</text>
+  <g transform="translate(0,15.7)">
+  <rect x="1320.2" y="786.0" width="63.8" height="12.8" rx="2.2" fill="#fafaf7" stroke="#68754a" stroke-width="0.8"/>
+  <text x="1352.1" y="795.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="#465229">HIGHLY PROB.</text>
+  </g>
+  <text x="1168.0" y="827.0" font-size="9.3" fill="#7a7a70">Wörth an der Donau, Bavaria</text>
+</g>
+<g class="person-card" data-id="226" data-tier="confirmed">
+  <rect x="1420.0" y="308.0" width="222.0" height="72.0" rx="3.5" fill="#eef1e6" stroke="#465229" stroke-width="1.5"/>
+  <rect x="1420.0" y="308.0" width="4.2" height="72.0" rx="2" fill="#465229"/>
+  <circle cx="1420.0" cy="344.0" r="3.2" fill="#465229" stroke="#465229" stroke-width="1.4"/>
+  <text x="1432.0" y="325.5" font-size="9.3" font-weight="700" fill="#465229" opacity="0.88">#226</text>
+  <text x="1459.8" y="325.5" font-size="12.4" font-weight="700" font-style="normal" fill="#24231a">Stephan Dratzl</text>
+  <text x="1432.0" y="341.0" font-size="9.8" font-style="normal" fill="#57574f">b. c. 1760s</text>
+  <text x="1432.0" y="356.0" font-size="9.3" fill="#7a7a70">Auburg, parish Illkofen, Bavaria</text>
+</g>
+<g class="person-card" data-id="230" data-tier="confirmed">
+  <rect x="1420.0" y="464.0" width="222.0" height="72.0" rx="3.5" fill="#eef1e6" stroke="#465229" stroke-width="1.5"/>
+  <rect x="1420.0" y="464.0" width="4.2" height="72.0" rx="2" fill="#465229"/>
+  <circle cx="1420.0" cy="500.0" r="3.2" fill="#465229" stroke="#465229" stroke-width="1.4"/>
+  <text x="1432.0" y="481.5" font-size="9.3" font-weight="700" fill="#465229" opacity="0.88">#230</text>
+  <text x="1459.8" y="481.5" font-size="12.4" font-weight="700" font-style="normal" fill="#24231a">Joseph Faerber</text>
+  <text x="1432.0" y="497.0" font-size="9.8" font-style="normal" fill="#57574f">b. c. 1760s–1770s</text>
+  <text x="1432.0" y="512.0" font-size="9.3" fill="#7a7a70">Kirchroth, Bavaria</text>
+</g>
+<g class="callout-box">
+  <rect x="622.0" y="938.0" width="242.0" height="56.0" rx="3.5" fill="#fafaf7" stroke="#7a7a70" stroke-width="1.1" stroke-dasharray="3,3"/>
+  <circle cx="622.0" cy="966.0" r="3.0" fill="#fafaf7" stroke="#7a7a70" stroke-width="1.2"/>
+  <text x="633.0" y="957.0" font-size="10.8" font-style="italic" fill="#57574f">#31  Mother of Balbina (Undocumented)</text>
+  <text x="633.0" y="972.0" font-size="9.0" fill="#7a7a70">Pending Konzell / Pondorf Matricula</text>
+  <text x="633.0" y="985.0" font-size="9.0" fill="#7a7a70">or KY Death Cert #08754 (1962)</text>
+</g>
+</g>
+<g id="bavaria-callouts">
+<g class="callout-box">
+  <rect x="892.0" y="864.0" width="367.0" height="182.0" rx="4" fill="#fbf1e1" stroke="#d99b52" stroke-width="1.1"/>
+  <text x="906.0" y="886.0" font-size="10.4" font-weight="700" letter-spacing="0.9" fill="#7a4c12">★ WWI SERVICE (1916)  &amp;  ✦ SS REPUBLIC (1924–25)</text>
+  <text x="906.0" y="906.0" font-size="9.7" fill="#24231a">• Alois Obermeier (#14): Royal Bavarian 11th Infantry Regt. (“von der</text>
+  <text x="906.0" y="920.0" font-size="9.7" fill="#24231a">Tann”, Regensburg), III Bn., 9th Co. — listed as severely wounded in Nov</text>
+  <text x="906.0" y="934.0" font-size="9.7" fill="#24231a">1916. The Somme is a possible location (Bayern 315).</text>
+  <text x="906.0" y="951.5" font-size="9.7" fill="#24231a">• 1924 Crossing: Alois sailed Bremen→NY aboard SS Republic (21 Aug–1 Sep</text>
+  <text x="906.0" y="965.5" font-size="9.7" fill="#24231a">1924, NARA T715 r3532); naturalized 1931.</text>
+  <text x="906.0" y="983.0" font-size="9.7" fill="#24231a">• 1925 Crossing: Balbina Hofmann (#15) &amp; brother Georg sailed</text>
+  <text x="906.0" y="997.0" font-size="9.7" fill="#24231a">Bremen→NY aboard SS Republic (8–19 Dec 1925, NARA T715 r3773).</text>
+</g>
+<g class="callout-box">
+  <rect x="1275.0" y="864.0" width="367.0" height="182.0" rx="4" fill="#f3f3ec" stroke="#cbcec1" stroke-width="1.1"/>
+  <text x="1289.0" y="886.0" font-size="10.2" font-weight="700" letter-spacing="0.8" fill="#465229">BAVARIAN DANUBE PARISHES (OBERPFALZ / NIEDERBAYERN)</text>
+  <text x="1289.0" y="906.0" font-size="9.7" fill="#57574f">All documented G3–G7 villages lie within ~25 km along the Danube east of</text>
+  <text x="1289.0" y="920.0" font-size="9.7" fill="#57574f">Regensburg:</text>
+  <text x="1289.0" y="937.5" font-size="9.7" fill="#57574f">• Kruckenberg &amp; Bach a.d. Donau — Obermeier ancestral home (Joseph</text>
+  <text x="1289.0" y="951.5" font-size="9.7" fill="#57574f">#56 bapt. 17 Feb 1813 in Bach during breaking Danube ice).</text>
+  <text x="1289.0" y="969.0" font-size="9.7" fill="#57574f">• Wörth a.d. Donau, Gschwellhof, Vorderzirnberg &amp; Rettenbach — Schütz,</text>
+  <text x="1289.0" y="983.0" font-size="9.7" fill="#57574f">Stangl, Heitzer &amp; Semmelmann lines.</text>
+  <text x="1289.0" y="1000.5" font-size="9.7" fill="#57574f">• Niederachdorf (parish Pondorf), Kirchroth, Auburg (parish Illkofen) &amp;</text>
+  <text x="1289.0" y="1014.5" font-size="9.7" fill="#57574f">Konzell — Hofmann, Brandl, Faerber (#230) &amp; Dratzl (#226) roots back</text>
+  <text x="1289.0" y="1028.5" font-size="9.7" fill="#57574f">to c. 1760s.</text>
+</g>
+</g>
+<g id="detail-footer">
+  <line x1="86" y1="1062" x2="1642" y2="1062" stroke="#cbcec1" stroke-width="1.0"/>
+  <text x="86" y="1084" font-size="10.2" fill="#57574f">Solid olive border &amp; bold = Confirmed Bavarian parish / civil chain (17 of 20 slots)   ·   Long-dashed = Highly probable (#59, #118, #119)   ·   Dotted = Undocumented frontier (#31)</text>
+  <text x="1642" y="1084" text-anchor="end" font-size="10.2" font-style="italic" fill="#7a7a70">Audrey Lee Pelster Colson Archive (2026-12-24)  ·  18 × 12 in Detail Plate</text>
+</g>
+</svg>

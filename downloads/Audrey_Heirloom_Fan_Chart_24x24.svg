@@ -1,0 +1,609 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="24.0in" height="24.0in"
+     viewBox="0 0 2304 2304"
+     font-family="'FamilySerif', Georgia, 'Times New Roman', serif">
+  <title>Audrey Lee Pelster Colson — Seven-Generation Heirloom Pedigree Fan Chart</title>
+  <defs>
+    <pattern id="hatch-olive" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fafaf7"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#465229" stroke-width="1.1" stroke-opacity="0.22"/>
+    </pattern>
+    <pattern id="hatch-russet" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fafaf7"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#96491f" stroke-width="1.1" stroke-opacity="0.24"/>
+    </pattern>
+    <pattern id="hatch-slate" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#fafaf7"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#57574f" stroke-width="0.9" stroke-opacity="0.18"/>
+    </pattern>
+    <path id="title-arch-outer" d="M 347.92 616.00 A 1082.00 1082.00 0 0 1 1956.08 616.00"/>
+    <path id="paternal-wing-arch" d="M 134.37 1670.65 A 1070.00 1070.00 0 0 1 893.14 301.78"/>
+    <path id="maternal-wing-arch" d="M 1410.86 301.78 A 1070.00 1070.00 0 0 1 2169.63 1670.65"/>
+    <path id="fan-arc-2-name" d="M 942.44 1430.68 A 228.34 228.34 0 0 1 1145.62 1111.75"/>
+    <path id="fan-arc-2-sub" d="M 971.68 1418.03 A 196.48 196.48 0 0 1 1146.51 1143.60"/>
+    <path id="fan-arc-2-num" d="M 919.70 1440.53 A 253.12 253.12 0 0 1 1144.93 1086.98"/>
+    <path id="fan-arc-3-name" d="M 1158.38 1111.75 A 228.34 228.34 0 0 1 1361.56 1430.68"/>
+    <path id="fan-arc-3-sub" d="M 1157.49 1143.60 A 196.48 196.48 0 0 1 1332.32 1418.03"/>
+    <path id="fan-arc-3-num" d="M 1159.07 1086.98 A 253.12 253.12 0 0 1 1384.30 1440.53"/>
+    <path id="fan-arc-4-name" d="M 830.68 1479.05 A 350.12 350.12 0 0 1 851.57 1160.20"/>
+    <path id="fan-arc-4-sub" d="M 861.40 1465.75 A 316.64 316.64 0 0 1 880.30 1177.39"/>
+    <path id="fan-arc-4-num" d="M 806.78 1489.39 A 376.16 376.16 0 0 1 829.23 1146.83"/>
+    <path id="fan-arc-5-name" d="M 862.08 1143.71 A 350.12 350.12 0 0 1 1142.22 990.02"/>
+    <path id="fan-arc-5-sub" d="M 889.80 1162.48 A 316.64 316.64 0 0 1 1143.16 1023.48"/>
+    <path id="fan-arc-5-num" d="M 840.52 1129.11 A 376.16 376.16 0 0 1 1141.50 963.99"/>
+    <path id="fan-arc-6-name" d="M 1161.78 990.02 A 350.12 350.12 0 0 1 1441.92 1143.71"/>
+    <path id="fan-arc-6-sub" d="M 1160.84 1023.48 A 316.64 316.64 0 0 1 1414.20 1162.48"/>
+    <path id="fan-arc-6-num" d="M 1162.50 963.99 A 376.16 376.16 0 0 1 1463.48 1129.11"/>
+    <path id="fan-arc-7-name" d="M 1452.43 1160.20 A 350.12 350.12 0 0 1 1473.32 1479.05"/>
+    <path id="fan-arc-7-sub" d="M 1423.70 1177.39 A 316.64 316.64 0 0 1 1442.60 1465.75"/>
+    <path id="fan-arc-7-num" d="M 1474.77 1146.83 A 376.16 376.16 0 0 1 1497.22 1489.39"/>
+    <path id="fan-arc-8-name" d="M 715.76 1535.14 A 477.90 477.90 0 0 1 674.69 1316.24"/>
+    <path id="fan-arc-8-sub" d="M 747.80 1520.81 A 442.80 442.80 0 0 1 709.75 1317.98"/>
+    <path id="fan-arc-8-num" d="M 690.84 1546.29 A 505.20 505.20 0 0 1 647.42 1314.88"/>
+    <path id="fan-arc-9-name" d="M 675.67 1301.26 A 477.90 477.90 0 0 1 744.96 1089.59"/>
+    <path id="fan-arc-9-sub" d="M 710.66 1304.10 A 442.80 442.80 0 0 1 774.86 1107.98"/>
+    <path id="fan-arc-9-num" d="M 648.46 1299.04 A 505.20 505.20 0 0 1 721.71 1075.28"/>
+    <path id="fan-arc-10-name" d="M 753.03 1076.93 A 477.90 477.90 0 0 1 915.58 924.67"/>
+    <path id="fan-arc-10-sub" d="M 782.33 1096.25 A 442.80 442.80 0 0 1 932.95 955.18"/>
+    <path id="fan-arc-10-num" d="M 730.23 1061.90 A 505.20 505.20 0 0 1 902.08 900.95"/>
+    <path id="fan-arc-11-name" d="M 928.74 917.45 A 477.90 477.90 0 0 1 1144.49 862.16"/>
+    <path id="fan-arc-11-sub" d="M 945.14 948.49 A 442.80 442.80 0 0 1 1145.04 897.25"/>
+    <path id="fan-arc-11-num" d="M 915.99 893.32 A 505.20 505.20 0 0 1 1144.06 834.86"/>
+    <path id="fan-arc-12-name" d="M 1159.51 862.16 A 477.90 477.90 0 0 1 1375.26 917.45"/>
+    <path id="fan-arc-12-sub" d="M 1158.96 897.25 A 442.80 442.80 0 0 1 1358.86 948.49"/>
+    <path id="fan-arc-12-num" d="M 1159.94 834.86 A 505.20 505.20 0 0 1 1388.01 893.32"/>
+    <path id="fan-arc-13-name" d="M 1388.42 924.67 A 477.90 477.90 0 0 1 1550.97 1076.93"/>
+    <path id="fan-arc-13-sub" d="M 1371.05 955.18 A 442.80 442.80 0 0 1 1521.67 1096.25"/>
+    <path id="fan-arc-13-num" d="M 1401.92 900.95 A 505.20 505.20 0 0 1 1573.77 1061.90"/>
+    <path id="fan-arc-14-name" d="M 1559.04 1089.59 A 477.90 477.90 0 0 1 1628.33 1301.26"/>
+    <path id="fan-arc-14-sub" d="M 1529.14 1107.98 A 442.80 442.80 0 0 1 1593.34 1304.10"/>
+    <path id="fan-arc-14-num" d="M 1582.29 1075.28 A 505.20 505.20 0 0 1 1655.54 1299.04"/>
+    <path id="fan-arc-15-name" d="M 1629.31 1316.24 A 477.90 477.90 0 0 1 1588.24 1535.14"/>
+    <path id="fan-arc-15-sub" d="M 1594.25 1317.98 A 442.80 442.80 0 0 1 1556.20 1520.81"/>
+    <path id="fan-arc-15-num" d="M 1656.58 1314.88 A 505.20 505.20 0 0 1 1613.16 1546.29"/>
+  </defs>
+  <style>
+    text { font-family: 'FamilySerif', Georgia, 'Times New Roman', serif; }
+  </style>
+  <rect x="0" y="0" width="2304" height="2304" fill="#fafaf7"/>
+
+<g id="archival-border">
+  <rect x="56" y="56" width="2192" height="2192" fill="none" stroke="#24231a" stroke-width="2.0" stroke-opacity="0.82"/>
+  <rect x="68" y="68" width="2168" height="2168" fill="none" stroke="#cbcec1" stroke-width="1.0"/>
+  <rect x="56" y="56" width="12" height="12" fill="#fafaf7" stroke="#24231a" stroke-width="1.2" stroke-opacity="0.75"/>
+  <rect x="59" y="59" width="6" height="6" fill="#465229" fill-opacity="0.55"/>
+  <rect x="2236" y="56" width="12" height="12" fill="#fafaf7" stroke="#24231a" stroke-width="1.2" stroke-opacity="0.75"/>
+  <rect x="2239" y="59" width="6" height="6" fill="#465229" fill-opacity="0.55"/>
+  <rect x="56" y="2236" width="12" height="12" fill="#fafaf7" stroke="#24231a" stroke-width="1.2" stroke-opacity="0.75"/>
+  <rect x="59" y="2239" width="6" height="6" fill="#465229" fill-opacity="0.55"/>
+  <rect x="2236" y="2236" width="12" height="12" fill="#fafaf7" stroke="#24231a" stroke-width="1.2" stroke-opacity="0.75"/>
+  <rect x="2239" y="2239" width="6" height="6" fill="#465229" fill-opacity="0.55"/>
+</g>
+<g id="fan-title">
+  <text x="1152.0" y="130" text-anchor="middle" font-size="13.5" font-weight="700" letter-spacing="4.2" fill="#465229">SEVEN-GENERATION HEIRLOOM PEDIGREE FAN</text>
+  <text x="1152.0" y="186" text-anchor="middle" font-size="46" font-weight="700" letter-spacing="-0.3" fill="#24231a">Audrey Lee Pelster Colson</text>
+  <text x="1152.0" y="220" text-anchor="middle" font-size="16" font-style="italic" fill="#57574f">Bavaria · Kentucky · Ohio · Missouri · Kansas · Oklahoma · California   /   54 Supported Ancestors Across Seven Generations (329 Sources)</text>
+  <line x1="680" y1="240" x2="1624" y2="240" stroke="#cbcec1" stroke-width="1.0"/>
+  <circle cx="1152.0" cy="240" r="3.5" fill="#465229"/>
+</g>
+<g id="wing-labels">
+  <text font-size="13" font-weight="700" letter-spacing="3.0" fill="#96491f"><textPath href="#paternal-wing-arch" startOffset="50%" text-anchor="middle">PATERNAL LINEAGE  ·  PELSTER &amp; CUMMINS</textPath></text>
+  <text font-size="13" font-weight="700" letter-spacing="3.0" fill="#465229"><textPath href="#maternal-wing-arch" startOffset="50%" text-anchor="middle">MATERNAL LINEAGE  ·  LINTON, BROOKS, MANLEY &amp; BAVARIAN OBERMEIER</textPath></text>
+</g>
+<g id="fan-wedges">
+  <path d="M 205.81 1781.21 A 1044.00 1044.00 0 0 1 192.45 1751.33 L 284.36 1711.93 A 944.00 944.00 0 0 0 296.45 1738.95 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 192.45 1751.33 A 1044.00 1044.00 0 0 1 180.02 1721.04 L 273.12 1684.54 A 944.00 944.00 0 0 0 284.36 1711.93 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 180.02 1721.04 A 1044.00 1044.00 0 0 1 168.55 1690.37 L 262.75 1656.81 A 944.00 944.00 0 0 0 273.12 1684.54 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 168.55 1690.37 A 1044.00 1044.00 0 0 1 158.05 1659.36 L 253.25 1628.77 A 944.00 944.00 0 0 0 262.75 1656.81 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 158.05 1659.36 A 1044.00 1044.00 0 0 1 148.52 1628.04 L 244.64 1600.45 A 944.00 944.00 0 0 0 253.25 1628.77 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 148.52 1628.04 A 1044.00 1044.00 0 0 1 139.98 1596.43 L 236.92 1571.87 A 944.00 944.00 0 0 0 244.64 1600.45 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 139.98 1596.43 A 1044.00 1044.00 0 0 1 132.44 1564.57 L 230.10 1543.06 A 944.00 944.00 0 0 0 236.92 1571.87 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 132.44 1564.57 A 1044.00 1044.00 0 0 1 125.90 1532.49 L 224.18 1514.05 A 944.00 944.00 0 0 0 230.10 1543.06 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 125.90 1532.49 A 1044.00 1044.00 0 0 1 120.37 1500.22 L 219.18 1484.88 A 944.00 944.00 0 0 0 224.18 1514.05 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 120.37 1500.22 A 1044.00 1044.00 0 0 1 115.85 1467.80 L 215.10 1455.56 A 944.00 944.00 0 0 0 219.18 1484.88 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 115.85 1467.80 A 1044.00 1044.00 0 0 1 112.35 1435.24 L 211.94 1426.12 A 944.00 944.00 0 0 0 215.10 1455.56 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 112.35 1435.24 A 1044.00 1044.00 0 0 1 109.88 1402.60 L 209.70 1396.60 A 944.00 944.00 0 0 0 211.94 1426.12 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 109.88 1402.60 A 1044.00 1044.00 0 0 1 108.43 1369.89 L 208.39 1367.03 A 944.00 944.00 0 0 0 209.70 1396.60 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 108.43 1369.89 A 1044.00 1044.00 0 0 1 108.00 1337.15 L 208.00 1337.43 A 944.00 944.00 0 0 0 208.39 1367.03 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 108.00 1337.15 A 1044.00 1044.00 0 0 1 108.61 1304.42 L 208.55 1307.83 A 944.00 944.00 0 0 0 208.00 1337.43 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 108.61 1304.42 A 1044.00 1044.00 0 0 1 110.24 1271.72 L 210.02 1278.26 A 944.00 944.00 0 0 0 208.55 1307.83 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 110.24 1271.72 A 1044.00 1044.00 0 0 1 112.89 1239.09 L 212.42 1248.75 A 944.00 944.00 0 0 0 210.02 1278.26 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 112.89 1239.09 A 1044.00 1044.00 0 0 1 116.56 1206.55 L 215.74 1219.34 A 944.00 944.00 0 0 0 212.42 1248.75 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 116.56 1206.55 A 1044.00 1044.00 0 0 1 121.26 1174.15 L 219.99 1190.04 A 944.00 944.00 0 0 0 215.74 1219.34 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 121.26 1174.15 A 1044.00 1044.00 0 0 1 126.96 1141.91 L 225.15 1160.89 A 944.00 944.00 0 0 0 219.99 1190.04 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 126.96 1141.91 A 1044.00 1044.00 0 0 1 133.68 1109.87 L 231.22 1131.91 A 944.00 944.00 0 0 0 225.15 1160.89 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 133.68 1109.87 A 1044.00 1044.00 0 0 1 141.40 1078.05 L 238.20 1103.14 A 944.00 944.00 0 0 0 231.22 1131.91 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 141.40 1078.05 A 1044.00 1044.00 0 0 1 150.11 1046.49 L 246.07 1074.61 A 944.00 944.00 0 0 0 238.20 1103.14 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 150.11 1046.49 A 1044.00 1044.00 0 0 1 159.80 1015.22 L 254.84 1046.33 A 944.00 944.00 0 0 0 246.07 1074.61 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 159.80 1015.22 A 1044.00 1044.00 0 0 1 170.47 984.27 L 264.49 1018.34 A 944.00 944.00 0 0 0 254.84 1046.33 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 170.47 984.27 A 1044.00 1044.00 0 0 1 182.11 953.67 L 275.01 990.67 A 944.00 944.00 0 0 0 264.49 1018.34 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 182.11 953.67 A 1044.00 1044.00 0 0 1 194.70 923.44 L 286.40 963.34 A 944.00 944.00 0 0 0 275.01 990.67 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 194.70 923.44 A 1044.00 1044.00 0 0 1 208.24 893.63 L 298.63 936.39 A 944.00 944.00 0 0 0 286.40 963.34 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 208.24 893.63 A 1044.00 1044.00 0 0 1 222.70 864.26 L 311.71 909.83 A 944.00 944.00 0 0 0 298.63 936.39 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 222.70 864.26 A 1044.00 1044.00 0 0 1 238.07 835.35 L 325.61 883.69 A 944.00 944.00 0 0 0 311.71 909.83 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 238.07 835.35 A 1044.00 1044.00 0 0 1 254.34 806.94 L 340.33 858.00 A 944.00 944.00 0 0 0 325.61 883.69 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 254.34 806.94 A 1044.00 1044.00 0 0 1 271.50 779.06 L 355.84 832.79 A 944.00 944.00 0 0 0 340.33 858.00 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 271.50 779.06 A 1044.00 1044.00 0 0 1 289.52 751.73 L 372.13 808.07 A 944.00 944.00 0 0 0 355.84 832.79 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 289.52 751.73 A 1044.00 1044.00 0 0 1 308.39 724.97 L 389.20 783.88 A 944.00 944.00 0 0 0 372.13 808.07 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 308.39 724.97 A 1044.00 1044.00 0 0 1 328.09 698.82 L 407.01 760.24 A 944.00 944.00 0 0 0 389.20 783.88 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 328.09 698.82 A 1044.00 1044.00 0 0 1 348.60 673.30 L 425.56 737.16 A 944.00 944.00 0 0 0 407.01 760.24 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 348.60 673.30 A 1044.00 1044.00 0 0 1 369.90 648.44 L 444.82 714.68 A 944.00 944.00 0 0 0 425.56 737.16 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 369.90 648.44 A 1044.00 1044.00 0 0 1 391.97 624.25 L 464.77 692.81 A 944.00 944.00 0 0 0 444.82 714.68 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 391.97 624.25 A 1044.00 1044.00 0 0 1 414.79 600.77 L 485.40 671.58 A 944.00 944.00 0 0 0 464.77 692.81 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 414.79 600.77 A 1044.00 1044.00 0 0 1 438.33 578.02 L 506.69 651.01 A 944.00 944.00 0 0 0 485.40 671.58 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 438.33 578.02 A 1044.00 1044.00 0 0 1 462.57 556.02 L 528.61 631.11 A 944.00 944.00 0 0 0 506.69 651.01 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 462.57 556.02 A 1044.00 1044.00 0 0 1 487.50 534.79 L 551.14 611.91 A 944.00 944.00 0 0 0 528.61 631.11 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 487.50 534.79 A 1044.00 1044.00 0 0 1 513.07 514.35 L 574.27 593.43 A 944.00 944.00 0 0 0 551.14 611.91 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 513.07 514.35 A 1044.00 1044.00 0 0 1 539.27 494.72 L 597.96 575.68 A 944.00 944.00 0 0 0 574.27 593.43 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 539.27 494.72 A 1044.00 1044.00 0 0 1 566.08 475.92 L 622.20 558.69 A 944.00 944.00 0 0 0 597.96 575.68 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 566.08 475.92 A 1044.00 1044.00 0 0 1 593.46 457.97 L 646.96 542.46 A 944.00 944.00 0 0 0 622.20 558.69 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 593.46 457.97 A 1044.00 1044.00 0 0 1 621.39 440.89 L 672.22 527.01 A 944.00 944.00 0 0 0 646.96 542.46 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 621.39 440.89 A 1044.00 1044.00 0 0 1 649.85 424.70 L 697.95 512.37 A 944.00 944.00 0 0 0 672.22 527.01 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 649.85 424.70 A 1044.00 1044.00 0 0 1 678.80 409.40 L 724.12 498.54 A 944.00 944.00 0 0 0 697.95 512.37 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 678.80 409.40 A 1044.00 1044.00 0 0 1 708.21 395.02 L 750.72 485.54 A 944.00 944.00 0 0 0 724.12 498.54 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 708.21 395.02 A 1044.00 1044.00 0 0 1 738.06 381.57 L 777.71 473.37 A 944.00 944.00 0 0 0 750.72 485.54 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 738.06 381.57 A 1044.00 1044.00 0 0 1 768.31 369.06 L 805.06 462.06 A 944.00 944.00 0 0 0 777.71 473.37 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 768.31 369.06 A 1044.00 1044.00 0 0 1 798.95 357.51 L 832.76 451.62 A 944.00 944.00 0 0 0 805.06 462.06 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 798.95 357.51 A 1044.00 1044.00 0 0 1 829.93 346.92 L 860.78 442.04 A 944.00 944.00 0 0 0 832.76 451.62 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 829.93 346.92 A 1044.00 1044.00 0 0 1 861.23 337.31 L 889.08 433.35 A 944.00 944.00 0 0 0 860.78 442.04 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 861.23 337.31 A 1044.00 1044.00 0 0 1 892.81 328.69 L 917.64 425.56 A 944.00 944.00 0 0 0 889.08 433.35 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 892.81 328.69 A 1044.00 1044.00 0 0 1 924.65 321.06 L 946.42 418.66 A 944.00 944.00 0 0 0 917.64 425.56 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 924.65 321.06 A 1044.00 1044.00 0 0 1 956.71 314.43 L 975.42 412.66 A 944.00 944.00 0 0 0 946.42 418.66 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 956.71 314.43 A 1044.00 1044.00 0 0 1 988.96 308.81 L 1004.58 407.58 A 944.00 944.00 0 0 0 975.42 412.66 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 988.96 308.81 A 1044.00 1044.00 0 0 1 1021.38 304.20 L 1033.89 403.42 A 944.00 944.00 0 0 0 1004.58 407.58 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1021.38 304.20 A 1044.00 1044.00 0 0 1 1053.92 300.62 L 1063.32 400.17 A 944.00 944.00 0 0 0 1033.89 403.42 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1053.92 300.62 A 1044.00 1044.00 0 0 1 1086.56 298.05 L 1092.83 397.86 A 944.00 944.00 0 0 0 1063.32 400.17 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1086.56 298.05 A 1044.00 1044.00 0 0 1 1119.26 296.51 L 1122.40 396.46 A 944.00 944.00 0 0 0 1092.83 397.86 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1119.26 296.51 A 1044.00 1044.00 0 0 1 1152.00 296.00 L 1152.00 396.00 A 944.00 944.00 0 0 0 1122.40 396.46 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1152.00 296.00 A 1044.00 1044.00 0 0 1 1184.74 296.51 L 1181.60 396.46 A 944.00 944.00 0 0 0 1152.00 396.00 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1184.74 296.51 A 1044.00 1044.00 0 0 1 1217.44 298.05 L 1211.17 397.86 A 944.00 944.00 0 0 0 1181.60 396.46 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1217.44 298.05 A 1044.00 1044.00 0 0 1 1250.08 300.62 L 1240.68 400.17 A 944.00 944.00 0 0 0 1211.17 397.86 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1250.08 300.62 A 1044.00 1044.00 0 0 1 1282.62 304.20 L 1270.11 403.42 A 944.00 944.00 0 0 0 1240.68 400.17 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1282.62 304.20 A 1044.00 1044.00 0 0 1 1315.04 308.81 L 1299.42 407.58 A 944.00 944.00 0 0 0 1270.11 403.42 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1315.04 308.81 A 1044.00 1044.00 0 0 1 1347.29 314.43 L 1328.58 412.66 A 944.00 944.00 0 0 0 1299.42 407.58 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1347.29 314.43 A 1044.00 1044.00 0 0 1 1379.35 321.06 L 1357.58 418.66 A 944.00 944.00 0 0 0 1328.58 412.66 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1379.35 321.06 A 1044.00 1044.00 0 0 1 1411.19 328.69 L 1386.36 425.56 A 944.00 944.00 0 0 0 1357.58 418.66 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1411.19 328.69 A 1044.00 1044.00 0 0 1 1442.77 337.31 L 1414.92 433.35 A 944.00 944.00 0 0 0 1386.36 425.56 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1442.77 337.31 A 1044.00 1044.00 0 0 1 1474.07 346.92 L 1443.22 442.04 A 944.00 944.00 0 0 0 1414.92 433.35 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1474.07 346.92 A 1044.00 1044.00 0 0 1 1505.05 357.51 L 1471.24 451.62 A 944.00 944.00 0 0 0 1443.22 442.04 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1505.05 357.51 A 1044.00 1044.00 0 0 1 1535.69 369.06 L 1498.94 462.06 A 944.00 944.00 0 0 0 1471.24 451.62 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1535.69 369.06 A 1044.00 1044.00 0 0 1 1565.94 381.57 L 1526.29 473.37 A 944.00 944.00 0 0 0 1498.94 462.06 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1565.94 381.57 A 1044.00 1044.00 0 0 1 1595.79 395.02 L 1553.28 485.54 A 944.00 944.00 0 0 0 1526.29 473.37 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1595.79 395.02 A 1044.00 1044.00 0 0 1 1625.20 409.40 L 1579.88 498.54 A 944.00 944.00 0 0 0 1553.28 485.54 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1625.20 409.40 A 1044.00 1044.00 0 0 1 1654.15 424.70 L 1606.05 512.37 A 944.00 944.00 0 0 0 1579.88 498.54 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1654.15 424.70 A 1044.00 1044.00 0 0 1 1682.61 440.89 L 1631.78 527.01 A 944.00 944.00 0 0 0 1606.05 512.37 Z" fill="url(#hatch-olive)" stroke="#465229" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 1682.61 440.89 A 1044.00 1044.00 0 0 1 1710.54 457.97 L 1657.04 542.46 A 944.00 944.00 0 0 0 1631.78 527.01 Z" fill="url(#hatch-olive)" stroke="#465229" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 1710.54 457.97 A 1044.00 1044.00 0 0 1 1737.92 475.92 L 1681.80 558.69 A 944.00 944.00 0 0 0 1657.04 542.46 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1737.92 475.92 A 1044.00 1044.00 0 0 1 1764.73 494.72 L 1706.04 575.68 A 944.00 944.00 0 0 0 1681.80 558.69 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1764.73 494.72 A 1044.00 1044.00 0 0 1 1790.93 514.35 L 1729.73 593.43 A 944.00 944.00 0 0 0 1706.04 575.68 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1790.93 514.35 A 1044.00 1044.00 0 0 1 1816.50 534.79 L 1752.86 611.91 A 944.00 944.00 0 0 0 1729.73 593.43 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1816.50 534.79 A 1044.00 1044.00 0 0 1 1841.43 556.02 L 1775.39 631.11 A 944.00 944.00 0 0 0 1752.86 611.91 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1841.43 556.02 A 1044.00 1044.00 0 0 1 1865.67 578.02 L 1797.31 651.01 A 944.00 944.00 0 0 0 1775.39 631.11 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1865.67 578.02 A 1044.00 1044.00 0 0 1 1889.21 600.77 L 1818.60 671.58 A 944.00 944.00 0 0 0 1797.31 651.01 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1889.21 600.77 A 1044.00 1044.00 0 0 1 1912.03 624.25 L 1839.23 692.81 A 944.00 944.00 0 0 0 1818.60 671.58 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1912.03 624.25 A 1044.00 1044.00 0 0 1 1934.10 648.44 L 1859.18 714.68 A 944.00 944.00 0 0 0 1839.23 692.81 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1934.10 648.44 A 1044.00 1044.00 0 0 1 1955.40 673.30 L 1878.44 737.16 A 944.00 944.00 0 0 0 1859.18 714.68 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1955.40 673.30 A 1044.00 1044.00 0 0 1 1975.91 698.82 L 1896.99 760.24 A 944.00 944.00 0 0 0 1878.44 737.16 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1975.91 698.82 A 1044.00 1044.00 0 0 1 1995.61 724.97 L 1914.80 783.88 A 944.00 944.00 0 0 0 1896.99 760.24 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1995.61 724.97 A 1044.00 1044.00 0 0 1 2014.48 751.73 L 1931.87 808.07 A 944.00 944.00 0 0 0 1914.80 783.88 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2014.48 751.73 A 1044.00 1044.00 0 0 1 2032.50 779.06 L 1948.16 832.79 A 944.00 944.00 0 0 0 1931.87 808.07 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2032.50 779.06 A 1044.00 1044.00 0 0 1 2049.66 806.94 L 1963.67 858.00 A 944.00 944.00 0 0 0 1948.16 832.79 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2049.66 806.94 A 1044.00 1044.00 0 0 1 2065.93 835.35 L 1978.39 883.69 A 944.00 944.00 0 0 0 1963.67 858.00 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2065.93 835.35 A 1044.00 1044.00 0 0 1 2081.30 864.26 L 1992.29 909.83 A 944.00 944.00 0 0 0 1978.39 883.69 Z" fill="#eef2e4" stroke="#465229" stroke-width="0.95"/>
+  <path d="M 2081.30 864.26 A 1044.00 1044.00 0 0 1 2095.76 893.63 L 2005.37 936.39 A 944.00 944.00 0 0 0 1992.29 909.83 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2095.76 893.63 A 1044.00 1044.00 0 0 1 2109.30 923.44 L 2017.60 963.34 A 944.00 944.00 0 0 0 2005.37 936.39 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2109.30 923.44 A 1044.00 1044.00 0 0 1 2121.89 953.67 L 2028.99 990.67 A 944.00 944.00 0 0 0 2017.60 963.34 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2121.89 953.67 A 1044.00 1044.00 0 0 1 2133.53 984.27 L 2039.51 1018.34 A 944.00 944.00 0 0 0 2028.99 990.67 Z" fill="#eef2e4" stroke="#465229" stroke-width="0.95"/>
+  <path d="M 2133.53 984.27 A 1044.00 1044.00 0 0 1 2144.20 1015.22 L 2049.16 1046.33 A 944.00 944.00 0 0 0 2039.51 1018.34 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2144.20 1015.22 A 1044.00 1044.00 0 0 1 2153.89 1046.49 L 2057.93 1074.61 A 944.00 944.00 0 0 0 2049.16 1046.33 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2153.89 1046.49 A 1044.00 1044.00 0 0 1 2162.60 1078.05 L 2065.80 1103.14 A 944.00 944.00 0 0 0 2057.93 1074.61 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2162.60 1078.05 A 1044.00 1044.00 0 0 1 2170.32 1109.87 L 2072.78 1131.91 A 944.00 944.00 0 0 0 2065.80 1103.14 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2170.32 1109.87 A 1044.00 1044.00 0 0 1 2177.04 1141.91 L 2078.85 1160.89 A 944.00 944.00 0 0 0 2072.78 1131.91 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2177.04 1141.91 A 1044.00 1044.00 0 0 1 2182.74 1174.15 L 2084.01 1190.04 A 944.00 944.00 0 0 0 2078.85 1160.89 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2182.74 1174.15 A 1044.00 1044.00 0 0 1 2187.44 1206.55 L 2088.26 1219.34 A 944.00 944.00 0 0 0 2084.01 1190.04 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2187.44 1206.55 A 1044.00 1044.00 0 0 1 2191.11 1239.09 L 2091.58 1248.75 A 944.00 944.00 0 0 0 2088.26 1219.34 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2191.11 1239.09 A 1044.00 1044.00 0 0 1 2193.76 1271.72 L 2093.98 1278.26 A 944.00 944.00 0 0 0 2091.58 1248.75 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2193.76 1271.72 A 1044.00 1044.00 0 0 1 2195.39 1304.42 L 2095.45 1307.83 A 944.00 944.00 0 0 0 2093.98 1278.26 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2195.39 1304.42 A 1044.00 1044.00 0 0 1 2196.00 1337.15 L 2096.00 1337.43 A 944.00 944.00 0 0 0 2095.45 1307.83 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2196.00 1337.15 A 1044.00 1044.00 0 0 1 2195.57 1369.89 L 2095.61 1367.03 A 944.00 944.00 0 0 0 2096.00 1337.43 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2195.57 1369.89 A 1044.00 1044.00 0 0 1 2194.12 1402.60 L 2094.30 1396.60 A 944.00 944.00 0 0 0 2095.61 1367.03 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2194.12 1402.60 A 1044.00 1044.00 0 0 1 2191.65 1435.24 L 2092.06 1426.12 A 944.00 944.00 0 0 0 2094.30 1396.60 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2191.65 1435.24 A 1044.00 1044.00 0 0 1 2188.15 1467.80 L 2088.90 1455.56 A 944.00 944.00 0 0 0 2092.06 1426.12 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2188.15 1467.80 A 1044.00 1044.00 0 0 1 2183.63 1500.22 L 2084.82 1484.88 A 944.00 944.00 0 0 0 2088.90 1455.56 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2183.63 1500.22 A 1044.00 1044.00 0 0 1 2178.10 1532.49 L 2079.82 1514.05 A 944.00 944.00 0 0 0 2084.82 1484.88 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2178.10 1532.49 A 1044.00 1044.00 0 0 1 2171.56 1564.57 L 2073.90 1543.06 A 944.00 944.00 0 0 0 2079.82 1514.05 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2171.56 1564.57 A 1044.00 1044.00 0 0 1 2164.02 1596.43 L 2067.08 1571.87 A 944.00 944.00 0 0 0 2073.90 1543.06 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2164.02 1596.43 A 1044.00 1044.00 0 0 1 2155.48 1628.04 L 2059.36 1600.45 A 944.00 944.00 0 0 0 2067.08 1571.87 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2155.48 1628.04 A 1044.00 1044.00 0 0 1 2145.95 1659.36 L 2050.75 1628.77 A 944.00 944.00 0 0 0 2059.36 1600.45 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2145.95 1659.36 A 1044.00 1044.00 0 0 1 2135.45 1690.37 L 2041.25 1656.81 A 944.00 944.00 0 0 0 2050.75 1628.77 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2135.45 1690.37 A 1044.00 1044.00 0 0 1 2123.98 1721.04 L 2030.88 1684.54 A 944.00 944.00 0 0 0 2041.25 1656.81 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2123.98 1721.04 A 1044.00 1044.00 0 0 1 2111.55 1751.33 L 2019.64 1711.93 A 944.00 944.00 0 0 0 2030.88 1684.54 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2111.55 1751.33 A 1044.00 1044.00 0 0 1 2098.19 1781.21 L 2007.55 1738.95 A 944.00 944.00 0 0 0 2019.64 1711.93 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 296.45 1738.95 A 944.00 944.00 0 0 1 273.12 1684.54 L 396.02 1636.36 A 812.00 812.00 0 0 0 416.08 1683.17 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 273.12 1684.54 A 944.00 944.00 0 0 1 253.25 1628.77 L 378.93 1588.39 A 812.00 812.00 0 0 0 396.02 1636.36 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 253.25 1628.77 A 944.00 944.00 0 0 1 236.92 1571.87 L 364.88 1539.45 A 812.00 812.00 0 0 0 378.93 1588.39 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 236.92 1571.87 A 944.00 944.00 0 0 1 224.18 1514.05 L 353.92 1489.72 A 812.00 812.00 0 0 0 364.88 1539.45 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 224.18 1514.05 A 944.00 944.00 0 0 1 215.10 1455.56 L 346.11 1439.40 A 812.00 812.00 0 0 0 353.92 1489.72 Z" fill="#fbf5f0" stroke="#96491f" stroke-width="0.9"/>
+  <path d="M 215.10 1455.56 A 944.00 944.00 0 0 1 209.70 1396.60 L 341.46 1388.69 A 812.00 812.00 0 0 0 346.11 1439.40 Z" fill="#fbf5f0" stroke="#96491f" stroke-width="0.9"/>
+  <path d="M 209.70 1396.60 A 944.00 944.00 0 0 1 208.00 1337.43 L 340.00 1337.79 A 812.00 812.00 0 0 0 341.46 1388.69 Z" fill="#fbf5f0" stroke="#96491f" stroke-width="0.9"/>
+  <path d="M 208.00 1337.43 A 944.00 944.00 0 0 1 210.02 1278.26 L 341.74 1286.89 A 812.00 812.00 0 0 0 340.00 1337.79 Z" fill="#fbf5f0" stroke="#96491f" stroke-width="0.9"/>
+  <path d="M 210.02 1278.26 A 944.00 944.00 0 0 1 215.74 1219.34 L 346.66 1236.21 A 812.00 812.00 0 0 0 341.74 1286.89 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 215.74 1219.34 A 944.00 944.00 0 0 1 225.15 1160.89 L 354.75 1185.93 A 812.00 812.00 0 0 0 346.66 1236.21 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 225.15 1160.89 A 944.00 944.00 0 0 1 238.20 1103.14 L 365.98 1136.26 A 812.00 812.00 0 0 0 354.75 1185.93 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 238.20 1103.14 A 944.00 944.00 0 0 1 254.84 1046.33 L 380.29 1087.39 A 812.00 812.00 0 0 0 365.98 1136.26 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 254.84 1046.33 A 944.00 944.00 0 0 1 275.01 990.67 L 397.64 1039.52 A 812.00 812.00 0 0 0 380.29 1087.39 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 275.01 990.67 A 944.00 944.00 0 0 1 298.63 936.39 L 417.96 992.83 A 812.00 812.00 0 0 0 397.64 1039.52 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 298.63 936.39 A 944.00 944.00 0 0 1 325.61 883.69 L 441.17 947.50 A 812.00 812.00 0 0 0 417.96 992.83 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 325.61 883.69 A 944.00 944.00 0 0 1 355.84 832.79 L 467.17 903.71 A 812.00 812.00 0 0 0 441.17 947.50 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 355.84 832.79 A 944.00 944.00 0 0 1 389.20 783.88 L 495.86 861.64 A 812.00 812.00 0 0 0 467.17 903.71 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 389.20 783.88 A 944.00 944.00 0 0 1 425.56 737.16 L 527.13 821.46 A 812.00 812.00 0 0 0 495.86 861.64 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 425.56 737.16 A 944.00 944.00 0 0 1 464.77 692.81 L 560.87 783.31 A 812.00 812.00 0 0 0 527.13 821.46 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 464.77 692.81 A 944.00 944.00 0 0 1 506.69 651.01 L 596.92 747.35 A 812.00 812.00 0 0 0 560.87 783.31 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 506.69 651.01 A 944.00 944.00 0 0 1 551.14 611.91 L 635.16 713.72 A 812.00 812.00 0 0 0 596.92 747.35 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 551.14 611.91 A 944.00 944.00 0 0 1 597.96 575.68 L 675.44 682.56 A 812.00 812.00 0 0 0 635.16 713.72 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 597.96 575.68 A 944.00 944.00 0 0 1 646.96 542.46 L 717.58 653.98 A 812.00 812.00 0 0 0 675.44 682.56 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 646.96 542.46 A 944.00 944.00 0 0 1 697.95 512.37 L 761.44 628.10 A 812.00 812.00 0 0 0 717.58 653.98 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 697.95 512.37 A 944.00 944.00 0 0 1 750.72 485.54 L 806.83 605.02 A 812.00 812.00 0 0 0 761.44 628.10 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 750.72 485.54 A 944.00 944.00 0 0 1 805.06 462.06 L 853.58 584.83 A 812.00 812.00 0 0 0 806.83 605.02 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 805.06 462.06 A 944.00 944.00 0 0 1 860.78 442.04 L 901.50 567.61 A 812.00 812.00 0 0 0 853.58 584.83 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 860.78 442.04 A 944.00 944.00 0 0 1 917.64 425.56 L 950.41 553.42 A 812.00 812.00 0 0 0 901.50 567.61 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 917.64 425.56 A 944.00 944.00 0 0 1 975.42 412.66 L 1000.11 542.33 A 812.00 812.00 0 0 0 950.41 553.42 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 975.42 412.66 A 944.00 944.00 0 0 1 1033.89 403.42 L 1050.41 534.38 A 812.00 812.00 0 0 0 1000.11 542.33 Z" fill="#fbf5f0" stroke="#96491f" stroke-width="0.9"/>
+  <path d="M 1033.89 403.42 A 944.00 944.00 0 0 1 1092.83 397.86 L 1101.10 529.60 A 812.00 812.00 0 0 0 1050.41 534.38 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1092.83 397.86 A 944.00 944.00 0 0 1 1152.00 396.00 L 1152.00 528.00 A 812.00 812.00 0 0 0 1101.10 529.60 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1152.00 396.00 A 944.00 944.00 0 0 1 1211.17 397.86 L 1202.90 529.60 A 812.00 812.00 0 0 0 1152.00 528.00 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1211.17 397.86 A 944.00 944.00 0 0 1 1270.11 403.42 L 1253.59 534.38 A 812.00 812.00 0 0 0 1202.90 529.60 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1270.11 403.42 A 944.00 944.00 0 0 1 1328.58 412.66 L 1303.89 542.33 A 812.00 812.00 0 0 0 1253.59 534.38 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1328.58 412.66 A 944.00 944.00 0 0 1 1386.36 425.56 L 1353.59 553.42 A 812.00 812.00 0 0 0 1303.89 542.33 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1386.36 425.56 A 944.00 944.00 0 0 1 1443.22 442.04 L 1402.50 567.61 A 812.00 812.00 0 0 0 1353.59 553.42 Z" fill="url(#hatch-olive)" stroke="#465229" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 1443.22 442.04 A 944.00 944.00 0 0 1 1498.94 462.06 L 1450.42 584.83 A 812.00 812.00 0 0 0 1402.50 567.61 Z" fill="url(#hatch-olive)" stroke="#465229" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 1498.94 462.06 A 944.00 944.00 0 0 1 1553.28 485.54 L 1497.17 605.02 A 812.00 812.00 0 0 0 1450.42 584.83 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1553.28 485.54 A 944.00 944.00 0 0 1 1606.05 512.37 L 1542.56 628.10 A 812.00 812.00 0 0 0 1497.17 605.02 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1606.05 512.37 A 944.00 944.00 0 0 1 1657.04 542.46 L 1586.42 653.98 A 812.00 812.00 0 0 0 1542.56 628.10 Z" fill="#f5f7f0" stroke="#465229" stroke-width="0.9"/>
+  <path d="M 1657.04 542.46 A 944.00 944.00 0 0 1 1706.04 575.68 L 1628.56 682.56 A 812.00 812.00 0 0 0 1586.42 653.98 Z" fill="#f5f7f0" stroke="#465229" stroke-width="0.9"/>
+  <path d="M 1706.04 575.68 A 944.00 944.00 0 0 1 1752.86 611.91 L 1668.84 713.72 A 812.00 812.00 0 0 0 1628.56 682.56 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1752.86 611.91 A 944.00 944.00 0 0 1 1797.31 651.01 L 1707.08 747.35 A 812.00 812.00 0 0 0 1668.84 713.72 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1797.31 651.01 A 944.00 944.00 0 0 1 1839.23 692.81 L 1743.13 783.31 A 812.00 812.00 0 0 0 1707.08 747.35 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1839.23 692.81 A 944.00 944.00 0 0 1 1878.44 737.16 L 1776.87 821.46 A 812.00 812.00 0 0 0 1743.13 783.31 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 1878.44 737.16 A 944.00 944.00 0 0 1 1914.80 783.88 L 1808.14 861.64 A 812.00 812.00 0 0 0 1776.87 821.46 Z" fill="url(#hatch-olive)" stroke="#465229" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 1914.80 783.88 A 944.00 944.00 0 0 1 1948.16 832.79 L 1836.83 903.71 A 812.00 812.00 0 0 0 1808.14 861.64 Z" fill="#f5f7f0" stroke="#465229" stroke-width="0.9"/>
+  <path d="M 1948.16 832.79 A 944.00 944.00 0 0 1 1978.39 883.69 L 1862.83 947.50 A 812.00 812.00 0 0 0 1836.83 903.71 Z" fill="#f3f6ee" stroke="#465229" stroke-width="0.95"/>
+  <path d="M 1978.39 883.69 A 944.00 944.00 0 0 1 2005.37 936.39 L 1886.04 992.83 A 812.00 812.00 0 0 0 1862.83 947.50 Z" fill="#f3f6ee" stroke="#465229" stroke-width="0.95"/>
+  <path d="M 2005.37 936.39 A 944.00 944.00 0 0 1 2028.99 990.67 L 1906.36 1039.52 A 812.00 812.00 0 0 0 1886.04 992.83 Z" fill="#f3f6ee" stroke="#465229" stroke-width="0.95"/>
+  <path d="M 2028.99 990.67 A 944.00 944.00 0 0 1 2049.16 1046.33 L 1923.71 1087.39 A 812.00 812.00 0 0 0 1906.36 1039.52 Z" fill="#f3f6ee" stroke="#465229" stroke-width="0.95"/>
+  <path d="M 2049.16 1046.33 A 944.00 944.00 0 0 1 2065.80 1103.14 L 1938.02 1136.26 A 812.00 812.00 0 0 0 1923.71 1087.39 Z" fill="#f3f6ee" stroke="#465229" stroke-width="0.95"/>
+  <path d="M 2065.80 1103.14 A 944.00 944.00 0 0 1 2078.85 1160.89 L 1949.25 1185.93 A 812.00 812.00 0 0 0 1938.02 1136.26 Z" fill="#f3f6ee" stroke="#465229" stroke-width="0.95"/>
+  <path d="M 2078.85 1160.89 A 944.00 944.00 0 0 1 2088.26 1219.34 L 1957.34 1236.21 A 812.00 812.00 0 0 0 1949.25 1185.93 Z" fill="#f5f7f0" stroke="#465229" stroke-width="0.9"/>
+  <path d="M 2088.26 1219.34 A 944.00 944.00 0 0 1 2093.98 1278.26 L 1962.26 1286.89 A 812.00 812.00 0 0 0 1957.34 1236.21 Z" fill="#f5f7f0" stroke="#465229" stroke-width="0.9"/>
+  <path d="M 2093.98 1278.26 A 944.00 944.00 0 0 1 2096.00 1337.43 L 1964.00 1337.79 A 812.00 812.00 0 0 0 1962.26 1286.89 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2096.00 1337.43 A 944.00 944.00 0 0 1 2094.30 1396.60 L 1962.54 1388.69 A 812.00 812.00 0 0 0 1964.00 1337.79 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2094.30 1396.60 A 944.00 944.00 0 0 1 2088.90 1455.56 L 1957.89 1439.40 A 812.00 812.00 0 0 0 1962.54 1388.69 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2088.90 1455.56 A 944.00 944.00 0 0 1 2079.82 1514.05 L 1950.08 1489.72 A 812.00 812.00 0 0 0 1957.89 1439.40 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2079.82 1514.05 A 944.00 944.00 0 0 1 2067.08 1571.87 L 1939.12 1539.45 A 812.00 812.00 0 0 0 1950.08 1489.72 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2067.08 1571.87 A 944.00 944.00 0 0 1 2050.75 1628.77 L 1925.07 1588.39 A 812.00 812.00 0 0 0 1939.12 1539.45 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2050.75 1628.77 A 944.00 944.00 0 0 1 2030.88 1684.54 L 1907.98 1636.36 A 812.00 812.00 0 0 0 1925.07 1588.39 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 2030.88 1684.54 A 944.00 944.00 0 0 1 2007.55 1738.95 L 1887.92 1683.17 A 812.00 812.00 0 0 0 1907.98 1636.36 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.55"/>
+  <path d="M 416.08 1683.17 A 812.00 812.00 0 0 1 378.93 1588.39 L 516.02 1544.34 A 668.00 668.00 0 0 0 546.59 1622.31 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 378.93 1588.39 A 812.00 812.00 0 0 1 353.92 1489.72 L 495.45 1463.17 A 668.00 668.00 0 0 0 516.02 1544.34 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 353.92 1489.72 A 812.00 812.00 0 0 1 341.46 1388.69 L 485.20 1380.05 A 668.00 668.00 0 0 0 495.45 1463.17 Z" fill="#fbf5f0" stroke="#96491f" stroke-width="1.1"/>
+  <path d="M 341.46 1388.69 A 812.00 812.00 0 0 1 341.74 1286.89 L 485.43 1296.31 A 668.00 668.00 0 0 0 485.20 1380.05 Z" fill="#fbf5f0" stroke="#96491f" stroke-width="1.1"/>
+  <path d="M 341.74 1286.89 A 812.00 812.00 0 0 1 354.75 1185.93 L 496.13 1213.25 A 668.00 668.00 0 0 0 485.43 1296.31 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 354.75 1185.93 A 812.00 812.00 0 0 1 380.29 1087.39 L 517.15 1132.19 A 668.00 668.00 0 0 0 496.13 1213.25 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 380.29 1087.39 A 812.00 812.00 0 0 1 417.96 992.83 L 548.14 1054.39 A 668.00 668.00 0 0 0 517.15 1132.19 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 417.96 992.83 A 812.00 812.00 0 0 1 467.17 903.71 L 588.61 981.08 A 668.00 668.00 0 0 0 548.14 1054.39 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 467.17 903.71 A 812.00 812.00 0 0 1 527.13 821.46 L 637.95 913.42 A 668.00 668.00 0 0 0 588.61 981.08 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.75"/>
+  <path d="M 527.13 821.46 A 812.00 812.00 0 0 1 596.92 747.35 L 695.36 852.45 A 668.00 668.00 0 0 0 637.95 913.42 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.75"/>
+  <path d="M 596.92 747.35 A 812.00 812.00 0 0 1 675.44 682.56 L 759.95 799.15 A 668.00 668.00 0 0 0 695.36 852.45 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.75"/>
+  <path d="M 675.44 682.56 A 812.00 812.00 0 0 1 761.44 628.10 L 830.70 754.35 A 668.00 668.00 0 0 0 759.95 799.15 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.75"/>
+  <path d="M 761.44 628.10 A 812.00 812.00 0 0 1 853.58 584.83 L 906.50 718.75 A 668.00 668.00 0 0 0 830.70 754.35 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.75"/>
+  <path d="M 853.58 584.83 A 812.00 812.00 0 0 1 950.41 553.42 L 986.16 692.91 A 668.00 668.00 0 0 0 906.50 718.75 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.75"/>
+  <path d="M 950.41 553.42 A 812.00 812.00 0 0 1 1050.41 534.38 L 1068.42 677.25 A 668.00 668.00 0 0 0 986.16 692.91 Z" fill="#fbf5f0" stroke="#96491f" stroke-width="1.1"/>
+  <path d="M 1050.41 534.38 A 812.00 812.00 0 0 1 1152.00 528.00 L 1152.00 672.00 A 668.00 668.00 0 0 0 1068.42 677.25 Z" fill="#fbf5f0" stroke="#96491f" stroke-width="1.1"/>
+  <path d="M 1152.00 528.00 A 812.00 812.00 0 0 1 1253.59 534.38 L 1235.58 677.25 A 668.00 668.00 0 0 0 1152.00 672.00 Z" fill="url(#hatch-olive)" stroke="#465229" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 1253.59 534.38 A 812.00 812.00 0 0 1 1353.59 553.42 L 1317.84 692.91 A 668.00 668.00 0 0 0 1235.58 677.25 Z" fill="url(#hatch-olive)" stroke="#465229" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 1353.59 553.42 A 812.00 812.00 0 0 1 1450.42 584.83 L 1397.50 718.75 A 668.00 668.00 0 0 0 1317.84 692.91 Z" fill="#f5f7f0" stroke="#465229" stroke-width="1.1"/>
+  <path d="M 1450.42 584.83 A 812.00 812.00 0 0 1 1542.56 628.10 L 1473.30 754.35 A 668.00 668.00 0 0 0 1397.50 718.75 Z" fill="#f5f7f0" stroke="#465229" stroke-width="1.1"/>
+  <path d="M 1542.56 628.10 A 812.00 812.00 0 0 1 1628.56 682.56 L 1544.05 799.15 A 668.00 668.00 0 0 0 1473.30 754.35 Z" fill="#f5f7f0" stroke="#465229" stroke-width="1.1"/>
+  <path d="M 1628.56 682.56 A 812.00 812.00 0 0 1 1707.08 747.35 L 1608.64 852.45 A 668.00 668.00 0 0 0 1544.05 799.15 Z" fill="url(#hatch-olive)" stroke="#465229" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 1707.08 747.35 A 812.00 812.00 0 0 1 1776.87 821.46 L 1666.05 913.42 A 668.00 668.00 0 0 0 1608.64 852.45 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.75"/>
+  <path d="M 1776.87 821.46 A 812.00 812.00 0 0 1 1836.83 903.71 L 1715.39 981.08 A 668.00 668.00 0 0 0 1666.05 913.42 Z" fill="#f5f7f0" stroke="#465229" stroke-width="1.1"/>
+  <path d="M 1836.83 903.71 A 812.00 812.00 0 0 1 1886.04 992.83 L 1755.86 1054.39 A 668.00 668.00 0 0 0 1715.39 981.08 Z" fill="#f1f5ea" stroke="#465229" stroke-width="1.15"/>
+  <path d="M 1886.04 992.83 A 812.00 812.00 0 0 1 1923.71 1087.39 L 1786.85 1132.19 A 668.00 668.00 0 0 0 1755.86 1054.39 Z" fill="#f1f5ea" stroke="#465229" stroke-width="1.15"/>
+  <path d="M 1923.71 1087.39 A 812.00 812.00 0 0 1 1949.25 1185.93 L 1807.87 1213.25 A 668.00 668.00 0 0 0 1786.85 1132.19 Z" fill="#f1f5ea" stroke="#465229" stroke-width="1.15"/>
+  <path d="M 1949.25 1185.93 A 812.00 812.00 0 0 1 1962.26 1286.89 L 1818.57 1296.31 A 668.00 668.00 0 0 0 1807.87 1213.25 Z" fill="#f5f7f0" stroke="#465229" stroke-width="1.1"/>
+  <path d="M 1962.26 1286.89 A 812.00 812.00 0 0 1 1962.54 1388.69 L 1818.80 1380.05 A 668.00 668.00 0 0 0 1818.57 1296.31 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.75"/>
+  <path d="M 1962.54 1388.69 A 812.00 812.00 0 0 1 1950.08 1489.72 L 1808.55 1463.17 A 668.00 668.00 0 0 0 1818.80 1380.05 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.75"/>
+  <path d="M 1950.08 1489.72 A 812.00 812.00 0 0 1 1925.07 1588.39 L 1787.98 1544.34 A 668.00 668.00 0 0 0 1808.55 1463.17 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.75"/>
+  <path d="M 1925.07 1588.39 A 812.00 812.00 0 0 1 1887.92 1683.17 L 1757.41 1622.31 A 668.00 668.00 0 0 0 1787.98 1544.34 Z" fill="#fafaf7" stroke="#dfe1d7" stroke-width="0.75"/>
+  <path d="M 546.59 1622.31 A 668.00 668.00 0 0 1 495.45 1463.17 L 635.02 1436.98 A 526.00 526.00 0 0 0 675.28 1562.30 Z" fill="#f8ede6" stroke="#96491f" stroke-width="1.15"/>
+  <path d="M 495.45 1463.17 A 668.00 668.00 0 0 1 485.43 1296.31 L 627.13 1305.60 A 526.00 526.00 0 0 0 635.02 1436.98 Z" fill="#fbf5f0" stroke="#96491f" stroke-width="1.1"/>
+  <path d="M 485.43 1296.31 A 668.00 668.00 0 0 1 517.15 1132.19 L 652.10 1176.37 A 526.00 526.00 0 0 0 627.13 1305.60 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 517.15 1132.19 A 668.00 668.00 0 0 1 588.61 981.08 L 708.38 1057.38 A 526.00 526.00 0 0 0 652.10 1176.37 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 588.61 981.08 A 668.00 668.00 0 0 1 695.36 852.45 L 792.43 956.09 A 526.00 526.00 0 0 0 708.38 1057.38 Z" fill="#fafaf7" stroke="#cbcec1" stroke-width="0.9"/>
+  <path d="M 695.36 852.45 A 668.00 668.00 0 0 1 830.70 754.35 L 899.00 878.84 A 526.00 526.00 0 0 0 792.43 956.09 Z" fill="#fafaf7" stroke="#cbcec1" stroke-width="0.9"/>
+  <path d="M 830.70 754.35 A 668.00 668.00 0 0 1 986.16 692.91 L 1021.41 830.47 A 526.00 526.00 0 0 0 899.00 878.84 Z" fill="#fbf5f0" stroke="#96491f" stroke-width="1.1"/>
+  <path d="M 986.16 692.91 A 668.00 668.00 0 0 1 1152.00 672.00 L 1152.00 814.00 A 526.00 526.00 0 0 0 1021.41 830.47 Z" fill="#fbf5f0" stroke="#96491f" stroke-width="1.1"/>
+  <path d="M 1152.00 672.00 A 668.00 668.00 0 0 1 1317.84 692.91 L 1282.59 830.47 A 526.00 526.00 0 0 0 1152.00 814.00 Z" fill="#edf2e5" stroke="#465229" stroke-width="1.15"/>
+  <path d="M 1317.84 692.91 A 668.00 668.00 0 0 1 1473.30 754.35 L 1405.00 878.84 A 526.00 526.00 0 0 0 1282.59 830.47 Z" fill="#f5f7f0" stroke="#465229" stroke-width="1.1"/>
+  <path d="M 1473.30 754.35 A 668.00 668.00 0 0 1 1608.64 852.45 L 1511.57 956.09 A 526.00 526.00 0 0 0 1405.00 878.84 Z" fill="#edf2e5" stroke="#465229" stroke-width="1.15"/>
+  <path d="M 1608.64 852.45 A 668.00 668.00 0 0 1 1715.39 981.08 L 1595.62 1057.38 A 526.00 526.00 0 0 0 1511.57 956.09 Z" fill="#edf2e5" stroke="#465229" stroke-width="1.15"/>
+  <path d="M 1715.39 981.08 A 668.00 668.00 0 0 1 1786.85 1132.19 L 1651.90 1176.37 A 526.00 526.00 0 0 0 1595.62 1057.38 Z" fill="#edf2e5" stroke="#465229" stroke-width="1.15"/>
+  <path d="M 1786.85 1132.19 A 668.00 668.00 0 0 1 1818.57 1296.31 L 1676.87 1305.60 A 526.00 526.00 0 0 0 1651.90 1176.37 Z" fill="#edf2e5" stroke="#465229" stroke-width="1.15"/>
+  <path d="M 1818.57 1296.31 A 668.00 668.00 0 0 1 1808.55 1463.17 L 1668.98 1436.98 A 526.00 526.00 0 0 0 1676.87 1305.60 Z" fill="#edf2e5" stroke="#465229" stroke-width="1.15"/>
+  <path d="M 1808.55 1463.17 A 668.00 668.00 0 0 1 1757.41 1622.31 L 1628.72 1562.30 A 526.00 526.00 0 0 0 1668.98 1436.98 Z" fill="#fafaf7" stroke="#cbcec1" stroke-width="0.9"/>
+  <path d="M 675.28 1562.30 A 526.00 526.00 0 0 1 627.13 1305.60 L 756.85 1314.10 A 396.00 396.00 0 0 0 793.10 1507.36 Z" fill="#f9efe8" stroke="#96491f" stroke-width="1.45"/>
+  <path d="M 627.13 1305.60 A 526.00 526.00 0 0 1 708.38 1057.38 L 818.02 1127.23 A 396.00 396.00 0 0 0 756.85 1314.10 Z" fill="#fbf5f0" stroke="#96491f" stroke-width="1.1"/>
+  <path d="M 708.38 1057.38 A 526.00 526.00 0 0 1 899.00 878.84 L 961.53 992.82 A 396.00 396.00 0 0 0 818.02 1127.23 Z" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <path d="M 899.00 878.84 A 526.00 526.00 0 0 1 1152.00 814.00 L 1152.00 944.00 A 396.00 396.00 0 0 0 961.53 992.82 Z" fill="#fbf5f0" stroke="#96491f" stroke-width="1.1"/>
+  <path d="M 1152.00 814.00 A 526.00 526.00 0 0 1 1405.00 878.84 L 1342.47 992.82 A 396.00 396.00 0 0 0 1152.00 944.00 Z" fill="#e9eedf" stroke="#465229" stroke-width="1.45"/>
+  <path d="M 1405.00 878.84 A 526.00 526.00 0 0 1 1595.62 1057.38 L 1485.98 1127.23 A 396.00 396.00 0 0 0 1342.47 992.82 Z" fill="#e9eedf" stroke="#465229" stroke-width="1.45"/>
+  <path d="M 1595.62 1057.38 A 526.00 526.00 0 0 1 1676.87 1305.60 L 1547.15 1314.10 A 396.00 396.00 0 0 0 1485.98 1127.23 Z" fill="#e9eedf" stroke="#465229" stroke-width="1.45"/>
+  <path d="M 1676.87 1305.60 A 526.00 526.00 0 0 1 1628.72 1562.30 L 1510.90 1507.36 A 396.00 396.00 0 0 0 1547.15 1314.10 Z" fill="#e9eedf" stroke="#465229" stroke-width="1.45"/>
+  <path d="M 793.10 1507.36 A 396.00 396.00 0 0 1 818.02 1127.23 L 922.60 1193.85 A 272.00 272.00 0 0 0 905.48 1454.95 Z" fill="#f7e7dd" stroke="#96491f" stroke-width="1.45"/>
+  <path d="M 818.02 1127.23 A 396.00 396.00 0 0 1 1152.00 944.00 L 1152.00 1068.00 A 272.00 272.00 0 0 0 922.60 1193.85 Z" fill="#f7e7dd" stroke="#96491f" stroke-width="1.45"/>
+  <path d="M 1152.00 944.00 A 396.00 396.00 0 0 1 1485.98 1127.23 L 1381.40 1193.85 A 272.00 272.00 0 0 0 1152.00 1068.00 Z" fill="#e4ead7" stroke="#465229" stroke-width="1.45"/>
+  <path d="M 1485.98 1127.23 A 396.00 396.00 0 0 1 1510.90 1507.36 L 1398.52 1454.95 A 272.00 272.00 0 0 0 1381.40 1193.85 Z" fill="#e4ead7" stroke="#465229" stroke-width="1.45"/>
+  <path d="M 905.48 1454.95 A 272.00 272.00 0 0 1 1152.00 1068.00 L 1152.00 1186.00 A 154.00 154.00 0 0 0 1012.43 1405.08 Z" fill="#f4dfd2" stroke="#96491f" stroke-width="1.45"/>
+  <path d="M 1152.00 1068.00 A 272.00 272.00 0 0 1 1398.52 1454.95 L 1291.57 1405.08 A 154.00 154.00 0 0 0 1152.00 1186.00 Z" fill="#dfe6d0" stroke="#465229" stroke-width="1.45"/>
+</g>
+<line x1="1152.0" y1="1186.0" x2="1152.0" y2="296.0" stroke="#24231a" stroke-width="2.0" stroke-opacity="0.7"/>
+<path d="M 201.28 1783.33 A 1049.00 1049.00 0 1 1 2102.72 1783.33" fill="none" stroke="#24231a" stroke-width="1.5" stroke-opacity="0.7"/>
+<g id="ring-labels">
+  <text x="964.6" y="1441.3" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#57574f" transform="rotate(-115.0,964.6,1441.3)">G1</text>
+  <text x="1339.4" y="1441.3" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#57574f" transform="rotate(-65.0,1339.4,1441.3)">G1</text>
+  <text x="858.2" y="1498.9" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#57574f" transform="rotate(-115.0,858.2,1498.9)">G2</text>
+  <text x="1445.8" y="1498.9" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#57574f" transform="rotate(-65.0,1445.8,1498.9)">G2</text>
+  <text x="746.5" y="1559.3" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#57574f" transform="rotate(-115.0,746.5,1559.3)">G3</text>
+  <text x="1557.5" y="1559.3" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#57574f" transform="rotate(-65.0,1557.5,1559.3)">G3</text>
+  <text x="626.8" y="1623.9" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#57574f" transform="rotate(-115.0,626.8,1623.9)">G4</text>
+  <text x="1677.2" y="1623.9" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#57574f" transform="rotate(-65.0,1677.2,1623.9)">G4</text>
+  <text x="501.1" y="1692.0" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#57574f" transform="rotate(-115.0,501.1,1692.0)">G5</text>
+  <text x="1802.9" y="1692.0" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#57574f" transform="rotate(-65.0,1802.9,1692.0)">G5</text>
+  <text x="379.7" y="1757.6" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#57574f" transform="rotate(-115.0,379.7,1757.6)">G6</text>
+  <text x="1924.3" y="1757.6" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#57574f" transform="rotate(-65.0,1924.3,1757.6)">G6</text>
+  <text x="277.6" y="1812.8" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#57574f" transform="rotate(-115.0,277.6,1812.8)">G7</text>
+  <text x="2026.4" y="1812.8" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#57574f" transform="rotate(-65.0,2026.4,1812.8)">G7</text>
+</g>
+<g id="fan-labels">
+  <text font-size="11.0" font-weight="700" fill="#96491f" opacity="0.82"><textPath href="#fan-arc-2-num" startOffset="50%" text-anchor="middle">#2</textPath></text>
+  <text font-size="21.0" font-weight="700" font-style="normal" fill="#24231a"><textPath href="#fan-arc-2-name" startOffset="50%" text-anchor="middle">Damian Shane Pelster</textPath></text>
+  <text font-size="13.0" font-style="normal" fill="#57574f"><textPath href="#fan-arc-2-sub" startOffset="50%" text-anchor="middle">Likely b. 1970 · Living · Orange County, CA (likely)</textPath></text>
+  <text font-size="11.0" font-weight="700" fill="#465229" opacity="0.82"><textPath href="#fan-arc-3-num" startOffset="50%" text-anchor="middle">#3</textPath></text>
+  <text font-size="21.0" font-weight="700" font-style="normal" fill="#24231a"><textPath href="#fan-arc-3-name" startOffset="50%" text-anchor="middle">Constance “Connie” Norman</textPath></text>
+  <text font-size="13.0" font-style="normal" fill="#57574f"><textPath href="#fan-arc-3-sub" startOffset="50%" text-anchor="middle">née Linton · Living · Northern Kentucky</textPath></text>
+  <text font-size="10.0" font-weight="700" fill="#96491f" opacity="0.82"><textPath href="#fan-arc-4-num" startOffset="50%" text-anchor="middle">#4</textPath></text>
+  <text font-size="16.5" font-weight="700" font-style="normal" fill="#24231a"><textPath href="#fan-arc-4-name" startOffset="50%" text-anchor="middle">Richard Earl Pelster</textPath></text>
+  <text font-size="11.2" font-style="normal" fill="#57574f"><textPath href="#fan-arc-4-sub" startOffset="50%" text-anchor="middle">Living · Paternal grandfather</textPath></text>
+  <text font-size="10.0" font-weight="700" fill="#96491f" opacity="0.82"><textPath href="#fan-arc-5-num" startOffset="50%" text-anchor="middle">#5</textPath></text>
+  <text font-size="16.5" font-weight="700" font-style="normal" fill="#24231a"><textPath href="#fan-arc-5-name" startOffset="50%" text-anchor="middle">Cherl Gwenn Cummins</textPath></text>
+  <text font-size="11.2" font-style="normal" fill="#57574f"><textPath href="#fan-arc-5-sub" startOffset="50%" text-anchor="middle">Living · Paternal grandmother</textPath></text>
+  <text font-size="10.0" font-weight="700" fill="#465229" opacity="0.82"><textPath href="#fan-arc-6-num" startOffset="50%" text-anchor="middle">#6</textPath></text>
+  <text font-size="16.5" font-weight="700" font-style="normal" fill="#24231a"><textPath href="#fan-arc-6-name" startOffset="50%" text-anchor="middle">Robert E. Lee “Bob/Sam” Linton Sr. ★</textPath></text>
+  <text font-size="11.2" font-style="normal" fill="#57574f"><textPath href="#fan-arc-6-sub" startOffset="50%" text-anchor="middle">1938–2016 · Walton &amp; Independence, Kentucky</textPath></text>
+  <text font-size="10.0" font-weight="700" fill="#465229" opacity="0.82"><textPath href="#fan-arc-7-num" startOffset="50%" text-anchor="middle">#7</textPath></text>
+  <text font-size="16.5" font-weight="700" font-style="normal" fill="#24231a"><textPath href="#fan-arc-7-name" startOffset="50%" text-anchor="middle">Emilie Lucy Obermeier</textPath></text>
+  <text font-size="11.2" font-style="normal" fill="#57574f"><textPath href="#fan-arc-7-sub" startOffset="50%" text-anchor="middle">1936–2025 · Kenton County &amp; Independence, Kentucky</textPath></text>
+  <text font-size="9.2" font-weight="700" fill="#96491f" opacity="0.82"><textPath href="#fan-arc-8-num" startOffset="50%" text-anchor="middle">#8</textPath></text>
+  <text font-size="13.5" font-weight="700" font-style="normal" fill="#24231a"><textPath href="#fan-arc-8-name" startOffset="50%" text-anchor="middle">Willard Conrad Pelster</textPath></text>
+  <text font-size="10.0" font-style="normal" fill="#57574f"><textPath href="#fan-arc-8-sub" startOffset="50%" text-anchor="middle">1915–2002</textPath></text>
+  <text font-size="9.2" font-weight="700" fill="#96491f" opacity="0.82"><textPath href="#fan-arc-9-num" startOffset="50%" text-anchor="middle">#9</textPath></text>
+  <text font-size="13.5" font-weight="600" font-style="normal" fill="#24231a"><textPath href="#fan-arc-9-name" startOffset="50%" text-anchor="middle">Daisy June Price</textPath></text>
+  <text font-size="10.0" font-style="normal" fill="#57574f"><textPath href="#fan-arc-9-sub" startOffset="50%" text-anchor="middle">c. 1917–1974</textPath></text>
+  <text font-size="9.2" font-weight="700" fill="#96491f" opacity="0.82"><textPath href="#fan-arc-10-num" startOffset="50%" text-anchor="middle">#10</textPath></text>
+  <text font-size="13.5" font-weight="400" font-style="italic" fill="#24231a"><textPath href="#fan-arc-10-name" startOffset="50%" text-anchor="middle">Unknown Cummins</textPath></text>
+  <text font-size="9.2" font-weight="700" fill="#96491f" opacity="0.82"><textPath href="#fan-arc-11-num" startOffset="50%" text-anchor="middle">#11</textPath></text>
+  <text font-size="13.5" font-weight="600" font-style="normal" fill="#24231a"><textPath href="#fan-arc-11-name" startOffset="50%" text-anchor="middle">Judith Jenet Scott</textPath></text>
+  <text font-size="10.0" font-style="normal" fill="#57574f"><textPath href="#fan-arc-11-sub" startOffset="50%" text-anchor="middle">1926–1999</textPath></text>
+  <text font-size="9.2" font-weight="700" fill="#465229" opacity="0.82"><textPath href="#fan-arc-12-num" startOffset="50%" text-anchor="middle">#12</textPath></text>
+  <text font-size="13.5" font-weight="700" font-style="normal" fill="#24231a"><textPath href="#fan-arc-12-name" startOffset="50%" text-anchor="middle">Arthur Mason Linton Sr.</textPath></text>
+  <text font-size="10.0" font-style="normal" fill="#57574f"><textPath href="#fan-arc-12-sub" startOffset="50%" text-anchor="middle">1897–1962</textPath></text>
+  <text font-size="9.2" font-weight="700" fill="#465229" opacity="0.82"><textPath href="#fan-arc-13-num" startOffset="50%" text-anchor="middle">#13</textPath></text>
+  <text font-size="13.5" font-weight="700" font-style="normal" fill="#24231a"><textPath href="#fan-arc-13-name" startOffset="50%" text-anchor="middle">Viola Mae Brooks</textPath></text>
+  <text font-size="10.0" font-style="normal" fill="#57574f"><textPath href="#fan-arc-13-sub" startOffset="50%" text-anchor="middle">1899–1987</textPath></text>
+  <text font-size="9.2" font-weight="700" fill="#465229" opacity="0.82"><textPath href="#fan-arc-14-num" startOffset="50%" text-anchor="middle">#14</textPath></text>
+  <text font-size="13.5" font-weight="700" font-style="normal" fill="#24231a"><textPath href="#fan-arc-14-name" startOffset="50%" text-anchor="middle">Alois Obermeier ★ ✦</textPath></text>
+  <text font-size="10.0" font-style="normal" fill="#57574f"><textPath href="#fan-arc-14-sub" startOffset="50%" text-anchor="middle">1896–1974</textPath></text>
+  <text font-size="9.2" font-weight="700" fill="#465229" opacity="0.82"><textPath href="#fan-arc-15-num" startOffset="50%" text-anchor="middle">#15</textPath></text>
+  <text font-size="13.5" font-weight="700" font-style="normal" fill="#24231a"><textPath href="#fan-arc-15-name" startOffset="50%" text-anchor="middle">Balbina Hofmann ✦</textPath></text>
+  <text font-size="10.0" font-style="normal" fill="#57574f"><textPath href="#fan-arc-15-sub" startOffset="50%" text-anchor="middle">c. 1895–1962</textPath></text>
+  <text x="581.3" y="1515.5" text-anchor="middle" dominant-baseline="central" font-size="12.2" font-weight="700" font-style="normal" fill="#24231a" transform="rotate(-17.81,581.3,1515.5)">Jacob Emery Pelster</text>
+  <text x="586.2" y="1530.7" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-style="normal" fill="#57574f" transform="rotate(-17.81,586.2,1530.7)">#16 · 1884 or 1885–1978</text>
+  <text x="555.6" y="1368.3" text-anchor="middle" dominant-baseline="central" font-size="12.2" font-weight="600" font-style="normal" fill="#24231a" transform="rotate(-3.44,555.6,1368.3)">Susan E. Kerner</text>
+  <text x="556.6" y="1384.3" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-style="normal" fill="#57574f" transform="rotate(-3.44,556.6,1384.3)">#17 · 1890–1981</text>
+  <text x="567.3" y="1219.4" text-anchor="middle" dominant-baseline="central" font-size="12.2" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(10.94,567.3,1219.4)">Clyde Delmar Price</text>
+  <text x="564.2" y="1235.1" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-style="italic" fill="#57574f" transform="rotate(10.94,564.2,1235.1)">#18 · 1884–1960</text>
+  <text x="615.5" y="1078.0" text-anchor="middle" dominant-baseline="central" font-size="12.2" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(25.31,615.5,1078.0)">Daisy Jane McGrew</text>
+  <text x="608.7" y="1092.4" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-style="italic" fill="#57574f" transform="rotate(25.31,608.7,1092.4)">#19 · 1886–1962</text>
+  <text x="939.6" y="782.0" text-anchor="middle" dominant-baseline="central" font-size="12.2" font-weight="600" font-style="normal" fill="#24231a" transform="rotate(68.44,939.6,782.0)">Earl William Scott</text>
+  <text x="924.7" y="787.9" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-style="normal" fill="#57574f" transform="rotate(68.44,924.7,787.9)">#22 · Possibly born 1906</text>
+  <text x="1084.7" y="746.8" text-anchor="middle" dominant-baseline="central" font-size="12.2" font-weight="600" font-style="normal" fill="#24231a" transform="rotate(82.81,1084.7,746.8)">Virdie L. Lunsford</text>
+  <text x="1068.9" y="748.8" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-style="normal" fill="#57574f" transform="rotate(82.81,1068.9,748.8)">#23 · Born c. 1907–10</text>
+  <text x="1219.3" y="746.8" text-anchor="middle" dominant-baseline="central" font-size="12.2" font-weight="700" font-style="normal" fill="#24231a" transform="rotate(-82.81,1219.3,746.8)">William Linton</text>
+  <text x="1235.1" y="748.8" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-style="normal" fill="#57574f" transform="rotate(-82.81,1235.1,748.8)">#24 · c. 1854–1922</text>
+  <text x="1364.4" y="782.0" text-anchor="middle" dominant-baseline="central" font-size="12.2" font-weight="600" font-style="normal" fill="#24231a" transform="rotate(-68.44,1364.4,782.0)">Rose A. Manley</text>
+  <text x="1379.3" y="787.9" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-style="normal" fill="#57574f" transform="rotate(-68.44,1379.3,787.9)">#25 · 1857–1940</text>
+  <text x="1496.3" y="852.2" text-anchor="middle" dominant-baseline="central" font-size="12.2" font-weight="700" font-style="normal" fill="#24231a" transform="rotate(-54.06,1496.3,852.2)">Charles Brooks</text>
+  <text x="1509.3" y="861.6" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-style="normal" fill="#57574f" transform="rotate(-54.06,1509.3,861.6)">#26 · c. 1864–1942</text>
+  <text x="1606.6" y="953.0" text-anchor="middle" dominant-baseline="central" font-size="12.2" font-weight="700" font-style="normal" fill="#24231a" transform="rotate(-39.69,1606.6,953.0)">Anna S. Brooks</text>
+  <text x="1616.8" y="965.3" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-style="normal" fill="#57574f" transform="rotate(-39.69,1616.8,965.3)">#27 · c. 1863–1942</text>
+  <text x="1688.5" y="1078.0" text-anchor="middle" dominant-baseline="central" font-size="12.2" font-weight="700" font-style="normal" fill="#24231a" transform="rotate(-25.31,1688.5,1078.0)">Johann E. Obermeier</text>
+  <text x="1695.3" y="1092.4" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-style="normal" fill="#57574f" transform="rotate(-25.31,1695.3,1092.4)">#28 · 1860–after 1924</text>
+  <text x="1736.7" y="1219.4" text-anchor="middle" dominant-baseline="central" font-size="12.2" font-weight="700" font-style="normal" fill="#24231a" transform="rotate(-10.94,1736.7,1219.4)">Maria Schütz</text>
+  <text x="1739.8" y="1235.1" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-style="normal" fill="#57574f" transform="rotate(-10.94,1739.8,1235.1)">#29 · 1865–?</text>
+  <text x="1748.4" y="1368.3" text-anchor="middle" dominant-baseline="central" font-size="12.2" font-weight="700" font-style="normal" fill="#24231a" transform="rotate(3.44,1748.4,1368.3)">Jakob Hofmann</text>
+  <text x="1747.4" y="1384.3" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-style="normal" fill="#57574f" transform="rotate(3.44,1747.4,1384.3)">#30 · fl. 1895–1925</text>
+  <text x="460.7" y="1604.0" text-anchor="middle" dominant-baseline="central" font-size="11.4" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(-21.41,460.7,1604.0)">Conrad Pelster</text>
+  <text x="465.8" y="1617.1" text-anchor="middle" dominant-baseline="central" font-size="9.2" font-style="italic" fill="#57574f" transform="rotate(-21.41,465.8,1617.1)">#32 · 1857–1932</text>
+  <text x="433.1" y="1515.5" text-anchor="middle" dominant-baseline="central" font-size="11.4" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(-14.22,433.1,1515.5)">Josephine Lauxen</text>
+  <text x="436.5" y="1529.0" text-anchor="middle" dominant-baseline="central" font-size="9.2" font-style="italic" fill="#57574f" transform="rotate(-14.22,436.5,1529.0)">#33 · 1860–1943</text>
+  <text x="416.8" y="1424.1" text-anchor="middle" dominant-baseline="central" font-size="11.4" font-weight="600" font-style="normal" fill="#24231a" transform="rotate(-7.03,416.8,1424.1)">Martin Franklin Kerner</text>
+  <text x="418.5" y="1438.0" text-anchor="middle" dominant-baseline="central" font-size="9.2" font-style="normal" fill="#57574f" transform="rotate(-7.03,418.5,1438.0)">#34 · 1843–1912</text>
+  <text x="412.0" y="1331.5" text-anchor="middle" dominant-baseline="central" font-size="11.4" font-weight="600" font-style="normal" fill="#24231a" transform="rotate(0.16,412.0,1331.5)">Sarah Jane Gordon</text>
+  <text x="412.0" y="1345.5" text-anchor="middle" dominant-baseline="central" font-size="9.2" font-style="normal" fill="#57574f" transform="rotate(0.16,412.0,1345.5)">#35 · 1848–1929</text>
+  <text x="418.9" y="1239.0" text-anchor="middle" dominant-baseline="central" font-size="11.4" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(7.34,418.9,1239.0)">John Albert Price</text>
+  <text x="417.1" y="1252.9" text-anchor="middle" dominant-baseline="central" font-size="9.2" font-style="italic" fill="#57574f" transform="rotate(7.34,417.1,1252.9)">#36 · 1858–1926</text>
+  <text x="437.3" y="1148.0" text-anchor="middle" dominant-baseline="central" font-size="11.4" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(14.53,437.3,1148.0)">Martha M. Mayberry</text>
+  <text x="433.8" y="1161.6" text-anchor="middle" dominant-baseline="central" font-size="9.2" font-style="italic" fill="#57574f" transform="rotate(14.53,433.8,1161.6)">#37 · 1861–1922</text>
+  <text x="466.9" y="1060.1" text-anchor="middle" dominant-baseline="central" font-size="11.4" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(21.72,466.9,1060.1)">Francis Marion McGrew</text>
+  <text x="461.8" y="1073.1" text-anchor="middle" dominant-baseline="central" font-size="9.2" font-style="italic" fill="#57574f" transform="rotate(21.72,461.8,1073.1)">#38 · died before 1938</text>
+  <text x="507.3" y="976.6" text-anchor="middle" dominant-baseline="central" font-size="11.4" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(28.91,507.3,976.6)">Susanah Davis</text>
+  <text x="500.6" y="988.9" text-anchor="middle" dominant-baseline="central" font-size="9.2" font-style="italic" fill="#57574f" transform="rotate(28.91,500.6,988.9)">#39 · 1854–1938</text>
+  <text x="1020.0" y="611.8" text-anchor="middle" dominant-baseline="central" font-size="11.4" font-weight="600" font-style="normal" fill="#24231a" transform="rotate(79.22,1020.0,611.8)">Henry A. Lunsford</text>
+  <text x="1006.2" y="614.5" text-anchor="middle" dominant-baseline="central" font-size="9.2" font-style="normal" fill="#57574f" transform="rotate(79.22,1006.2,614.5)">#46 · 1886–1968</text>
+  <text x="1112.1" y="601.0" text-anchor="middle" dominant-baseline="central" font-size="11.4" font-weight="600" font-style="normal" fill="#24231a" transform="rotate(86.41,1112.1,601.0)">Nancy L. Miller</text>
+  <text x="1098.1" y="601.9" text-anchor="middle" dominant-baseline="central" font-size="9.2" font-style="normal" fill="#57574f" transform="rotate(86.41,1098.1,601.9)">#47</text>
+  <text x="1191.9" y="601.0" text-anchor="middle" dominant-baseline="central" font-size="11.4" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(-86.41,1191.9,601.0)">Green B. Linton?</text>
+  <text x="1205.9" y="601.9" text-anchor="middle" dominant-baseline="central" font-size="9.2" font-style="italic" fill="#57574f" transform="rotate(-86.41,1205.9,601.9)">#48 · Unresolved</text>
+  <text x="1284.0" y="611.8" text-anchor="middle" dominant-baseline="central" font-size="11.4" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(-79.22,1284.0,611.8)">Sallie Membow?</text>
+  <text x="1297.8" y="614.5" text-anchor="middle" dominant-baseline="central" font-size="9.2" font-style="italic" fill="#57574f" transform="rotate(-79.22,1297.8,614.5)">#49 · Unresolved</text>
+  <text x="1374.1" y="634.1" text-anchor="middle" dominant-baseline="central" font-size="11.4" font-weight="600" font-style="normal" fill="#24231a" transform="rotate(-72.03,1374.1,634.1)">William Manley</text>
+  <text x="1387.4" y="638.4" text-anchor="middle" dominant-baseline="central" font-size="9.2" font-style="normal" fill="#57574f" transform="rotate(-72.03,1387.4,638.4)">#50 · c. 1814–c. 1885</text>
+  <text x="1460.7" y="667.4" text-anchor="middle" dominant-baseline="central" font-size="11.4" font-weight="600" font-style="normal" fill="#24231a" transform="rotate(-64.84,1460.7,667.4)">Lydia Mitchell</text>
+  <text x="1473.4" y="673.4" text-anchor="middle" dominant-baseline="central" font-size="9.2" font-style="normal" fill="#57574f" transform="rotate(-64.84,1473.4,673.4)">#51 · c. 1819–after 1870</text>
+  <text x="1542.4" y="711.3" text-anchor="middle" dominant-baseline="central" font-size="11.4" font-weight="600" font-style="normal" fill="#24231a" transform="rotate(-57.66,1542.4,711.3)">Joseph Brooks ★</text>
+  <text x="1554.2" y="718.8" text-anchor="middle" dominant-baseline="central" font-size="9.2" font-style="normal" fill="#57574f" transform="rotate(-57.66,1554.2,718.8)">#52 · 1839–1913</text>
+  <text x="1618.0" y="765.1" text-anchor="middle" dominant-baseline="central" font-size="11.4" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(-50.47,1618.0,765.1)">Matilda [Brooks]?</text>
+  <text x="1628.8" y="774.0" text-anchor="middle" dominant-baseline="central" font-size="9.2" font-style="italic" fill="#57574f" transform="rotate(-50.47,1628.8,774.0)">#53 · b. c. 1838</text>
+  <text x="1746.1" y="898.8" text-anchor="middle" dominant-baseline="central" font-size="11.4" font-weight="600" font-style="normal" fill="#24231a" transform="rotate(-36.09,1746.1,898.8)">Martha J. Guthrie</text>
+  <text x="1754.4" y="910.1" text-anchor="middle" dominant-baseline="central" font-size="9.2" font-style="normal" fill="#57574f" transform="rotate(-36.09,1754.4,910.1)">#55 · c. 1841–c. 1909</text>
+  <text x="1796.7" y="976.6" text-anchor="middle" dominant-baseline="central" font-size="11.4" font-weight="700" font-style="normal" fill="#24231a" transform="rotate(-28.91,1796.7,976.6)">Joseph Obermeier</text>
+  <text x="1803.4" y="988.9" text-anchor="middle" dominant-baseline="central" font-size="9.2" font-style="normal" fill="#57574f" transform="rotate(-28.91,1803.4,988.9)">#56 · 1813–1862</text>
+  <text x="1837.1" y="1060.1" text-anchor="middle" dominant-baseline="central" font-size="11.4" font-weight="700" font-style="normal" fill="#24231a" transform="rotate(-21.72,1837.1,1060.1)">Catharina Brandl</text>
+  <text x="1842.2" y="1073.1" text-anchor="middle" dominant-baseline="central" font-size="9.2" font-style="normal" fill="#57574f" transform="rotate(-21.72,1842.2,1073.1)">#57 · born 1822</text>
+  <text x="1866.7" y="1148.0" text-anchor="middle" dominant-baseline="central" font-size="11.4" font-weight="700" font-style="normal" fill="#24231a" transform="rotate(-14.53,1866.7,1148.0)">Michael Schütz</text>
+  <text x="1870.2" y="1161.6" text-anchor="middle" dominant-baseline="central" font-size="9.2" font-style="normal" fill="#57574f" transform="rotate(-14.53,1870.2,1161.6)">#58 · born 1835</text>
+  <text x="1885.1" y="1239.0" text-anchor="middle" dominant-baseline="central" font-size="11.4" font-weight="600" font-style="normal" fill="#24231a" transform="rotate(-7.34,1885.1,1239.0)">Anna Heitzer</text>
+  <text x="1886.9" y="1252.9" text-anchor="middle" dominant-baseline="central" font-size="9.2" font-style="normal" fill="#57574f" transform="rotate(-7.34,1886.9,1252.9)">#59 · born 1840</text>
+  <text x="343.0" y="1681.1" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(-23.20,343.0,1681.1)">Johann Henry Pelster</text>
+  <text x="347.5" y="1691.6" text-anchor="middle" dominant-baseline="central" font-size="8.2" font-style="italic" fill="#57574f" transform="rotate(-23.20,347.5,1691.6)">about 1822 or 1825–1886</text>
+  <text x="323.2" y="1629.8" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(-19.61,323.2,1629.8)">Maria Elizabeth Lange</text>
+  <text x="327.0" y="1640.5" text-anchor="middle" dominant-baseline="central" font-size="8.2" font-style="italic" fill="#57574f" transform="rotate(-19.61,327.0,1640.5)">1830–1875</text>
+  <text x="306.6" y="1577.2" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(-16.02,306.6,1577.2)">John Lauxen</text>
+  <text x="309.8" y="1588.2" text-anchor="middle" dominant-baseline="central" font-size="8.2" font-style="italic" fill="#57574f" transform="rotate(-16.02,309.8,1588.2)">about 1815–about 1871</text>
+  <text x="293.4" y="1523.8" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(-12.42,293.4,1523.8)">Cunigunda</text>
+  <text x="295.9" y="1534.9" text-anchor="middle" dominant-baseline="central" font-size="8.2" font-style="italic" fill="#57574f" transform="rotate(-12.42,295.9,1534.9)">about 1815–1892</text>
+  <text x="283.6" y="1469.6" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="600" font-style="normal" fill="#24231a" transform="rotate(-8.83,283.6,1469.6)">John Casper Koerner</text>
+  <text x="285.4" y="1480.9" text-anchor="middle" dominant-baseline="central" font-size="8.2" font-style="normal" fill="#57574f" transform="rotate(-8.83,285.4,1480.9)">1817–1877</text>
+  <text x="277.2" y="1414.9" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="600" font-style="normal" fill="#24231a" transform="rotate(-5.23,277.2,1414.9)">Elizabeth C. Keller</text>
+  <text x="278.2" y="1426.3" text-anchor="middle" dominant-baseline="central" font-size="8.2" font-style="normal" fill="#57574f" transform="rotate(-5.23,278.2,1426.3)">1820–1917</text>
+  <text x="274.2" y="1359.9" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="600" font-style="normal" fill="#24231a" transform="rotate(-1.64,274.2,1359.9)">Wilson C. Gordon</text>
+  <text x="274.5" y="1371.3" text-anchor="middle" dominant-baseline="central" font-size="8.2" font-style="normal" fill="#57574f" transform="rotate(-1.64,274.5,1371.3)">about 1810–after 1880</text>
+  <text x="274.7" y="1304.9" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="600" font-style="normal" fill="#24231a" transform="rotate(1.95,274.7,1304.9)">Mary Ann Ford</text>
+  <text x="274.3" y="1316.3" text-anchor="middle" dominant-baseline="central" font-size="8.2" font-style="normal" fill="#57574f" transform="rotate(1.95,274.3,1316.3)">1813–1894</text>
+  <text x="278.6" y="1250.0" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(5.55,278.6,1250.0)">John or James Price</text>
+  <text x="286.0" y="1195.4" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(9.14,286.0,1195.4)">Sarah Price</text>
+  <text x="284.2" y="1206.6" text-anchor="middle" dominant-baseline="central" font-size="8.2" font-style="italic" fill="#57574f" transform="rotate(9.14,284.2,1206.6)">born about 1828</text>
+  <text x="296.7" y="1141.4" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(12.73,296.7,1141.4)">Green Maberry</text>
+  <text x="310.9" y="1088.2" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(16.33,310.9,1088.2)">Lucinda Hamand</text>
+  <text x="328.3" y="1035.9" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(19.92,328.3,1035.9)">Blackburn McGrew</text>
+  <text x="324.4" y="1046.7" text-anchor="middle" dominant-baseline="central" font-size="8.2" font-style="italic" fill="#57574f" transform="rotate(19.92,324.4,1046.7)">born about 1805</text>
+  <text x="349.0" y="984.9" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(23.52,349.0,984.9)">Rebecca McGrew</text>
+  <text x="344.4" y="995.4" text-anchor="middle" dominant-baseline="central" font-size="8.2" font-style="italic" fill="#57574f" transform="rotate(23.52,344.4,995.4)">born about 1813</text>
+  <text x="372.8" y="935.3" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(27.11,372.8,935.3)">Benjamin T. Davis</text>
+  <text x="367.6" y="945.4" text-anchor="middle" dominant-baseline="central" font-size="8.2" font-style="italic" fill="#57574f" transform="rotate(27.11,367.6,945.4)">born about 1820</text>
+  <text x="399.7" y="887.2" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(30.70,399.7,887.2)">Eliza J. Davis</text>
+  <text x="1020.0" y="472.0" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="600" font-style="normal" fill="#24231a" transform="rotate(81.02,1020.0,472.0)">Unknown Roland</text>
+  <text x="1391.5" y="495.3" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(-73.83,1391.5,495.3)">James Manley ★</text>
+  <text x="1402.5" y="498.5" text-anchor="middle" dominant-baseline="central" font-size="8.2" font-style="italic" fill="#57574f" transform="rotate(-73.83,1402.5,498.5)">c. 1786–c. 1873</text>
+  <text x="1444.0" y="512.0" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(-70.23,1444.0,512.0)">Elizabeth Reid</text>
+  <text x="1454.8" y="515.8" text-anchor="middle" dominant-baseline="central" font-size="8.2" font-style="italic" fill="#57574f" transform="rotate(-70.23,1454.8,515.8)">c. 1774–1860s</text>
+  <text x="1593.8" y="581.2" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="600" font-style="normal" fill="#24231a" transform="rotate(-59.45,1593.8,581.2)">Henry Brooks</text>
+  <text x="1603.6" y="587.0" text-anchor="middle" dominant-baseline="central" font-size="8.2" font-style="normal" fill="#57574f" transform="rotate(-59.45,1603.6,587.0)">c. 1817–c. 1906</text>
+  <text x="1640.5" y="610.4" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="600" font-style="normal" fill="#24231a" transform="rotate(-55.86,1640.5,610.4)">Elizabeth [Brooks]</text>
+  <text x="1649.9" y="616.8" text-anchor="middle" dominant-baseline="central" font-size="8.2" font-style="normal" fill="#57574f" transform="rotate(-55.86,1649.9,616.8)">c. 1822–c. 1910</text>
+  <text x="1841.7" y="796.7" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(-37.89,1841.7,796.7)">William Guthrie?</text>
+  <text x="1848.7" y="805.7" text-anchor="middle" dominant-baseline="central" font-size="8.2" font-style="italic" fill="#57574f" transform="rotate(-37.89,1848.7,805.7)">Speculative lead</text>
+  <text x="1874.4" y="841.0" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="600" font-style="normal" fill="#24231a" transform="rotate(-34.30,1874.4,841.0)">Emeline Vane</text>
+  <text x="1880.8" y="850.4" text-anchor="middle" dominant-baseline="central" font-size="8.2" font-style="normal" fill="#57574f" transform="rotate(-34.30,1880.8,850.4)">c. 1818–c. 1887</text>
+  <text x="1904.3" y="887.2" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="700" font-style="normal" fill="#24231a" transform="rotate(-30.70,1904.3,887.2)">Joseph Obermeier</text>
+  <text x="1910.1" y="897.0" text-anchor="middle" dominant-baseline="central" font-size="8.2" font-style="normal" fill="#57574f" transform="rotate(-30.70,1910.1,897.0)">fl. 1810–1845</text>
+  <text x="1931.2" y="935.3" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="700" font-style="normal" fill="#24231a" transform="rotate(-27.11,1931.2,935.3)">Elisabeth Dratzl</text>
+  <text x="1936.4" y="945.4" text-anchor="middle" dominant-baseline="central" font-size="8.2" font-style="normal" fill="#57574f" transform="rotate(-27.11,1936.4,945.4)">d. before 1845</text>
+  <text x="1955.0" y="984.9" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="700" font-style="normal" fill="#24231a" transform="rotate(-23.52,1955.0,984.9)">Johann Brandl</text>
+  <text x="1959.6" y="995.4" text-anchor="middle" dominant-baseline="central" font-size="8.2" font-style="normal" fill="#57574f" transform="rotate(-23.52,1959.6,995.4)">fl. 1822–1860</text>
+  <text x="1975.7" y="1035.9" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="700" font-style="normal" fill="#24231a" transform="rotate(-19.92,1975.7,1035.9)">Magdalena Faerber</text>
+  <text x="1979.6" y="1046.7" text-anchor="middle" dominant-baseline="central" font-size="8.2" font-style="normal" fill="#57574f" transform="rotate(-19.92,1979.6,1046.7)">fl. 1822–1845</text>
+  <text x="1993.1" y="1088.2" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="700" font-style="normal" fill="#24231a" transform="rotate(-16.33,1993.1,1088.2)">Martin Schütz</text>
+  <text x="1996.3" y="1099.1" text-anchor="middle" dominant-baseline="central" font-size="8.2" font-style="normal" fill="#57574f" transform="rotate(-16.33,1996.3,1099.1)">fl. 1834–1858</text>
+  <text x="2007.3" y="1141.4" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="700" font-style="normal" fill="#24231a" transform="rotate(-12.73,2007.3,1141.4)">Anna M. Stangl</text>
+  <text x="2009.8" y="1152.5" text-anchor="middle" dominant-baseline="central" font-size="8.2" font-style="normal" fill="#57574f" transform="rotate(-12.73,2009.8,1152.5)">fl. 1834–1858</text>
+  <text x="2018.0" y="1195.4" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="600" font-style="normal" fill="#24231a" transform="rotate(-9.14,2018.0,1195.4)">Joseph Heitzer</text>
+  <text x="2019.8" y="1206.6" text-anchor="middle" dominant-baseline="central" font-size="8.2" font-style="normal" fill="#57574f" transform="rotate(-9.14,2019.8,1206.6)">fl. 1839–1858</text>
+  <text x="2025.4" y="1250.0" text-anchor="middle" dominant-baseline="central" font-size="10.0" font-weight="600" font-style="normal" fill="#24231a" transform="rotate(-5.55,2025.4,1250.0)">Anna M. Semmelmann</text>
+  <text x="2026.5" y="1261.3" text-anchor="middle" dominant-baseline="central" font-size="8.2" font-style="normal" fill="#57574f" transform="rotate(-5.55,2026.5,1261.3)">d. before 1858</text>
+  <text x="221.0" y="1688.2" text-anchor="middle" dominant-baseline="central" font-size="9.4" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(-20.51,221.0,1688.2)">Heinrich A. Lange</text>
+  <text x="210.5" y="1658.9" text-anchor="middle" dominant-baseline="central" font-size="9.4" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(-18.71,210.5,1658.9)">Maria Engel Lange</text>
+  <text x="172.3" y="1507.9" text-anchor="middle" dominant-baseline="central" font-size="9.4" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(-9.73,172.3,1507.9)">Augustini Koerner</text>
+  <text x="167.5" y="1477.1" text-anchor="middle" dominant-baseline="central" font-size="9.4" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(-7.93,167.5,1477.1)">Maria Agnes Leitze</text>
+  <text x="163.7" y="1446.2" text-anchor="middle" dominant-baseline="central" font-size="9.4" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(-6.13,163.7,1446.2)">Jacob Keller</text>
+  <text x="160.8" y="1415.2" text-anchor="middle" dominant-baseline="central" font-size="9.4" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(-4.34,160.8,1415.2)">Elizabeth Flumhood</text>
+  <text x="159.0" y="1384.0" text-anchor="middle" dominant-baseline="central" font-size="9.4" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(-2.54,159.0,1384.0)">Thomas Gordon Jr.</text>
+  <text x="158.1" y="1352.9" text-anchor="middle" dominant-baseline="central" font-size="9.4" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(-0.74,158.1,1352.9)">Sarah “Sally” Creed</text>
+  <text x="158.2" y="1321.7" text-anchor="middle" dominant-baseline="central" font-size="9.4" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(1.05,158.2,1321.7)">William Ford</text>
+  <text x="1643.7" y="476.1" text-anchor="middle" dominant-baseline="central" font-size="9.4" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(-60.35,1643.7,476.1)">William Brooks</text>
+  <text x="1670.6" y="492.0" text-anchor="middle" dominant-baseline="central" font-size="9.4" font-weight="400" font-style="italic" fill="#24231a" transform="rotate(-58.55,1670.6,492.0)">Malinda [Brooks]</text>
+  <text x="2029.6" y="873.2" text-anchor="middle" dominant-baseline="central" font-size="9.4" font-weight="700" font-style="normal" fill="#24231a" transform="rotate(-28.01,2029.6,873.2)">Stephan Dratzl</text>
+  <text x="2081.1" y="986.7" text-anchor="middle" dominant-baseline="central" font-size="9.4" font-weight="700" font-style="normal" fill="#24231a" transform="rotate(-20.82,2081.1,986.7)">Joseph Faerber</text>
+</g>
+<g id="center-medallion">
+  <circle cx="1152.0" cy="1340.0" r="154" fill="#f3f3ec" stroke="#24231a" stroke-width="2.6"/>
+  <circle cx="1152.0" cy="1340.0" r="144" fill="#fafaf7" stroke="#465229" stroke-width="1.0"/>
+  <text x="1152.0" y="1282.0" text-anchor="middle" font-size="11.5" font-weight="700" letter-spacing="2.4" fill="#465229">G0 · ROOT</text>
+  <text x="1152.0" y="1318.0" text-anchor="middle" font-size="22.5" font-weight="700" fill="#24231a">Audrey Lee</text>
+  <text x="1152.0" y="1354.0" text-anchor="middle" font-size="22.5" font-weight="700" fill="#24231a">Pelster Colson</text>
+  <line x1="1088.0" y1="1372.0" x2="1216.0" y2="1372.0" stroke="#cbcec1" stroke-width="1.0"/>
+  <text x="1152.0" y="1394.0" text-anchor="middle" font-size="13.5" font-style="italic" fill="#57574f">Northern Kentucky</text>
+  <text x="1152.0" y="1418.0" text-anchor="middle" font-size="11.0" fill="#7a7a70">Ahnentafel #1</text>
+</g>
+<g id="fan-pedestal">
+  <line x1="120" y1="1830.0" x2="2184" y2="1830.0" stroke="#24231a" stroke-width="1.5" stroke-opacity="0.72"/>
+  <line x1="120" y1="1835.0" x2="2184" y2="1835.0" stroke="#cbcec1" stroke-width="0.9"/>
+  <text x="120" y="1866.0" font-size="12.5" font-weight="700" letter-spacing="1.8" fill="#24231a">CARTOGRAPHIC &amp; CONFIDENCE KEY</text>
+  <rect x="120" y="1880.0" width="32" height="22" rx="2.5" fill="#e4ead7" stroke="#465229" stroke-width="1.2" />
+  <text x="162" y="1892.0" font-size="12.5" font-weight="700" font-style="normal" fill="#24231a">Confirmed Maternal Ancestor</text>
+  <text x="162" y="1908.0" font-size="10.8" fill="#57574f">Solid olive tint · Bold upright serif</text>
+  <rect x="120" y="1928.0" width="32" height="22" rx="2.5" fill="#f4dfd2" stroke="#96491f" stroke-width="1.2" />
+  <text x="162" y="1940.0" font-size="12.5" font-weight="700" font-style="normal" fill="#24231a">Confirmed Paternal Ancestor</text>
+  <text x="162" y="1956.0" font-size="10.8" fill="#57574f">Solid russet tint · Bold upright serif</text>
+  <rect x="120" y="1976.0" width="32" height="22" rx="2.5" fill="#f5f7f0" stroke="#465229" stroke-width="1.2" />
+  <text x="162" y="1988.0" font-size="12.5" font-weight="500" font-style="normal" fill="#24231a">Highly Probable Supported Path</text>
+  <text x="162" y="2004.0" font-size="10.8" fill="#57574f">Light archival tint · Regular upright serif</text>
+  <rect x="510" y="1880.0" width="32" height="22" rx="2.5" fill="url(#hatch-olive)" stroke="#465229" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="552" y="1892.0" font-size="12.5" font-weight="500" font-style="italic" fill="#24231a">Unproven / Probable Lead</text>
+  <text x="552" y="1908.0" font-size="10.8" fill="#57574f">Diagonal hatch · Italic serif · Dashed edge</text>
+  <rect x="510" y="1928.0" width="32" height="22" rx="2.5" fill="url(#hatch-russet)" stroke="#96491f" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="552" y="1940.0" font-size="12.5" font-weight="500" font-style="italic" fill="#24231a">Paternal research lead</text>
+  <text x="552" y="1956.0" font-size="10.8" fill="#57574f">Russet hatch · Italic · Unproven path</text>
+  <rect x="510" y="1976.0" width="32" height="22" rx="2.5" fill="#fafaf7" stroke="#cbcec1" stroke-width="1.2" />
+  <text x="552" y="1988.0" font-size="12.5" font-weight="500" font-style="normal" fill="#24231a">Undocumented Ancestral Slot</text>
+  <text x="552" y="2004.0" font-size="10.8" fill="#57574f">Open cream sector · Frontier for future research</text>
+  <text x="120" y="2042.0" font-size="11.5" fill="#7a4c12" font-weight="700">★ Military Veteran   ·   ✦ Immigration on the SS Republic, 1924 and 1925</text>
+  <line x1="930" y1="1854.0" x2="930" y2="2058.0" stroke="#cbcec1" stroke-width="1.0"/>
+  <text x="960" y="1866.0" font-size="12.5" font-weight="700" letter-spacing="1.8" fill="#24231a">ARCHIVE STATISTICS</text>
+  <text x="960" y="1914.0" font-size="30" font-weight="700" fill="#465229">54</text>
+  <text x="1022" y="1910.0" font-size="12.5" font-weight="700" fill="#24231a">Supported Ancestors</text>
+  <text x="1022" y="1927.0" font-size="10.8" fill="#57574f">G1–G7 (21.3% of 254 slots)</text>
+  <text x="1240" y="1914.0" font-size="30" font-weight="700" fill="#24231a">29</text>
+  <text x="1302" y="1910.0" font-size="12.5" font-weight="700" fill="#24231a">Fully Confirmed Path</text>
+  <text x="1302" y="1927.0" font-size="10.8" fill="#57574f">Confirmed back to Audrey</text>
+  <text x="960" y="1990.0" font-size="30" font-weight="700" fill="#465229">329</text>
+  <text x="1022" y="1986.0" font-size="12.5" font-weight="700" fill="#24231a">Documented Sources</text>
+  <text x="1022" y="2003.0" font-size="10.8" fill="#57574f">Records and testimony</text>
+  <text x="1240" y="1990.0" font-size="30" font-weight="700" fill="#96491f">38</text>
+  <text x="1302" y="1986.0" font-size="12.5" font-weight="700" fill="#24231a">Research leads</text>
+  <text x="1302" y="2003.0" font-size="10.8" fill="#57574f">Excluded from supported total</text>
+  <text x="960" y="2042.0" font-size="11.2" font-style="italic" fill="#57574f">Bavarian ancestors in generation seven ·  #226 Stephan Dratzl (Auburg) &amp; #230 Joseph Faerber (Kirchroth), b. c. 1760s</text>
+  <line x1="1560" y1="1854.0" x2="1560" y2="2058.0" stroke="#cbcec1" stroke-width="1.0"/>
+  <text x="1590" y="1866.0" font-size="12.5" font-weight="700" letter-spacing="1.8" fill="#24231a">ARCHIVAL COLOPHON</text>
+  <text x="1590" y="1894.0" font-size="11.5" font-weight="700" font-style="normal" fill="#24231a">Audrey Lee Pelster Colson Family History Archive</text>
+  <text x="1590" y="1917.0" font-size="11.5" font-weight="400" font-style="normal" fill="#57574f">Edition Date: 2026-12-24  ·  Private family edition</text>
+  <text x="1590" y="1940.0" font-size="11.5" font-weight="400" font-style="normal" fill="#57574f">Audrey’s account identifies Richard and Cherl. The census places Richard with Willard and Daisy.</text>
+  <text x="1590" y="1963.0" font-size="11.5" font-weight="400" font-style="normal" fill="#57574f">Regions Documented: Bavaria (Danube parishes near Regensburg &amp; Straubing),</text>
+  <text x="1590" y="1986.0" font-size="11.5" font-weight="400" font-style="normal" fill="#57574f">Kentucky (Boone, Kenton, Bath, Bourbon, Montgomery, Owen), Adams Co. (OH).</text>
+  <text x="1590" y="2009.0" font-size="11.5" font-weight="400" font-style="italic" fill="#57574f">Living Privacy Policy: Full birth dates and addresses omitted for living persons.</text>
+  <text x="1590" y="2032.0" font-size="11.5" font-weight="400" font-style="italic" fill="#57574f">Heirloom Framing Edition (24 × 24 in)  ·  Typography: Source Serif 4.</text>
+  <line x1="120" y1="2165" x2="2184" y2="2165" stroke="#dfe1d7" stroke-width="0.9"/>
+  <text x="1152.0" y="2192" text-anchor="middle" font-size="11.0" letter-spacing="2.2" fill="#7a7a70">PRIVATE FAMILY ARCHIVE  ·  PRESERVED FOR FUTURE GENERATIONS</text>
+</g>
+</svg>

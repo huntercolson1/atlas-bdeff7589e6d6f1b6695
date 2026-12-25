@@ -1,0 +1,3696 @@
+[
+ {
+  "id": 1,
+  "title": "New York passenger lists · 1910 · roll 1586, frame 655",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "JJDP-H65_f655.jpg",
+  "keys": [],
+  "path": "evidence/001.jpg",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/001.jpg"
+  ]
+ },
+ {
+  "id": 2,
+  "title": "Franziska Obermeier aboard the Grosser Kurfürst · 1910 · second page",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "JJDP-H65_f657.jpg",
+  "keys": [
+   "SBALB12"
+  ],
+  "path": "evidence/002.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/002.webp"
+  ]
+ },
+ {
+  "id": 3,
+  "title": "Franziska Obermeier aboard the Grosser Kurfürst · 1910 · first page",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "JJDP-H65_p1.jpg",
+  "keys": [
+   "SBALB12"
+  ],
+  "path": "evidence/003.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/003.webp"
+  ]
+ },
+ {
+  "id": 4,
+  "title": "New York arrivals · 1925 · passenger index starting page",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "KX9J-VL8_start.jpg",
+  "keys": [],
+  "path": "evidence/004.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/004.webp"
+  ]
+ },
+ {
+  "id": 5,
+  "title": "Balbina and Georg Hofmann aboard the Republic · first page detail",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "crop_balbina_p1.jpg",
+  "keys": [
+   "SBALB1"
+  ],
+  "path": "evidence/005.jpg",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/005.jpg"
+  ]
+ },
+ {
+  "id": 6,
+  "title": "Balbina and Georg Hofmann aboard the Republic · second page detail",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "crop_balbina_p2.jpg",
+  "keys": [
+   "SBALB1"
+  ],
+  "path": "evidence/006.jpg",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/006.jpg"
+  ]
+ },
+ {
+  "id": 7,
+  "title": "Alois Obermeier’s household · 1950 census · Kenton County",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "obermeier_1950.jpg",
+  "keys": [
+   "SBALB5"
+  ],
+  "path": "evidence/007.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/007.webp"
+  ]
+ },
+ {
+  "id": 8,
+  "title": "Bavarian parish registers · D10 contact sheet",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "sheet_d10.jpg",
+  "keys": [],
+  "path": null,
+  "reason": "Parish register images are kept on DevBox under the archive’s reproduction terms.",
+  "rights": "Matricula · local research only",
+  "pages": []
+ },
+ {
+  "id": 9,
+  "title": "Bavarian parish registers · D16 contact sheet",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "sheet_d16.jpg",
+  "keys": [],
+  "path": null,
+  "reason": "Parish register images are kept on DevBox under the archive’s reproduction terms.",
+  "rights": "Matricula · local research only",
+  "pages": []
+ },
+ {
+  "id": 10,
+  "title": "Bavarian parish registers · D5 contact sheet",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "sheet_d5_check.jpg",
+  "keys": [],
+  "path": null,
+  "reason": "Parish register images are kept on DevBox under the archive’s reproduction terms.",
+  "rights": "Matricula · local research only",
+  "pages": []
+ },
+ {
+  "id": 11,
+  "title": "Bavarian parish registers · KF contact sheet",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "sheet_kf.jpg",
+  "keys": [],
+  "path": null,
+  "reason": "Parish register images are kept on DevBox under the archive’s reproduction terms.",
+  "rights": "Matricula · local research only",
+  "pages": []
+ },
+ {
+  "id": 12,
+  "title": "Bavarian parish registers · PA contact sheet",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "sheet_pa.jpg",
+  "keys": [],
+  "path": null,
+  "reason": "Parish register images are kept on DevBox under the archive’s reproduction terms.",
+  "rights": "Matricula · local research only",
+  "pages": []
+ },
+ {
+  "id": 13,
+  "title": "Bavarian parish registers · PC contact sheet",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "sheet_pc.jpg",
+  "keys": [],
+  "path": null,
+  "reason": "Parish register images are kept on DevBox under the archive’s reproduction terms.",
+  "rights": "Matricula · local research only",
+  "pages": []
+ },
+ {
+  "id": 14,
+  "title": "Bavarian parish registers · PI contact sheet",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "sheet_pi.jpg",
+  "keys": [],
+  "path": null,
+  "reason": "Parish register images are kept on DevBox under the archive’s reproduction terms.",
+  "rights": "Matricula · local research only",
+  "pages": []
+ },
+ {
+  "id": 15,
+  "title": "Bavarian parish registers · Wiesent contact sheet",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "sheet_wiesent.jpg",
+  "keys": [],
+  "path": null,
+  "reason": "Parish register images are kept on DevBox under the archive’s reproduction terms.",
+  "rights": "Matricula · local research only",
+  "pages": []
+ },
+ {
+  "id": 16,
+  "title": "New York passenger lists · 1925 · roll 3773, frame 100",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "t715_frame_100.jpg",
+  "keys": [],
+  "path": "evidence/016.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/016.webp"
+  ]
+ },
+ {
+  "id": 17,
+  "title": "New York passenger lists · 1925 · roll 3773, frame 101",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "t715_frame_101.jpg",
+  "keys": [],
+  "path": "evidence/017.jpg",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/017.jpg"
+  ]
+ },
+ {
+  "id": 18,
+  "title": "New York passenger lists · 1925 · roll 3773, frame 102",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "t715_frame_102.jpg",
+  "keys": [],
+  "path": "evidence/018.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/018.webp"
+  ]
+ },
+ {
+  "id": 19,
+  "title": "New York passenger lists · 1925 · roll 3773, frame 103",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "t715_frame_103.jpg",
+  "keys": [],
+  "path": "evidence/019.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/019.webp"
+  ]
+ },
+ {
+  "id": 20,
+  "title": "New York passenger lists · 1925 · roll 3773, frame 104",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "t715_frame_104.jpg",
+  "keys": [],
+  "path": "evidence/020.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/020.webp"
+  ]
+ },
+ {
+  "id": 21,
+  "title": "New York passenger lists · 1925 · roll 3773, frame 105",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "t715_frame_105.jpg",
+  "keys": [],
+  "path": "evidence/021.jpg",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/021.jpg"
+  ]
+ },
+ {
+  "id": 22,
+  "title": "New York passenger lists · 1925 · roll 3773, frame 68",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "t715_frame_68.jpg",
+  "keys": [],
+  "path": "evidence/022.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/022.webp"
+  ]
+ },
+ {
+  "id": 23,
+  "title": "New York passenger lists · 1925 · roll 3773, frame 69",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "t715_frame_69.jpg",
+  "keys": [],
+  "path": "evidence/023.jpg",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/023.jpg"
+  ]
+ },
+ {
+  "id": 24,
+  "title": "New York passenger lists · 1925 · roll 3773, frame 70",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "t715_frame_70.jpg",
+  "keys": [],
+  "path": "evidence/024.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/024.webp"
+  ]
+ },
+ {
+  "id": 25,
+  "title": "New York passenger lists · 1925 · roll 3773, frame 71",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "t715_frame_71.jpg",
+  "keys": [],
+  "path": "evidence/025.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/025.webp"
+  ]
+ },
+ {
+  "id": 26,
+  "title": "New York passenger lists · 1925 · roll 3773, frame 72",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "t715_frame_72.jpg",
+  "keys": [],
+  "path": "evidence/026.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/026.webp"
+  ]
+ },
+ {
+  "id": 27,
+  "title": "New York passenger lists · 1925 · roll 3773, frame 73",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "t715_frame_73.jpg",
+  "keys": [],
+  "path": "evidence/027.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/027.webp"
+  ]
+ },
+ {
+  "id": 28,
+  "title": "New York passenger lists · 1925 · roll 3773, frame 74",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "t715_frame_74.jpg",
+  "keys": [],
+  "path": "evidence/028.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/028.webp"
+  ]
+ },
+ {
+  "id": 29,
+  "title": "New York passenger lists · 1925 · roll 3773, frame 75",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "t715_frame_75.jpg",
+  "keys": [],
+  "path": "evidence/029.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/029.webp"
+  ]
+ },
+ {
+  "id": 30,
+  "title": "New York passenger lists · 1925 · roll 3773, frame 76",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "t715_frame_76.jpg",
+  "keys": [],
+  "path": "evidence/030.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/030.webp"
+  ]
+ },
+ {
+  "id": 31,
+  "title": "New York passenger lists · 1925 · roll 3773, frame 92",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "t715_frame_92.jpg",
+  "keys": [],
+  "path": "evidence/031.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/031.webp"
+  ]
+ },
+ {
+  "id": 32,
+  "title": "New York passenger lists · 1925 · roll 3773, frame 93",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "t715_frame_93.jpg",
+  "keys": [],
+  "path": "evidence/032.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/032.webp"
+  ]
+ },
+ {
+  "id": 33,
+  "title": "New York passenger lists · 1925 · roll 3773, frame 94",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "t715_frame_94.jpg",
+  "keys": [],
+  "path": "evidence/033.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/033.webp"
+  ]
+ },
+ {
+  "id": 34,
+  "title": "New York passenger lists · 1925 · roll 3773, frame 95",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "t715_frame_95.jpg",
+  "keys": [],
+  "path": "evidence/034.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/034.webp"
+  ]
+ },
+ {
+  "id": 35,
+  "title": "New York passenger lists · 1925 · roll 3773, frame 96",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "t715_frame_96.jpg",
+  "keys": [],
+  "path": "evidence/035.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/035.webp"
+  ]
+ },
+ {
+  "id": 36,
+  "title": "New York passenger lists · 1925 · roll 3773, frame 97",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "t715_frame_97.jpg",
+  "keys": [],
+  "path": "evidence/036.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/036.webp"
+  ]
+ },
+ {
+  "id": 37,
+  "title": "Balbina and Georg Hofmann aboard the Republic · 1925 · frame 98",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "t715_frame_98.jpg",
+  "keys": [
+   "SBALB1"
+  ],
+  "path": "evidence/037.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/037.webp"
+  ]
+ },
+ {
+  "id": 38,
+  "title": "Balbina and Georg Hofmann aboard the Republic · 1925 · frame 99",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "t715_frame_99.jpg",
+  "keys": [
+   "SBALB1"
+  ],
+  "path": "evidence/038.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / US Federal)",
+  "pages": [
+   "evidence/038.webp"
+  ]
+ },
+ {
+  "id": 39,
+  "title": "Boyles · 1830 census · Sprigg Township, frame 159",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1830_sprigg_boyles_n159.jpg",
+  "keys": [
+   "SB24"
+  ],
+  "path": "evidence/039.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/039.webp"
+  ]
+ },
+ {
+  "id": 40,
+  "title": "Cooper · 1830 census · Sprigg Township, frame 163",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1830_sprigg_cooper_n163.jpg",
+  "keys": [
+   "SB24"
+  ],
+  "path": "evidence/040.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/040.webp"
+  ]
+ },
+ {
+  "id": 41,
+  "title": "Gutridge · 1830 census · Sprigg Township, frame 167",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1830_sprigg_gutridge_n167.jpg",
+  "keys": [
+   "SB24"
+  ],
+  "path": "evidence/041.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/041.webp"
+  ]
+ },
+ {
+  "id": 42,
+  "title": "William Brooks · 1830 census · Sprigg Township, frame 155",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1830_sprigg_wmbrooks_n155.jpg",
+  "keys": [
+   "SB23"
+  ],
+  "path": "evidence/042.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/042.webp"
+  ]
+ },
+ {
+  "id": 43,
+  "title": "Guthrie · 1840 census · Adams County, frame 34",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1840_adams_guthrie_n34.jpg",
+  "keys": [],
+  "path": "evidence/043.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/043.webp"
+  ]
+ },
+ {
+  "id": 44,
+  "title": "Vane · 1840 census · Adams County, frame 24",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1840_adams_vane_n24.jpg",
+  "keys": [],
+  "path": "evidence/044.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/044.webp"
+  ]
+ },
+ {
+  "id": 45,
+  "title": "Boyles · 1840 census · Sprigg Township, frame 125",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1840_sprigg_boyles_n125.jpg",
+  "keys": [],
+  "path": "evidence/045.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/045.webp"
+  ]
+ },
+ {
+  "id": 46,
+  "title": "Brooks · 1840 census · Sprigg Township, frame 105",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1840_sprigg_brooks_n105.jpg",
+  "keys": [
+   "SB22"
+  ],
+  "path": "evidence/046.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/046.webp"
+  ]
+ },
+ {
+  "id": 47,
+  "title": "Guthrie · 1840 census · Sprigg Township, frame 129",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1840_sprigg_guthrie_n129.jpg",
+  "keys": [],
+  "path": "evidence/047.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/047.webp"
+  ]
+ },
+ {
+  "id": 48,
+  "title": "Township heading · 1840 census · Sprigg Township, frame 79",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1840_sprigg_hdr_n79.jpg",
+  "keys": [],
+  "path": "evidence/048.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/048.webp"
+  ]
+ },
+ {
+  "id": 49,
+  "title": "Henry Brooks · 1840 census · Sprigg Township, frame 68",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1840_sprigg_henrybrooks_n68.jpg",
+  "keys": [],
+  "path": "evidence/049.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/049.webp"
+  ]
+ },
+ {
+  "id": 50,
+  "title": "Vane · 1840 census · Sprigg Township, frame 119",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1840_sprigg_vane_n119.jpg",
+  "keys": [],
+  "path": "evidence/050.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/050.webp"
+  ]
+ },
+ {
+  "id": 51,
+  "title": "William Brooks · 1840 census · Sprigg Township, frame 78",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1840_sprigg_wmbrooks_n78.jpg",
+  "keys": [],
+  "path": "evidence/051.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/051.webp"
+  ]
+ },
+ {
+  "id": 52,
+  "title": "William Guthrie · 1840 census · Sprigg Township, frame 74",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1840_sprigg_wmguthrie_n74.jpg",
+  "keys": [],
+  "path": "evidence/052.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/052.webp"
+  ]
+ },
+ {
+  "id": 53,
+  "title": "Charles Brooks · 1860 census · Sprigg Township, frame 259",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1860_sprigg_charlesbrooks_n259.jpg",
+  "keys": [
+   "SB19"
+  ],
+  "path": "evidence/053.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/053.webp"
+  ]
+ },
+ {
+  "id": 54,
+  "title": "Henry Brooks · 1860 census · Sprigg Township, frame 253",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1860_sprigg_henrybrooks_n253.jpg",
+  "keys": [
+   "SB19"
+  ],
+  "path": "evidence/054.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/054.webp"
+  ]
+ },
+ {
+  "id": 55,
+  "title": "William Brooks · 1860 census · Sprigg Township, frame 269",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1860_sprigg_wmbrooks_n269.jpg",
+  "keys": [],
+  "path": "evidence/055.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/055.webp"
+  ]
+ },
+ {
+  "id": 56,
+  "title": "William Brooks · 1860 census · Sprigg Township, frame 270",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1860_sprigg_wmbrooks_n270.jpg",
+  "keys": [],
+  "path": "evidence/056.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/056.webp"
+  ]
+ },
+ {
+  "id": 57,
+  "title": "Charles Brooks · 1870 census · Sprigg Township, frame 414",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1870_sprigg_charlesbrooks_n414.jpg",
+  "keys": [
+   "SB20"
+  ],
+  "path": "evidence/057.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/057.webp"
+  ]
+ },
+ {
+  "id": 58,
+  "title": "William Brooks · 1870 census · Sprigg Township, frame 382",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1870_sprigg_wmbrooks_n382.jpg",
+  "keys": [],
+  "path": "evidence/058.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/058.webp"
+  ]
+ },
+ {
+  "id": 59,
+  "title": "Brooks · 1880 census · Dover, frame 37",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1880_dover_brooks_n37.jpg",
+  "keys": [],
+  "path": "evidence/059.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/059.webp"
+  ]
+ },
+ {
+  "id": 60,
+  "title": "Henry Brooks · 1880 census · Dover, frame 36",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1880_dover_henrybrooks_n36.jpg",
+  "keys": [],
+  "path": "evidence/060.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/060.webp"
+  ]
+ },
+ {
+  "id": 61,
+  "title": "Brooks · 1880 census · Fern Leaf, frame 653",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1880_fernleaf_brooks_n653.jpg",
+  "keys": [],
+  "path": "evidence/061.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/061.webp"
+  ]
+ },
+ {
+  "id": 62,
+  "title": "Henry Brooks · 1880 census · Fern Leaf, frame 655",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1880_fernleaf_henrybrooks_n655.jpg",
+  "keys": [],
+  "path": "evidence/062.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/062.webp"
+  ]
+ },
+ {
+  "id": 63,
+  "title": "Boyles · 1880 census · Sprigg Township, frame 126",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1880_sprigg_boyles_n126.jpg",
+  "keys": [],
+  "path": "evidence/063.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/063.webp"
+  ]
+ },
+ {
+  "id": 64,
+  "title": "Emeline Vane · 1880 census · Sprigg Township, frame 151",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1880_sprigg_emelinevane_n151.jpg",
+  "keys": [],
+  "path": "evidence/064.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/064.webp"
+  ]
+ },
+ {
+  "id": 65,
+  "title": "Emeline Vane · 1880 census · Sprigg Township, frame 191",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1880_sprigg_emelinevane_n191.jpg",
+  "keys": [],
+  "path": "evidence/065.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/065.webp"
+  ]
+ },
+ {
+  "id": 66,
+  "title": "Shelton · 1880 census · Sprigg Township, frame 148",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1880_sprigg_shelton_n148.jpg",
+  "keys": [],
+  "path": "evidence/066.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/066.webp"
+  ]
+ },
+ {
+  "id": 67,
+  "title": "Shelton · 1880 census · Sprigg Township, frame 207",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1880_sprigg_shelton_n207.jpg",
+  "keys": [],
+  "path": "evidence/067.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/067.webp"
+  ]
+ },
+ {
+  "id": 68,
+  "title": "T. F. Guthrie · 1880 census · Sprigg Township, frame 200",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1880_sprigg_tfguthrie_n200.jpg",
+  "keys": [],
+  "path": "evidence/068.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/068.webp"
+  ]
+ },
+ {
+  "id": 69,
+  "title": "William Brooks · 1880 census · Sprigg Township, frame 117",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1880_sprigg_wmbrooks_n117.jpg",
+  "keys": [
+   "SB21"
+  ],
+  "path": "evidence/069.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/069.webp"
+  ]
+ },
+ {
+  "id": 70,
+  "title": "Brooks · 1900 census · Dover, frame 281",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1900_dover_brooks_n281.jpg",
+  "keys": [],
+  "path": "evidence/070.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/070.webp"
+  ]
+ },
+ {
+  "id": 71,
+  "title": "Brooks · 1900 census · Dover, frame 285",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1900_dover_brooks_n285.jpg",
+  "keys": [],
+  "path": "evidence/071.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/071.webp"
+  ]
+ },
+ {
+  "id": 72,
+  "title": "Brooks · 1900 census · Dover, frame 286",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1900_dover_brooks_n286.jpg",
+  "keys": [],
+  "path": "evidence/072.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/072.webp"
+  ]
+ },
+ {
+  "id": 73,
+  "title": "Henry Brooks · 1900 census · Dover, frame 384",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1900_dover_henrybrooks_n384.jpg",
+  "keys": [],
+  "path": "evidence/073.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/073.webp"
+  ]
+ },
+ {
+  "id": 74,
+  "title": "James Brooks · 1900 census · Dover, frame 396",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1900_dover_jamesbrooks_n396.jpg",
+  "keys": [],
+  "path": "evidence/074.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/074.webp"
+  ]
+ },
+ {
+  "id": 75,
+  "title": "Louisa Brooks · 1900 census · Dover, frame 394",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1900_dover_louisabrooks_n394.jpg",
+  "keys": [],
+  "path": "evidence/075.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/075.webp"
+  ]
+ },
+ {
+  "id": 76,
+  "title": "Brooks · 1900 census · Mason County, frame 301",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1900_mason_brooks_n301.jpg",
+  "keys": [],
+  "path": "evidence/076.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/076.webp"
+  ]
+ },
+ {
+  "id": 77,
+  "title": "Brooks · 1900 census · Mason County, frame 302",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1900_mason_brooks_n302.jpg",
+  "keys": [],
+  "path": "evidence/077.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/077.webp"
+  ]
+ },
+ {
+  "id": 78,
+  "title": "Henry Brooks · 1900 census · Mason County, frame 552",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1900_mason_henrybrooks_n552.jpg",
+  "keys": [],
+  "path": "evidence/078.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/078.webp"
+  ]
+ },
+ {
+  "id": 79,
+  "title": "W. S. Brooks · 1900 census · Mason County, frame 556",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1900_mason_wsbrooks_n556.jpg",
+  "keys": [],
+  "path": "evidence/079.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/079.webp"
+  ]
+ },
+ {
+  "id": 80,
+  "title": "T. J. Brooks · 1920 census · Boone County, frame 85",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1920_boone_tjbrooks_n85.jpg",
+  "keys": [
+   "SB16"
+  ],
+  "path": "evidence/080.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/080.webp"
+  ]
+ },
+ {
+  "id": 81,
+  "title": "Brooks · 1920 census · Kenton County, frame 1000",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1920_kenton_brooks_n1000.jpg",
+  "keys": [],
+  "path": "evidence/081.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/081.webp"
+  ]
+ },
+ {
+  "id": 82,
+  "title": "Brooks · 1920 census · Kenton County, frame 999",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1920_kenton_brooks_n999.jpg",
+  "keys": [],
+  "path": "evidence/082.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/082.webp"
+  ]
+ },
+ {
+  "id": 83,
+  "title": "Charles Brooks · 1930 census · Boone County, frame 155",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1930_boone_charlesbrooks_n155.jpg",
+  "keys": [
+   "SB15"
+  ],
+  "path": "evidence/083.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/083.webp"
+  ]
+ },
+ {
+  "id": 84,
+  "title": "T. J. Brooks · 1930 census · Boone County, frame 133",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1930_boone_tjbrooks_n133.jpg",
+  "keys": [],
+  "path": "evidence/084.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/084.webp"
+  ]
+ },
+ {
+  "id": 85,
+  "title": "Walton · 1930 census · Boone County, frame 134",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1930_boone_walton_n134.jpg",
+  "keys": [],
+  "path": "evidence/085.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/085.webp"
+  ]
+ },
+ {
+  "id": 86,
+  "title": "Walton · 1930 census · Boone County, frame 135",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "1930_boone_walton_n135.jpg",
+  "keys": [],
+  "path": "evidence/086.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/086.webp"
+  ]
+ },
+ {
+  "id": 87,
+  "title": "A History of Adams County, Ohio · Evans and Stivers, 1900 · searchable text",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "ahistoryadamsco00stivgoog.txt",
+  "keys": [
+   "SB25"
+  ],
+  "path": "evidence/087.txt",
+  "reason": "",
+  "rights": "Public domain · digitized by Google",
+  "pages": [
+   "evidence/087.txt"
+  ]
+ },
+ {
+  "id": 88,
+  "title": "1830 census headings · Adams",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "hdr_1830_adams.jpg",
+  "keys": [],
+  "path": "evidence/088.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/088.webp"
+  ]
+ },
+ {
+  "id": 89,
+  "title": "1840 census headings · Adams",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "hdr_1840_adams.jpg",
+  "keys": [],
+  "path": "evidence/089.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/089.webp"
+  ]
+ },
+ {
+  "id": 90,
+  "title": "1840 census headings · Adams · full",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "hdr_1840_adams_full.jpg",
+  "keys": [],
+  "path": "evidence/090.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/090.webp"
+  ]
+ },
+ {
+  "id": 91,
+  "title": "1840 census headings · Adams · grid",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "hdr_1840_adams_grid.jpg",
+  "keys": [],
+  "path": "evidence/091.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/091.webp"
+  ]
+ },
+ {
+  "id": 92,
+  "title": "1840 census headings · Adams · townships",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "hdr_1840_adams_twps.jpg",
+  "keys": [],
+  "path": "evidence/092.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/092.webp"
+  ]
+ },
+ {
+  "id": 93,
+  "title": "1860 census headings · Adams",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "hdr_1860_adams.jpg",
+  "keys": [],
+  "path": "evidence/093.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/093.webp"
+  ]
+ },
+ {
+  "id": 94,
+  "title": "1880 census headings · Adams",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "hdr_1880_adams.jpg",
+  "keys": [],
+  "path": "evidence/094.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/094.webp"
+  ]
+ },
+ {
+  "id": 95,
+  "title": "1880 census headings · Fernleaf · dover",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "hdr_1880_fernleaf_dover.jpg",
+  "keys": [],
+  "path": "evidence/095.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/095.webp"
+  ]
+ },
+ {
+  "id": 96,
+  "title": "1880 census headings · Mason",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "hdr_1880_mason.jpg",
+  "keys": [],
+  "path": "evidence/096.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/096.webp"
+  ]
+ },
+ {
+  "id": 97,
+  "title": "1900 census headings · Mason",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "hdr_1900_mason.jpg",
+  "keys": [],
+  "path": "evidence/097.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/097.webp"
+  ]
+ },
+ {
+  "id": 98,
+  "title": "1910 census headings · Simpson",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "hdr_1910_simpson.jpg",
+  "keys": [],
+  "path": "evidence/098.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/098.webp"
+  ]
+ },
+ {
+  "id": 99,
+  "title": "1910 census headings · Simpson · rotated",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "hdr_1910_simpson_rot.jpg",
+  "keys": [],
+  "path": "evidence/099.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/099.webp"
+  ]
+ },
+ {
+  "id": 100,
+  "title": "1920 census headings · Boone",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "hdr_1920_boone.jpg",
+  "keys": [],
+  "path": "evidence/100.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/100.webp"
+  ]
+ },
+ {
+  "id": 101,
+  "title": "1920 census headings · Kenton",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "hdr_1920_kenton.jpg",
+  "keys": [],
+  "path": "evidence/101.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/101.webp"
+  ]
+ },
+ {
+  "id": 102,
+  "title": "1930 census headings · Boone",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "hdr_1930_boone.jpg",
+  "keys": [],
+  "path": "evidence/102.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/102.webp"
+  ]
+ },
+ {
+  "id": 103,
+  "title": "1830 census contact sheet · Sprigg · all",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1830_sprigg_all.jpg",
+  "keys": [],
+  "path": "evidence/103.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/103.webp"
+  ]
+ },
+ {
+  "id": 104,
+  "title": "1830 census contact sheet · Sprigg · odd",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1830_sprigg_odd.jpg",
+  "keys": [],
+  "path": "evidence/104.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/104.webp"
+  ]
+ },
+ {
+  "id": 105,
+  "title": "1840 census contact sheet · Adams · even 1",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1840_adams_even_1.jpg",
+  "keys": [],
+  "path": "evidence/105.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/105.webp"
+  ]
+ },
+ {
+  "id": 106,
+  "title": "1840 census contact sheet · Adams · even 2",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1840_adams_even_2.jpg",
+  "keys": [],
+  "path": "evidence/106.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/106.webp"
+  ]
+ },
+ {
+  "id": 107,
+  "title": "1840 census contact sheet · Adams · even 3",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1840_adams_even_3.jpg",
+  "keys": [],
+  "path": "evidence/107.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/107.webp"
+  ]
+ },
+ {
+  "id": 108,
+  "title": "1840 census contact sheet · Sprigg · odd 99 143",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1840_sprigg_odd_99_143.jpg",
+  "keys": [],
+  "path": "evidence/108.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/108.webp"
+  ]
+ },
+ {
+  "id": 109,
+  "title": "1850 census contact sheet · Sprigg · 145–155",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1850_sprigg_145_155.jpg",
+  "keys": [],
+  "path": "evidence/109.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/109.webp"
+  ]
+ },
+ {
+  "id": 110,
+  "title": "1860 census contact sheet · Sprigg · 220–240",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1860_sprigg_220_240.jpg",
+  "keys": [],
+  "path": "evidence/110.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/110.webp"
+  ]
+ },
+ {
+  "id": 111,
+  "title": "1860 census contact sheet · Sprigg · 241–261",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1860_sprigg_241_261.jpg",
+  "keys": [],
+  "path": "evidence/111.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/111.webp"
+  ]
+ },
+ {
+  "id": 112,
+  "title": "1860 census contact sheet · Sprigg · 262–282",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1860_sprigg_262_282.jpg",
+  "keys": [],
+  "path": "evidence/112.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/112.webp"
+  ]
+ },
+ {
+  "id": 113,
+  "title": "1870 census contact sheet · Sprigg · 371–390",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1870_sprigg_371_390.jpg",
+  "keys": [],
+  "path": "evidence/113.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/113.webp"
+  ]
+ },
+ {
+  "id": 114,
+  "title": "1870 census contact sheet · Sprigg · 391–410",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1870_sprigg_391_410.jpg",
+  "keys": [],
+  "path": "evidence/114.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/114.webp"
+  ]
+ },
+ {
+  "id": 115,
+  "title": "1870 census contact sheet · Sprigg · 411–430",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1870_sprigg_411_430.jpg",
+  "keys": [],
+  "path": "evidence/115.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/115.webp"
+  ]
+ },
+ {
+  "id": 116,
+  "title": "1880 census contact sheet · Dover · 146–175",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1880_dover_146_175.jpg",
+  "keys": [],
+  "path": "evidence/116.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/116.webp"
+  ]
+ },
+ {
+  "id": 117,
+  "title": "1880 census contact sheet · Dover · 20–44",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1880_dover_20_44.jpg",
+  "keys": [],
+  "path": "evidence/117.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/117.webp"
+  ]
+ },
+ {
+  "id": 118,
+  "title": "1880 census contact sheet · Dover · 675–704",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1880_dover_675_704.jpg",
+  "keys": [],
+  "path": "evidence/118.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/118.webp"
+  ]
+ },
+ {
+  "id": 119,
+  "title": "1880 census contact sheet · Fernleaf · 55–84",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1880_fernleaf_55_84.jpg",
+  "keys": [],
+  "path": "evidence/119.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/119.webp"
+  ]
+ },
+ {
+  "id": 120,
+  "title": "1880 census contact sheet · Fernleaf · 645–674",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1880_fernleaf_645_674.jpg",
+  "keys": [],
+  "path": "evidence/120.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/120.webp"
+  ]
+ },
+ {
+  "id": 121,
+  "title": "1880 census contact sheet · Mason · 106–126",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1880_mason_106_126.jpg",
+  "keys": [],
+  "path": "evidence/121.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/121.webp"
+  ]
+ },
+ {
+  "id": 122,
+  "title": "1880 census contact sheet · Mason · 127–145",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1880_mason_127_145.jpg",
+  "keys": [],
+  "path": "evidence/122.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/122.webp"
+  ]
+ },
+ {
+  "id": 123,
+  "title": "1880 census contact sheet · Mason · 85–105",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1880_mason_85_105.jpg",
+  "keys": [],
+  "path": "evidence/123.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/123.webp"
+  ]
+ },
+ {
+  "id": 124,
+  "title": "1880 census contact sheet · Sprigg · 115–137",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1880_sprigg_115_137.jpg",
+  "keys": [],
+  "path": "evidence/124.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/124.webp"
+  ]
+ },
+ {
+  "id": 125,
+  "title": "1880 census contact sheet · Sprigg · 138–159",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1880_sprigg_138_159.jpg",
+  "keys": [],
+  "path": "evidence/125.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/125.webp"
+  ]
+ },
+ {
+  "id": 126,
+  "title": "1880 census contact sheet · Sprigg · 160–179",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1880_sprigg_160_179.jpg",
+  "keys": [],
+  "path": "evidence/126.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/126.webp"
+  ]
+ },
+ {
+  "id": 127,
+  "title": "1880 census contact sheet · Sprigg · 180–199",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1880_sprigg_180_199.jpg",
+  "keys": [],
+  "path": "evidence/127.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/127.webp"
+  ]
+ },
+ {
+  "id": 128,
+  "title": "1880 census contact sheet · Sprigg · 200–215",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1880_sprigg_200_215.jpg",
+  "keys": [],
+  "path": "evidence/128.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/128.webp"
+  ]
+ },
+ {
+  "id": 129,
+  "title": "1900 census contact sheet · Dover · 260–279",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1900_dover_260_279.jpg",
+  "keys": [],
+  "path": "evidence/129.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/129.webp"
+  ]
+ },
+ {
+  "id": 130,
+  "title": "1900 census contact sheet · Dover · detail 280 299",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1900_dover_crisp_280_299.jpg",
+  "keys": [],
+  "path": "evidence/130.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/130.webp"
+  ]
+ },
+ {
+  "id": 131,
+  "title": "1900 census contact sheet · Mason · 260–299",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1900_mason_260_299.jpg",
+  "keys": [],
+  "path": "evidence/131.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/131.webp"
+  ]
+ },
+ {
+  "id": 132,
+  "title": "1900 census contact sheet · Mason · 300–344",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1900_mason_300_344.jpg",
+  "keys": [],
+  "path": "evidence/132.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/132.webp"
+  ]
+ },
+ {
+  "id": 133,
+  "title": "1900 census contact sheet · Mason · 485–510",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1900_mason_485_510.jpg",
+  "keys": [],
+  "path": "evidence/133.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/133.webp"
+  ]
+ },
+ {
+  "id": 134,
+  "title": "1900 census contact sheet · Mason · 511–536",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1900_mason_511_536.jpg",
+  "keys": [],
+  "path": "evidence/134.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/134.webp"
+  ]
+ },
+ {
+  "id": 135,
+  "title": "1900 census contact sheet · Mason · 537–560",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1900_mason_537_560.jpg",
+  "keys": [],
+  "path": "evidence/135.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/135.webp"
+  ]
+ },
+ {
+  "id": 136,
+  "title": "1900 census contact sheet · Mason · Dover 345 374",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1900_mason_dover_345_374.jpg",
+  "keys": [],
+  "path": "evidence/136.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/136.webp"
+  ]
+ },
+ {
+  "id": 137,
+  "title": "1900 census contact sheet · Mason · Dover 375 404",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1900_mason_dover_375_404.jpg",
+  "keys": [],
+  "path": "evidence/137.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/137.webp"
+  ]
+ },
+ {
+  "id": 138,
+  "title": "1920 census contact sheet · Boone · 123–145",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1920_boone_123_145.jpg",
+  "keys": [],
+  "path": "evidence/138.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/138.webp"
+  ]
+ },
+ {
+  "id": 139,
+  "title": "1920 census contact sheet · Boone · 75–98",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1920_boone_75_98.jpg",
+  "keys": [],
+  "path": "evidence/139.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/139.webp"
+  ]
+ },
+ {
+  "id": 140,
+  "title": "1920 census contact sheet · Boone · 99–122",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1920_boone_99_122.jpg",
+  "keys": [],
+  "path": "evidence/140.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/140.webp"
+  ]
+ },
+ {
+  "id": 141,
+  "title": "1920 census contact sheet · Kenton · 1005–1053",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1920_kenton_1005_1053.jpg",
+  "keys": [],
+  "path": "evidence/141.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/141.webp"
+  ]
+ },
+ {
+  "id": 142,
+  "title": "1920 census contact sheet · Kenton · 840–879",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1920_kenton_840_879.jpg",
+  "keys": [],
+  "path": "evidence/142.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/142.webp"
+  ]
+ },
+ {
+  "id": 143,
+  "title": "1920 census contact sheet · Kenton · 880–919",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1920_kenton_880_919.jpg",
+  "keys": [],
+  "path": "evidence/143.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/143.webp"
+  ]
+ },
+ {
+  "id": 144,
+  "title": "1920 census contact sheet · Kenton · 920–959",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1920_kenton_920_959.jpg",
+  "keys": [],
+  "path": "evidence/144.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/144.webp"
+  ]
+ },
+ {
+  "id": 145,
+  "title": "1920 census contact sheet · Kenton · 960–1004",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1920_kenton_960_1004.jpg",
+  "keys": [],
+  "path": "evidence/145.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/145.webp"
+  ]
+ },
+ {
+  "id": 146,
+  "title": "1930 census contact sheet · Verona · 110–129",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1930_verona_110_129.jpg",
+  "keys": [],
+  "path": "evidence/146.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/146.webp"
+  ]
+ },
+ {
+  "id": 147,
+  "title": "1930 census contact sheet · Verona · 130–149",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1930_verona_130_149.jpg",
+  "keys": [],
+  "path": "evidence/147.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/147.webp"
+  ]
+ },
+ {
+  "id": 148,
+  "title": "1930 census contact sheet · Verona · 150–165",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "s1930_verona_150_165.jpg",
+  "keys": [],
+  "path": "evidence/148.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/148.webp"
+  ]
+ },
+ {
+  "id": 149,
+  "title": "Adams County · 1830 census contents",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "toc_1830_adams.jpg",
+  "keys": [],
+  "path": "evidence/149.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / State)",
+  "pages": [
+   "evidence/149.webp"
+  ]
+ },
+ {
+  "id": 150,
+  "title": "Henry and Elizabeth Brooks · 1850 census · Sprigg Township, household 496",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "r3_1850-0657-n164.jpg",
+  "keys": [
+   "SB3"
+  ],
+  "path": "evidence/150.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / Pension)",
+  "pages": [
+   "evidence/150.webp"
+  ]
+ },
+ {
+  "id": 151,
+  "title": "William and Malinda Brooks · 1850 census · Sprigg Township, household 518",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "r3_1850-0657-n168.jpg",
+  "keys": [
+   "SB4"
+  ],
+  "path": "evidence/151.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / Pension)",
+  "pages": [
+   "evidence/151.webp"
+  ]
+ },
+ {
+  "id": 152,
+  "title": "Joseph Brooks · Civil War pension payment card · frame 457",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "r3_paycard-0257-n457.jpg",
+  "keys": [
+   "SB1"
+  ],
+  "path": "evidence/152.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / Pension)",
+  "pages": [
+   "evidence/152.webp"
+  ]
+ },
+ {
+  "id": 153,
+  "title": "Joseph Brooks · Civil War pension payment card · frame 458",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "r3_paycard-0257-n458.jpg",
+  "keys": [
+   "SB1"
+  ],
+  "path": "evidence/153.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / Pension)",
+  "pages": [
+   "evidence/153.webp"
+  ]
+ },
+ {
+  "id": 154,
+  "title": "Joseph Brooks · Civil War pension payment card · frame 459",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "r3_paycard-0257-n459.jpg",
+  "keys": [
+   "SB1"
+  ],
+  "path": "evidence/154.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / Pension)",
+  "pages": [
+   "evidence/154.webp"
+  ]
+ },
+ {
+  "id": 155,
+  "title": "Joseph Brooks · Civil War pension payment card · frame 460",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "r3_paycard-0257-n460.jpg",
+  "keys": [
+   "SB1"
+  ],
+  "path": "evidence/155.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / Pension)",
+  "pages": [
+   "evidence/155.webp"
+  ]
+ },
+ {
+  "id": 156,
+  "title": "Ohio Civil War roster · 70th Infantry, Company G",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "r3_roster06-n39.jpg",
+  "keys": [
+   "SB2"
+  ],
+  "path": "evidence/156.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / Pension)",
+  "pages": [
+   "evidence/156.webp"
+  ]
+ },
+ {
+  "id": 157,
+  "title": "1850 census contact sheet · Adams County · 156–170",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "r3_s1850-156,170.jpg",
+  "keys": [],
+  "path": "evidence/157.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / Pension)",
+  "pages": [
+   "evidence/157.webp"
+  ]
+ },
+ {
+  "id": 158,
+  "title": "1850 census contact sheet · Adams County · 171–185",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "r3_s1850-171,185.jpg",
+  "keys": [],
+  "path": "evidence/158.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / Pension)",
+  "pages": [
+   "evidence/158.webp"
+  ]
+ },
+ {
+  "id": 159,
+  "title": "1850 census contact sheet · Adams County · 186–200",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "r3_s1850-186,200.jpg",
+  "keys": [],
+  "path": "evidence/159.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / Pension)",
+  "pages": [
+   "evidence/159.webp"
+  ]
+ },
+ {
+  "id": 160,
+  "title": "1850 census contact sheet · Adams County · 201–215",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "r3_s1850-201,215.jpg",
+  "keys": [],
+  "path": "evidence/160.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / Pension)",
+  "pages": [
+   "evidence/160.webp"
+  ]
+ },
+ {
+  "id": 161,
+  "title": "1850 census contact sheet · Adams County · 216–232",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "r3_s1850-216,232.jpg",
+  "keys": [],
+  "path": "evidence/161.webp",
+  "reason": "",
+  "rights": "Public domain (NARA Census / Pension)",
+  "pages": [
+   "evidence/161.webp"
+  ]
+ },
+ {
+  "id": 162,
+  "title": "James Manley · 1810 census · Montgomery County",
+  "branch": "Linton, Manley & Mitchell · Kentucky",
+  "filename": "1810-montgomery-n365-james-manley.jpg",
+  "keys": [
+   "SL4_12"
+  ],
+  "path": "evidence/162.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / KY State)",
+  "pages": [
+   "evidence/162.webp"
+  ]
+ },
+ {
+  "id": 163,
+  "title": "Kentucky militia in the War of 1812 · Captain Pugh’s company, page 106",
+  "branch": "Linton, Manley & Mitchell · Kentucky",
+  "filename": "1812-ky-ag-p106-n116-capt-pugh-header.jpg",
+  "keys": [
+   "SL4_10"
+  ],
+  "path": "evidence/163.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / KY State)",
+  "pages": [
+   "evidence/163.webp"
+  ]
+ },
+ {
+  "id": 164,
+  "title": "Manley entries in Captain Pugh’s company · War of 1812, page 107",
+  "branch": "Linton, Manley & Mitchell · Kentucky",
+  "filename": "1812-ky-ag-p107-n117-capt-pugh-manley.jpg",
+  "keys": [
+   "SL4_10"
+  ],
+  "path": "evidence/164.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / KY State)",
+  "pages": [
+   "evidence/164.webp"
+  ]
+ },
+ {
+  "id": 165,
+  "title": "James Manley · War of 1812 pension index",
+  "branch": "Linton, Manley & Mitchell · Kentucky",
+  "filename": "1812-m313-r62-n761-james-manley.jpg",
+  "keys": [
+   "SL4_11"
+  ],
+  "path": "evidence/165.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / KY State)",
+  "pages": [
+   "evidence/165.webp"
+  ]
+ },
+ {
+  "id": 166,
+  "title": "William Manley · War of 1812 pension index",
+  "branch": "Linton, Manley & Mitchell · Kentucky",
+  "filename": "1812-m313-r62-n770-william-manley.jpg",
+  "keys": [
+   "SL4_11"
+  ],
+  "path": "evidence/166.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / KY State)",
+  "pages": [
+   "evidence/166.webp"
+  ]
+ },
+ {
+  "id": 167,
+  "title": "Mary Linton · 1820 census · Bath County",
+  "branch": "Linton, Manley & Mitchell · Kentucky",
+  "filename": "1820-bath-n107-mary-linton.jpg",
+  "keys": [
+   "SL4_20"
+  ],
+  "path": "evidence/167.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / KY State)",
+  "pages": [
+   "evidence/167.webp"
+  ]
+ },
+ {
+  "id": 168,
+  "title": "Mitchell and Reid households · 1820 census · Bath County",
+  "branch": "Linton, Manley & Mitchell · Kentucky",
+  "filename": "1820-bath-n88-mitchell-reid.jpg",
+  "keys": [
+   "SL4_14"
+  ],
+  "path": "evidence/168.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / KY State)",
+  "pages": [
+   "evidence/168.webp"
+  ]
+ },
+ {
+  "id": 169,
+  "title": "James Manly · 1820 census · Bath County",
+  "branch": "Linton, Manley & Mitchell · Kentucky",
+  "filename": "1820-bath-n89-p166-james-manly.jpg",
+  "keys": [
+   "SL4_14"
+  ],
+  "path": "evidence/169.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / KY State)",
+  "pages": [
+   "evidence/169.webp"
+  ]
+ },
+ {
+  "id": 170,
+  "title": "James Manly · 1830 census · Bath County, left page",
+  "branch": "Linton, Manley & Mitchell · Kentucky",
+  "filename": "1830-bath-n453-p228-james-manly-left.jpg",
+  "keys": [
+   "SL4_15"
+  ],
+  "path": "evidence/170.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / KY State)",
+  "pages": [
+   "evidence/170.webp"
+  ]
+ },
+ {
+  "id": 171,
+  "title": "James Manly · 1830 census · Bath County, right page",
+  "branch": "Linton, Manley & Mitchell · Kentucky",
+  "filename": "1830-bath-n454-p228-james-manly-right.jpg",
+  "keys": [
+   "SL4_15"
+  ],
+  "path": "evidence/171.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / KY State)",
+  "pages": [
+   "evidence/171.webp"
+  ]
+ },
+ {
+  "id": 172,
+  "title": "James and Andrew Manley search · 1840 census · Bath County, page 31",
+  "branch": "Linton, Manley & Mitchell · Kentucky",
+  "filename": "1840-bath-n39-james-andrew-manley.jpg",
+  "keys": [
+   "SL4_13"
+  ],
+  "path": "evidence/172.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / KY State)",
+  "pages": [
+   "evidence/172.webp"
+  ]
+ },
+ {
+  "id": 173,
+  "title": "William Manley · 1840 census · Bath County, page 33",
+  "branch": "Linton, Manley & Mitchell · Kentucky",
+  "filename": "1840-bath-n41-william-manley.jpg",
+  "keys": [
+   "SL4_13"
+  ],
+  "path": "evidence/173.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / KY State)",
+  "pages": [
+   "evidence/173.webp"
+  ]
+ },
+ {
+  "id": 174,
+  "title": "James Manley · 1840 census · Bath County, page 51, left",
+  "branch": "Linton, Manley & Mitchell · Kentucky",
+  "filename": "1840-bath-n59-james-manley.jpg",
+  "keys": [
+   "SL4_13"
+  ],
+  "path": "evidence/174.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / KY State)",
+  "pages": [
+   "evidence/174.webp"
+  ]
+ },
+ {
+  "id": 175,
+  "title": "James Manley · 1840 census · Bath County, page 51, right",
+  "branch": "Linton, Manley & Mitchell · Kentucky",
+  "filename": "1840-bath-n60-james-manley-right.jpg",
+  "keys": [
+   "SL4_13"
+  ],
+  "path": "evidence/175.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / KY State)",
+  "pages": [
+   "evidence/175.webp"
+  ]
+ },
+ {
+  "id": 176,
+  "title": "James, Betsy and Peter Manley · 1860 census · Bath County",
+  "branch": "Linton, Manley & Mitchell · Kentucky",
+  "filename": "1860-bath-n54-james-betsy-peter-manley.jpg",
+  "keys": [
+   "SL4_16"
+  ],
+  "path": "evidence/176.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / KY State)",
+  "pages": [
+   "evidence/176.webp"
+  ]
+ },
+ {
+  "id": 177,
+  "title": "James Manley · 1870 census · Bath County",
+  "branch": "Linton, Manley & Mitchell · Kentucky",
+  "filename": "1870-bath-n224-james-manley.jpg",
+  "keys": [
+   "SL4_17"
+  ],
+  "path": "evidence/177.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / KY State)",
+  "pages": [
+   "evidence/177.webp"
+  ]
+ },
+ {
+  "id": 178,
+  "title": "Greenberry Linton Jr. · 1900 census · Peaks Mill, first page",
+  "branch": "Linton, Manley & Mitchell · Kentucky",
+  "filename": "1900-franklin-peaksmill-n265-green-linton.jpg",
+  "keys": [
+   "SL4_7"
+  ],
+  "path": "evidence/178.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / KY State)",
+  "pages": [
+   "evidence/178.webp"
+  ]
+ },
+ {
+  "id": 179,
+  "title": "Greenberry Linton Jr. · 1900 census · Peaks Mill, continuation",
+  "branch": "Linton, Manley & Mitchell · Kentucky",
+  "filename": "1900-franklin-peaksmill-n266-green-linton-cont.jpg",
+  "keys": [
+   "SL4_7"
+  ],
+  "path": "evidence/179.webp",
+  "reason": "",
+  "rights": "Public domain (NARA / KY State)",
+  "pages": [
+   "evidence/179.webp"
+  ]
+ },
+ {
+  "id": 180,
+  "title": "Jack Emery Pelster · Rose Hills memorial excerpt",
+  "branch": "Pelster & Cummins · paternal leads",
+  "filename": "jack_rosehills.txt",
+  "keys": [
+   "SPel2"
+  ],
+  "path": "evidence/180.txt",
+  "reason": "",
+  "rights": "Rose Hills · private research excerpt",
+  "pages": [
+   "evidence/180.txt"
+  ]
+ },
+ {
+  "id": 181,
+  "title": "Conrad Pelster’s household · 1900 census · Nemaha County, Kansas",
+  "branch": "Pelster & Cummins · paternal leads",
+  "filename": "ks1900_pelster_pg125.jpg",
+  "keys": [
+   "SPel3"
+  ],
+  "path": "evidence/181.webp",
+  "reason": "",
+  "rights": "Public domain (U.S. census)",
+  "pages": [
+   "evidence/181.webp"
+  ]
+ },
+ {
+  "id": 182,
+  "title": "Caroline McGrew · Missouri death certificate, 1930",
+  "branch": "Pelster & Cummins · paternal leads",
+  "filename": "caroline_mcgrew_1930.pdf",
+  "keys": [],
+  "path": "evidence/182.pdf",
+  "reason": "",
+  "rights": "Missouri State Archives · historical death certificate",
+  "pages": [
+   "evidence/182.pdf"
+  ]
+ },
+ {
+  "id": 183,
+  "title": "David McGrew · Missouri death certificate, 1912",
+  "branch": "Pelster & Cummins · paternal leads",
+  "filename": "david_mcgrew_1912.pdf",
+  "keys": [],
+  "path": "evidence/183.pdf",
+  "reason": "",
+  "rights": "Missouri State Archives · historical death certificate",
+  "pages": [
+   "evidence/183.pdf"
+  ]
+ },
+ {
+  "id": 184,
+  "title": "Edward Carl Pelster · Missouri death certificate, 1957",
+  "branch": "Pelster & Cummins · paternal leads",
+  "filename": "edward_carl_pelster_1957.pdf",
+  "keys": [],
+  "path": "evidence/184.pdf",
+  "reason": "",
+  "rights": "Missouri State Archives · historical death certificate",
+  "pages": [
+   "evidence/184.pdf"
+  ]
+ },
+ {
+  "id": 185,
+  "title": "John Albert Price · Missouri death certificate, 1926",
+  "branch": "Pelster & Cummins · paternal leads",
+  "filename": "john_albert_price_1926.pdf",
+  "keys": [
+   "SPel6"
+  ],
+  "path": "evidence/185.pdf",
+  "reason": "",
+  "rights": "Missouri State Archives · historical death certificate",
+  "pages": [
+   "evidence/185.pdf"
+  ]
+ },
+ {
+  "id": 186,
+  "title": "Martin Kerner · Missouri death certificate, 1912",
+  "branch": "Pelster & Cummins · paternal leads",
+  "filename": "martin_kerner_1912.pdf",
+  "keys": [
+   "SPel4"
+  ],
+  "path": "evidence/186.pdf",
+  "reason": "",
+  "rights": "Missouri State Archives · historical death certificate",
+  "pages": [
+   "evidence/186.pdf"
+  ]
+ },
+ {
+  "id": 187,
+  "title": "Mattie Price · Missouri death certificate, 1922",
+  "branch": "Pelster & Cummins · paternal leads",
+  "filename": "mattie_price_1922.pdf",
+  "keys": [
+   "SPel7"
+  ],
+  "path": "evidence/187.pdf",
+  "reason": "",
+  "rights": "Missouri State Archives · historical death certificate",
+  "pages": [
+   "evidence/187.pdf"
+  ]
+ },
+ {
+  "id": 188,
+  "title": "Sarah Kerner · Missouri death certificate, 1929",
+  "branch": "Pelster & Cummins · paternal leads",
+  "filename": "sarah_kerner_1929.pdf",
+  "keys": [
+   "SPel5"
+  ],
+  "path": "evidence/188.pdf",
+  "reason": "",
+  "rights": "Missouri State Archives · historical death certificate",
+  "pages": [
+   "evidence/188.pdf"
+  ]
+ },
+ {
+  "id": 189,
+  "title": "Susanah McGrew · Missouri death certificate, 1938",
+  "branch": "Pelster & Cummins · paternal leads",
+  "filename": "susanah_mcgrew_1938.pdf",
+  "keys": [
+   "SPel8"
+  ],
+  "path": "evidence/189.pdf",
+  "reason": "",
+  "rights": "Missouri State Archives · historical death certificate",
+  "pages": [
+   "evidence/189.pdf"
+  ]
+ },
+ {
+  "id": 190,
+  "title": "California birth index · 1944 · Cummins excerpt",
+  "branch": "Pelster & Cummins · paternal leads",
+  "filename": "cummins_ca_birth_1944_excerpt.txt",
+  "keys": [
+   "Scummins1"
+  ],
+  "path": "evidence/190.txt",
+  "reason": "",
+  "rights": "Public domain / redacted research excerpt",
+  "pages": [
+   "evidence/190.txt"
+  ]
+ },
+ {
+  "id": 191,
+  "title": "California birth index · 1966 · Pelster excerpt",
+  "branch": "Pelster & Cummins · paternal leads",
+  "filename": "cummins_ca_birth_1966_excerpt.txt",
+  "keys": [
+   "Scummins4"
+  ],
+  "path": "evidence/191.txt",
+  "reason": "",
+  "rights": "Public domain / redacted research excerpt",
+  "pages": [
+   "evidence/191.txt"
+  ]
+ },
+ {
+  "id": 192,
+  "title": "California birth index · 1968 · Pelster excerpt",
+  "branch": "Pelster & Cummins · paternal leads",
+  "filename": "cummins_ca_birth_1968_excerpt.txt",
+  "keys": [
+   "Scummins5"
+  ],
+  "path": "evidence/192.txt",
+  "reason": "",
+  "rights": "Public domain / redacted research excerpt",
+  "pages": [
+   "evidence/192.txt"
+  ]
+ },
+ {
+  "id": 193,
+  "title": "1950 census search · Orange County, California, page 26",
+  "branch": "Pelster & Cummins · paternal leads",
+  "filename": "cummins_ca_orange_470164_p26.jpg",
+  "keys": [],
+  "path": "evidence/193.webp",
+  "reason": "",
+  "rights": "Public domain / redacted research excerpt",
+  "pages": [
+   "evidence/193.webp"
+  ]
+ },
+ {
+  "id": 194,
+  "title": "1950 census search · Ventura County, California, page 12",
+  "branch": "Pelster & Cummins · paternal leads",
+  "filename": "cummins_ca_ventura_56_4_545220_p12.jpg",
+  "keys": [
+   "Scummins10"
+  ],
+  "path": "evidence/194.webp",
+  "reason": "",
+  "rights": "Public domain / redacted research excerpt",
+  "pages": [
+   "evidence/194.webp"
+  ]
+ },
+ {
+  "id": 195,
+  "title": "1950 census · comparison of western Cummins candidates",
+  "branch": "Pelster & Cummins · paternal leads",
+  "filename": "cummins_check3_1950.jpg",
+  "keys": [
+   "Scummins10"
+  ],
+  "path": "evidence/195.webp",
+  "reason": "",
+  "rights": "Public domain / redacted research excerpt",
+  "pages": [
+   "evidence/195.webp"
+  ]
+ },
+ {
+  "id": 196,
+  "title": "1950 census search · Idaho, district 16-27, page 11",
+  "branch": "Pelster & Cummins · paternal leads",
+  "filename": "cummins_id_16_27_1148701_p11.jpg",
+  "keys": [],
+  "path": "evidence/196.webp",
+  "reason": "",
+  "rights": "Public domain / redacted research excerpt",
+  "pages": [
+   "evidence/196.webp"
+  ]
+ },
+ {
+  "id": 197,
+  "title": "1950 census search · Multnomah County, Oregon, district 37-457",
+  "branch": "Pelster & Cummins · paternal leads",
+  "filename": "cummins_or_multnomah_37_457_4962180.jpg",
+  "keys": [],
+  "path": "evidence/197.webp",
+  "reason": "",
+  "rights": "Public domain / redacted research excerpt",
+  "pages": [
+   "evidence/197.webp"
+  ]
+ },
+ {
+  "id": 198,
+  "title": "1950 census search · Multnomah County, Oregon, page 11",
+  "branch": "Pelster & Cummins · paternal leads",
+  "filename": "cummins_or_multnomah_4962180_p11.jpg",
+  "keys": [
+   "Scummins10"
+  ],
+  "path": "evidence/198.webp",
+  "reason": "",
+  "rights": "Public domain / redacted research excerpt",
+  "pages": [
+   "evidence/198.webp"
+  ]
+ },
+ {
+  "id": 199,
+  "title": "1950 census search · Umatilla County, Oregon, district 30-33B",
+  "branch": "Pelster & Cummins · paternal leads",
+  "filename": "cummins_or_umatilla_30_33B_5008533.jpg",
+  "keys": [],
+  "path": "evidence/199.webp",
+  "reason": "",
+  "rights": "Public domain / redacted research excerpt",
+  "pages": [
+   "evidence/199.webp"
+  ]
+ },
+ {
+  "id": 200,
+  "title": "1950 census search · Umatilla County, Oregon, page 30",
+  "branch": "Pelster & Cummins · paternal leads",
+  "filename": "cummins_or_umatilla_5008533_p30.jpg",
+  "keys": [
+   "Scummins10"
+  ],
+  "path": "evidence/200.webp",
+  "reason": "",
+  "rights": "Public domain / redacted research excerpt",
+  "pages": [
+   "evidence/200.webp"
+  ]
+ },
+ {
+  "id": 201,
+  "title": "1950 census search · Ventura County, California, detail",
+  "branch": "Pelster & Cummins · paternal leads",
+  "filename": "cummins_ventura_crop.jpg",
+  "keys": [
+   "Scummins10"
+  ],
+  "path": "evidence/201.webp",
+  "reason": "",
+  "rights": "Public domain / redacted research excerpt",
+  "pages": [
+   "evidence/201.webp"
+  ]
+ },
+ {
+  "id": 202,
+  "title": "SS Republic in United States Lines livery (c. 1924)",
+  "branch": "Historical photographs, maps & military records",
+  "filename": "ss_republic_us_lines.jpg",
+  "keys": [],
+  "path": "scans/context/ss_republic_us_lines.jpg",
+  "reason": "",
+  "rights": "Public domain (PD-old-70)",
+  "pages": [
+   "scans/context/ss_republic_us_lines.jpg"
+  ]
+ },
+ {
+  "id": 203,
+  "title": "U.S. Army Transport Republic (ex-SS Republic / President Grant), 1941",
+  "branch": "Historical photographs, maps & military records",
+  "filename": "ss_republic_transport_1941.jpg",
+  "keys": [],
+  "path": "scans/context/ss_republic_transport_1941.jpg",
+  "reason": "",
+  "rights": "Public domain (No known copyright restrictions)",
+  "pages": [
+   "scans/context/ss_republic_transport_1941.jpg"
+  ]
+ },
+ {
+  "id": 204,
+  "title": "Emigrants at mess aboard SS President Grant (later SS Republic), c. 1915",
+  "branch": "Historical photographs, maps & military records",
+  "filename": "emigrants_president_grant_1915.jpg",
+  "keys": [],
+  "path": "scans/context/emigrants_president_grant_1915.jpg",
+  "reason": "",
+  "rights": "Public domain (Library of Congress, no known restrictions)",
+  "pages": [
+   "scans/context/emigrants_president_grant_1915.jpg"
+  ]
+ },
+ {
+  "id": 205,
+  "title": "Schloss und Markt Wörth an der Donau (Michael Wening, 1726)",
+  "branch": "Historical photographs, maps & military records",
+  "filename": "woerth_an_der_donau_wening_1726.jpg",
+  "keys": [],
+  "path": "scans/context/woerth_an_der_donau_wening_1726.jpg",
+  "reason": "",
+  "rights": "Public domain (PD-old-100)",
+  "pages": [
+   "scans/context/woerth_an_der_donau_wening_1726.jpg"
+  ]
+ },
+ {
+  "id": 206,
+  "title": "Historic Baierwein tavern house in Kruckenberg, Bavaria",
+  "branch": "Historical photographs, maps & military records",
+  "filename": "kruckenberg_weinstube.jpg",
+  "keys": [],
+  "path": "scans/context/kruckenberg_weinstube.jpg",
+  "reason": "",
+  "rights": "CC0 1.0 Universal (Public Domain Dedication)",
+  "pages": [
+   "scans/context/kruckenberg_weinstube.jpg"
+  ]
+ },
+ {
+  "id": 207,
+  "title": "St. Matthäus church in Kruckenberg, Bavaria",
+  "branch": "Historical photographs, maps & military records",
+  "filename": "kruckenberg_st_matthaeus.jpg",
+  "keys": [],
+  "path": "scans/context/kruckenberg_st_matthaeus.jpg",
+  "reason": "",
+  "rights": "CC0 1.0 Universal (Public Domain Dedication)",
+  "pages": [
+   "scans/context/kruckenberg_st_matthaeus.jpg"
+  ]
+ },
+ {
+  "id": 208,
+  "title": "19th-Century Map of Bavaria, Württemberg, Baden and Alsace (Heinrich Kiepert)",
+  "branch": "Historical photographs, maps & military records",
+  "filename": "bavaria_kiepert_map_19c.jpg",
+  "keys": [],
+  "path": "scans/context/bavaria_kiepert_map_19c.jpg",
+  "reason": "",
+  "rights": "Public domain (PD-old-100)",
+  "pages": [
+   "scans/context/bavaria_kiepert_map_19c.jpg"
+  ]
+ },
+ {
+  "id": 209,
+  "title": "Deutsche Verlustlisten (Bayern 315, 9 Nov 1916, p. 16151) · Alois Obermeier",
+  "branch": "Historical photographs, maps & military records",
+  "filename": "verlustliste_1916_p16151_alois_obermeier.jpg",
+  "keys": [
+   "SCTX1"
+  ],
+  "path": "scans/context/verlustliste_1916_p16151_alois_obermeier.jpg",
+  "reason": "",
+  "rights": "Public domain (Official 1916 government publication / PD-old)",
+  "pages": [
+   "scans/context/verlustliste_1916_p16151_alois_obermeier.jpg"
+  ]
+ },
+ {
+  "id": 210,
+  "title": "Detail · Alois Obermeier (Kruckenberg, Oberpf.), severely wounded · Bayern 315 (9 Nov 1916)",
+  "branch": "Historical photographs, maps & military records",
+  "filename": "verlustliste_1916_p16151_alois_crop.jpg",
+  "keys": [
+   "SCTX1"
+  ],
+  "path": "scans/context/verlustliste_1916_p16151_alois_crop.jpg",
+  "reason": "",
+  "rights": "Public domain (Official 1916 government publication / PD-old)",
+  "pages": [
+   "scans/context/verlustliste_1916_p16151_alois_crop.jpg"
+  ]
+ },
+ {
+  "id": 211,
+  "title": "Deutsche Verlustlisten (Bayern 342, 21 May 1917, p. 18584) · Johann Obermeier",
+  "branch": "Historical photographs, maps & military records",
+  "filename": "verlustliste_1917_johann_obermeier.jpg",
+  "keys": [
+   "SCTX3"
+  ],
+  "path": "scans/context/verlustliste_1917_johann_obermeier.jpg",
+  "reason": "",
+  "rights": "Public domain (Official 1917 government publication / PD-old)",
+  "pages": [
+   "scans/context/verlustliste_1917_johann_obermeier.jpg"
+  ]
+ },
+ {
+  "id": 212,
+  "title": "Detail · Gefr. Johann Obermeier (b. 18 Sep 1886, Kruckenberg), missing · Bayern 342 (21 May 1917)",
+  "branch": "Historical photographs, maps & military records",
+  "filename": "verlustliste_1917_p18584_johann_crop.jpg",
+  "keys": [
+   "SCTX3"
+  ],
+  "path": "scans/context/verlustliste_1917_p18584_johann_crop.jpg",
+  "reason": "",
+  "rights": "Public domain (Official 1917 government publication / PD-old)",
+  "pages": [
+   "scans/context/verlustliste_1917_p18584_johann_crop.jpg"
+  ]
+ },
+ {
+  "id": 213,
+  "title": "J. H. Colton's 1855 Map of Kentucky and Tennessee",
+  "branch": "Historical photographs, maps & military records",
+  "filename": "kentucky_colton_map_1855.jpg",
+  "keys": [],
+  "path": "scans/context/kentucky_colton_map_1855.jpg",
+  "reason": "",
+  "rights": "Public domain (PD-old-100)",
+  "pages": [
+   "scans/context/kentucky_colton_map_1855.jpg"
+  ]
+ },
+ {
+  "id": 214,
+  "title": "Confederate Fortifications at Atlanta, Georgia (George N. Barnard, 1864)",
+  "branch": "Historical photographs, maps & military records",
+  "filename": "atlanta_fortifications_barnard_1864.jpg",
+  "keys": [],
+  "path": "scans/context/atlanta_fortifications_barnard_1864.jpg",
+  "reason": "",
+  "rights": "Public domain (No known restrictions on publication)",
+  "pages": [
+   "scans/context/atlanta_fortifications_barnard_1864.jpg"
+  ]
+ },
+ {
+  "id": 215,
+  "title": "Battle of Atlanta · July 22, 1864 · Army of the Tennessee Engaged (Kurz & Allison, 1888)",
+  "branch": "Historical photographs, maps & military records",
+  "filename": "battle_of_atlanta_1864_loc.jpg",
+  "keys": [],
+  "path": "scans/context/battle_of_atlanta_1864_loc.jpg",
+  "reason": "",
+  "rights": "Public domain (PD-US-expired)",
+  "pages": [
+   "scans/context/battle_of_atlanta_1864_loc.jpg"
+  ]
+ },
+ {
+  "id": 216,
+  "title": "John A. Roebling Suspension Bridge, Covington, Kentucky, 1907",
+  "branch": "Historical photographs, maps & military records",
+  "filename": "covington_roebling_bridge_1907.jpg",
+  "keys": [],
+  "path": "scans/context/covington_roebling_bridge_1907.jpg",
+  "reason": "",
+  "rights": "Public domain (PD-US-expired)",
+  "pages": [
+   "scans/context/covington_roebling_bridge_1907.jpg"
+  ]
+ },
+ {
+  "id": 217,
+  "title": "Pioneer Kaserne, Hanau, West Germany (1950)",
+  "branch": "Historical photographs, maps & military records",
+  "filename": "hanau_pionier_kaserne_1950.jpg",
+  "keys": [],
+  "path": "scans/context/hanau_pionier_kaserne_1950.jpg",
+  "reason": "",
+  "rights": "Public domain",
+  "pages": [
+   "scans/context/hanau_pionier_kaserne_1950.jpg"
+  ]
+ },
+ {
+  "id": 218,
+  "title": "U.S. Seventh Army Advance Command Post, Hesse, West Germany (17 March 1958)",
+  "branch": "Historical photographs, maps & military records",
+  "filename": "seventh_army_hesse_1958.jpg",
+  "keys": [],
+  "path": "scans/context/seventh_army_hesse_1958.jpg",
+  "reason": "",
+  "rights": "Public domain (Work of U.S. Federal Government)",
+  "pages": [
+   "scans/context/seventh_army_hesse_1958.jpg"
+  ]
+ },
+ {
+  "id": 219,
+  "title": "1950 census · Obermeier household",
+  "branch": "Obermeier & Hofmann · Bavaria",
+  "filename": "codex_obermeier.jpg",
+  "keys": [
+   "o50"
+  ],
+  "path": "scans/obermeier.jpg",
+  "reason": "",
+  "rights": "Public domain (NARA / historical newspaper)",
+  "pages": [
+   "scans/obermeier.jpg"
+  ]
+ },
+ {
+  "id": 220,
+  "title": "1900 census · Brooks household",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "codex_brooks.jpg",
+  "keys": [
+   "b00"
+  ],
+  "path": "scans/brooks.jpg",
+  "reason": "",
+  "rights": "Public domain (NARA / historical newspaper)",
+  "pages": [
+   "scans/brooks.jpg"
+  ]
+ },
+ {
+  "id": 221,
+  "title": "1940 census · Charlie and Annie Brooks",
+  "branch": "Brooks, Guthrie & Vane · Ohio and Kentucky",
+  "filename": "codex_br40.jpg",
+  "keys": [
+   "br40"
+  ],
+  "path": "scans/br40.jpg",
+  "reason": "",
+  "rights": "Public domain (NARA / historical newspaper)",
+  "pages": [
+   "scans/br40.jpg"
+  ]
+ },
+ {
+  "id": 222,
+  "title": "1900 census · Lenton household",
+  "branch": "Linton, Manley & Mitchell · Kentucky",
+  "filename": "codex_lenton.jpg",
+  "keys": [
+   "l00"
+  ],
+  "path": "scans/lenton.jpg",
+  "reason": "",
+  "rights": "Public domain (NARA / historical newspaper)",
+  "pages": [
+   "scans/lenton.jpg"
+  ]
+ },
+ {
+  "id": 223,
+  "title": "1920 census · Lenton household",
+  "branch": "Linton, Manley & Mitchell · Kentucky",
+  "filename": "codex_lenton20.jpg",
+  "keys": [
+   "l20"
+  ],
+  "path": "scans/lenton20.jpg",
+  "reason": "",
+  "rights": "Public domain (NARA / historical newspaper)",
+  "pages": [
+   "scans/lenton20.jpg"
+  ]
+ },
+ {
+  "id": 224,
+  "title": "1950 census · Linton household",
+  "branch": "Linton, Manley & Mitchell · Kentucky",
+  "filename": "codex_linton.jpg",
+  "keys": [
+   "l50"
+  ],
+  "path": "scans/linton.jpg",
+  "reason": "",
+  "rights": "Public domain (NARA / historical newspaper)",
+  "pages": [
+   "scans/linton.jpg"
+  ]
+ },
+ {
+  "id": 225,
+  "title": "Mt. Sterling Advocate · 17 August 1922",
+  "branch": "Linton, Manley & Mitchell · Kentucky",
+  "filename": "codex_linton1922.png",
+  "keys": [
+   "mm"
+  ],
+  "path": "scans/linton1922.png",
+  "reason": "",
+  "rights": "Public domain (NARA / historical newspaper)",
+  "pages": [
+   "scans/linton1922.png"
+  ]
+ },
+ {
+  "id": 226,
+  "title": "1910 census · Lynton household",
+  "branch": "Linton, Manley & Mitchell · Kentucky",
+  "filename": "codex_lynton.jpg",
+  "keys": [
+   "l10"
+  ],
+  "path": "scans/lynton.jpg",
+  "reason": "",
+  "rights": "Public domain (NARA / historical newspaper)",
+  "pages": [
+   "scans/lynton.jpg"
+  ]
+ },
+ {
+  "id": 227,
+  "title": "1870 census · Manly household",
+  "branch": "Linton, Manley & Mitchell · Kentucky",
+  "filename": "codex_manly.jpg",
+  "keys": [
+   "m70"
+  ],
+  "path": "scans/manly.jpg",
+  "reason": "",
+  "rights": "Public domain (NARA / historical newspaper)",
+  "pages": [
+   "scans/manly.jpg"
+  ]
+ },
+ {
+  "id": 228,
+  "title": "1860 census · Manley household · first page",
+  "branch": "Linton, Manley & Mitchell · Kentucky",
+  "filename": "codex_rose60.jpg",
+  "keys": [
+   "m60"
+  ],
+  "path": "scans/rose60.jpg",
+  "reason": "",
+  "rights": "Public domain (NARA / historical newspaper)",
+  "pages": [
+   "scans/rose60.jpg"
+  ]
+ },
+ {
+  "id": 229,
+  "title": "1860 census · Manley household · continuation",
+  "branch": "Linton, Manley & Mitchell · Kentucky",
+  "filename": "codex_rose61.jpg",
+  "keys": [
+   "m60"
+  ],
+  "path": "scans/rose61.jpg",
+  "reason": "",
+  "rights": "Public domain (NARA / historical newspaper)",
+  "pages": [
+   "scans/rose61.jpg"
+  ]
+ },
+ {
+  "id": 230,
+  "title": "1950 census · Pelster household",
+  "branch": "Pelster & Cummins · paternal leads",
+  "filename": "codex_pelster.jpg",
+  "keys": [
+   "p50"
+  ],
+  "path": "scans/pelster.jpg",
+  "reason": "",
+  "rights": "Public domain (NARA / historical newspaper)",
+  "pages": [
+   "scans/pelster.jpg"
+  ]
+ },
+ {
+  "id": 231,
+  "title": "1940 census · Willard and June",
+  "branch": "Pelster & Cummins · paternal leads",
+  "filename": "codex_p40.jpg",
+  "keys": [
+   "p40"
+  ],
+  "path": "scans/p40.jpg",
+  "reason": "",
+  "rights": "Public domain (NARA / historical newspaper)",
+  "pages": [
+   "scans/p40.jpg"
+  ]
+ },
+ {
+  "id": 232,
+  "title": "1920 census · St. Joseph, Missouri · ED 113, sheet 10B",
+  "branch": "Pelster and Kerner",
+  "filename": "PK501.webp",
+  "keys": [
+   "PK501"
+  ],
+  "path": "evidence/round5/PK501.webp",
+  "reason": "",
+  "rights": "Census page",
+  "pages": [
+   "evidence/round5/PK501.webp"
+  ]
+ },
+ {
+  "id": 233,
+  "title": "1900 census · Gilman Township, Nemaha County, Kansas",
+  "branch": "Pelster and Kerner",
+  "filename": "PK504.webp",
+  "keys": [
+   "PK504"
+  ],
+  "path": "evidence/round5/PK504.webp",
+  "reason": "",
+  "rights": "Census page",
+  "pages": [
+   "evidence/round5/PK504.webp"
+  ]
+ },
+ {
+  "id": 234,
+  "title": "Martin Kerner · Missouri death certificate, 1912",
+  "branch": "Pelster and Kerner",
+  "filename": "PK505.pdf",
+  "keys": [
+   "PK505"
+  ],
+  "path": "evidence/round5/PK505.pdf",
+  "reason": "",
+  "rights": "Missouri State Archives",
+  "pages": [
+   "evidence/round5/PK505.pdf"
+  ]
+ },
+ {
+  "id": 235,
+  "title": "Sarah J. Kerner · Missouri death certificate, 1929",
+  "branch": "Pelster and Kerner",
+  "filename": "PK506.pdf",
+  "keys": [
+   "PK506"
+  ],
+  "path": "evidence/round5/PK506.pdf",
+  "reason": "",
+  "rights": "Missouri State Archives",
+  "pages": [
+   "evidence/round5/PK506.pdf"
+  ]
+ },
+ {
+  "id": 236,
+  "title": "1930 census · Crowley County, Colorado · precinct 2",
+  "branch": "Pelster and Kerner",
+  "filename": "PK508.webp",
+  "keys": [
+   "PK508"
+  ],
+  "path": "evidence/round5/PK508.webp",
+  "reason": "",
+  "rights": "Census page",
+  "pages": [
+   "evidence/round5/PK508.webp"
+  ]
+ },
+ {
+  "id": 237,
+  "title": "1870 census · McLean Township, Shelby County, Ohio",
+  "branch": "Pelster and Kerner",
+  "filename": "PK509.webp",
+  "keys": [
+   "PK509"
+  ],
+  "path": "evidence/round5/PK509.webp",
+  "reason": "",
+  "rights": "Census page",
+  "pages": [
+   "evidence/round5/PK509.webp"
+  ]
+ },
+ {
+  "id": 238,
+  "title": "1870 census · Richmond Township, Nemaha County, Kansas",
+  "branch": "Pelster and Kerner",
+  "filename": "PK510.webp",
+  "keys": [
+   "PK510"
+  ],
+  "path": "evidence/round5/PK510.webp",
+  "reason": "",
+  "rights": "Census page",
+  "pages": [
+   "evidence/round5/PK510.webp"
+  ]
+ },
+ {
+  "id": 239,
+  "title": "1850 census · Seal Township, Pike County, Ohio",
+  "branch": "Pelster and Kerner",
+  "filename": "PK511.webp",
+  "keys": [
+   "PK511"
+  ],
+  "path": "evidence/round5/PK511.webp",
+  "reason": "",
+  "rights": "Census page",
+  "pages": [
+   "evidence/round5/PK511.webp"
+  ]
+ },
+ {
+  "id": 240,
+  "title": "1880 census · Center Township, Buchanan County, Missouri",
+  "branch": "Pelster and Kerner",
+  "filename": "PK512.webp",
+  "keys": [
+   "PK512"
+  ],
+  "path": "evidence/round5/PK512.webp",
+  "reason": "",
+  "rights": "Census page",
+  "pages": [
+   "evidence/round5/PK512.webp"
+  ]
+ },
+ {
+  "id": 241,
+  "title": "1880 census · The preceding Gordon household",
+  "branch": "Pelster and Kerner",
+  "filename": "PK513.webp",
+  "keys": [
+   "PK513"
+  ],
+  "path": "evidence/round5/PK513.webp",
+  "reason": "",
+  "rights": "Census page",
+  "pages": [
+   "evidence/round5/PK513.webp"
+  ]
+ },
+ {
+  "id": 242,
+  "title": "Anna C. Kerner · Missouri death certificate, 1938",
+  "branch": "Pelster and Kerner",
+  "filename": "PK514.pdf",
+  "keys": [
+   "PK514"
+  ],
+  "path": "evidence/round5/PK514.pdf",
+  "reason": "",
+  "rights": "Missouri State Archives",
+  "pages": [
+   "evidence/round5/PK514.pdf"
+  ]
+ },
+ {
+  "id": 243,
+  "title": "John Phillip Koerner · Missouri death certificate, 1930",
+  "branch": "Pelster and Kerner",
+  "filename": "PK515.pdf",
+  "keys": [
+   "PK515"
+  ],
+  "path": "evidence/round5/PK515.pdf",
+  "reason": "",
+  "rights": "Missouri State Archives",
+  "pages": [
+   "evidence/round5/PK515.pdf"
+  ]
+ },
+ {
+  "id": 244,
+  "title": "Elizabeth Koerner · Missouri death certificate, 1917",
+  "branch": "Pelster and Kerner",
+  "filename": "PK516.pdf",
+  "keys": [
+   "PK516"
+  ],
+  "path": "evidence/round5/PK516.pdf",
+  "reason": "",
+  "rights": "Missouri State Archives",
+  "pages": [
+   "evidence/round5/PK516.pdf"
+  ]
+ },
+ {
+  "id": 245,
+  "title": "James Wilson Gordon · Missouri death certificate, 1924",
+  "branch": "Pelster and Kerner",
+  "filename": "PK517.pdf",
+  "keys": [
+   "PK517"
+  ],
+  "path": "evidence/round5/PK517.pdf",
+  "reason": "",
+  "rights": "Missouri State Archives",
+  "pages": [
+   "evidence/round5/PK517.pdf"
+  ]
+ },
+ {
+  "id": 246,
+  "title": "Elisha Gordon · Missouri death certificate, 1927",
+  "branch": "Pelster and Kerner",
+  "filename": "PK518.pdf",
+  "keys": [
+   "PK518"
+  ],
+  "path": "evidence/round5/PK518.pdf",
+  "reason": "",
+  "rights": "Missouri State Archives",
+  "pages": [
+   "evidence/round5/PK518.pdf"
+  ]
+ },
+ {
+  "id": 247,
+  "title": "1920 census · Clyde and Daisy Price",
+  "branch": "Price and McGrew",
+  "filename": "PM506.webp",
+  "keys": [
+   "PM506"
+  ],
+  "path": "evidence/round5/PM506.webp",
+  "reason": "",
+  "rights": "Census page",
+  "pages": [
+   "evidence/round5/PM506.webp"
+  ]
+ },
+ {
+  "id": 248,
+  "title": "1900 census · John and Mattie Price",
+  "branch": "Price and McGrew",
+  "filename": "PM507.webp",
+  "keys": [
+   "PM507"
+  ],
+  "path": "evidence/round5/PM507.webp",
+  "reason": "",
+  "rights": "Census page",
+  "pages": [
+   "evidence/round5/PM507.webp"
+  ]
+ },
+ {
+  "id": 249,
+  "title": "1880 census · Sarah Price and her children",
+  "branch": "Price and McGrew",
+  "filename": "PM508.webp",
+  "keys": [
+   "PM508"
+  ],
+  "path": "evidence/round5/PM508.webp",
+  "reason": "",
+  "rights": "Census page",
+  "pages": [
+   "evidence/round5/PM508.webp"
+  ]
+ },
+ {
+  "id": 250,
+  "title": "1910 census · Susanna McGrew",
+  "branch": "Price and McGrew",
+  "filename": "PM509.webp",
+  "keys": [
+   "PM509"
+  ],
+  "path": "evidence/round5/PM509.webp",
+  "reason": "",
+  "rights": "Census page",
+  "pages": [
+   "evidence/round5/PM509.webp"
+  ]
+ },
+ {
+  "id": 251,
+  "title": "1860 census · Blackburn and Rebecca McGrew",
+  "branch": "Price and McGrew",
+  "filename": "PM510.webp",
+  "keys": [
+   "PM510"
+  ],
+  "path": "evidence/round5/PM510.webp",
+  "reason": "",
+  "rights": "Census page",
+  "pages": [
+   "evidence/round5/PM510.webp"
+  ]
+ },
+ {
+  "id": 252,
+  "title": "1860 census · Benjamin T. Davis and Eliza J.",
+  "branch": "Price and McGrew",
+  "filename": "PM511.webp",
+  "keys": [
+   "PM511"
+  ],
+  "path": "evidence/round5/PM511.webp",
+  "reason": "",
+  "rights": "Census page",
+  "pages": [
+   "evidence/round5/PM511.webp"
+  ]
+ },
+ {
+  "id": 253,
+  "title": "John Albert Price · 1926 Missouri death certificate",
+  "branch": "Price and McGrew",
+  "filename": "PM512.pdf",
+  "keys": [
+   "PM512"
+  ],
+  "path": "evidence/round5/PM512.pdf",
+  "reason": "",
+  "rights": "Missouri State Archives",
+  "pages": [
+   "evidence/round5/PM512.pdf"
+  ]
+ },
+ {
+  "id": 254,
+  "title": "Mattie Price · 1922 Missouri death certificate",
+  "branch": "Price and McGrew",
+  "filename": "PM513.pdf",
+  "keys": [
+   "PM513"
+  ],
+  "path": "evidence/round5/PM513.pdf",
+  "reason": "",
+  "rights": "Missouri State Archives",
+  "pages": [
+   "evidence/round5/PM513.pdf"
+  ]
+ },
+ {
+  "id": 255,
+  "title": "Susanah McGrew · 1938 Missouri death certificate",
+  "branch": "Price and McGrew",
+  "filename": "PM514.pdf",
+  "keys": [
+   "PM514"
+  ],
+  "path": "evidence/round5/PM514.pdf",
+  "reason": "",
+  "rights": "Missouri State Archives",
+  "pages": [
+   "evidence/round5/PM514.pdf"
+  ]
+ },
+ {
+  "id": 256,
+  "title": "Clara Augusta Koonse · 1939 Missouri death certificate",
+  "branch": "Price and McGrew",
+  "filename": "PM515.pdf",
+  "keys": [
+   "PM515"
+  ],
+  "path": "evidence/round5/PM515.pdf",
+  "reason": "",
+  "rights": "Missouri State Archives",
+  "pages": [
+   "evidence/round5/PM515.pdf"
+  ]
+ },
+ {
+  "id": 257,
+  "title": "Ethel Ames Lunsford",
+  "branch": "Cummins and Scott",
+  "filename": "aad_numident_ethel_ames_lunsford.txt",
+  "keys": [
+   "Scs7"
+  ],
+  "path": "evidence/round5/aad_numident_ethel_ames_lunsford.txt",
+  "reason": "",
+  "rights": "Record extract",
+  "pages": [
+   "evidence/round5/aad_numident_ethel_ames_lunsford.txt"
+  ]
+ },
+ {
+  "id": 258,
+  "title": "Judy 1942 Scott",
+  "branch": "Cummins and Scott",
+  "filename": "aad_numident_judy_1942_scott.txt",
+  "keys": [
+   "Scs3"
+  ],
+  "path": "evidence/round5/aad_numident_judy_1942_scott.txt",
+  "reason": "",
+  "rights": "Record extract",
+  "pages": [
+   "evidence/round5/aad_numident_judy_1942_scott.txt"
+  ]
+ },
+ {
+  "id": 259,
+  "title": "Judy 1944 Cummins",
+  "branch": "Cummins and Scott",
+  "filename": "aad_numident_judy_1944_cummins.txt",
+  "keys": [
+   "Scs3"
+  ],
+  "path": "evidence/round5/aad_numident_judy_1944_cummins.txt",
+  "reason": "",
+  "rights": "Record extract",
+  "pages": [
+   "evidence/round5/aad_numident_judy_1944_cummins.txt"
+  ]
+ },
+ {
+  "id": 260,
+  "title": "Judy 1972 1998 Bolles Anderson",
+  "branch": "Cummins and Scott",
+  "filename": "aad_numident_judy_1972_1998_bolles_anderson.txt",
+  "keys": [
+   "Scs3"
+  ],
+  "path": "evidence/round5/aad_numident_judy_1972_1998_bolles_anderson.txt",
+  "reason": "",
+  "rights": "Record extract",
+  "pages": [
+   "evidence/round5/aad_numident_judy_1972_1998_bolles_anderson.txt"
+  ]
+ },
+ {
+  "id": 261,
+  "title": "Judy 1999 Death",
+  "branch": "Cummins and Scott",
+  "filename": "aad_numident_judy_1999_death.txt",
+  "keys": [
+   "Scs3"
+  ],
+  "path": "evidence/round5/aad_numident_judy_1999_death.txt",
+  "reason": "",
+  "rights": "Record extract",
+  "pages": [
+   "evidence/round5/aad_numident_judy_1999_death.txt"
+  ]
+ },
+ {
+  "id": 262,
+  "title": "Leonard Lunsford 1942 Ss5",
+  "branch": "Cummins and Scott",
+  "filename": "aad_numident_leonard_lunsford_1942_ss5.txt",
+  "keys": [
+   "Scs7"
+  ],
+  "path": "evidence/round5/aad_numident_leonard_lunsford_1942_ss5.txt",
+  "reason": "",
+  "rights": "Record extract",
+  "pages": [
+   "evidence/round5/aad_numident_leonard_lunsford_1942_ss5.txt"
+  ]
+ },
+ {
+  "id": 263,
+  "title": "Leonard Lunsford 2001 Death",
+  "branch": "Cummins and Scott",
+  "filename": "aad_numident_leonard_lunsford_2001_death.txt",
+  "keys": [
+   "Scs7"
+  ],
+  "path": "evidence/round5/aad_numident_leonard_lunsford_2001_death.txt",
+  "reason": "",
+  "rights": "Record extract",
+  "pages": [
+   "evidence/round5/aad_numident_leonard_lunsford_2001_death.txt"
+  ]
+ },
+ {
+  "id": 264,
+  "title": "Wanda Jordan 2001 Death",
+  "branch": "Cummins and Scott",
+  "filename": "aad_numident_wanda_jordan_2001_death.txt",
+  "keys": [
+   "Scs6"
+  ],
+  "path": "evidence/round5/aad_numident_wanda_jordan_2001_death.txt",
+  "reason": "",
+  "rights": "Record extract",
+  "pages": [
+   "evidence/round5/aad_numident_wanda_jordan_2001_death.txt"
+  ]
+ },
+ {
+  "id": 265,
+  "title": "Wanda Scott Solomon Jordan",
+  "branch": "Cummins and Scott",
+  "filename": "aad_numident_wanda_scott_solomon_jordan.txt",
+  "keys": [
+   "Scs6"
+  ],
+  "path": "evidence/round5/aad_numident_wanda_scott_solomon_jordan.txt",
+  "reason": "",
+  "rights": "Record extract",
+  "pages": [
+   "evidence/round5/aad_numident_wanda_scott_solomon_jordan.txt"
+  ]
+ },
+ {
+  "id": 266,
+  "title": "Ca Death 1968 Henry A Lunsford",
+  "branch": "Cummins and Scott",
+  "filename": "ca_death_1968_henry_a_lunsford.txt",
+  "keys": [
+   "Scs9"
+  ],
+  "path": "evidence/round5/ca_death_1968_henry_a_lunsford.txt",
+  "reason": "",
+  "rights": "Record extract",
+  "pages": [
+   "evidence/round5/ca_death_1968_henry_a_lunsford.txt"
+  ]
+ },
+ {
+  "id": 267,
+  "title": "Clark Nv 1960 Judith Jenet Cummins",
+  "branch": "Cummins and Scott",
+  "filename": "clark_nv_1960_judith_jenet_cummins.txt",
+  "keys": [
+   "Scs4"
+  ],
+  "path": "evidence/round5/clark_nv_1960_judith_jenet_cummins.txt",
+  "reason": "",
+  "rights": "Record extract",
+  "pages": [
+   "evidence/round5/clark_nv_1960_judith_jenet_cummins.txt"
+  ]
+ },
+ {
+  "id": 268,
+  "title": "Clark Nv 1960 Judith Jenet Cummins Wallace Bolles",
+  "branch": "Cummins and Scott",
+  "filename": "clark_nv_1960_judith_jenet_cummins_wallace_bolles.png",
+  "keys": [
+   "Scs4"
+  ],
+  "path": "evidence/round5/clark_nv_1960_judith_jenet_cummins_wallace_bolles.png",
+  "reason": "",
+  "rights": "Clark County marriage index",
+  "pages": [
+   "evidence/round5/clark_nv_1960_judith_jenet_cummins_wallace_bolles.png"
+  ]
+ }
+]

@@ -1,0 +1,3 @@
+Source: California Death Index 1968 (DTH1968.CSV via Internet Archive dth1960s)
+URL: https://archive.org/download/dth1960s/DTH1968.CSV
+Row: LUNSFORD,HENRY,A,MALE,02/26/1886,12/30/1968,OKLAHOMA,SAN BERNARDINO,[redacted],ROLAND,

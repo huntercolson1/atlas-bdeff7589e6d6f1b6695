@@ -1,0 +1,3301 @@
+0 HEAD
+1 SOUR FAMILY_ARCHIVE
+2 VERS 2026.12
+2 NAME Audrey Lee Pelster Colson - Verified Family Tree (Confirmed & Highly Probable)
+1 DEST ANY
+1 DATE 24 DEC 2026
+1 SUBM @SUBM1@
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+0 @SUBM1@ SUBM
+1 NAME Private Family Research Archive (Audrey Lee Pelster Colson Project)
+0 @I1@ INDI
+1 NAME Audrey Lee /Pelster/
+2 SURN Pelster
+1 NAME Audrey Lee Pelster Colson
+2 TYPE aka
+1 SEX F
+1 BIRT
+2 PLAC Northern Kentucky
+1 NOTE Chart number: 1 | Generation: 0 | Confidence: Root | Supported path: Yes
+2 CONT Biography: Boone County recognized Audrey Lee Pelster in January 2015 after she placed second in the national NFL Punt, Pass & Kick finals. The minutes name both parents. Emilie’
+2 CONC s later obituary identifies Audrey under her married name.
+2 CONT Evidence & Conflicts: Northern Kentucky is the family-reported birthplace. The public records establish the family’s connection to the region.
+1 FAMC @F1@
+1 FAMS @F_ROOT@
+1 SOUR @S_fisc@
+1 SOUR @S_nfl@
+1 SOUR @S_e@
+0 @I2@ INDI
+1 NAME Damian Shane /Pelster/
+1 NAME Damian S. Pelster
+2 TYPE aka
+1 NAME Damian Pelster
+2 TYPE aka
+1 SEX M
+1 BIRT
+2 DATE ABT 1970
+1 NOTE Chart number: 2 | Generation: 1 | Confidence: Confirmed | Supported path: Yes
+2 CONT Reported dates and places: 1970 (likely)
+2 CONT Biography: Boone County Fiscal Court minutes (2015) and Emilie Linton’s 2025 obituary confirm Damian Shane Pelster and Constance Norman as Audrey’s parents; the Kenton County marri
+2 CONC age index pairs them in 2000. The California Birth Index records a likely 1970 Orange County birth for Damian S. Pelster (mother Cummins), possibly a sibling of Rhea L. (1966) an
+2 CONC d Tara M. (1968, matching family-reported aunt Tara). A possible 1986 match at Norwalk High School spells his name Damien.
+2 CONT Evidence & Conflicts: Audrey identified her father’s parents as Richard Earl Pelster and Cherl Gwenn Cummins. The California birth index supplies the maternal surname Cummins. A fu
+2 CONC ll birth record would provide separate documentary confirmation.
+1 FAMC @F2@
+1 FAMS @F1@
+1 SOUR @S_AP5@
+1 SOUR @S_ca@
+1 SOUR @S_nor@
+1 SOUR @S_fisc@
+1 SOUR @S_nfl@
+1 SOUR @S_m1@
+1 SOUR @S_license@
+1 SOUR @S_Scummins4@
+1 SOUR @S_Scummins5@
+1 SOUR @S_Scummins6@
+1 SOUR @S_Scummins7@
+1 SOUR @S_Scummins8@
+1 SOUR @S_SL4_1@
+1 SOUR @S_SL4_2@
+0 @I3@ INDI
+1 NAME Constance “Connie” /Linton/
+2 SURN Linton
+1 NAME Constance “Connie” Norman
+2 TYPE aka
+1 NAME Constance Linton
+2 TYPE aka
+1 NAME Connie Linton
+2 TYPE aka
+1 NAME Constance Norman
+2 TYPE aka
+1 SEX F
+1 BIRT
+2 DATE ABT 1964
+1 NOTE Chart number: 3 | Generation: 1 | Confidence: Confirmed | Supported path: Yes
+2 CONT Reported dates and places: 1964 (likely)
+2 CONT Biography: Born Constance Linton in Kentucky to Emilie Lucy Obermeier and Robert E. Lee Linton Sr., as confirmed by the Kentucky birth index (1964), Robert’s 2016 obituary, and Emi
+2 CONC lie’s 2025 obituary. Married Damian Shane Pelster (Kenton County index, 2000); both are named as Audrey’s parents in Boone County Fiscal Court minutes (2015).
+2 CONT Evidence & Conflicts: Norman was a former married surname, not her maiden name (Linton). Her link to both Robert E. Lee Linton Sr. and Emilie Lucy Obermeier is now confirmed via tw
+2 CONC o independent funeral obituaries alongside the 1964 birth index.
+1 FAMC @F3@
+1 FAMS @F1@
+1 SOUR @S_con@
+1 SOUR @S_lin@
+1 SOUR @S_fisc@
+1 SOUR @S_m1@
+1 SOUR @S_e@
+1 SOUR @S_sibling@
+1 SOUR @S_nfl@
+1 SOUR @S_SL4_1@
+1 SOUR @S_SL4_2@
+0 @I4@ INDI
+1 NAME Richard Earl /Pelster/
+1 NAME Richard Pelster
+2 TYPE aka
+1 NAME Rick Pelster
+2 TYPE aka
+1 SEX M
+1 NOTE Chart number: 4 | Generation: 2 | Confidence: Confirmed | Supported path: Yes
+2 CONT Biography: Audrey identified Richard Earl Pelster as her paternal grandfather. In 1950 Richard appears in the Los Angeles County household of Willard and Daisy Pelster. More than f
+2 CONC ifty years later, Willard’s obituary names Richard among his surviving sons.
+2 CONT Evidence & Conflicts: The connection to Damian comes from Audrey’s account. The census and obituary document the preceding generation. The directory entries below remain possible m
+2 CONC atches.
+1 FAMC @F4@
+1 FAMS @F2@
+1 SOUR @S_AP5@
+1 SOUR @S_p50@
+1 SOUR @S_ric@
+1 SOUR @S_d65@
+1 SOUR @S_d66@
+1 SOUR @S_d69@
+1 SOUR @S_d75@
+1 SOUR @S_crkx@
+1 SOUR @S_ca@
+1 SOUR @S_cap@
+1 SOUR @S_m1@
+1 SOUR @S_license@
+1 SOUR @S_SPel1@
+1 SOUR @S_Scummins9@
+0 @I5@ INDI
+1 NAME Cherl Gwenn /Cummins/
+2 SURN Cummins
+1 NAME Cheryl Cummins
+2 TYPE aka
+1 NAME Cherl G. Cummins-Reynolds
+2 TYPE aka
+1 NAME Cherl Cummins-Reynolds
+2 TYPE aka
+1 SEX F
+1 NOTE Chart number: 5 | Generation: 2 | Confidence: Confirmed | Supported path: Yes
+2 CONT Biography: Audrey identified Cherl Gwenn Cummins as her paternal grandmother. The California birth index pairs the surname Cummins with the maternal surname Scott in Riverside Coun
+2 CONC ty in 1944. Records for Judith Jenet Scott offer a possible explanation for that name.
+2 CONT Evidence & Conflicts: The index gives the surname Scott. Judith’s name change and her family’s ties to Riverside County make her a strong candidate. Cherl’s full birth record coul
+2 CONC d settle the question and identify her father.
+1 FAMC @F5@
+1 FAMS @F2@
+1 SOUR @S_AP5@
+1 SOUR @S_ca@
+1 SOUR @S_cher@
+1 SOUR @S_dir@
+1 SOUR @S_cap@
+1 SOUR @S_crkx@
+1 SOUR @S_m1@
+1 SOUR @S_license@
+1 SOUR @S_Scummins1@
+1 SOUR @S_Scummins2@
+1 SOUR @S_Scummins3@
+1 SOUR @S_Scummins4@
+1 SOUR @S_Scummins5@
+1 SOUR @S_Scummins6@
+1 SOUR @S_Scs1@
+1 SOUR @S_Scs2@
+1 SOUR @S_Scs3@
+1 SOUR @S_Scs4@
+1 SOUR @S_Scs5@
+0 @I6@ INDI
+1 NAME Robert E. Lee “Bob, Sam” /Linton/ Sr.
+1 NAME Robert E. Linton Sr.
+2 TYPE aka
+1 NAME Sam Linton
+2 TYPE aka
+1 NAME Bob Linton
+2 TYPE aka
+1 NAME Robert Lenton
+2 TYPE aka
+1 SEX M
+1 BIRT
+2 DATE 8 SEP 1938
+2 PLAC Boone County, Kentucky
+1 DEAT
+2 DATE 24 JUN 2016
+2 PLAC Northern Kentucky
+1 BURI
+2 PLAC Kentucky Veterans Cemetery North, Williamstown, Grant County, KY (Sec. 5, Site 0196)
+1 _MILT
+2 NOTE U.S. Army, SP4 (enlisted Nov/Dec 1955; Fort Leonard Wood MO; Aberdeen Proving Ground MD Ordnance School; 587th Engineer Company [Field Maintenance], Hanau, West Germany, Seventh Ar
+3 CONC my; Safe Driver Award for 8,000 accident-free miles, 1957)
+1 NOTE Chart number: 6 | Generation: 2 | Confidence: Confirmed | Supported path: Yes
+2 CONT Biography: Born in Boone County, Kentucky, to Walton barber Arthur Mason Linton Sr. and Viola Mae Brooks. Enlisted in the U.S. Army in late 1955, trained in light artillery repai
+2 CONC r at Aberdeen Proving Ground, and deployed in May 1956 to the 587th Engineer Company (Field Maintenance) in Hanau, West Germany, where he earned the Seventh Army Safe Driver Awar
+2 CONC d for 8,000 accident-free miles. Married Emilie Lucy Obermeier (their 60-year marriage is confirmed in both obituaries); by August 1958 Emilie had joined him in West Germany—roughl
+2 CONC y 150 miles northwest of her parents’ Bavarian Danube homeland. Buried with military honors at Kentucky Veterans Cemetery North.
+2 CONT Evidence & Conflicts: Upgraded from Highly probable to Confirmed: both Robert’s 2016 obituary (Serenity Funeral Care) and Emilie’s 2025 obituary (Chambers & Grubbs) independently c
+2 CONC onfirm his 60-year marriage to Emilie and name Constance Norman as their daughter.
+1 FAMC @F6@
+1 FAMS @F3@
+1 SOUR @S_con@
+1 SOUR @S_lin@
+1 SOUR @S_rb@
+1 SOUR @S_e@
+1 SOUR @S_sibling@
+1 SOUR @S_m2@
+1 SOUR @S_vet@
+1 SOUR @S_army@
+1 SOUR @S_train@
+1 SOUR @S_mech@
+1 SOUR @S_l50@
+1 SOUR @S_SL4_1@
+1 SOUR @S_SL4_2@
+1 SOUR @S_SL4_3@
+1 SOUR @S_SL4_4@
+1 SOUR @S_SCTX6@
+1 SOUR @S_SCTX7@
+1 SOUR @S_SCTX8@
+1 SOUR @S_SCTX9@
+0 @I7@ INDI
+1 NAME Emilie Lucy /Obermeier/
+2 SURN Obermeier
+1 NAME Emily Obermeier
+2 TYPE aka
+1 NAME Emilie Lucy Linton
+2 TYPE aka
+1 SEX F
+1 BIRT
+2 DATE 1936
+2 PLAC Kenton County, Kentucky
+1 DEAT
+2 DATE 27 OCT 2025
+2 PLAC Northern Kentucky
+1 RELI Roman Catholic
+1 NOTE Chart number: 7 | Generation: 2 | Confidence: Confirmed | Supported path: Yes
+2 CONT Biography: Born in Kenton County, Kentucky, the youngest of five daughters of Bavarian immigrants Alois Obermeier and Balbina Hofmann. Married Robert E. Lee Linton Sr. and joined h
+2 CONC im in Hanau, West Germany during his Seventh Army tour in 1958. Her 2025 memorial obituary names her husband of 60 years, her daughter Constance Norman, and her granddaughter Audre
+2 CONC y Lee Pelster Colson.
+2 CONT Evidence & Conflicts: Her obituary planned burial with Robert at Kentucky Veterans Cemetery North. An interment record for Emilie was not checked.
+1 FAMC @F7@
+1 FAMS @F3@
+1 SOUR @S_con@
+1 SOUR @S_lin@
+1 SOUR @S_e@
+1 SOUR @S_birth@
+1 SOUR @S_m2@
+1 SOUR @S_o50@
+1 SOUR @S_ger@
+1 SOUR @S_r@
+1 SOUR @S_alo@
+1 SOUR @S_film@
+1 SOUR @S_SL4_1@
+1 SOUR @S_SL4_2@
+1 SOUR @S_SCTX8@
+1 SOUR @S_SBALB5@
+0 @I8@ INDI
+1 NAME Willard Conrad /Pelster/
+1 NAME Willard C. Pelster
+2 TYPE aka
+1 SEX M
+1 BIRT
+2 DATE 5 APR 1915
+2 PLAC St. Joseph, Buchanan County, Missouri
+1 DEAT
+2 DATE 5 NOV 2002
+2 PLAC Crescent City, Del Norte County, California
+1 BURI
+2 PLAC Rose Hills Memorial Park, Whittier, Los Angeles County, California
+1 OCCU Laundry janitor (1940), industrial worker; 54-year Norwalk, CA resident
+1 NOTE Chart number: 8 | Generation: 3 | Confidence: Confirmed | Supported path: Yes
+2 CONT Biography: Born in St. Joseph, Missouri, and moved to Los Angeles County between 1935 and 1940 with wife Daisy June Price. His 2002 Long Beach Press-Telegram obituary confirms 54 y
+2 CONC ears of residence in Norwalk, California, burial at Rose Hills Memorial Park, and survival by daughter Roberta Elexon, sons Richard and Gary Pelster, sister Pearl Pelster, 7 grandc
+2 CONC hildren, and 13 great-grandchildren.
+2 CONT Evidence & Conflicts: The 1950 census places Richard in Willard’s household. Willard’s obituary also names Richard as a son.
+1 FAMC @F8@
+1 FAMS @F4@
+1 SOUR @S_PK501@
+1 SOUR @S_rules40@
+1 SOUR @S_p40@
+1 SOUR @S_la37@
+1 SOUR @S_will@
+1 SOUR @S_la40@
+1 SOUR @S_la41@
+1 SOUR @S_la42@
+1 SOUR @S_p50@
+1 SOUR @S_d65@
+1 SOUR @S_d66@
+1 SOUR @S_d75@
+1 SOUR @S_SPel1@
+1 SOUR @S_Scummins9@
+1 SOUR @S_SPel3@
+1 SOUR @S_SPel13@
+1 SOUR @S_SPel14@
+0 @I9@ INDI
+1 NAME Daisy June /Price/
+2 SURN Price
+1 NAME June Price
+2 TYPE aka
+1 NAME Daisy J. Pelster
+2 TYPE aka
+1 SEX F
+1 BIRT
+2 DATE ABT 1917
+2 PLAC Missouri
+1 DEAT
+2 DATE 30 MAY 1974
+2 PLAC Los Angeles County, California
+1 BURI
+2 PLAC Rose Hills Memorial Park, Whittier, California
+1 NOTE Chart number: 9 | Generation: 3 | Confidence: Highly probable | Supported path: Yes
+2 CONT Reported dates and places: 26 Jun 1917 (disputed; 1940/1950 censuses imply 1918–1919) · Missouri · 30 May 1974 · Los Angeles County, California
+2 CONT Biography: Willard Pelster’s wife appeared as June in 1940 and Daisy J. in 1950. Their daughter Roberta appears in both households. Daisy’s memorial records her death on 30 May 197
+2 CONC 4.
+2 CONT Evidence & Conflicts: Richard Earl Pelster’s birth index gives Price as his mother’s surname. The two censuses and memorial connect June and Daisy J. to Willard. Daisy’s reported b
+2 CONC irth on June 26, 1917 is only eight days after Robert Clark Price’s indexed birth. The dates conflict if they shared a mother.
+1 FAMS @F4@
+1 SOUR @S_PM501@
+1 SOUR @S_PM502@
+1 SOUR @S_PM503@
+1 SOUR @S_PM504@
+1 SOUR @S_PM519@
+1 SOUR @S_p40@
+1 SOUR @S_dai@
+1 SOUR @S_la40@
+1 SOUR @S_la41@
+1 SOUR @S_la42@
+1 SOUR @S_p50@
+1 SOUR @S_ric@
+1 SOUR @S_cap@
+1 SOUR @S_SPel13@
+1 SOUR @S_SPel11@
+1 SOUR @S_SPel12@
+1 SOUR @S_SPel14@
+0 @I11@ INDI
+1 NAME Judith Jenet /Scott/
+2 SURN Scott
+1 NAME Judy Jenet Cummins
+2 TYPE aka
+1 NAME Judith Jenet Cummins
+2 TYPE aka
+1 NAME Judith Bolles
+2 TYPE aka
+1 NAME Judy J. Bolles
+2 TYPE aka
+1 NAME Judy J. Anderson
+2 TYPE aka
+1 SEX F
+1 BIRT
+2 DATE 15 FEB 1926
+2 PLAC Norris / Red Oak, Latimer County, Oklahoma, USA
+1 DEAT
+2 DATE 27 JAN 1999
+2 PLAC Marysville (ZIP 95901), Yuba County, California, USA
+1 NOTE Chart number: 11 | Generation: 3 | Confidence: Highly probable | Supported path: Yes
+2 CONT Reported dates and places: 1926-02-15 · Norris / Red Oak, Latimer County, Oklahoma, USA · 1999-01-27 · Marysville (ZIP 95901), Yuba County, California, USA
+2 CONT Biography: Judith Jenet 'Judy' Scott was born 15 February 1926 in Norris / Red Oak, Latimer County, Oklahoma, to Earl William (William Earl) Scott and Virdie L. Lunsford. Migratin
+2 CONC g with her maternal Lunsford/Scott kin to Riverside County, California, she received a California Social Security number (area 573, in the same June-July 1942 Riverside issuance ba
+2 CONC tch as her uncle Leonard William Lunsford) in July 1942 as Judith Jenet Scott, and updated her Social Security card in November 1944 to Judy Jenet Cummins, four months after Cher
+2 CONC l Gwenn Cummins (mother Scott) was born in Riverside County. She remained Judith Jenet Cummins until marrying Wallace Bolles in Clark County, Nevada, on 7 November 1960, later upda
+2 CONC ting her Social Security record to Judith Bolles (June 1972) and Judy J. Anderson (November 1998) before dying as Judy J. Bolles on 27 January 1999 at ZIP 95901 (Marysville, Yuba C
+2 CONC ounty, California, 25 miles from Grass Valley where Cherl's daughters Rhea and Tara attended high school).
+2 CONT Evidence & Conflicts: The Scott surname, timing of Judith’s change to Cummins, and the family’s ties to Riverside County support this identification. No record examined directly na
+2 CONC mes Judith as Cherl’s mother.
+1 FAMC @F11@
+1 FAMS @F5@
+1 SOUR @S_Scs3@
+1 SOUR @S_Scs4@
+1 SOUR @S_Scs5@
+1 SOUR @S_Scs6@
+1 SOUR @S_Scs7@
+0 @I12@ INDI
+1 NAME Arthur Mason /Linton/ Sr.
+1 NAME Arthur M. Linton
+2 TYPE aka
+1 NAME A. M. Linton
+2 TYPE aka
+1 SEX M
+1 BIRT
+2 DATE JAN 1897
+2 PLAC Bath County, Kentucky
+1 DEAT
+2 DATE 28 APR 1962
+2 PLAC Kenton County / Walton, Kentucky
+1 BURI
+2 PLAC Independence Cemetery, Kenton County, Kentucky
+1 OCCU Barber in Walton, KY for 27 years
+1 _MILT
+2 NOTE WWI Draft Registration cohort (Sept 1918); no active military service found
+1 NOTE Chart number: 12 | Generation: 3 | Confidence: Confirmed | Supported path: Yes
+2 CONT Reported dates and places: Jan 1897 (1900 census; family trees report 15 Mar 1897) · Bath County, Kentucky · 28 Apr 1962 · Kenton County / Walton, Kentucky
+2 CONT Biography: Born in Bath County, Kentucky, to William Linton and Rose Anna “Belle” Manley, and famously switched in sex/relationship with his sister Artie in the 1910 census befor
+2 CONC e the 1920 Manley household clarified who was who. Married Viola Mae Brooks, worked as a Walton barber for 27 years, belonged to the Masonic lodge, and was buried at Independence C
+2 CONC emetery. His May 1962 Walton Advertiser obituary names son Robert Lee of Independence and twelve siblings.
+2 CONT Evidence & Conflicts: The 1900 census calls Arthur a son and Artie a daughter, both born in January 1897. The 1910 census reverses those labels. Alonzo and the family’s move connec
+2 CONC t the households. The 1938 birth entry clarifies his son’s middle names.
+1 FAMC @F12@
+1 FAMS @F6@
+1 SOUR @S_l20@
+1 SOUR @S_l00@
+1 SOUR @S_l10@
+1 SOUR @S_rose@
+1 SOUR @S_rb@
+1 SOUR @S_l50@
+1 SOUR @S_army@
+1 SOUR @S_arth@
+1 SOUR @S_62@
+1 SOUR @S_alice@
+1 SOUR @S_SL4_3@
+1 SOUR @S_SL4_4@
+0 @I13@ INDI
+1 NAME Viola Mae /Brooks/
+2 SURN Brooks
+1 NAME Viola M. Linton
+2 TYPE aka
+1 SEX F
+1 BIRT
+2 DATE DEC 1899
+2 PLAC Bourbon County, Kentucky
+1 DEAT
+2 DATE 25 OCT 1987
+2 PLAC Kenton / Boone County, Kentucky
+1 NOTE Chart number: 13 | Generation: 3 | Confidence: Confirmed | Supported path: Yes
+2 CONT Biography: Born in Bourbon County, Kentucky, daughter of Charles Brooks and Anna S. (Stasey) Brooks. Confirmed as Mrs. Viola Linton of Walton in both of her parents’ 1942 Walton Ad
+2 CONC vertiser obituaries and as mother of Robert E. Lee Linton Sr. in the 1938 Kentucky birth index and 1950 Boone County census. Died 25 October 1987 (KY Death Index cert. 24115).
+2 CONT Evidence & Conflicts: The index files her son under Lenton. His precise birth date agrees with the veterans’ burial record. The census and two death notices independently identif
+2 CONC y her parents.
+1 FAMC @F13@
+1 FAMS @F6@
+1 SOUR @S_rb@
+1 SOUR @S_b00@
+1 SOUR @S_anna@
+1 SOUR @S_chas@
+1 SOUR @S_bro@
+1 SOUR @S_l50@
+1 SOUR @S_army@
+1 SOUR @S_alice@
+1 SOUR @S_lb@
+1 SOUR @S_87@
+1 SOUR @S_vio@
+1 SOUR @S_vet@
+1 SOUR @S_SL4_5@
+0 @I14@ INDI
+1 NAME Alois /Obermeier/
+1 NAME Als. Obermeier
+2 TYPE aka
+1 NAME Aloys Obermeier
+2 TYPE aka
+1 SEX M
+1 BIRT
+2 DATE 20 JUN 1896
+2 PLAC Kruckenberg, parish Wiesent, Bavaria, Germany
+1 DEAT
+2 DATE 14 JAN 1974
+2 PLAC Florence, Boone County, Kentucky (obituary)
+1 BURI
+2 PLAC St. Cecilia Cemetery, Independence, Kentucky (memorial index)
+1 OCCU Winegrower’s son, farm laborer (1924), Kentucky farmer (1950)
+1 RELI Roman Catholic
+1 IMMI
+2 NOTE Departed Bremen 21 Aug 1924 aboard SS Republic (via Queenstown), arrived New York 1 Sep 1924 (NARA T715 r3532 f20/22, indexed 'Als. Obermeier'); naturalized U.S. citizen 1931
+1 _MILT
+2 NOTE World War I — Royal Bavarian Army, 11. Infanterie-Regiment 'von der Tann' (Regensburg, 6th Bavarian Infantry Division), III. Bataillon, 9. Kompagnie; listed as severely wounded (De
+3 CONC utsche Verlustlisten, Bayern 315, 9 Nov 1916, p. 16151)
+1 NOTE Chart number: 14 | Generation: 3 | Confidence: Confirmed | Supported path: Yes
+2 CONT Reported dates and places: 20 Jun 1896 · Kruckenberg, parish Wiesent, Bavaria, Germany · 14 Jan 1974 (Kentucky death index) · Florence, Boone County, Kentucky (obituary)
+2 CONT Biography: Born in the Danube winegrowing village of Kruckenberg, Bavaria, to Johann Obermeier and Maria Schütz. During World War I he served in the 11th Bavarian Infantry Regimen
+2 CONC t ('von der Tann', Regensburg), III Battalion, 9th Company, and was listed as severely wounded in November 1916. The regiment had fought on the Somme that September. The casualty l
+2 CONC ist gives no date or place for his injury. Surviving the war, he emigrated from Bremen aboard the SS Republic in August 1924 to join relatives in Covington, Kentucky, where his sis
+2 CONC ters Anna (Mother Hilda, later 6th Prioress of St. Walburg) and Franziska (Sr. Mildred) had already settled. Married Balbina Hofmann in 1926 (while his sister Crescentia married Ba
+2 CONC lbina’s brother Georg Hofmann), became a naturalized U.S. citizen in 1931, and farmed in Kenton County.
+2 CONT Evidence & Conflicts: The 1924 manifest names Kruckenberg twice and his father Joh. The 1896 baptism and his sister’s monastery records agree. The manifest’s age of 27 is one yea
+2 CONC r low. His 1974 notice says Bonn and age 76, while the death index says 75. The combined records strongly favor Kruckenberg and 1896. The specific travel match is highly probable
+2 CONC . His passenger booklet is for cabin passengers, although the surrounding index cover is marked third class. No fare class is assigned.
+1 FAMC @F14@
+1 FAMS @F7@
+1 SOUR @S_a24@
+1 SOUR @S_a24b@
+1 SOUR @S_a24i@
+1 SOUR @S_mil@
+1 SOUR @S_w99@
+1 SOUR @S_cen@
+1 SOUR @S_cency@
+1 SOUR @S_land@
+1 SOUR @S_wal@
+1 SOUR @S_o50@
+1 SOUR @S_e@
+1 SOUR @S_r@
+1 SOUR @S_alo@
+1 SOUR @S_74@
+1 SOUR @S_grave@
+1 SOUR @S_cita@
+1 SOUR @S_m3@
+1 SOUR @S_ss@
+1 SOUR @S_w96@
+1 SOUR @S_gw@
+1 SOUR @S_m4@
+1 SOUR @S_film@
+1 SOUR @S_SCTX1@
+1 SOUR @S_SCTX2@
+1 SOUR @S_SBALB1@
+1 SOUR @S_SBALB5@
+1 SOUR @S_SBALB6@
+1 SOUR @S_SBALB7@
+1 SOUR @S_SBALB8@
+1 SOUR @S_SBALB10@
+1 SOUR @S_SBALB11@
+1 SOUR @S_SBALB12@
+1 SOUR @S_SBALB13@
+1 SOUR @S_SCTX10@
+0 @I15@ INDI
+1 NAME Balbina /Hofmann/
+2 SURN Hofmann
+1 NAME Balbina Hoffman
+2 TYPE aka
+1 NAME Balbina Obermeier
+2 TYPE aka
+1 SEX F
+1 BIRT
+2 DATE ABT 1895
+2 PLAC Konzell, Lower Bavaria, Germany
+1 DEAT
+2 DATE ABT 1962
+2 PLAC Kenton County, Kentucky
+1 OCCU Farm laborer (1925 manifest), homemaker
+1 RELI Roman Catholic
+1 IMMI
+2 NOTE Departed Bremen 8 Dec 1925 aboard SS Republic with brother Georg Hofmann, arrived New York 19 Dec 1925 (NARA T715 r3773 f98–99, List 1 lines 26–27), bound for cousin George A. Grip
+3 CONC shover in Erlanger, Kenton County, KY; naturalized by 1950
+1 NOTE Chart number: 15 | Generation: 3 | Confidence: Confirmed | Supported path: Yes
+2 CONT Reported dates and places: c. 1895 · Konzell, Lower Bavaria, Germany · 28 Mar 1962 (index) / 29 Mar 1962 (newspaper) · Kenton County, Kentucky
+2 CONT Biography: Born around 1895 in Konzell, Bavaria, before her father Jakob Hofmann moved the family to Niederachdorf near the Danube prior to 1900. On December 8, 1925, Balbina (30
+2 CONC ) and her younger brother Georg (22) sailed from Bremen aboard the SS Republic—a crossing whose index also names William Falkner of Oxford, Mississippi—arriving in New York on Dece
+2 CONC mber 19 bound for their cousin George Anthony Gripshover in Erlanger, Kentucky. In 1926 she married Alois Obermeier in Kenton County, while her brother Georg married Alois’s siste
+2 CONC r Crescentia, forming a trans-Atlantic double sibling marriage between Kruckenberg and Niederachdorf.
+2 CONT Evidence & Conflicts: The full 1925 T715 passenger manifest (Roll 3773, frames 98–99) resolves her birthplace (Konzell) and confirms her father Jakob Hofmann of Niederachdorf, expl
+2 CONC aining why Pondorf 1883–1899 baptisms were empty. Her mother’s name (slot 31) awaits a human Matricula check of Konzell (~1895) or Pondorf 034 (1903/1906) or her 1962 Kentucky deat
+2 CONC h certificate #08754. Death date differs by one day between the state index (28 Mar 1962) and Walton Advertiser (29 Mar 1962).
+1 FAMC @F15@
+1 FAMS @F7@
+1 SOUR @S_pod95@
+1 SOUR @S_cover@
+1 SOUR @S_geo@
+1 SOUR @S_bny1@
+1 SOUR @S_bny2@
+1 SOUR @S_pond@
+1 SOUR @S_ed@
+1 SOUR @S_birth@
+1 SOUR @S_m3@
+1 SOUR @S_film@
+1 SOUR @S_o50@
+1 SOUR @S_bal@
+1 SOUR @S_62@
+1 SOUR @S_grave@
+1 SOUR @S_citb@
+1 SOUR @S_rep@
+1 SOUR @S_e@
+1 SOUR @S_r@
+1 SOUR @S_SBALB1@
+1 SOUR @S_SBALB2@
+1 SOUR @S_SBALB3@
+1 SOUR @S_SBALB4@
+1 SOUR @S_SBALB6@
+1 SOUR @S_SBALB9@
+1 SOUR @S_SBALB5@
+1 SOUR @S_SBALB7@
+1 SOUR @S_SBALB8@
+1 SOUR @S_SBALB14@
+1 SOUR @S_SCTX10@
+0 @I16@ INDI
+1 NAME Jacob Emery /Pelster/
+1 NAME Jack Emery Pelster
+2 TYPE aka
+1 NAME Jack Pelster
+2 TYPE aka
+1 NAME Jacob E. Pelster
+2 TYPE aka
+1 SEX M
+1 BIRT
+2 DATE BET 1884 AND 1885
+2 PLAC Kansas (Nemaha County)
+1 DEAT
+2 DATE 16 DEC 1978
+2 PLAC Los Angeles County, California (Maywood per lead)
+1 BURI
+2 PLAC Rose Hills Memorial Park, Whittier, CA — Sequoia Lawn, Gate 1, Section 17, Lot 14809, Grave 1
+1 NOTE Chart number: 16 | Generation: 4 | Confidence: Confirmed | Supported path: Yes
+2 CONT Reported dates and places: 1885-06-01 (1900 census: June 1884) · Kansas (Nemaha County) · 1978-12-16 · Los Angeles County, California (Maywood per lead)
+2 CONT Biography: In January 1920 Jacob E. Pelster worked as a railroad boilermaker in St. Joseph. His son Willard was four. Willard’s sisters Catharine and Pearl appear on either side o
+2 CONC f his name.
+2 CONT Evidence & Conflicts: The census calls Willard C. Jacob’s son. His age, birthplace and sister Pearl match Willard’s obituary. The Kansas census and the later Jack Emery Pelster mem
+2 CONC orial differ by a year.
+1 FAMS @F8@
+1 SOUR @S_PK501@
+1 SOUR @S_PK502@
+1 SOUR @S_PK503@
+1 SOUR @S_PK504@
+1 SOUR @S_PK520@
+1 SOUR @S_SPel2@
+1 SOUR @S_SPel3@
+1 SOUR @S_SPel13@
+1 SOUR @S_SPel14@
+0 @I17@ INDI
+1 NAME Susan Elizabeth /Kerner/
+2 SURN Kerner
+1 NAME Susie E. Kerner
+2 TYPE aka
+1 NAME Susan Elizabeth Pelster
+2 TYPE aka
+1 SEX F
+1 BIRT
+2 DATE ABT 1890
+2 PLAC St. Joseph, Buchanan County, Missouri (tree lead)
+1 DEAT
+2 DATE ABT 1981
+2 PLAC Los Angeles County, California (tree lead)
+1 BURI
+2 PLAC Rose Hills Memorial Park, Whittier, CA (tree lead)
+1 NOTE Chart number: 17 | Generation: 4 | Confidence: Highly probable | Supported path: Yes
+2 CONT Reported dates and places: 1890-08-27 (tree lead) · St. Joseph, Buchanan County, Missouri (tree lead) · 1981-05-27 (tree lead) · Los Angeles County, California (tree lead)
+2 CONT Biography: Susie E. appears beside Jacob in 1920. The enumerator gave her father’s birthplace as “At sea.” In the same dwelling lived Sarah J. Kerner and her daughter Anna.
+2 CONT Evidence & Conflicts: The household, the unusual birthplace and the Kerner certificates support Susie’s identity. The census names her as Jacob’s wife and describes the children i
+2 CONC n relation to Jacob. Her full dates come from the family tree.
+1 FAMC @F17@
+1 FAMS @F8@
+1 SOUR @S_PK501@
+1 SOUR @S_PK505@
+1 SOUR @S_PK506@
+1 SOUR @S_PK514@
+1 SOUR @S_PK520@
+1 SOUR @S_PK521@
+1 SOUR @S_SPel13@
+0 @I22@ INDI
+1 NAME Earl William /Scott/
+1 NAME William Earl Scott
+2 TYPE aka
+1 NAME Earl W. Scott
+2 TYPE aka
+1 NAME William E. Scott
+2 TYPE aka
+1 NAME Earl Scott
+2 TYPE aka
+1 SEX M
+1 BIRT
+2 DATE ABT 1906
+2 PLAC Hot Springs, Garland County, Arkansas, USA (tree lead)
+1 NOTE Chart number: 22 | Generation: 4 | Confidence: Confirmed | Supported path: Yes
+2 CONT Reported dates and places: 1906-08-16 (tree lead) · Hot Springs, Garland County, Arkansas, USA (tree lead)
+2 CONT Biography: Earl William (William Earl) Scott is documented across six NARA NUMIDENT SS-5 applications of his daughters Judith Jenet Scott (b. 1926, Norris/Red Oak, OK) and Wanda Le
+2 CONC e Scott (b. 1932, Red Oak, Latimer County, OK) as their father alongside mother Virdie L. Lunsford. An authored family database (sorrellgenealogy.com, Family Group Sheet F49024) re
+2 CONC ports he was born 16 August 1906 in Hot Springs, Garland County, Arkansas, and married Virdie Lunsford on 14 September 1924, though his own parents and death record remain unverifi
+2 CONC ed in open primary records.
+2 CONT Evidence & Conflicts: Birth date/place (16 Aug 1906, Hot Springs, AR) and marriage date (14 Sep 1924) come from an authored online tree lead (sorrellgenealogy.com F49024) and hav
+2 CONC e not yet been verified in original 1910-1940 Arkansas/Oklahoma census or Latimer County marriage records. No matching California Death Index (1940-1970) or NARA NUMIDENT SS-5/Deat
+2 CONC h entry was found for Earl/William Earl Scott born 1906.
+1 FAMS @F11@
+1 SOUR @S_Scs3@
+1 SOUR @S_Scs6@
+1 SOUR @S_Scs10@
+0 @I23@ INDI
+1 NAME Virdie L. /Lunsford/
+2 SURN Lunsford
+1 NAME Verdie L. Lunsford
+2 TYPE aka
+1 NAME Verdi L. Lunsford
+2 TYPE aka
+1 NAME Virdie Scott
+2 TYPE aka
+1 NAME Virdie Frankenhoff
+2 TYPE aka
+1 SEX F
+1 BIRT
+2 DATE BET 1907 AND 1910
+2 PLAC Oklahoma, USA (inferred from siblings)
+1 DEAT
+2 DATE AFT JUN 2002
+1 NOTE Chart number: 23 | Generation: 4 | Confidence: Confirmed | Supported path: Yes
+2 CONT Reported dates and places: abt 1907-1910 · Oklahoma, USA (inferred from siblings) · after 2002-06 · Hemet, Riverside County, California, USA (last known residence)
+2 CONT Biography: Virdie L. Lunsford was a daughter of Henry A. Lunsford and Nancy L. Miller of Latimer/Le Flore County, Oklahoma. She married Earl William Scott (authored tree lead: 14 S
+2 CONC eptember 1924) and bore daughters Judith Jenet Scott (1926, Norris/Red Oak, OK) and Wanda Lee Scott (1932, Red Oak, OK), both documented in NARA NUMIDENT SS-5 applications. By th
+2 CONC e early 1940s her family migrated to Hemet, Riverside County, California; she later married a Frankenhoff (plausibly Fred W. Frankenhoff, 1909-2003, Hemet ZIP 92543) and was livin
+2 CONC g in Hemet in June 2002 when named as a surviving sister in the Woodland, California obituary of Ethel Viola (Lunsford) Ames.
+2 CONT Evidence & Conflicts: Exact birth date and death date (after June 2002; absent from 1936-2007 NUMIDENT Death file, suggesting post-2007 death or different filing name) not yet veri
+2 CONC fied in primary records. Marriage to Fred W. Frankenhoff (1909-2003, Hemet ZIP 92543) is probable based on rare surname + exact Hemet residence.
+1 FAMC @F23@
+1 FAMS @F11@
+1 SOUR @S_Scs3@
+1 SOUR @S_Scs6@
+1 SOUR @S_Scs8@
+1 SOUR @S_Scs10@
+0 @I24@ INDI
+1 NAME William /Linton/
+1 NAME W. M. Lenton
+2 TYPE aka
+1 NAME W. N. Lynton
+2 TYPE aka
+1 NAME M. M. Linton (typo in 1922 notice)
+2 TYPE aka
+1 SEX M
+1 BIRT
+2 DATE BET 1854 AND 1860
+2 PLAC Indiana (1900 census) or Kentucky (1910, 1920 censuses)
+1 DEAT
+2 DATE 10 AUG 1922
+2 PLAC Montgomery County, Kentucky
+1 OCCU Farmer
+1 NOTE Chart number: 24 | Generation: 4 | Confidence: Confirmed | Supported path: Yes
+2 CONT Reported dates and places: c. 1854–1860 (disputed: 1900 census May 1860; 1922 death index implies ~1854) · Indiana (1900 census) or Kentucky (1910, 1920 censuses) · 10 Aug 1922 · M
+2 CONC ontgomery County, Kentucky
+2 CONT Biography: Farmer in Sharpsburg (Bath County) and Howards Mill (Montgomery County), Kentucky, married to Rose Anna “Belle” Manley around 1883. Recorded across three censuses unde
+2 CONC r the phonetic spellings Lenton, Lynton, and Linton. Died 10 August 1922 in Montgomery County (KY Death Index cert. 18727).
+2 CONT Evidence & Conflicts: Parentage remains UNRESOLVED. Round 4 disproved the online-tree claim that William was Greenberry Linton Jr. of Peaks Mill, Franklin County: original 1900 Fra
+2 CONC nklin County census and 1933 KY Death Index (#28452) prove Greenberry Linton Jr. (b. Mar 1857, wife Lizzy) lived in Peaks Mill simultaneously and died in Fayette County in Decembe
+2 CONC r 1933, eleven years after William’s death. Original image of 1922 certificate #18727 is needed to inspect the transcribed Green Berry Linton / Sallie Membow entry.
+1 FAMS @F12@
+1 SOUR @S_l20@
+1 SOUR @S_wml@
+1 SOUR @S_wmm@
+1 SOUR @S_l00@
+1 SOUR @S_l10@
+1 SOUR @S_mm@
+1 SOUR @S_d22@
+1 SOUR @S_rose@
+1 SOUR @S_af@
+1 SOUR @S_wf@
+1 SOUR @S_SL4_7@
+1 SOUR @S_SL4_8@
+1 SOUR @S_SL8@
+1 SOUR @S_SL4_5@
+0 @I25@ INDI
+1 NAME Rose Anna “Belle” /Manley/
+2 SURN Manley
+1 NAME Rosana Manley
+2 TYPE aka
+1 NAME Roseanna Manley
+2 TYPE aka
+1 NAME Belle Linton
+2 TYPE aka
+1 NAME Rose A. Linton
+2 TYPE aka
+1 SEX F
+1 BIRT
+2 DATE MAY 1857
+2 PLAC Bath County, Kentucky
+1 DEAT
+2 DATE 2 JUL 1940
+2 PLAC Boone County, Kentucky
+1 NOTE Chart number: 25 | Generation: 4 | Confidence: Highly probable | Supported path: Yes
+2 CONT Reported dates and places: May 1857 (1 May 1857 birth register transcription; Oct 1857 in 1900 census) · Bath County, Kentucky · 2 Jul 1940 · Boone County, Kentucky
+2 CONT Biography: Born in Bath County, Kentucky, to William Manley and Lydia Mitchell; enumerated in their Bath County (1860) and Owen County (1870) households as Rosana and Roseanna. Mar
+2 CONC ried William Linton around 1883, raised a large family including Arthur Mason and Alonzo Linton, and died at Walton in July 1940.
+2 CONT Evidence & Conflicts: The 1940 notice and state index point to July 2. The 1900 census says October 1857, the transcribed birth entry May 1857. The 1860 and 1870 ages are also cons
+2 CONC istent with 1858. Her birth name is highly probable.
+1 FAMC @F25@
+1 FAMS @F12@
+1 SOUR @S_l20@
+1 SOUR @S_m60@
+1 SOUR @S_m61@
+1 SOUR @S_m70@
+1 SOUR @S_rma@
+1 SOUR @S_rmb@
+1 SOUR @S_rmw@
+1 SOUR @S_l00@
+1 SOUR @S_l10@
+1 SOUR @S_rose@
+1 SOUR @S_d40@
+1 SOUR @S_af@
+1 SOUR @S_rf@
+1 SOUR @S_SL4_5@
+0 @I26@ INDI
+1 NAME Charles /Brooks/
+1 NAME Charley Brooks
+2 TYPE aka
+1 NAME Charly Brook
+2 TYPE aka
+1 NAME Chas. Brooks
+2 TYPE aka
+1 SEX M
+1 BIRT
+2 DATE BET 1864 AND 1865
+2 PLAC Ohio (1870, 1880, 1900, 1930 censuses; 1940 census conflicts with KY)
+1 DEAT
+2 DATE 1 APR 1942
+2 PLAC Verona, Boone County, Kentucky
+1 OCCU Farmer
+1 NOTE Chart number: 26 | Generation: 4 | Confidence: Confirmed | Supported path: Yes
+2 CONT Biography: Born in Adams County, Ohio, probably a son of Civil War veteran Joseph Brooks. Matilda is a possible mother. Moved as a youth to Bath County, Kentucky, married Anna S. (
+2 CONC Stasey) around November 1886 (consistent with their ages at marriage in the 1930 census), farmed at Flat Rock in Bourbon County, and retired on Verona & Bracht Pike in Boone Count
+2 CONC y beside his sons Thomas Lee (WWI veteran) and Henry E. while his likely brother Thomas J. also lived in Boone County. Died 1 April 1942, less than a month after Anna.
+2 CONT Evidence & Conflicts: His link to Joseph Brooks (52) is upgraded to Highly probable via the newly located 1930 Verona census (confirming OH birth, OH parents, ~1886 marriage) and p
+2 CONC arallel migration of brother Thomas J. Brooks from Joseph’s 1870/1880 household to southern Boone County. His 1942 KY death certificate (#08111) remains the key record to confirm b
+2 CONC oth parents directly.
+1 FAMC @F26@
+1 FAMS @F13@
+1 SOUR @S_br40@
+1 SOUR @S_bt40@
+1 SOUR @S_bro@
+1 SOUR @S_bh70@
+1 SOUR @S_bh80@
+1 SOUR @S_bhm@
+1 SOUR @S_b00@
+1 SOUR @S_chas@
+1 SOUR @S_anna@
+1 SOUR @S_d42@
+1 SOUR @S_SB15@
+1 SOUR @S_SB16@
+1 SOUR @S_SB17@
+1 SOUR @S_SB18@
+1 SOUR @S_SB5@
+1 SOUR @S_SB7@
+1 SOUR @S_SB10@
+1 SOUR @S_SB11@
+1 SOUR @S_SCTX11@
+0 @I27@ INDI
+1 NAME Anna S. “Stasey” /Brooks/
+1 NAME Stasey Brooks
+2 TYPE aka
+1 NAME Stacy Brooks
+2 TYPE aka
+1 NAME Annie Brooks
+2 TYPE aka
+1 NAME Anna Guthrie
+2 TYPE aka
+1 SEX F
+1 BIRT
+2 DATE BET 1863 AND 1864
+2 PLAC Ohio (1870, 1880, 1900, 1930 censuses; 1940 conflicts with KY)
+1 DEAT
+2 DATE 5 MAR 1942
+2 PLAC Verona, Boone County, Kentucky
+1 NOTE Chart number: 27 | Generation: 4 | Confidence: Confirmed | Supported path: Yes
+2 CONT Biography: Born in Ohio, enumerated in 1870 with her mother Martha Jane Guthrie in Emeline Vane’s Adams County household and in 1880 in Bath County, Kentucky, as stepdaughter of Jo
+2 CONC seph Brooks. Married Joseph’s son Charles Brooks around November 1886 (their step-sibling union endured 55 years). Died 5 March 1942 in Boone County, survived by daughter Mrs. Viol
+2 CONC a Linton of Walton.
+2 CONT Evidence & Conflicts: Upgraded link to Martha Jane Guthrie (55) to Highly probable via convergence of 1870, 1880, 1900, 1930 (OH birth, OH parents, married age 23), and 1942 notice
+2 CONC s. Her father (slot 54) remains Unresolved; tree claims of John Bryan or William McDaniel are chronologically contradicted.
+1 FAMC @F27@
+1 FAMS @F13@
+1 SOUR @S_br40@
+1 SOUR @S_bt40@
+1 SOUR @S_bro@
+1 SOUR @S_bh80@
+1 SOUR @S_bh71@
+1 SOUR @S_bhm@
+1 SOUR @S_bhs@
+1 SOUR @S_b00@
+1 SOUR @S_anna@
+1 SOUR @S_chas@
+1 SOUR @S_d42@
+1 SOUR @S_annat@
+1 SOUR @S_SB15@
+1 SOUR @S_SB6@
+1 SOUR @S_SB7@
+1 SOUR @S_SB9@
+1 SOUR @S_SB10@
+1 SOUR @S_SB11@
+1 SOUR @S_SB18@
+0 @I28@ INDI
+1 NAME Johann Evangelist /Obermeier/
+1 NAME Johannes Evangelist Obermeier
+2 TYPE aka
+1 NAME John Obermeier
+2 TYPE aka
+1 NAME Joh. Obermeier
+2 TYPE aka
+1 SEX M
+1 BIRT
+2 DATE 4 DEC 1860
+2 PLAC Kruckenberg, parish Wörth an der Donau, Bavaria
+1 DEAT
+2 DATE AFT 1924
+1 OCCU Winegrower (Weinbauer / Söldner), Kruckenberg
+1 RELI Roman Catholic
+1 NOTE Chart number: 28 | Generation: 4 | Confidence: Confirmed | Supported path: Yes
+2 CONT Biography: The Wörth baptism records Johann’s birth on December 4, 1860, in Kruckenberg. Like his father, he worked in the vineyards. His marriage to Maria appears in Wiesent in 18
+2 CONC 85 after a parish boundary change.
+2 CONT Evidence & Conflicts: The baptism names both parents. The 1924 passenger gives his father as Joh. Obermeier and his birthplace as Kruckenberg. His age is one year low. A matching b
+2 CONC irth date and his sister’s monastery record tie the Kentucky family to these parents despite the Bonn obituary reference. A possible half-sister, Crescentia, is assigned a differen
+2 CONC t mother by a member tree. Her baptism remains unverified.
+1 FAMC @F28@
+1 FAMS @F14@
+1 SOUR @S_a24@
+1 SOUR @S_a24b@
+1 SOUR @S_a24i@
+1 SOUR @S_w96@
+1 SOUR @S_w99@
+1 SOUR @S_mil@
+1 SOUR @S_alo@
+1 SOUR @S_cen@
+1 SOUR @S_cency@
+1 SOUR @S_cenalt@
+1 SOUR @S_wj@
+1 SOUR @S_wji@
+1 SOUR @S_parish@
+1 SOUR @S_wa45@
+1 SOUR @S_wm@
+1 SOUR @S_wi@
+1 SOUR @S_w93@
+1 SOUR @S_ss@
+1 SOUR @S_gw@
+1 SOUR @S_m4@
+1 SOUR @S_SBAV13@
+1 SOUR @S_SBALB12@
+1 SOUR @S_SBALB13@
+0 @I29@ INDI
+1 NAME Maria /Schütz/
+2 SURN Schütz
+1 NAME Maria Obermeier
+2 TYPE aka
+1 SEX F
+1 BIRT
+2 DATE 21 SEP 1865
+2 PLAC Wörth an der Donau, Bavaria
+1 RELI Roman Catholic
+1 NOTE Chart number: 29 | Generation: 4 | Confidence: Confirmed | Supported path: Yes
+2 CONT Reported dates and places: 21 Sep 1865 (baptism; marriage column says 27 Sep) · Wörth an der Donau, Bavaria
+2 CONT Biography: A September 1865 baptism in Pfraumbach names Michael Schütz and Anna. Maria’s parents also appear at her marriage to Johann. Their children Anna and Alois were baptize
+2 CONC d in Wiesent.
+2 CONT Evidence & Conflicts: The baptism names both parents. The 1924 passenger gives his father as Joh. Obermeier and his birthplace as Kruckenberg. His age is one year low. A matching b
+2 CONC irth date and his sister’s monastery record tie the Kentucky family to these parents despite the Bonn obituary reference. Maria’s day of birth reads as September 21 in the baptis
+2 CONC m and 27 in the marriage register.
+1 FAMC @F29@
+1 FAMS @F14@
+1 SOUR @S_a24@
+1 SOUR @S_a24b@
+1 SOUR @S_a24i@
+1 SOUR @S_w96@
+1 SOUR @S_w99@
+1 SOUR @S_mil@
+1 SOUR @S_alo@
+1 SOUR @S_cen@
+1 SOUR @S_cency@
+1 SOUR @S_cenalt@
+1 SOUR @S_ws@
+1 SOUR @S_wa58@
+1 SOUR @S_wm@
+1 SOUR @S_wi@
+1 SOUR @S_w93@
+1 SOUR @S_ss@
+1 SOUR @S_gw@
+1 SOUR @S_m4@
+1 SOUR @S_SBALB13@
+0 @I30@ INDI
+1 NAME Jakob /Hofmann/
+1 NAME Jacob Hofmann
+2 TYPE aka
+1 SEX M
+1 BIRT
+2 DATE BEF 1875
+2 PLAC Bavaria, Germany
+1 DEAT
+2 DATE AFT DEC 1925
+2 PLAC Bavaria, Germany (likely Niederachdorf)
+1 OCCU Farmer / cottager (Niederachdorf, Oberpfalz)
+1 RELI Roman Catholic
+1 IMMI
+2 NOTE Remained in Bavaria; children Balbina (1925) and Georg (1925) emigrated to Kenton County, Kentucky
+1 NOTE Chart number: 30 | Generation: 4 | Confidence: Confirmed | Supported path: Yes
+2 CONT Reported dates and places: before 1875 (est.) · Bavaria, Germany · after Dec 1925 · Bavaria, Germany (likely Niederachdorf)
+2 CONT Biography: Father of Balbina Hofmann and her brother Georg Hofmann. Resided in Konzell, Bavaria around 1895 when Balbina was born, then relocated his family before 1900 to the Danu
+2 CONC be village of Niederachdorf (parish Pondorf), where Georg was born around 1903. Directly named as Father Jakob Hofmann, Niederachdorf/Oberpfalz on both lines 26 and 27 of the Decem
+2 CONC ber 19, 1925 SS Republic passenger manifest.
+2 CONT Evidence & Conflicts: Newly confirmed in Round 4 from the original two-page NARA T715 manifest (Roll 3773, frames 98–99). His wife (slot 31, Balbina’s mother) is not named on the m
+2 CONC anifest and awaits a human check of Konzell (~1895) or Pondorf 034 (1903/1906) parish registers or Balbina’s 1962 Kentucky death certificate #08754.
+1 FAMS @F15@
+1 SOUR @S_SBALB1@
+1 SOUR @S_SBALB2@
+1 SOUR @S_SBALB3@
+1 SOUR @S_SBALB4@
+1 SOUR @S_SBAV15@
+1 SOUR @S_SBAV14@
+1 SOUR @S_SBALB14@
+0 @I34@ INDI
+1 NAME Martin Franklin /Kerner/
+1 NAME Martin Kerner
+2 TYPE aka
+1 NAME Martin F. Kerner
+2 TYPE aka
+1 SEX M
+1 BIRT
+2 DATE 18 MAY 1843
+2 PLAC At sea — born on steamship while crossing the Atlantic Ocean
+1 DEAT
+2 DATE 14 AUG 1912
+2 PLAC Sisters Hospital, St. Joseph, Buchanan County, Missouri
+1 BURI
+2 PLAC Ashland Cemetery, St. Joseph, Missouri (16 August 1912)
+1 OCCU Railroad switchman, Union Station (St. Joseph)
+1 IMMI
+2 NOTE Born aboard a steamship crossing the Atlantic Ocean, 18 May 1843; father John Kerner born in Germany
+1 NOTE Chart number: 34 | Generation: 5 | Confidence: Highly probable | Supported path: Yes
+2 CONT Biography: A seven-year-old Martin in Ohio had an unusual entry in the birthplace column. Sixty-two years later the death certificate of a St. Joseph railroad switchman described h
+2 CONC is birth on a steamship crossing the Atlantic.
+2 CONT Evidence & Conflicts: Susie’s 1920 census entry independently gives her father’s birthplace as at sea. Anna’s certificate names the same couple and repeats the crossing. A record n
+2 CONC aming Susie as their daughter is still needed.
+1 FAMC @F34@
+1 FAMS @F17@
+1 SOUR @S_PK501@
+1 SOUR @S_PK505@
+1 SOUR @S_PK506@
+1 SOUR @S_PK511@
+1 SOUR @S_PK514@
+1 SOUR @S_PK519@
+1 SOUR @S_PK521@
+1 SOUR @S_PK529@
+1 SOUR @S_SPel4@
+1 SOUR @S_SPel5@
+1 SOUR @S_SPel13@
+0 @I35@ INDI
+1 NAME Sarah Jane /Gordon/
+2 SURN Gordon
+1 NAME Sarah J. Kerner
+2 TYPE aka
+1 SEX F
+1 BIRT
+2 DATE 23 MAR 1848
+2 PLAC Buchanan County, Missouri
+1 DEAT
+2 DATE 28 JAN 1929
+2 PLAC 2228 S. 12th St., St. Joseph, Buchanan County, Missouri
+1 BURI
+2 PLAC Ashland Cemetery, St. Joseph, Missouri (30 January 1929)
+1 OCCU At home
+1 NOTE Chart number: 35 | Generation: 5 | Confidence: Highly probable | Supported path: Yes
+2 CONT Biography: Widowed Sarah lived with daughter Anna in 1920. The enumerator counted Susie and Jacob’s family separately in the same dwelling. Sarah’s death certificate identifies Mar
+2 CONC tin F. Kerner as her late husband.
+2 CONT Evidence & Conflicts: The shared household and the birthplace recorded for Susie’s father point to Sarah and Martin. Sarah’s daughters Anna and Sara have certificates naming both p
+2 CONC arents.
+1 FAMC @F35@
+1 FAMS @F17@
+1 SOUR @S_PK501@
+1 SOUR @S_PK505@
+1 SOUR @S_PK506@
+1 SOUR @S_PK514@
+1 SOUR @S_PK519@
+1 SOUR @S_PK521@
+1 SOUR @S_SPel5@
+1 SOUR @S_SPel13@
+0 @I46@ INDI
+1 NAME Henry A. /Lunsford/
+1 NAME Henry Lunsford
+2 TYPE aka
+1 SEX M
+1 BIRT
+2 DATE 26 FEB 1886
+2 PLAC Oklahoma (Indian Territory), USA
+1 DEAT
+2 DATE 30 DEC 1968
+2 PLAC San Bernardino County, California, USA
+1 NOTE Chart number: 46 | Generation: 5 | Confidence: Confirmed | Supported path: Yes
+2 CONT Biography: Henry A. Lunsford was born 26 February 1886 in Oklahoma (Indian Territory) to a Lunsford father and a mother whose maiden surname was Roland. With his wife Nancy L. Mill
+2 CONC er, he raised a large family in Shady Point (Le Flore County) and Red Oak (Latimer County), Oklahoma, including children Virdie (Scott/Frankenhoff), Alek Lewis (1916-2010), Ethel V
+2 CONC iola (1920-2002), William Leonard (1926-2001), Grace (Limbaugh), and Jim, before relocating to Southern California. He died 30 December 1968 in San Bernardino County, California, h
+2 CONC olding an Oklahoma-issued Social Security number (area 442).
+2 CONT Evidence & Conflicts: Match between the Henry A. Lunsford named on Ethel/Leonard's NUMIDENT SS-5s and the 1968 San Bernardino County CA Death Index entry (b. 26 Feb 1886 OK, mothe
+2 CONC r Roland, OK [redacted]) is highly probable and should be confirmed against 1920/1930 Latimer/Le Flore County OK censuses.
+1 FAMC @F46@
+1 FAMS @F23@
+1 SOUR @S_Scs7@
+1 SOUR @S_Scs8@
+1 SOUR @S_Scs9@
+0 @I47@ INDI
+1 NAME Nancy L. /Miller/
+2 SURN Miller
+1 NAME Nancy Lunsford
+2 TYPE aka
+1 SEX F
+1 DEAT
+2 DATE BEF JUN 2002
+1 NOTE Chart number: 47 | Generation: 5 | Confidence: Confirmed | Supported path: Yes
+2 CONT Biography: Nancy L. Miller married Henry A. Lunsford and was the mother of Virdie L. (Lunsford) Scott Frankenhoff, Alek Lewis Lunsford (1916-2010), Ethel Viola (Lunsford) Ames (192
+2 CONC 0-2002), William Leonard Lunsford (1926-2001), Grace (Lunsford) Limbaugh, and Jim Lunsford of Shady Point and Red Oak, Oklahoma. Her full maiden name Nancy L. Miller is directly re
+2 CONC corded on the NARA NUMIDENT SS-5 applications of her children Ethel Viola Ames and Leonard William Lunsford.
+2 CONT Evidence & Conflicts: Vital dates and parents not yet located in open records; she did not appear in California Death Index 1940-1970 (likely died in Oklahoma pre-1940 or in Califo
+2 CONC rnia post-1970).
+1 FAMS @F23@
+1 SOUR @S_Scs7@
+1 SOUR @S_Scs8@
+0 @I50@ INDI
+1 NAME William /Manley/
+1 NAME Wm. Manley
+2 TYPE aka
+1 NAME William Manly
+2 TYPE aka
+1 SEX M
+1 BIRT
+2 DATE ABT 1814
+2 PLAC Kentucky (Bath County)
+1 DEAT
+2 DATE ABT 1885
+1 OCCU Farmer
+1 NOTE Chart number: 50 | Generation: 5 | Confidence: Highly probable | Supported path: Yes
+2 CONT Reported dates and places: c. 1814 (trees report 18 Mar 1814) · Kentucky (Bath County) · 7 Apr 1885 (tree/Find a Grave, unverified)
+2 CONT Biography: Newlywed in the 1840 Bath County census (West of Slate Creek, age 20–30, in the same district as his possible father James Manley), later heading a large farming househo
+2 CONC ld across Bath County (1860) and Owen County (1870) with wife Lydia Mitchell and daughter Rose Anna “Belle”.
+2 CONT Evidence & Conflicts: 1840 Bath County newlywed household strengthens his placement in the Bath County Manley family. His 1850 residence remains unlocated (absent from 1850 Bath Co
+2 CONC unty). Link to Rose Anna relies on 1860–1870 census continuity plus secondary vital transcriptions.
+1 FAMS @F25@
+1 SOUR @S_m60@
+1 SOUR @S_m61@
+1 SOUR @S_m70@
+1 SOUR @S_l20@
+1 SOUR @S_rma@
+1 SOUR @S_rmb@
+1 SOUR @S_rmw@
+1 SOUR @S_rf@
+1 SOUR @S_SL4_13@
+1 SOUR @S_SL1@
+1 SOUR @S_SL4_16@
+1 SOUR @S_SL9@
+0 @I51@ INDI
+1 NAME Lydia /Mitchell/
+2 SURN Mitchell
+1 NAME Lydia Manley
+2 TYPE aka
+1 SEX F
+1 BIRT
+2 DATE BET 1819 AND 1822
+2 PLAC Kentucky
+1 DEAT
+2 DATE AFT 1870
+1 NOTE Chart number: 51 | Generation: 5 | Confidence: Highly probable | Supported path: Yes
+2 CONT Reported dates and places: c. 1819–1822 · Kentucky · after 1870 (trees conflict: after 1887 or 1893)
+2 CONT Biography: Lydia is called Lidia in 1860. By 1870 the enumerator recorded her as keeping house. The reported birth and death entries for Rose name Mitchell as her mother’s birth su
+2 CONC rname.
+2 CONT Evidence & Conflicts: Rosana, two, and Roseanna, twelve, appear with this couple ten years apart. These early censuses did not specify relationships. Two indexed vital records tran
+2 CONC scribed by a contributor support parentage, with a discrepancy in Rose’s birth date.
+1 FAMS @F25@
+1 SOUR @S_m60@
+1 SOUR @S_m61@
+1 SOUR @S_m70@
+1 SOUR @S_l20@
+1 SOUR @S_rma@
+1 SOUR @S_rmb@
+1 SOUR @S_rmw@
+1 SOUR @S_rf@
+0 @I52@ INDI
+1 NAME Joseph /Brooks/
+1 NAME Josephus Brooks
+2 TYPE aka
+1 SEX M
+1 BIRT
+2 DATE JAN 1839
+2 PLAC Sprigg Township, Adams County, Ohio
+1 DEAT
+2 DATE 29 JUL 1913
+2 PLAC Washington, DC (reported)
+1 BURI
+2 PLAC Arlington National Cemetery, Section 17, grave 18262 (reported)
+1 OCCU Farmer
+1 _MILT
+2 NOTE Union Army Civil War Veteran — Private, Company G, 70th Ohio Volunteer Infantry (enlisted 4 Apr 1864; served through Atlanta Campaign—Dallas, New Hope Church, Kennesaw Mountain, Ba
+3 CONC ttle of Atlanta, Ezra Church, Siege of Atlanta; discharged for disability 15 Aug 1864 near Atlanta; NARA Pension Cert. 564602, Louisville agency)
+1 NOTE Chart number: 52 | Generation: 5 | Confidence: Highly probable | Supported path: Yes
+2 CONT Reported dates and places: Jan 1839 (7 Jan 1839 implied by pension card) · Sprigg Township, Adams County, Ohio · 29 Jul 1913 · Washington, DC (reported)
+2 CONT Biography: Born in Sprigg Township, Adams County, Ohio, son of Henry Brooks and Elizabeth. Served in Company G of the 70th Ohio Volunteer Infantry during the 1864 Atlanta Campaig
+2 CONC n before receiving a disability discharge near Atlanta in August 1864 (pension certificate 564602). After raising young Charles and Thomas J. with first wife Matilda in Adams Count
+2 CONC y, he married Martha Jane Guthrie around 1875 and moved the blended family to Bath County, Kentucky, where Charles later married Martha’s daughter Anna. Both sons Charles and Thoma
+2 CONC s J. subsequently settled in southern Boone County, Kentucky. Joseph died July 29, 1913. A Washington death notice and the Arlington burial listing match the veteran’s pension card
+2 CONC .
+2 CONT Evidence & Conflicts: The Ohio and Kentucky households point to the same family. The pension card gives Joseph’s service and death date but names no children. His pension file an
+2 CONC d Charles’s 1942 death certificate could test the father-son link.
+1 FAMC @F52@
+1 FAMS @F26@
+1 SOUR @S_bh80@
+1 SOUR @S_bh70@
+1 SOUR @S_bh00@
+1 SOUR @S_bht@
+1 SOUR @S_b00@
+1 SOUR @S_SB15@
+1 SOUR @S_SB16@
+1 SOUR @S_SB22@
+1 SOUR @S_SB3@
+1 SOUR @S_SB19@
+1 SOUR @S_SB1@
+1 SOUR @S_SB2@
+1 SOUR @S_SB4@
+1 SOUR @S_SB5@
+1 SOUR @S_SB6@
+1 SOUR @S_SB7@
+1 SOUR @S_SB8@
+1 SOUR @S_SB9@
+1 SOUR @S_SB10@
+1 SOUR @S_SB11@
+1 SOUR @S_SB12@
+1 SOUR @S_SB13@
+1 SOUR @S_SB14@
+1 SOUR @S_SCTX4@
+1 SOUR @S_SCTX5@
+1 SOUR @S_SB17@
+1 SOUR @S_SB18@
+0 @I55@ INDI
+1 NAME Martha Jane /Guthrie/
+2 SURN Guthrie
+1 NAME Martha J. Brooks
+2 TYPE aka
+1 NAME Martha McDaniel (reported)
+2 TYPE aka
+1 SEX F
+1 BIRT
+2 DATE BET 1841 AND 1842
+2 PLAC Ohio
+1 DEAT
+2 DATE ABT 1909
+1 NOTE Chart number: 55 | Generation: 5 | Confidence: Highly probable | Supported path: Yes
+2 CONT Biography: Born in Ohio, enumerated in 1860 and 1870 in Sprigg Township, Adams County, Ohio with her mother Emeline Vane. The first household included infant Charles L. and the sec
+2 CONC ond included eight-year-old Anna. Married Civil War veteran Joseph Brooks around 1875 and moved to Bath County, Kentucky, where Anna appears as Joseph’s stepdaughter in 1880 befor
+2 CONC e marrying Joseph’s son Charles Brooks in 1886.
+2 CONT Evidence & Conflicts: Upgraded from Speculative to Highly probable via 1860, 1870, 1880, 1900, and 1930 census convergence (confirming Anna’s Ohio birth, Ohio-born parents, and 188
+2 CONC 6 marriage). Anna’s father (slot 54) remains unresolved.
+1 FAMC @F55@
+1 FAMS @F27@
+1 SOUR @S_bh80@
+1 SOUR @S_bh71@
+1 SOUR @S_bh60@
+1 SOUR @S_bh00@
+1 SOUR @S_bhs@
+1 SOUR @S_bhm@
+1 SOUR @S_SB15@
+1 SOUR @S_SB9@
+1 SOUR @S_SB6@
+1 SOUR @S_SB7@
+1 SOUR @S_SB8@
+1 SOUR @S_SB12@
+1 SOUR @S_SB10@
+1 SOUR @S_SB11@
+0 @I56@ INDI
+1 NAME Joseph /Obermeier/
+1 SEX M
+1 BIRT
+2 DATE 17 FEB 1813
+2 PLAC Kruckenberg, Bavaria (baptized in Bach an der Donau)
+1 DEAT
+2 DATE 8 NOV 1862
+2 PLAC Kruckenberg, Bavaria
+1 OCCU Winegrower (Weinbauer)
+1 RELI Roman Catholic
+1 NOTE Chart number: 56 | Generation: 5 | Confidence: Confirmed | Supported path: Yes
+2 CONT Biography: Joseph was born in Kruckenberg on February 17, 1813. His baptismal entry names his father Joseph, a winegrower, and his mother Elisabeth. His own marriage record also ca
+2 CONC lls him a winegrower. His father witnessed the wedding in 1845.
+2 CONT Evidence & Conflicts: The burial book appears to give November 8 at 11 p.m. The later note in the baptismal margin appears to give November 9. Both agree on November 1862. The buri
+2 CONC al book rounds his age to 50. He was 49 by the baptism date.
+1 FAMC @F56@
+1 FAMS @F28@
+1 SOUR @S_j62@
+1 SOUR @S_j13@
+1 SOUR @S_wj@
+1 SOUR @S_wa45@
+1 SOUR @S_x45@
+1 SOUR @S_wm@
+1 SOUR @S_wi@
+1 SOUR @S_w96@
+1 SOUR @S_alo@
+1 SOUR @S_SBAV1@
+1 SOUR @S_SBAV2@
+1 SOUR @S_SBAV13@
+0 @I57@ INDI
+1 NAME Catharina /Brandl/
+2 SURN Brandl
+1 NAME Catharina Prantl
+2 TYPE aka
+1 NAME Katharina Brandl
+2 TYPE aka
+1 SEX F
+1 BIRT
+2 DATE 3 NOV 1822
+2 PLAC Niederachdorf, parish Pondorf, Bavaria
+1 RELI Roman Catholic
+1 NOTE Chart number: 57 | Generation: 5 | Confidence: Confirmed | Supported path: Yes
+2 CONT Biography: The Pondorf priest recorded Catharina’s birth at three in the morning on November 3, 1822. In 1845, the priest recording her marriage gave this very date and the same pa
+2 CONC rents, Johann and Magdalena. Her son’s baptism later describes her as a fisherman’s daughter.
+2 CONT Evidence & Conflicts: Brandl and Prandl appear in records of the same family. The shared birth date, parents and village carry more weight than the initial consonant.
+1 FAMC @F57@
+1 FAMS @F28@
+1 SOUR @S_c22@
+1 SOUR @S_wj@
+1 SOUR @S_wa45@
+1 SOUR @S_x45@
+1 SOUR @S_wm@
+1 SOUR @S_wi@
+1 SOUR @S_w96@
+1 SOUR @S_alo@
+1 SOUR @S_SBAV2@
+1 SOUR @S_SBAV3@
+1 SOUR @S_SBAV4@
+1 SOUR @S_SBAV13@
+0 @I58@ INDI
+1 NAME Michael /Schütz/
+1 SEX M
+1 BIRT
+2 DATE 8 NOV 1835
+2 PLAC Gschwellhof, parish Wörth an der Donau, Bavaria
+1 RELI Roman Catholic
+1 NOTE Chart number: 58 | Generation: 5 | Confidence: Confirmed | Supported path: Yes
+2 CONT Biography: Michael’s baptism records his birth at four in the afternoon on November 8, 1835. The marriage register repeats the date and the place, read as Gschwellhof. Today Bavari
+2 CONC a’s historic monument list describes a deserted settlement of that name. By his wedding Michael was associated with Pfraumbach, where Maria was born in 1865.
+2 CONT Evidence & Conflicts: A second Michael Schütz married in May 1858. The bride and Pfraumbach residence distinguish the March couple.
+1 FAMC @F58@
+1 FAMS @F29@
+1 SOUR @S_gsh@
+1 SOUR @S_ms35@
+1 SOUR @S_ws@
+1 SOUR @S_wa58@
+1 SOUR @S_x58@
+1 SOUR @S_wm@
+1 SOUR @S_wi@
+1 SOUR @S_w96@
+1 SOUR @S_alo@
+1 SOUR @S_SBAV5@
+1 SOUR @S_SBAV6@
+0 @I59@ INDI
+1 NAME Anna /Heitzer/
+2 SURN Heitzer
+1 NAME Anna Haitzer
+2 TYPE aka
+1 SEX F
+1 BIRT
+2 DATE 1840
+2 PLAC Wörth an der Donau, Bavaria
+1 RELI Roman Catholic
+1 NOTE Chart number: 59 | Generation: 5 | Confidence: Highly probable | Supported path: Yes
+2 CONT Biography: Her May 28, 1840 baptism matches the date and village reported in her marriage record. Her name appears in forms including Heitzer and Haitzer.
+2 CONT Evidence & Conflicts: The surname is written several ways. Birth date, village, father and the later marriage corroborate the identification.
+1 FAMC @F59@
+1 FAMS @F29@
+1 SOUR @S_wh40@
+1 SOUR @S_ws@
+1 SOUR @S_wa58@
+1 SOUR @S_x58@
+1 SOUR @S_wm@
+1 SOUR @S_wi@
+1 SOUR @S_w96@
+1 SOUR @S_alo@
+1 SOUR @S_SBAV6@
+1 SOUR @S_SBAV7@
+0 @I68@ INDI
+1 NAME John Casper /Koerner/
+1 SEX M
+1 BIRT
+2 DATE 1817
+1 DEAT
+2 DATE 1877
+1 NOTE Chart number: 68 | Generation: 6 | Confidence: Highly probable | Supported path: Yes
+2 CONT Biography: A German-born silversmith recorded as Casper C. Corner lived with Martin in Ohio in 1850. His household included Philip, a five-year-old born in Ohio.
+2 CONT Evidence & Conflicts: Martin’s certificate says John Kerner. John Phillip’s says Casper C. Koerner. The ages, Ohio birthplace and Martin’s birth at sea support the identification d
+2 CONC espite different given names.
+1 FAMS @F34@
+1 SOUR @S_PK505@
+1 SOUR @S_PK511@
+1 SOUR @S_PK515@
+1 SOUR @S_PK525@
+0 @I69@ INDI
+1 NAME Elizabeth Catherine /Keller/
+1 SEX F
+1 BIRT
+2 DATE 1820
+1 DEAT
+2 DATE 1917
+1 NOTE Chart number: 69 | Generation: 6 | Confidence: Highly probable | Supported path: Yes
+2 CONT Biography: Elizabeth appears in Ohio with Martin and Philip in 1850. The latter’s certificate names Catherine E. Keller as his mother.
+2 CONT Evidence & Conflicts: The records support a reversal of first and middle names. Martin’s own certificate leaves his mother unknown. Elizabeth’s birth day differs between certificat
+2 CONC e and tree.
+1 FAMS @F34@
+1 SOUR @S_PK505@
+1 SOUR @S_PK511@
+1 SOUR @S_PK515@
+1 SOUR @S_PK516@
+1 SOUR @S_PK526@
+0 @I70@ INDI
+1 NAME Wilson C. /Gordon/
+1 SEX M
+1 NOTE Chart number: 70 | Generation: 6 | Confidence: Confirmed | Supported path: Yes
+2 CONT Biography: Wilson farmed in Center Township. In June 1880 the enumerator recorded him as 69 and his wife Mary A. as 67.
+2 CONT Evidence & Conflicts: Sarah’s certificate names Wilson directly. James Wilson Gordon’s record and the 1880 household agree on North Carolina. The South Carolina entry for Elisha’
+2 CONC s father remains a conflict.
+1 FAMS @F35@
+1 SOUR @S_PK506@
+1 SOUR @S_PK512@
+1 SOUR @S_PK517@
+1 SOUR @S_PK518@
+1 SOUR @S_PK527@
+0 @I71@ INDI
+1 NAME Mary Ann /Ford/
+1 SEX F
+1 BIRT
+2 DATE 1813
+1 DEAT
+2 DATE 1894
+1 NOTE Chart number: 71 | Generation: 6 | Confidence: Confirmed | Supported path: Yes
+2 CONT Biography: Mary A. Gordon lived with Wilson in Center Township in 1880. Two records from her children’s generation preserve her birth surname Ford.
+2 CONT Evidence & Conflicts: Sarah’s record gives Mary Ann Ford. James’s names Anne Ford. Both give Kentucky. The exact dates come from the shared tree.
+1 FAMS @F35@
+1 SOUR @S_PK506@
+1 SOUR @S_PK512@
+1 SOUR @S_PK517@
+1 SOUR @S_PK518@
+1 SOUR @S_PK528@
+0 @I93@ INDI
+1 NAME Unknown /Roland/
+2 SURN Roland
+1 NAME [Unknown] Lunsford
+2 TYPE aka
+1 SEX F
+1 NOTE Chart number: 93 | Generation: 6 | Confidence: Highly probable | Supported path: Yes
+2 CONT Biography: Mother of Henry A. Lunsford (1886-1968); her maiden surname Roland is documented in Henry A. Lunsford's 1968 California Death Index entry.
+2 CONT Evidence & Conflicts: Henry’s California death index gives Roland as his mother’s maiden surname. Her given name remains unknown.
+1 FAMS @F46@
+1 SOUR @S_Scs9@
+0 @I104@ INDI
+1 NAME Henry /Brooks/
+1 NAME Henry Brook
+2 TYPE aka
+1 SEX M
+1 BIRT
+2 DATE BET 1817 AND 1820
+2 PLAC Kentucky
+1 DEAT
+2 DATE ABT 1906
+2 PLAC Kentucky or Ohio
+1 OCCU Farmer
+1 NOTE Chart number: 104 | Generation: 6 | Confidence: Highly probable | Supported path: Yes
+2 CONT Reported dates and places: c. 1817–1820 (1860 census age 43; 1850 age 30; trees say 4 Jul 1817) · Kentucky · reported 9 Jul 1906 · Kentucky or Ohio
+2 CONT Biography: Born in Kentucky around 1817–1820 and settled in Sprigg Township, Adams County, Ohio—within the Virginia Military District—by 1840, living four doors from probable fathe
+2 CONC r William Brooks. Enumerated there in 1840 (with an infant boy matching Joseph b. Jan 1839), 1850 (with son Joseph age 11), and 1860 (age 43, wife Elizabeth 36, and eight children)
+2 CONC .
+2 CONT Evidence & Conflicts: Highly probable father of Joseph Brooks (52) via three consecutive original Sprigg Township censuses (1840, 1850, 1860) matching Joseph’s 1839 birth and 187
+2 CONC 0 Sprigg residence. Age varies between 1850 (30) and 1860 (43).
+1 FAMS @F52@
+1 SOUR @S_SB22@
+1 SOUR @S_SB3@
+1 SOUR @S_SB19@
+1 SOUR @S_SB4@
+0 @I105@ INDI
+1 NAME Elizabeth /[Brooks]/
+1 NAME Elizabeth Brooks
+2 TYPE aka
+1 SEX F
+1 BIRT
+2 DATE BET 1822 AND 1824
+2 PLAC Ohio
+1 DEAT
+2 DATE ABT 1910
+2 PLAC Kentucky or Ohio
+1 NOTE Chart number: 105 | Generation: 6 | Confidence: Highly probable | Supported path: Yes
+2 CONT Reported dates and places: c. 1822–1824 (1850 age 28; 1860 age 36; trees say 1819) · Ohio · reported 1910 · Kentucky or Ohio
+2 CONT Biography: Ohio-born wife of Henry Brooks in Sprigg Township, Adams County, Ohio across the 1840, 1850, and 1860 censuses. The newly discovered 1840 census confirms a wife aged 20–
+2 CONC 30 in Henry’s household when Joseph was an infant under 5, resolving Round 3’s earlier doubt about a young stepmother.
+2 CONT Evidence & Conflicts: Upgraded from Probable to Highly probable after locating the 1840 Sprigg Township census confirming a wife aged 20–30 beside Henry and infant Joseph. Maiden s
+2 CONC urname awaits the 1838 Adams County marriage record.
+1 FAMS @F52@
+1 SOUR @S_SB22@
+1 SOUR @S_SB3@
+1 SOUR @S_SB19@
+0 @I111@ INDI
+1 NAME Emeline /Vane/
+1 NAME Katy Emeline Boyles (reported)
+2 TYPE aka
+1 NAME Emeline Guthrie
+2 TYPE aka
+1 SEX F
+1 BIRT
+2 DATE BET 1818 AND 1820
+2 PLAC Virginia (1870 census)
+1 DEAT
+2 DATE ABT 1887
+2 PLAC Adams County, Ohio (reported)
+1 NOTE Chart number: 111 | Generation: 6 | Confidence: Highly probable | Supported path: Yes
+2 CONT Reported dates and places: c. 1818–1820 · Virginia (1870 census) · reported 21 Dec 1887 · Adams County, Ohio (reported)
+2 CONT Biography: Emeline owned a farm in Sprigg Township, Ohio. The 1870 census gives Virginia as her birthplace. The 1870 census explicitly notes that Martha Jane Guthrie was living wit
+2 CONC h her mother in Emeline Vane’s household, alongside young Anna Guthrie; the 1860 census corroborates the same household ten years earlier. Thomas Boyls appears in Sprigg Township i
+2 CONC n 1830 with three girls aged 10–15 fitting her reported maiden surname.
+2 CONT Evidence & Conflicts: Highly probable mother of Martha Jane Guthrie (55) via explicit 1870 household note and 1860 corroboration. Reported maiden name Boyles and first marriage t
+2 CONC o William Guthrie await original Adams County marriage records.
+1 FAMS @F55@
+1 SOUR @S_SB9@
+1 SOUR @S_SB6@
+1 SOUR @S_SB24@
+1 SOUR @S_SB12@
+1 SOUR @S_SB25@
+0 @I112@ INDI
+1 NAME Joseph /Obermeier/
+1 NAME Joseph Obermair
+2 TYPE aka
+1 SEX M
+1 BIRT
+2 DATE BEF 1790
+2 PLAC Bavaria
+1 DEAT
+2 DATE AFT 1845
+2 PLAC Kruckenberg, Bavaria
+1 OCCU Winegrower (Weinbauer / vinitor) at Kruckenberg house no. 28
+1 RELI Roman Catholic
+1 NOTE Chart number: 112 | Generation: 6 | Confidence: Confirmed | Supported path: Yes
+2 CONT Reported dates and places: before 1790 (est.) · Bavaria · after 18 Jun 1845 · Kruckenberg, Bavaria
+2 CONT Biography: Winegrower (vinitor) at Kruckenberg house no. 28 along the Danube. Confirmed as father of Joseph Obermeier (56) by both the February 1813 Wörth baptismal register (whe
+2 CONC n breaking river ice forced the baptism to Bach) and his witness signature at his son’s June 1845 marriage.
+2 CONT Evidence & Conflicts: Upgraded from Conditional to Confirmed via independent visual reading of held original Matricula images (Wörth 005 p. 338 & Wörth 011 p. 33). The 1810 Wörth m
+2 CONC arriage index matches his union with Elisabeth Dratzl.
+1 FAMS @F56@
+1 SOUR @S_SBAV1@
+1 SOUR @S_SBAV2@
+1 SOUR @S_SBAV9@
+0 @I113@ INDI
+1 NAME Elisabeth /Dratzl/
+2 SURN Dratzl
+1 NAME Elisabeth Tratzl
+2 TYPE aka
+1 NAME Elisabeth Obermeier
+2 TYPE aka
+1 SEX F
+1 BIRT
+2 DATE BEF 1792
+2 PLAC Auburg, parish Illkofen, Bavaria
+1 DEAT
+2 DATE BEF 1845
+2 PLAC Kruckenberg, Bavaria
+1 RELI Roman Catholic
+1 NOTE Chart number: 113 | Generation: 6 | Confidence: Confirmed | Supported path: Yes
+2 CONT Reported dates and places: before 1792 (est.) · Auburg, parish Illkofen, Bavaria · before 18 Jun 1845 · Kruckenberg, Bavaria
+2 CONT Biography: Daughter of Stephan Dratzl, smallholder (Söldner) in Auburg (parish Illkofen). Married winegrower Joseph Obermeier of Kruckenberg (matching the 1810 Wörth marriage index
+2 CONC ) and gave birth to Joseph in February 1813; deceased prior to her son’s June 1845 wedding.
+2 CONT Evidence & Conflicts: Upgraded from Conditional to Confirmed; maiden surname Dratzl/Tratzl and home village Auburg confirmed across both the 1813 baptism and 1845 marriage records.
+1 FAMC @F113@
+1 FAMS @F56@
+1 SOUR @S_SBAV1@
+1 SOUR @S_SBAV2@
+1 SOUR @S_SBAV9@
+0 @I114@ INDI
+1 NAME Johann /Brandl/
+1 NAME Johann Prantl
+2 TYPE aka
+1 NAME Johann Prandl
+2 TYPE aka
+1 SEX M
+1 BIRT
+2 DATE BEF 1802
+2 PLAC Bavaria
+1 DEAT
+2 DATE AFT 1845
+2 PLAC Niederachdorf, Bavaria
+1 OCCU Half-farmer (Halbbauer) and Danube fisherman (Fischer) at Niederachdorf house no. 22
+1 RELI Roman Catholic
+1 NOTE Chart number: 114 | Generation: 6 | Confidence: Confirmed | Supported path: Yes
+2 CONT Reported dates and places: before 1802 (est.) · Bavaria · after 18 Jun 1845 · Niederachdorf, Bavaria
+2 CONT Biography: Half-farmer and Danube fisherman at Niederachdorf house no. 22 (parish Pondorf). Confirmed as father of Catharina Brandl (57) by both her November 1822 Pondorf baptism a
+2 CONC nd her June 1845 Wörth marriage; an 1824 sister’s baptism reconciles both occupations (Halbbauer und Fischer).
+2 CONT Evidence & Conflicts: Upgraded from Conditional to Confirmed via held Pondorf 004 and Wörth 011 originals. Variant spellings Brandl/Prantl/Prandl refer to the same house no. 22 hou
+2 CONC sehold.
+1 FAMS @F57@
+1 SOUR @S_SBAV3@
+1 SOUR @S_SBAV4@
+1 SOUR @S_SBAV2@
+1 SOUR @S_SBAV13@
+0 @I115@ INDI
+1 NAME Magdalena /Faerber/
+2 SURN Faerber
+1 NAME Magdalena Färber
+2 TYPE aka
+1 NAME Magdalena Brandl
+2 TYPE aka
+1 SEX F
+1 BIRT
+2 DATE BEF 1802
+2 PLAC Kirchroth, Bavaria
+1 DEAT
+2 DATE AFT 1845
+2 PLAC Niederachdorf, Bavaria
+1 RELI Roman Catholic
+1 NOTE Chart number: 115 | Generation: 6 | Confidence: Confirmed | Supported path: Yes
+2 CONT Reported dates and places: before 1802 (est.) · Kirchroth, Bavaria · after 18 Jun 1845 · Niederachdorf, Bavaria
+2 CONT Biography: Daughter of Joseph Faerber of Kirchroth, Bavaria. Married Johann Brandl of Niederachdorf house no. 22; named with her full maiden surname in Catharina’s 1822 baptism, si
+2 CONC ster Magdalena’s 1824 baptism (which directly names her father Joseph Faerber), and Catharina’s 1845 marriage.
+2 CONT Evidence & Conflicts: Upgraded from Conditional to Confirmed; maiden surname Faerber/Färber of Kirchroth proven directly in original parish registers.
+1 FAMC @F115@
+1 FAMS @F57@
+1 SOUR @S_SBAV3@
+1 SOUR @S_SBAV4@
+1 SOUR @S_SBAV2@
+0 @I116@ INDI
+1 NAME Martin /Schütz/
+1 NAME Martin Schüz
+2 TYPE aka
+1 SEX M
+1 BIRT
+2 DATE BEF 1814
+2 PLAC Bavaria
+1 DEAT
+2 DATE AFT 1858
+2 PLAC Gschwellhof, Wörth an der Donau, Bavaria
+1 OCCU Farmer at historic farmstead Gschwellhof (Bavarian monument D-3-6940-0081)
+1 RELI Roman Catholic
+1 NOTE Chart number: 116 | Generation: 6 | Confidence: Confirmed | Supported path: Yes
+2 CONT Reported dates and places: before 1814 (est.) · Bavaria · after 16 Mar 1858 · Gschwellhof, Wörth an der Donau, Bavaria
+2 CONT Biography: Farmer at Gschwellhof in the parish of Wörth an der Donau—a historic Oberpfalz farmstead recorded on Bavaria’s register of monuments (D-3-6940-0081). Confirmed as fathe
+2 CONC r of Michael Schütz (58) by both the November 1835 baptism and March 1858 marriage; matched in the 1834 Wörth marriage index with Anna Maria Stangl.
+2 CONT Evidence & Conflicts: Upgraded from Conditional to Confirmed via held Wörth 005 and Wörth 011 originals plus the 1834 Hanglberger marriage index.
+1 FAMS @F58@
+1 SOUR @S_SBAV5@
+1 SOUR @S_SBAV6@
+1 SOUR @S_SBAV8@
+1 SOUR @S_gsh@
+0 @I117@ INDI
+1 NAME Anna Maria /Stangl/
+2 SURN Stangl
+1 NAME Anna Maria Schütz
+2 TYPE aka
+1 SEX F
+1 BIRT
+2 DATE BEF 1816
+2 PLAC Rettenbach, Bavaria
+1 DEAT
+2 DATE AFT 1858
+2 PLAC Gschwellhof, Bavaria
+1 RELI Roman Catholic
+1 NOTE Chart number: 117 | Generation: 6 | Confidence: Confirmed | Supported path: Yes
+2 CONT Reported dates and places: before 1816 (est.) · Rettenbach, Bavaria · after 16 Mar 1858 · Gschwellhof, Bavaria
+2 CONT Biography: Native of Rettenbach in the Bavarian Forest foothills who married Martin Schütz of Gschwellhof (1834 Wörth marriage index). Confirmed with maiden surname Stangl in bot
+2 CONC h Michael Schütz’s 1835 baptism and 1858 marriage.
+2 CONT Evidence & Conflicts: Upgraded from Conditional to Confirmed; maiden surname Stangl of Rettenbach confirmed across three independent records.
+1 FAMS @F58@
+1 SOUR @S_SBAV5@
+1 SOUR @S_SBAV6@
+1 SOUR @S_SBAV8@
+0 @I118@ INDI
+1 NAME Joseph /Heitzer/
+1 NAME Joseph Haitzer
+2 TYPE aka
+1 SEX M
+1 BIRT
+2 DATE ABT 1814
+2 PLAC Wörth an der Donau area, Bavaria
+1 DEAT
+2 DATE AFT 1858
+2 PLAC Bavaria
+1 RELI Roman Catholic
+1 NOTE Chart number: 118 | Generation: 6 | Confidence: Confirmed | Supported path: Yes
+2 CONT Reported dates and places: c. 1814 (candidate; unproved) · Wörth an der Donau area, Bavaria · after 16 Mar 1858 · Bavaria
+2 CONT Biography: Confirmed father of Anna Heitzer (59) in both her 1840 Wörth baptism and her March 1858 marriage to Michael Schütz, matching the 1839 Wörth marriage index with Anna Mari
+2 CONC a Semmelmann. A newly read local 1819 baptism of Anna Maria Heitzer strengthens the hypothesis that he belonged to the Vorderzirnberg miller family of Johannes Heitzer and Theresi
+2 CONC a Piendl.
+2 CONT Evidence & Conflicts: Confirmed as father of Anna Heitzer (59); his path to Audrey includes the Highly probable step at Anna (59). Parentage of Joseph himself (1814 Vorderzirnber
+2 CONC g candidate) awaits human reading of Wörth 011 p. 16.
+1 FAMS @F59@
+1 SOUR @S_SBAV6@
+1 SOUR @S_SBAV7@
+1 SOUR @S_SBAV10@
+1 SOUR @S_SBAV12@
+1 SOUR @S_SBALB16@
+1 SOUR @S_SBALB17@
+0 @I119@ INDI
+1 NAME Anna Maria /Semmelmann/
+2 SURN Semmelmann
+1 NAME Anna Maria Heitzer
+2 TYPE aka
+1 SEX F
+1 BIRT
+2 DATE BEF 1821
+2 PLAC Bavaria (likely outside Wörth parish)
+1 DEAT
+2 DATE BEF 1858
+2 PLAC Bavaria
+1 RELI Roman Catholic
+1 NOTE Chart number: 119 | Generation: 6 | Confidence: Confirmed | Supported path: Yes
+2 CONT Reported dates and places: before 1821 (est.) · Bavaria (likely outside Wörth parish) · before 16 Mar 1858 · Bavaria
+2 CONT Biography: Married Joseph Heitzer in Wörth an der Donau (1839 marriage index) and confirmed as mother of Anna Heitzer (59) in Anna’s March 1858 marriage entry; deceased before 1858
+2 CONC .
+2 CONT Evidence & Conflicts: Confirmed as mother of Anna Heitzer (59) via the 1858 marriage and 1839 index (the 1840 baptism has a struck-out and corrected mother’s surname beginning Seme
+2 CONC l-). Path to Audrey includes the Highly probable step at Anna (59).
+1 FAMS @F59@
+1 SOUR @S_SBAV6@
+1 SOUR @S_SBAV7@
+1 SOUR @S_SBAV10@
+0 @I226@ INDI
+1 NAME Stephan /Dratzl/
+1 NAME Stephanus Dratzl
+2 TYPE aka
+1 NAME Stephan Tratzl
+2 TYPE aka
+1 SEX M
+1 BIRT
+2 DATE BET 1760 AND 1769
+2 PLAC Bavaria (likely Auburg / Illkofen)
+1 DEAT
+2 DATE BEF 1813
+2 PLAC Auburg, Bavaria
+1 OCCU Smallholder (Söldner / solanus) in Auburg
+1 RELI Roman Catholic
+1 NOTE Chart number: 226 | Generation: 7 | Confidence: Confirmed | Supported path: Yes
+2 CONT Reported dates and places: c. 1760s (est., before 1770) · Bavaria (likely Auburg / Illkofen) · before 1813 (or fl. 1790s) · Auburg, Bavaria
+2 CONT Biography: Smallholder (Söldner) in the Danube-plain village of Auburg (parish Illkofen, east of Regensburg). Explicitly named in the February 17, 1813 Wörth baptismal register o
+2 CONC f his grandson Joseph Obermair (cuius pater erat Stephan. Dratzl solanus in Auburg pl. Illkofen), with kinsman Bartholomäus Dratzl of Auburg standing as godfather.
+2 CONT Evidence & Conflicts: Confirmed 5× great-grandfather (Generation 7) directly stated in an original 1813 Bavarian parish register—currently tied with Joseph Faerber (230) as Audrey’
+2 CONC s earliest confirmed ancestor.
+1 FAMS @F113@
+1 SOUR @S_SBAV1@
+0 @I230@ INDI
+1 NAME Joseph /Faerber/
+1 NAME Joseph Färber
+2 TYPE aka
+1 SEX M
+1 BIRT
+2 DATE BET 1760 AND 1779
+2 PLAC Bavaria (likely Kirchroth)
+1 DEAT
+2 PLAC Kirchroth, Bavaria
+1 OCCU Villager of Kirchroth
+1 RELI Roman Catholic
+1 NOTE Chart number: 230 | Generation: 7 | Confidence: Confirmed | Supported path: Yes
+2 CONT Reported dates and places: c. 1760s–1770s (est.) · Bavaria (likely Kirchroth) · Kirchroth, Bavaria
+2 CONT Biography: Resident of Kirchroth in the Danube plain near Straubing and Pondorf. Explicitly named as father of Magdalena Faerber (wife of Johann Prantl/Brandl at Niederachdorf hous
+2 CONC e no. 22) in the April 1824 Pondorf baptismal register of Magdalena’s daughter.
+2 CONT Evidence & Conflicts: Confirmed 5× great-grandfather (Generation 7) directly stated in an original 1824 Bavarian parish register—tied with Stephan Dratzl (226) as Audrey’s earlies
+2 CONC t confirmed ancestor.
+1 FAMS @F115@
+1 SOUR @S_SBAV4@
+0 @I_HUNTER@ INDI
+1 NAME Hunter Perry /Colson/
+1 SEX M
+1 NOTE Living spouse of root individual Audrey Lee Pelster Colson.
+1 FAMS @F_ROOT@
+0 @F1@ FAM
+1 HUSB @I2@
+1 WIFE @I3@
+1 CHIL @I1@
+0 @F2@ FAM
+1 HUSB @I4@
+1 WIFE @I5@
+1 CHIL @I2@
+0 @F3@ FAM
+1 HUSB @I6@
+1 WIFE @I7@
+1 CHIL @I3@
+0 @F4@ FAM
+1 HUSB @I8@
+1 WIFE @I9@
+1 CHIL @I4@
+0 @F5@ FAM
+1 WIFE @I11@
+1 CHIL @I5@
+0 @F6@ FAM
+1 HUSB @I12@
+1 WIFE @I13@
+1 CHIL @I6@
+0 @F7@ FAM
+1 HUSB @I14@
+1 WIFE @I15@
+1 CHIL @I7@
+0 @F8@ FAM
+1 HUSB @I16@
+1 WIFE @I17@
+1 CHIL @I8@
+0 @F11@ FAM
+1 HUSB @I22@
+1 WIFE @I23@
+1 CHIL @I11@
+0 @F12@ FAM
+1 HUSB @I24@
+1 WIFE @I25@
+1 CHIL @I12@
+0 @F13@ FAM
+1 HUSB @I26@
+1 WIFE @I27@
+1 CHIL @I13@
+0 @F14@ FAM
+1 HUSB @I28@
+1 WIFE @I29@
+1 CHIL @I14@
+0 @F15@ FAM
+1 HUSB @I30@
+1 CHIL @I15@
+0 @F17@ FAM
+1 HUSB @I34@
+1 WIFE @I35@
+1 CHIL @I17@
+0 @F23@ FAM
+1 HUSB @I46@
+1 WIFE @I47@
+1 CHIL @I23@
+0 @F25@ FAM
+1 HUSB @I50@
+1 WIFE @I51@
+1 CHIL @I25@
+0 @F26@ FAM
+1 HUSB @I52@
+1 CHIL @I26@
+0 @F27@ FAM
+1 WIFE @I55@
+1 CHIL @I27@
+0 @F28@ FAM
+1 HUSB @I56@
+1 WIFE @I57@
+1 CHIL @I28@
+0 @F29@ FAM
+1 HUSB @I58@
+1 WIFE @I59@
+1 CHIL @I29@
+0 @F34@ FAM
+1 HUSB @I68@
+1 WIFE @I69@
+1 CHIL @I34@
+0 @F35@ FAM
+1 HUSB @I70@
+1 WIFE @I71@
+1 CHIL @I35@
+0 @F46@ FAM
+1 WIFE @I93@
+1 CHIL @I46@
+0 @F52@ FAM
+1 HUSB @I104@
+1 WIFE @I105@
+1 CHIL @I52@
+0 @F55@ FAM
+1 WIFE @I111@
+1 CHIL @I55@
+0 @F56@ FAM
+1 HUSB @I112@
+1 WIFE @I113@
+1 CHIL @I56@
+0 @F57@ FAM
+1 HUSB @I114@
+1 WIFE @I115@
+1 CHIL @I57@
+0 @F58@ FAM
+1 HUSB @I116@
+1 WIFE @I117@
+1 CHIL @I58@
+0 @F59@ FAM
+1 HUSB @I118@
+1 WIFE @I119@
+1 CHIL @I59@
+0 @F113@ FAM
+1 HUSB @I226@
+1 CHIL @I113@
+0 @F115@ FAM
+1 HUSB @I230@
+1 CHIL @I115@
+0 @F_ROOT@ FAM
+1 HUSB @I_HUNTER@
+1 WIFE @I1@
+0 @S_62@ SOUR
+1 TITL Kentucky death index · 1962
+1 PUBL Arthur M. Linton, vol. 023, cert. 11301. Balbina Obermeier, vol. 018, cert. 08754.
+1 NOTE Arthur M. Linton, vol. 023, cert. 11301. Balbina Obermeier, vol. 018, cert. 08754.
+2 CONT URL: https://archive.org/download/reclaim-the-records-kentucky-death-index-01911-1989/Reclaim_The_Records_-_Kentucky_Death_Index_-_01962.TXT
+0 @S_74@ SOUR
+1 TITL Kentucky death index · 1974
+1 PUBL Alois Obermeier, vol. 001, cert. 00077. Age recorded as 75.
+1 NOTE Alois Obermeier, vol. 001, cert. 00077. Age recorded as 75.
+2 CONT URL: https://archive.org/download/reclaim-the-records-kentucky-death-index-01911-1989/Reclaim_The_Records_-_Kentucky_Death_Index_-_01974.TXT
+0 @S_87@ SOUR
+1 TITL Kentucky death index · 1987
+1 PUBL Viola M. Linton, vol. 049, cert. 24115. Hilda Obermeier, vol. 014, cert. 06830.
+1 NOTE Viola M. Linton, vol. 049, cert. 24115. Hilda Obermeier, vol. 014, cert. 06830.
+2 CONT URL: https://archive.org/download/reclaim-the-records-kentucky-death-index-01911-1989/Reclaim_The_Records_-_Kentucky_Death_Index_-_01987.TXT
+0 @S_AP5@ SOUR
+1 TITL Audrey’s family account
+1 NOTE Audrey identified Richard Earl Pelster and Cherl Gwenn Cummins as her paternal grandparents. Hunter relayed her confirmation on December 24, 2026.
+0 @S_PK501@ SOUR
+1 TITL 1920 census · St. Joseph, Missouri · ED 113, sheet 10B
+1 NOTE January 10, Ward 7, precinct E. On lines 72–76 Jacob E. and Susie E. Pelster appear with Catharine, Willard C. and Pearl E. Lines 77–78 list Sarah J. Kerner and daughter Anna C. a
+2 CONC s a second family in the same dwelling. Use the line numbers on the left. Internet Archive image 562.
+2 CONT URL: https://archive.org/details/14thcensusofpopu908unit
+0 @S_PK502@ SOUR
+1 TITL Willard Conrad Pelster · Press-Telegram, November 10, 2002
+1 NOTE The obituary records his 1915 birth in St. Joseph, names Richard as a son and Pearl Pelster as a sister, and describes 54 years in Norwalk.
+2 CONT URL: https://www.legacy.com/us/obituaries/lbpresstelegram/name/willard-pelster-obituary?id=27995484
+0 @S_PK503@ SOUR
+1 TITL Jack Emery Pelster · Rose Hills Memorial Park
+1 NOTE The cemetery records June 1, 1885 to December 16, 1978. Burial in Whittier alone cannot establish a relationship.
+2 CONT URL: https://www.rosehills.com/obituaries/whittier-ca/jack-pelster-8586691
+0 @S_PK504@ SOUR
+1 TITL 1900 census · Gilman Township, Nemaha County, Kansas
+1 NOTE ED 115, sheet 5B, family 107, lines 81–92. Jacob, 15, is listed as Conrad’s son. Josephine reports nine children born and nine surviving. The birth column gives June 1884 for Jacob
+2 CONC .
+2 CONT URL: https://archive.org/details/12thcensusofpopu492unit/page/n124/mode/1up
+0 @S_PK505@ SOUR
+1 TITL Martin Kerner · Missouri death certificate, 1912
+1 NOTE The informant described a birth on a steamship crossing the Atlantic on May 18, 1843 and named John Kerner of Germany as father. The mother was unknown. Martin died August 14 in St
+2 CONC . Joseph.
+2 CONT URL: https://www.sos.mo.gov/images/archives/deathcerts/1912/1912_00025620.PDF
+0 @S_PK506@ SOUR
+1 TITL Sarah J. Kerner · Missouri death certificate, 1929
+1 NOTE The January 28 record names her late husband Martin F. Kerner and parents Wilson C. Gordon of North Carolina and Mary Ann Ford of Kentucky.
+2 CONT URL: https://www.sos.mo.gov/images/archives/deathcerts/1929/1929_00000372.PDF
+0 @S_PK511@ SOUR
+1 TITL 1850 census · Seal Township, Pike County, Ohio
+1 NOTE Household 421, lines 3–8. Casper C. Corner, a silversmith, and Elizabeth appear with Susannah, Martin, Philip and Elizabeth. The birthplace next to seven-year-old Martin reads “O
+2 CONC n sea.” Internet Archive image 64.
+2 CONT URL: https://archive.org/details/populationschedu0721unix
+0 @S_PK512@ SOUR
+1 TITL 1880 census · Center Township, Buchanan County, Missouri
+1 NOTE Household 55, lines 5–6. Wilson Gordon, 69, born in North Carolina, farmed here with his Kentucky-born wife Mary A., 67. Internet Archive image 685.
+2 CONT URL: https://archive.org/details/10thcensus0675unit
+0 @S_PK514@ SOUR
+1 TITL Anna C. Kerner · Missouri death certificate, 1938
+1 NOTE The St. Joseph seamstress’s record names Martin F. Kerner and Sarah J. Gordon. Her father’s birthplace is given as the Atlantic Ocean en route from Germany to the United States.
+2 CONT URL: https://www.sos.mo.gov/images/archives/deathcerts/1938/1938_00006164.PDF
+0 @S_PK515@ SOUR
+1 TITL John Phillip Koerner · Missouri death certificate, 1930
+1 NOTE A retired Burlington railway employee born in Pike County, Ohio, in 1845. His parents are listed as Casper C. Koerner and Catherine E. Keller.
+2 CONT URL: https://www.sos.mo.gov/images/archives/deathcerts/1930/1930_00012039.PDF
+0 @S_PK516@ SOUR
+1 TITL Elizabeth Koerner · Missouri death certificate, 1917
+1 NOTE The German-born widow’s record gives May 17, 1820 and names Jacob Keller and Elizabeth, whose surname appears to read Flumhood. The reading is uncertain.
+2 CONT URL: https://www.sos.mo.gov/images/archives/deathcerts/1917/1917_00005227.PDF
+0 @S_PK517@ SOUR
+1 TITL James Wilson Gordon · Missouri death certificate, 1924
+1 NOTE Born in St. Joseph in 1844. The certificate names Wilson Gordon of North Carolina and Anne Ford of Kentucky.
+2 CONT URL: https://www.sos.mo.gov/images/archives/deathcerts/1924/1924_00027943.PDF
+0 @S_PK518@ SOUR
+1 TITL Elisha Gordon · Missouri death certificate, 1927
+1 NOTE This farmer’s record names Wilson C. Gordon and Mary A. Ford. Their birthplaces are given as South Carolina, conflicting with other family records. The marital status also differ
+2 CONC s from the neighboring Elisha in 1880.
+2 CONT URL: https://www.sos.mo.gov/images/archives/deathcerts/1927/1927_00021382.PDF
+0 @S_PK519@ SOUR
+1 TITL Sara C. Kerner · Missouri death certificate, 1970
+1 NOTE Parents are listed as Martin F. Kerner and Sarah J. Gordon. A separate record from Sarah J. Kerner’s death in 1929.
+0 @S_PK520@ SOUR
+1 TITL Jacob Emery Pelster · FamilySearch M3BT-6YX
+1 NOTE Proposes a marriage to Susan Elizabeth Kerner on December 27, 1909 in Buchanan County. Names Catharine R., Willard Conrad and Pearl Elizabeth. Shared family tree, subject to verifi
+2 CONC cation.
+2 CONT URL: https://ancestors.familysearch.org/en/M3BT-6YX
+0 @S_PK521@ SOUR
+1 TITL Susan Elizabeth Kerner · FamilySearch LRDY-YH1
+1 NOTE Names Martin Franklin Kerner and Sarah Jane Gordon as parents. Suggests a later move to Jefferson Township, Fayette County, Iowa and then to California. Shared family tree, subjec
+2 CONC t to verification.
+2 CONT URL: https://ancestors.familysearch.org/en/LRDY-YH1
+0 @S_PK525@ SOUR
+1 TITL John Casper Koerner · FamilySearch KCRD-DJX
+1 NOTE Proposes Augustini Koerner and Maria Agnes Leitze as parents and a marriage to Elizabeth Catherine Keller around 1839 in Haßloch. Shared family tree, subject to verification.
+2 CONT URL: https://ancestors.familysearch.org/en/KCRD-DJX
+0 @S_PK526@ SOUR
+1 TITL Elizabeth Catherine Keller · FamilySearch KZZR-HPP
+1 NOTE Lists parents Jacob Keller and Elizabeth Flumhood. The profile gives May 27, 1820, ten days later than the death certificate. Shared family tree, subject to verification.
+2 CONT URL: https://ancestors.familysearch.org/en/KZZR-HPP
+0 @S_PK527@ SOUR
+1 TITL Wilson C. Gordon · FamilySearch KCN3-P2M
+1 NOTE Proposes Thomas Gordon Jr. and Sarah Creed, a birth in Surry County, North Carolina, and marriage to Mary Ann Ford on August 21, 1840 in Shelby County, Kentucky. Shared family tree
+2 CONC , subject to verification.
+2 CONT URL: https://ancestors.familysearch.org/en/KCN3-P2M
+0 @S_PK528@ SOUR
+1 TITL Mary Ann Ford · FamilySearch KHM8-SJM
+1 NOTE Identifies William Ford as father, Barbourville, Kentucky as birthplace and December 8, 1894 as date of death. Shared family tree, subject to verification.
+2 CONT URL: https://ancestors.familysearch.org/en/KHM8-SJM
+0 @S_PK529@ SOUR
+1 TITL Martin Franklin Kerner Sr. · FamilySearch LRDB-MLY
+1 NOTE Suggests a September 14, 1866 marriage to Sarah Jane Gordon in St. Joseph. The marriage date needs a register entry. Shared family tree, subject to verification.
+2 CONT URL: https://ancestors.familysearch.org/en/LRDB-MLY
+0 @S_PM501@ SOUR
+1 TITL 1940 census · Willard and June Pelster
+1 NOTE The Los Angeles County household includes June, 21, and a daughter, Roberta.
+2 CONT URL: https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/ca/los-angeles-county/ed/19-635/m-t0627-00249-00625.jpg
+0 @S_PM502@ SOUR
+1 TITL 1950 census · Pelster and Price neighbors
+1 NOTE The same family includes Daisy J., 31, and Roberta. Robert C. Price, 32, appears next door.
+2 CONT URL: https://1950census.archives.gov/iiif/2/1950census%2F43290879-California%2F43290879-California-173497%2F43290879-California-173497-0076.jpg/full/full/0/default.jpg
+0 @S_PM503@ SOUR
+1 TITL California birth index · Richard Earl Pelster
+1 NOTE The index gives his mother’s maiden surname as Price.
+2 CONT URL: https://californiabirthindex.org/birth/richard_earl_pelster_born_1942_2528954
+0 @S_PM504@ SOUR
+1 TITL Rose Hills · Daisy June Pelster
+1 NOTE The memorial reports 26 June 1917 and 30 May 1974.
+2 CONT URL: https://www.rosehills.com/obituaries/whittier-ca/daisy-pelster-8586212
+0 @S_PM519@ SOUR
+1 TITL FamilySearch tree lead · Daisy June Price
+1 NOTE Names Clyde and Daisy Jane as parents and reports a 1937 Los Angeles marriage to Willard Pelster. This is a collaborative profile.
+2 CONT URL: https://ancestors.familysearch.org/en/LRD6-35P
+0 @S_SB1@ SOUR
+1 TITL Pension payment cards, Joseph Brooks, Pvt Co. G, 70th Ohio Infantry, certificate 564602
+1 AUTH NARA M850 reel 257, Internet Archive
+1 PUBL n457-n460
+1 NOTE Pension from 17 Jul 1890 paid through the Louisville, Kentucky agency; raised to $15 from 11 Jan 1909; moved to Columbus Sept 1910, then Washington Jan 1913; next age increase du
+2 CONC e 7 Jan 1914; died 29 July 1913. No residence, wife, parent or child is named.
+2 CONT URL: https://archive.org/details/veteransadminist0257unit/page/n457/mode/1up
+0 @S_SB10@ SOUR
+1 TITL 1900 U.S. census, Flat Rock, Bourbon County, Kentucky
+1 AUTH NARA T623 reel 508, Internet Archive
+1 PUBL ED 5 sheet 18A, family 334
+1 NOTE Charles Brooks b. May 1865 and Annie b. July 1864, both Ohio, married 14 years.
+2 CONT URL: https://archive.org/details/12thcensusofpopu508unit/page/n836/mode/1up
+0 @S_SB11@ SOUR
+1 TITL Walton Advertiser death notices, 12 March and 9 April 1942
+1 AUTH Internet Archive
+1 PUBL n72 and n104
+1 NOTE Anna Stasey Brooks and Charles Brooks, both born in Ohio; 55th anniversary November 1941. No parents named.
+2 CONT URL: https://archive.org/details/Walton_Advertiser_Vol_27_1942/page/n72/mode/1up
+0 @S_SB12@ SOUR
+1 TITL William Guthrie and Katy Boyles (family blog, uncited)
+1 AUTH guthriegenealogy.blog
+1 PUBL web page
+1 NOTE Martha Jane Guthrie b. 22 Aug 1841; partners/husbands John Bryan, William McDaniel (10 Feb 1866), Joseph Brooks (9 Sept 1875, West Union). No sources cited.
+2 CONT URL: https://guthriegenealogy.blog/b-william-guthrie-katy-boyles/
+0 @S_SB13@ SOUR
+1 TITL FamilySearch tree profiles KNH7-B2K, LHVH-3GG, LHVH-35C and relatives (Codex text extracts)
+1 AUTH FamilySearch Family Tree
+1 PUBL KNH7-B2K
+1 NOTE Joseph b. 7 Jan 1839, son of Henry Brooks and Elizabeth Cooper; wives Matilda Williams and Martha Jane; lists an index entry for Anna Guthrie, Kentucky marriages, 15 Nov 1886. Lea
+2 CONC d only.
+2 CONT URL: https://ancestors.familysearch.org/en/KNH7-B2K
+0 @S_SB14@ SOUR
+1 TITL Washington Times deaths column 31 July 1913, and Arlington National Cemetery Section 17 grave 18262
+1 AUTH Library of Congress; interment.net
+1 PUBL p. 17
+1 NOTE Joseph Brooks, 74, died 29 July 1913 in Washington, D.C. and was buried at Arlington National Cemetery, Section 17, grave 18262.
+2 CONT URL: https://www.loc.gov/resource/sn84026749/1913-07-31/ed-1/?sp=17
+0 @S_SB15@ SOUR
+1 TITL 1930 U.S. census, Magisterial District 3 (Walton pt., Verona Precinct), Boone County, Kentucky
+1 AUTH NARA T626 reel 734, Internet Archive
+1 PUBL ED 8-10, sheet 5A, Verona & Bracht Pike, dw. 109-111, fam. 110-112, lines 11-23 (n155)
+1 NOTE Charly Brook, 66, b. Ohio, father b. Ohio, mother b. Ohio, age at first marriage 22 (~1886); wife Anna S., 67, b. Ohio, father b. Ohio, mother b. Ohio, age at first marriage 23 (~1
+2 CONC 886); grandson Robert, 12, b. KY (orphaned son of Minnie B. Gilvin). Next door: sons Henry E. Brook (37, wid., WWI vet, father OH, mother OH) and Thomas Lee Brooks (41, WWI vet, fa
+2 CONC ther OH, mother OH, wife Dora).
+2 CONT URL: https://archive.org/details/kentuckycensus00reel734/page/n155/mode/1up
+0 @S_SB16@ SOUR
+1 TITL 1920 U.S. census, Big Bone Precinct, Boone County, Kentucky
+1 AUTH NARA T625 reel 560, Internet Archive
+1 PUBL ED 4, sheet 6A, dw. 117, fam. 118, lines 16-23 (n85)
+1 NOTE T. J. Brooks, 52, farmer, b. Ohio, father b. Ohio, mother b. Ohio; wife Lucy B., 44, b. KY; children Ettie 20, Charley 17, James 17, George 13, Elmer 11, Retta 4, all b. KY. Matche
+2 CONC s Joseph & Matilda's son Thomas J. Brooks (b. ~1867 OH) co-migrating to southern Boone County near Charles Brooks.
+2 CONT URL: https://archive.org/details/14thcensusofpopu560unit/page/n85/mode/1up
+0 @S_SB17@ SOUR
+1 TITL Boone County Recorder (1918-1919) and Walton Advertiser obituary of Mrs. Lucy Irvin Brooks (Feb 1951)
+1 AUTH Internet Archive (via Codex OCR)
+1 PUBL Boone County Recorder 1918-1919; Walton Advertiser Feb 1951
+1 NOTE Boone County Recorder (1918-1919) places T. J. Brooks in Union / near Big Bone Springs with brother-in-law J. T. Irwin of Lexington. Walton Advertiser (Feb 1951) obituary of Mrs. L
+2 CONC ucy Irvin Brooks, 78, resident of Walton, member Carters Chapel Methodist Church, names surviving sons Silas S. & George (Walton), Joseph (Newport), Charles (Norwood OH), James (Cy
+2 CONC nthiana), Elmer (Covington), and four daughters (Rebecca Herrington, Mary Griffin, Ethel Blevins, Retta Culbertson).
+2 CONT URL: https://archive.org/details/Walton_Advertiser_Vol_36_1951
+0 @S_SB18@ SOUR
+1 TITL Kentucky Death Index 1911-1989 (Reclaim the Records): Brooks & Guthrie collateral deaths
+1 AUTH Internet Archive (Reclaim the Records)
+1 PUBL 1917 cert 34234; 1933 cert 30416; 1937 cert 14579; 1942 certs 05311 & 08111; 1951 certs 03113 & 16573
+1 NOTE Records William S. Brooks (66, Mason Co., 15 Dec 1917, cert 34234); Thomas J. Brooks (66, Pendleton Co., 2 Dec 1933, cert 30416); Charlie L. Guthrie (75, Barterville, Nicholas Co.
+2 CONC , 27 May 1937, cert 14579); Anna S. Brooks (78, Boone Co., 5 Mar 1942, cert 05311); Charley Brooks (77, Boone Co., 1 Apr 1942, cert 08111); Lucy B. Brooks (77, Kenton/Boone, 5 Fe
+2 CONC b 1951, cert 03113); Thomas L. Brooks (63, Kenton/Boone, 29 Jun 1951, cert 16573).
+2 CONT URL: https://archive.org/details/reclaim-the-records-kentucky-death-index-01911-1989
+0 @S_SB19@ SOUR
+1 TITL 1860 U.S. census, Sprigg Township, Adams County, Ohio, Stouts P.O., p. 87 & p. 93
+1 AUTH NARA M653 reel 928, Internet Archive
+1 PUBL dw./fam. 600, lines 19-28 (n253); dw./fam. 637, lines 10-11 (n259)
+1 NOTE Page 87 (n253, 29 June 1860): Henry Brooks 43, farmer, b. KY; Elizabeth 36, b. OH; Mary M 16, James 13, Sarah M 11, William 9, Samuel 7, Nancy 5, Miami 2, Infant male 1/12, all b
+2 CONC . OH. Page 93 (n259, 3 July 1860): Charles Brooks 20 (OH) & Louisa 19 (OH), married within the year.
+2 CONT URL: https://archive.org/details/populationschedu928unit/page/n253/mode/1up
+0 @S_SB2@ SOUR
+1 TITL Official Roster of the Soldiers of the State of Ohio, vol. 6, 70th Regiment, Company G
+1 AUTH Internet Archive
+1 PUBL printed p. 26, n39
+1 NOTE Joseph Brooks, 25, entered 4 Apr 1864, discharged 15 Aug 1864 near Atlanta on surgeon's certificate. Also Charles 21 (Oct 1861), James 18 (Apr 1864, wounded 28 Jul 1864), Harvey 4
+2 CONC 4 (Feb 1862).
+2 CONT URL: https://archive.org/details/ohiowarroster06howerich/page/n39/mode/1up
+0 @S_SB22@ SOUR
+1 TITL 1840 U.S. census, Sprigg Township, Adams County, Ohio, p. 50
+1 AUTH NARA M704 reel 375, Internet Archive
+1 PUBL p. 50, lines 4, 8, and 28 (n105)
+1 NOTE Line 4: William Brook (1m <5, 1m 5-10, 1m 15-20, 1m 50-60; 1f <5, 2f 5-10, 2f 10-15, 2f 15-20, 1f 40-50). Line 8 (four doors away, next to Elijah Kimble): Henry Brooks (1m <5 [fit
+2 CONC s Joseph b. Jan 1839], 1m 20-30, 1f 20-30). Line 28: Squire B. Brooks (1m <5, 1m 20-30, 1f <5, 1f 20-30).
+2 CONT URL: https://archive.org/details/populationsc18400375unit/page/n105/mode/1up
+0 @S_SB24@ SOUR
+1 TITL 1830 U.S. census, Sprigg Township, Adams County, Ohio, sheets 78, 80, and 82 (Boyles, Cooper, Gutridge)
+1 AUTH NARA M19 reel 126, Internet Archive
+1 PUBL sheet 78 (n159), sheet 80 (n163), sheet 82 (n167)
+1 NOTE Sheet 78 (n159): Thomas Boyls (1m 20-30, 1m 50-60; 1f <5, 2f 5-10, 3f 10-15 [fits Emeline Boyles b. ~1818-20], 2f 20-30, 1f 50-60) and Jane Boyles. Sheet 80 (n163): John Cooper, Ha
+2 CONC ndy Cooper, John Cooper Jr., William Bryan, Patience McDaniel. Sheet 82 (n167): James Gutridge and Hannah Gutridge (1m 20-30, 1f 50-60).
+2 CONT URL: https://archive.org/details/populationsc18300126unit/page/n159/mode/1up
+0 @S_SB25@ SOUR
+1 TITL Evans & Stivers, A History of Adams County, Ohio (1900)
+1 AUTH Internet Archive
+1 PUBL ahistoryadamsco00stivgoog
+1 NOTE Documents Sprigg Township Boyles (Thomas & Anna Bonner Boyles near Bentonville, daughter Lucinda b. 22 May 1824) and Vane (W. H. Vane, Co. F/E Civil War officer and 1880 Bentonvill
+2 CONC e census enumerator) families. No biographical sketch for Henry or William Brooks.
+2 CONT URL: https://archive.org/details/ahistoryadamsco00stivgoog
+0 @S_SB3@ SOUR
+1 TITL 1850 U.S. census, Sprigg Township, Adams County, Ohio, dwelling/family 496, lines 20-26
+1 AUTH NARA M432, Internet Archive
+1 PUBL n164; 14 Aug 1850
+1 NOTE Henry Brooks 30, farmer, b. Kentucky; Elizabeth 28, b. Ohio; Joseph 11, Charles 9, Mary M 6, James 4, Sarah M 2, all b. Ohio. The 1850 form has no relationship column.
+2 CONT URL: https://archive.org/details/populationschedu0657unix/page/n164/mode/1up
+0 @S_SB4@ SOUR
+1 TITL 1850 U.S. census, Sprigg Township, Adams County, Ohio, dwelling 518, lines 1-4
+1 AUTH NARA M432, Internet Archive
+1 PUBL n168
+1 NOTE William Brooks 55, laborer, b. Kentucky; Malinda 53, b. Virginia; William Jr 18; Samuel 11.
+2 CONT URL: https://archive.org/details/populationschedu0657unix/page/n168/mode/1up
+0 @S_SB5@ SOUR
+1 TITL 1870 U.S. census, Sprigg Township, Adams County, Ohio, p. 12
+1 AUTH NARA M593 reel 1167, Internet Archive
+1 PUBL dwelling 105, family 99, lines 16-22
+1 NOTE Joseph Brooks 31, Matilda 32, Charles 5, Mary E 9, Thomas 3, Margaret infant. No relationship column.
+2 CONT URL: https://archive.org/details/populationschedu1167unit/page/n382/mode/1up
+0 @S_SB6@ SOUR
+1 TITL 1870 U.S. census, Sprigg Township, Adams County, Ohio, p. 41
+1 AUTH NARA M593 reel 1167, Internet Archive
+1 PUBL dwelling 322, family 312, lines 3-6
+1 NOTE Emeline Vane 52, b. Virginia; Martha J McDaniel 29, noted as living with mother; Anna 8; John 4.
+2 CONT URL: https://archive.org/details/populationschedu1167unit/page/n411/mode/1up
+0 @S_SB7@ SOUR
+1 TITL 1880 U.S. census, Sharpsburg, Bath County, Kentucky, ED 1 p. 20
+1 AUTH NARA T9 reel 402, Internet Archive
+1 PUBL dwelling 166, family 171, lines 26-35
+1 NOTE Joseph Brooks 41; wife Martha J; Mary E 18, Charles 16, Thomas J 14, Margaret 10, Jessie B 7; stepchildren surnamed Guthrie/Guthery: Charley 21, Anna 17, John 15.
+2 CONT URL: https://archive.org/details/10thcensus0402unit/page/n500/mode/1up
+0 @S_SB8@ SOUR
+1 TITL 1900 U.S. census, Nicholas County, Kentucky, household of Joseph Brooks (written Braks)
+1 AUTH NARA T623 reel 546, Internet Archive
+1 PUBL n497 (PDF page 498)
+1 NOTE Joseph b. Jan 1839 Ohio, father b. Kentucky, mother b. Ohio; wife Martha J b. Aug 1842, all three of her children living.
+2 CONT URL: https://archive.org/details/12thcensusofpopu546unit/page/n497/mode/1up
+0 @S_SB9@ SOUR
+1 TITL 1860 U.S. census, Sprigg Township, Adams County, Ohio, p. 113
+1 AUTH NARA M653 reel 928, Internet Archive
+1 PUBL dwelling/family 775, lines 19-25
+1 NOTE Emeline Vane 40, Franklin Guthrie 18, Wm Guthrie 16, Martha J (ditto Guthrie) 20, Charles L infant.
+2 CONT URL: https://archive.org/details/populationschedu928unit/page/n279/mode/1up
+0 @S_SBALB1@ SOUR
+1 TITL NARA T715 Roll 3773, SS Republic passenger manifest, 19 Dec 1925, List 1 lines 26–27 (Balbina & Georg Hofmann)
+1 AUTH National Archives via Statue of Liberty–Ellis Island Foundation
+1 PUBL T715 Roll 3773, frames 98–99, List 1, lines 26–27 (accessed via neighboring passenger ID KX9J-VL8)
+1 NOTE SS Republic sailing Bremen 8 Dec 1925, arriving New York 19 Dec 1925. Line 26: Hofmann, Balbina, 30, F, single, farm laborer, German, last residence Niederachdorf, nearest relativ
+2 CONC e 'Father Jakob Hofmann, Niederachdorf/Oberpfalz', destination Erlanger [typed Ohio, Col. 19: 'Cousin Gg. A. Gripshover, 17 Kentucky, Erlanger County Kenton'], passage paid by cous
+2 CONC in, $25, 5'8" fair/brown/blue, Med Cert 7042 post-operative scar anterior neck, birthplace 'Germany, Koenzell', Visa 33497 Munich 11.11.25. Line 27: Hofmann, Georg, 'Bro', 22, M, s
+2 CONC ingle, farm laborer, father same as above, cousin same as above, 5'9" fair/brown/blue, birthplace 'Germany, Niederachdorf', Visa 12333 Munich 10.27.25.
+2 CONT URL: https://www.statueofliberty.org/arrival-details/?id=KX9J-VL8
+0 @S_SBALB10@ SOUR
+1 TITL Kentucky Death Index, 1974 (Alois Obermeier)
+1 AUTH Reclaim the Records via Internet Archive
+1 PUBL 1974 file, vol. 001, cert. 00077
+1 NOTE Alois Obermeier, age 75, Boone County, died 14 Jan 1974.
+2 CONT URL: https://archive.org/download/reclaim-the-records-kentucky-death-index-01911-1989/Reclaim_The_Records_-_Kentucky_Death_Index_-_01974.TXT
+0 @S_SBALB11@ SOUR
+1 TITL Walton Advertiser obituary of Alois Obermeier, 24 Jan 1974
+1 AUTH Boone County Public Library via Internet Archive
+1 PUBL Vol. 59 (1974), image n27 (OCR in codex-original/work/bob/w1974.txt)
+1 NOTE Alois Obermeier, 76, former Independence resident, died Monday at Woodspoint Nursing Home, Florence; retired farmer; survived by 5 daughters and sisters Sr. M. Hilda, Sr. M. Mildre
+2 CONC d, and Mrs. Cenzy Hofmann of Latonia; burial St. Cecilia Church.
+2 CONT URL: https://archive.org/details/Walton_Advertiser_Vol_59_1974/page/n27/mode/1up
+0 @S_SBALB12@ SOUR
+1 TITL NARA T715 Roll 1586, SS Grosser Kurfürst passenger manifest, 1 Nov 1910, List 8 line 22 (Franziska Obermeier)
+1 AUTH National Archives via Statue of Liberty–Ellis Island Foundation
+1 PUBL T715 Roll 1586, frames 656–657, Second Cabin, List 8, line 22 (ID JJDP-H65)
+1 NOTE Franzisca Obermeyer, age 11, single, German, last residence Niederachdorf, Bavaria, nearest relative 'father: Johann Obermeyer, Kruckenberg Bavar.', destination 'to the cloister St
+2 CONC . Wahlburg, Covington Ky.', note 'with sister Sofia - Sheet #2 (Parents consent on file)', birthplace 'Bav. Kruckenbg'.
+2 CONT URL: https://www.statueofliberty.org/arrival-details/?id=JJDP-H65
+0 @S_SBALB13@ SOUR
+1 TITL St. Walburg Monastery In Memoriam: Sr. Mildred Obermeier (1983) & Mother Hilda Obermeier (1987)
+1 AUTH Benedictine Sisters of St. Walburg Monastery, Villa Hills, KY
+1 PUBL stwalburg.org memorial pages
+1 NOTE Born 1 Mar 1899 in Bavaria to John and Maria Schutz Obermeier, baptized Frances, one of eight children (three joined St. Walburg Monastery); emigrated 1 Nov 1910; died 26 Apr 1983
+2 CONC . Mother Hilda Obermeier served as 6th Prioress (from Sep 1955) and led construction of Villa Madonna Academy.
+2 CONT URL: https://www.stwalburg.org/1983/01/01/sr-mildred-obermeier-1983/
+0 @S_SBALB14@ SOUR
+1 TITL Pondorf 014, baptism index, letter H (local copy inspected offline)
+1 AUTH Bischöfliches Zentralarchiv Regensburg (local Codex copy)
+1 PUBL pp. 78–85, images 41–44 (codex-original/work/emily/screen_p44.jpg)
+1 NOTE No Hofmann 1883–1899 (explained by Balbina's newly discovered Konzell birthplace); Niederachdorf Hofmann baptisms begin 1900 (Maria p. 78, d. 1904), 1903 (Georgius p. 124), 1906 (M
+2 CONC aria '(6)' p. 172).
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/pondorf_donau/Pondorf014/?pg=44
+0 @S_SBALB16@ SOUR
+1 TITL Wörth/Donau 005, baptism of Anna Maria Heitzer, 2 Apr 1819 (local copy inspected offline)
+1 AUTH Bischöfliches Zentralarchiv Regensburg (local Codex copy)
+1 PUBL p. 420, bottom left entry, image 220 (codex-original/work/emily/screen_d5220.jpg)
+1 NOTE Anna Maria, born and baptized 2 Apr 1819, legitimate daughter of Joannes Heitzer 'molitoris et coloni in Vorderzirnberg' and wife Theresia, daughter of Joannes Piendl. Reinforces c
+2 CONC onnection of Johannes Heitzer & Theresia Piendl (parents of 1814 candidate Joseph Heitzer) to the Vorderzirnberg mill.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/woerth_donau/Woerth-Donau+005/?pg=220
+0 @S_SBALB17@ SOUR
+1 TITL Bavarian State Archives (Staatsarchiv Amberg) Findmitteldatenbank citations
+1 AUTH Staatliche Archive Bayerns (gda.bayern.de)
+1 PUBL StAAm Herrschaftsgericht Wörth 1215 (1840); StAAm Herrschaft Sünching (1846); StAAm Rentamt Regensburg-Land Kataster (Kruckenberg from 1836)
+1 NOTE Indexes 1840 settlement/marriage file of Georg Schütz (farmer's son of Gschwellhof) in Oberachdorf, 1846 settlement file of Joseph Heitzer of Vorderzirnberg, and Steuergemeinde Kru
+2 CONC ckenberg cadastral files from 1836.
+2 CONT URL: https://www.gda.bayern.de/
+0 @S_SBALB2@ SOUR
+1 TITL Bremen passenger list, SS Republic, 8 Dec 1925 (AIII15-08.12.1925_N)
+1 AUTH Staatsarchiv Bremen / Maus via public-juling.de
+1 PUBL Blatt 5, 3. Klasse, nos. 23–24 (IDs 36456–36457)
+1 NOTE Lists 277 passengers on 10 sheets. 3rd class no. 23 Balbina Hofmann, 30, single, residence Nieder Achdorf, Bavaria, bound for Erlanger; adjacent passengers (Furcht, Ern, Schnellbac
+2 CONC her, Berger, Rohrer) match T715-3773 List 1 exactly.
+2 CONT URL: https://www.public-juling.de/passagierlisten/listen.php?ArchivIdent=AIII15-08.12.1925_N&pass=Hofmann&ID=36456&ankunftshafen=New%20York&lang=en
+0 @S_SBALB3@ SOUR
+1 TITL NARA T612 Roll 432, Book Indexes to NY Passenger Lists (Nov–Dec 1925)
+1 AUTH National Archives via Statue of Liberty–Ellis Island Foundation
+1 PUBL T612 Roll 432, frames 664 (Q2CQ-B638, page F struck/transferred) and 666 (Q2CQ-BXZP, page H)
+1 NOTE Indexes Bremen passengers List 1 Group 26 Balbina Hofmann (30) and List 1 Group 27 Georg Hofmann (22), Erlanger, Ohio, alongside List 6 Emma Hirtenfelder (22) and List 18 William F
+2 CONC alkner (27, Oxford, Miss.).
+2 CONT URL: https://www.statueofliberty.org/arrival-details/?id=Q2CQ-BXZP
+0 @S_SBALB4@ SOUR
+1 TITL Kenton County Clerk Marriage Index
+1 AUTH Kenton County Clerk, Kentucky
+1 PUBL Book 200 p. 105 (#68743); Book 206 p. 24 (#70343); Book 100 p. 1357 (#55442); Books 479, 540, 541, 24IND
+1 NOTE Indexes Alois Obermeier x Balbina Hoffman (200/105), George Hofmann x Kreszenz Obermeier (206/24), George Gripshover x Marie Damaschko (100/1357), and marriages of all five Obermei
+2 CONC er daughters (Mary Teresa Bergman, Emily Linton, Betty Baker, Louise Hauf, Rosemary Fahey).
+2 CONT URL: https://clerkrecords.kentoncountyky.gov/
+0 @S_SBALB5@ SOUR
+1 TITL 1950 US Federal Census, Kenton County, Kentucky (Alois Obermeier household)
+1 AUTH National Archives (1950census.archives.gov)
+1 PUBL ED 59-58, sheet 76, dwelling 193, lines 10–15, enumerated 13 May 1950
+1 NOTE Independence farm: Alois Obermeier (head, 53, b. Germany, naturalized), Balbina (wife, 54, b. Germany, naturalized), Louise (20, sample line confirms both parents born Germany, S12
+2 CONC ), Ada (17), Rose Mary (14), Emily (13), all daughters b. KY; farm hand Henry Blancheat (65).
+2 CONT URL: https://nara-1950-census.s3.us-east-2.amazonaws.com/1950census/43290879-Kentucky/43290879-Kentucky-204926/43290879-Kentucky-204926-0061.jpg
+0 @S_SBALB6@ SOUR
+1 TITL Kentucky Death Index, 1911–1989 (1962, Balbina Obermeier)
+1 AUTH Reclaim the Records via Internet Archive
+1 PUBL 1962 file, vol. 018, cert. 08754
+1 NOTE Balbina Obermeier, age 66, Kenton County, died 28 Mar 1962.
+2 CONT URL: https://archive.org/download/reclaim-the-records-kentucky-death-index-01911-1989/Reclaim_The_Records_-_Kentucky_Death_Index_-_01962.TXT
+0 @S_SBALB7@ SOUR
+1 TITL Walton Advertiser obituary of Balbina Obermeier, 5 Apr 1962
+1 AUTH Boone County Public Library via Internet Archive
+1 PUBL Vol. 47 (1962), image n121 (OCR in codex-original/work/bob/w1962.txt)
+1 NOTE Mrs. Balbina Obermeier, 66, of Independence, died March 29 at St. Elizabeth Hospital; native of Germany; survived by husband Alois, 5 daughters (Emilie Linton, Rosemary Fahey, Bett
+2 CONC y Baker, Louise Hauf, Mary Cain), brother Jacob Hofmann of Germany, two sisters Miss Mary Hofman and Mrs. Katie Hassler in Germany; burial St. Cecilia Cemetery.
+2 CONT URL: https://archive.org/details/Walton_Advertiser_Vol_47_1962/page/n121/mode/1up
+0 @S_SBALB8@ SOUR
+1 TITL Northern Kentucky Newspaper Index (Kenton-nkni) entries for Obermeier & Hofmann
+1 AUTH Kenton County Public Library via KYVL
+1 PUBL IDs 656000 (30 Jul 1931), 43266 & 48369 (6 Nov 1931), 729932 (21 Jun 1956), 309806 (25 Feb 1987), 496959 & 489060 (5–6 May 1995)
+1 NOTE Indexes Kentucky Post 30 Jul 1931 p. 3 (second citizenship papers examination for Balwina H. & Alvis Obermeier), 6 Nov 1931 p. 10 (citizenship granted to Balbina & Alois Obermeier)
+2 CONC , Kentucky Times-Star 21 Jun 1956 p. 14A (death of George Hofmann), Kentucky Post 25 Feb 1987 p. 3B (Sr. Mary Hilda Obermeier, 94), and Kentucky Post 5–6 May 1995 (death of Cency O
+2 CONC bermeier Hofmann).
+2 CONT URL: https://kdl.kyvl.org/digital/collection/Kenton-nkni/id/656000
+0 @S_SBALB9@ SOUR
+1 TITL Kentucky Death Index, 1911–1989 (1955 Gripshover, 1956 Hofmann, 1983 Mildred, 1987 Hilda)
+1 AUTH Reclaim the Records via Internet Archive
+1 PUBL 1955 042-20836; 1956 026-12585; 1983 025-12056; 1987 014-06830
+1 NOTE Geo A Gripshover (65, Kenton, d. 6 Oct 1955); George Hofmann (53, Kenton, d. 20 Jun 1956); Sr M Mildred Obermeier (84, Kenton, d. 26 Apr 1983); Sr M Hilda Obermeier (93, Kenton, d
+2 CONC . 24 Feb 1987).
+2 CONT URL: https://archive.org/details/reclaim-the-records-kentucky-death-index-01911-1989
+0 @S_SBAV1@ SOUR
+1 TITL Wörth/Donau 005, baptism of Joseph Obermair 1813
+1 AUTH Bischöfliches Zentralarchiv Regensburg via Matricula
+1 PUBL p. 338, entry 2 on left page, image 174
+1 NOTE LITERAL: 'Josephus, Jos. Obermair vinitoris in Kruckenberg N. 28, et ux. Elisabethae, cuius pater erat Stephan. Dratzl solanus in Auburg pl. Illkofen, f. l. lev. Barthol. Dratzl so
+2 CONC lano in Auburg'. MEANING: legitimate son of winegrower Joseph and Elisabeth, whose father was Stephan Dratzl, smallholder (Söldner) in Auburg, parish Illkofen; godfather Bartholomä
+2 CONC us Dratzl of Auburg. Hand clear.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/woerth_donau/Woerth-Donau+005/?pg=174
+0 @S_SBAV10@ SOUR
+1 TITL Hanglberger, index to Wörth marriages 1837-1849
+1 AUTH see title
+1 PUBL 26.11.1839, marriage book p. 16, Matricula image 10
+1 NOTE Haitzer Joseph x Semmelmann Anna-Maria. Also a Haitzer Joseph x Mühlbauer Anna-Maria 03.02.1847, p. 41.
+2 CONT URL: https://hanglberger-manfred.de/trauungen-woerth-donau-1837-1849.htm
+0 @S_SBAV12@ SOUR
+1 TITL Wörth/Donau 005, baptism of Joseph Heitzer 10 Mar 1814
+1 AUTH Bischöfliches Zentralarchiv Regensburg via Matricula
+1 PUBL p. 356, entry 4, image 183
+1 NOTE LITERAL: 'Josephus, Joannis Heitzer col. in Zirnberg, et ux. eius Theresiae, cuius pater erat Joannes Piendl col. in Piehl'. A CANDIDATE only for c118.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/woerth_donau/Woerth-Donau+005/?pg=183
+0 @S_SBAV13@ SOUR
+1 TITL Wörth/Donau 006, baptism of Johann Ev. Obermeier 1860
+1 AUTH Bischöfliches Zentralarchiv Regensburg via Matricula
+1 PUBL p. 343, entry 4, image 174
+1 NOTE LITERAL: 'Josephi Obermeier, vinitoris in Kruckenberg ejusque uxoris Catharinae, piscatoris Prantl in Niederachdorf filiae - levante Josepho Tratzl, solano in Auburg'. House 28.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/woerth_donau/Woerth-Donau+006/?pg=174
+0 @S_SBAV14@ SOUR
+1 TITL Pondorf 014, baptism index, letter H
+1 AUTH Bischöfliches Zentralarchiv Regensburg via Matricula
+1 PUBL pp. 78-85, images 41-44
+1 NOTE No Hofmann in the 1883-1899 sequence. Hofmann, all Niederachdorf: Maria, book p. 78 (1900 by position; died 22 Nov 1904); Georgius, p. 124 (1903); Maria '(6)', p. 172 (1906). Page
+2 CONC s 76-77 not read in this round.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/pondorf_donau/Pondorf014/?pg=44
+0 @S_SBAV15@ SOUR
+1 TITL Gemeinde Kirchroth, Heimatgeschichte papers
+1 AUTH see title
+1 PUBL ferry paper 2011, pp. 36-37; 1845 description of Kirchroth 2014, pp. 17-19
+1 NOTE Local context. Hofmann is a later Niederachdorf surname; Balbina's family is not named. Cites a 2003 Niederachdorf fire-brigade Festschrift.
+2 CONT URL: https://www.kirchroth.de/fileadmin/Gemeinde/Dateien/Heimatgeschichte/13_Faehre_Niederachdorf.pdf
+0 @S_SBAV2@ SOUR
+1 TITL Wörth/Donau 011, marriage Obermaier-Brandl 18 Jun 1845
+1 AUTH Bischöfliches Zentralarchiv Regensburg via Matricula
+1 PUBL p. 33, entry 4, image 18
+1 NOTE LITERAL: 'Josephus, hon. Josephi Obermaier vinitoris de Kruckenberg adh. viv., et virt. Elisabethae, nat. Tratzl de Auburg p.m. ... Catharina, hon. Johannis Brandl, semicoloni de N
+2 CONC iederachdorf, et virt. Magdalenae nat. Faerber de Kirchroth, amb. viv.' MEANING: groom's father living, mother dead; both of the bride's parents living in 1845. Hand clear.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/woerth_donau/Woerth-Donau+011/?pg=18
+0 @S_SBAV3@ SOUR
+1 TITL Pondorf 004, baptism of Catharina Praentl 1822
+1 AUTH Bischöfliches Zentralarchiv Regensburg via Matricula
+1 PUBL p. 349, no. 54, image 180
+1 NOTE LITERAL: 'Catharina, hon. Joannis Praentl, semicoloni in Niederachdorf, et uxoris ejus Magdal. natae Faerber de Kirchroth ... Lev. virt. Catharina, hon. Wolfgangi Schneider, solan
+2 CONC i in Roith uxore. N. 22'. Hand clear.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/pondorf_donau/Pondorf004/?pg=180
+0 @S_SBAV4@ SOUR
+1 TITL Pondorf 004, baptism of Magdalena Prantl 21 Apr 1824
+1 AUTH Bischöfliches Zentralarchiv Regensburg via Matricula
+1 PUBL p. 366, no. 20, last entry on right page, image 188
+1 NOTE LITERAL: 'Magdalena, hon. Joan. Prantl, piscatoris et coloni in Niederachdorf, et uxoris ejus Magdalenae, cuius pater erat Joseph Faerber, colon. in Kirchroth, filia leg. Lev. virt
+2 CONC . Catharina, hon. Wolfgi Schneider, 1/2 coloni in Roith uxore ... Nr 22'. Margin: died 19 June 1870. Same house, parents and godmother as SBAV3. Hand clear.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/pondorf_donau/Pondorf004/?pg=188
+0 @S_SBAV5@ SOUR
+1 TITL Wörth/Donau 005, baptism of Michael Schütz 1835
+1 AUTH Bischöfliches Zentralarchiv Regensburg via Matricula
+1 PUBL corrected p. 631, entry 1, image 322
+1 NOTE LITERAL: 'Michael fil. legit. hon. Martini Schütz coloni in Gschwöhlhof et uxoris ejus Annae Mariae Stangl'. Surname legible, agrees with SBAV6 and SBAV8.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/woerth_donau/Woerth-Donau+005/?pg=322
+0 @S_SBAV6@ SOUR
+1 TITL Wörth/Donau 011, marriage Schütz-Haitzer 16 Mar 1858
+1 AUTH Bischöfliches Zentralarchiv Regensburg via Matricula
+1 PUBL pp. 96-97, image 50
+1 NOTE LITERAL: 'Michael Schütz, iniens 1/2 colonus in Pfraumbaum, fil. leg. hon. Martini Schütz coloni in Gschwoelhof ejusque uxoris Annae Mariae natae Stangl de Rettenbach amb. adh. viv
+2 CONC . et ... Anna Haitzer, fil. legit. hon. Josephi Haizer, coloni in Voderzirnberg adh. viv. ejusque uxoris Annae Mariae Semmelmann p.m. Testes: Georg Haitzer, molitor in Voderzirnber
+2 CONC g, et Mich. Nahmer colonus in Pondorf'. Birth dates 8 Nov 1835 and 28 May 1840 given.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/woerth_donau/Woerth-Donau+011/?pg=50
+0 @S_SBAV7@ SOUR
+1 TITL Wörth/Donau 006, baptism of Anna Haitzer 28 May 1840
+1 AUTH Bischöfliches Zentralarchiv Regensburg via Matricula
+1 PUBL p. 53, entry 1, image 29
+1 NOTE LITERAL: 'Anna filia legitima hon. Josephi Haitzer coloni in Vorderzirnberg et uxoris ejus Mariae natae [struck name and place; above it] Semelma[nn or yr?] v. [Schweigersried?]'
+2 CONC . UNCERTAIN: the end of the corrected surname, the place, and all of the struck words. Godfather Georg Haitzer, miller in Vorderzirnberg.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/woerth_donau/Woerth-Donau+006/?pg=29
+0 @S_SBAV8@ SOUR
+1 TITL Hanglberger, index to Wörth marriages 1820-1836
+1 AUTH see title
+1 PUBL 22.09.1834, marriage book p. 297, Matricula image 155
+1 NOTE Schütz Martin x Stangl Anna Maria. Only such pair in the list.
+2 CONT URL: https://hanglberger-manfred.de/trauungen-woerth-donau-1820-1836.htm
+0 @S_SBAV9@ SOUR
+1 TITL Hanglberger, index to Wörth marriages 1800-1819
+1 AUTH see title
+1 PUBL 13.08.1810, marriage book p. 203, Matricula image 108
+1 NOTE Obermair Joseph x Drazl Elisabeth. Only Obermair groom 1800-1819. Also: Schütz Franz x Schamboeck Theresia 28.04.1801 p. 181; Haitzer Johann x Piendl Theresia 01.10.1804 p. 188.
+2 CONT URL: https://hanglberger-manfred.de/trauungen-woerth-donau-1800-1819.htm
+0 @S_SCTX1@ SOUR
+1 TITL Deutsche Verlustlisten 1. Weltkrieg, Bayern 315 (Ausgabe 1253, 9 Nov 1916), p. 16151: Obermeier, Alois
+1 AUTH Verein für Computergenealogie (CompGen) DES Verlustlisten
+1 PUBL Ausgabe 1253, p. 16151, col. 2; 11. Infanterie-Regiment, Regensburg, III. Bataillon, 9. Kompagnie; entry ID 5006387 (UUID c085b807-648c-11ef-b615-0242ac104001)
+1 NOTE Under '11. Infanterie-Regiment, Regensburg — III. Bataillon — 9. Kompagnie': 'Obermeier, Alois — Kruckenberg, Oberpf. — schwer verwundet.' Adjacent entries in 9. Kompagnie record m
+2 CONC en who died of wounds 21 Sep 1916 and 26 Sep 1916. The list does not date or locate Alois’s wound.
+2 CONT URL: https://des.genealogy.net/search/show/5006387
+0 @S_SCTX10@ SOUR
+1 TITL Naval History and Heritage Command (DANFS) & Norway Heritage: SS Republic (ex-Servian / President Grant / USS Republic AP-33)
+1 AUTH U.S. Navy NHHC; Norway Heritage
+1 PUBL DANFS entry 'Republic II (AP-33)'
+1 NOTE Built by Harland & Wolff, Belfast (launched 19 Feb 1903 as Servian; HAPAG President Grant 1907, 18,072 GRT, 6 masts; USS President Grant ID-3014 WWI; rebuilt Newport News 1923–24 t
+2 CONC o 4 masts, 17,910 GRT; United States Lines SS Republic Apr 1924–1931 on NY–Bremen route; USAT/USS Republic AP-33 WWII; scrapped 1952).
+2 CONT URL: https://www.history.navy.mil/research/histories/ship-histories/danfs/r/republic-ii.html
+0 @S_SCTX11@ SOUR
+1 TITL Walton Advertiser, 5 July 1951, p. 1: Obituary of Thomas Lee Brooks
+1 AUTH Internet Archive (Walton_Advertiser_Vol_36_1951)
+1 PUBL Vol. 36, 5 Jul 1951, p. 1 (n218)
+1 NOTE Thomas Lee Brooks, 63, native of Nicholas County, KY, died 29 Jun 1951 at St. Elizabeth Hospital, Covington; buried New Bethel Cemetery, Verona; wounded during World War I while se
+2 CONC rving with the U.S. Army in France; survived by sister Mrs. Arthur M. Linton of Walton.
+2 CONT URL: https://archive.org/details/Walton_Advertiser_Vol_36_1951/page/n218/mode/1up
+0 @S_SCTX2@ SOUR
+1 TITL Regimental history of Königlich Bayerisches 11. Infanterie-Regiment 'von der Tann' (6. Bayerische Infanterie-Division)
+1 AUTH GenWiki / Bavarian Military History (Kraus / Cron)
+1 PUBL 1916 Western Front chronology (Verdun Jul–Aug 1916; Argonne Aug–Sep 1916; Somme / Gueudecourt 18–26 Sep 1916; Flanders/Artois Oct 1916)
+1 NOTE Documents the garrison in Regensburg and the 11th Bavarian Infantry Regiment's 1916 Western Front combat timeline within the 12th Bavarian Infantry Brigade, 6th Bavarian Infantry D
+2 CONC ivision.
+2 CONT URL: https://de.wikipedia.org/wiki/K%C3%B6niglich_Bayerisches_11._Infanterie-Regiment_%E2%80%9Evon_der_Tann%E2%80%9C
+0 @S_SCTX4@ SOUR
+1 TITL Official Roster of the Soldiers of the State of Ohio in the War of the Rebellion, Vol. 6 (70th Regiment OVI, Company G)
+1 AUTH Internet Archive
+1 PUBL pp. 1–35 (Company G p. 26, frame n39)
+1 NOTE Lists Joseph Brooks (25, enlisted 4 Apr 1864, discharged 15 Aug 1864 near Atlanta on surgeon's certificate), Charles Brooks (21, Oct 1861), James Brooks (18, Apr 1864, wounded 28 J
+2 CONC ul 1864), and regimental summary.
+2 CONT URL: https://archive.org/details/ohiowarroster06howerich/page/n39/mode/1up
+0 @S_SCTX5@ SOUR
+1 TITL National Park Service Soldiers and Sailors Database & Frederick H. Dyer, A Compendium of the War of the Rebellion (70th Regiment, Ohio Infantry)
+1 AUTH National Park Service
+1 PUBL Union Ohio Volunteers — 70th Regiment, Ohio Infantry
+1 NOTE Organized at Camp Hamer, West Union, Adams County, OH (Oct 1861–Feb 1862); attached to Sherman's 5th Div. at Shiloh (Apr 1862), Corinth, Vicksburg (Jun–Jul 1863), Jackson, Missiona
+2 CONC ry Ridge (25 Nov 1863), XV Corps in Atlanta Campaign (Dallas, New Hope Church, Kennesaw Mtn, Atlanta 22 Jul, Ezra Church 28 Jul, Siege of Atlanta, Jonesborough), March to the Sea
+2 CONC , Fort McAllister (13 Dec 1864), Carolinas Campaign, Grand Review (May 1865), mustered out Aug 1865.
+2 CONT URL: https://www.nps.gov/civilwar/search-battle-units-detail.htm?battleUnitCode=UOH0070RI
+0 @S_SCTX6@ SOUR
+1 TITL Walton Advertiser, 10 May 1956 (p. 1) & late 1956 issue: Pvt. Robert Linton
+1 AUTH Internet Archive (Walton_Advertiser_Vol_41_1956)
+1 PUBL Vol. 41, 1956 (n176 and later 1956 issue)
+1 NOTE Reports Pvt. Robert Linton, 17, wife Emily on Rt. 1 Independence, graduated from light artillery repair course at The Ordnance School, Aberdeen Proving Ground, MD; later 1956 ite
+2 CONC m reports assignment in Germany to 587th Engineer Field [Maintenance] Company as motor vehicle driver.
+2 CONT URL: https://archive.org/details/Walton_Advertiser_Vol_41_1956/page/n176/mode/1up
+0 @S_SCTX7@ SOUR
+1 TITL Walton Advertiser, 14 November 1957, p. 1: 'Linton Serving In Germany'
+1 AUTH Internet Archive (Walton_Advertiser_Vol_42_1957)
+1 PUBL Vol. 42, 14 Nov 1957, p. 1 (n404)
+1 NOTE Army PFC Robert E. L. Linton, son of Mr. and Mrs. A. M. Linton, 79 High St., Walton, received Seventh Army safe driver award in Germany with 587th Engineer Company for 8,000 accide
+2 CONC nt-free miles; entered Army Nov 1955, basic training Fort Leonard Wood, MO.
+2 CONT URL: https://archive.org/details/Walton_Advertiser_Vol_42_1957/page/n404/mode/1up
+0 @S_SCTX8@ SOUR
+1 TITL Walton Advertiser, 7 August 1958, p. 1: SP3 Robert E. Linton, 587th Engineer Company, Hanau, Germany
+1 AUTH Internet Archive (Walton_Advertiser_Vol_43_1958)
+1 PUBL Vol. 43, 7 Aug 1958, p. 1 (n258)
+1 NOTE Specialist Third Class Robert E. Linton, son of Mr. and Mrs. A. M. Linton, 79 High St., Walton, serving as mechanic with 587th Engineer Company, Hanau, Germany; wife Emily is wit
+2 CONC h him in Germany; entered Army Nov 1955, stationed Aberdeen Proving Ground before arriving Europe May 1956.
+2 CONT URL: https://archive.org/details/Walton_Advertiser_Vol_43_1958/page/n258/mode/1up
+0 @S_SCTX9@ SOUR
+1 TITL VA Nationwide Gravesite Locator / Interment.net transcription: Robert E. Linton Sr.
+1 AUTH Kentucky Veterans Cemetery North, Williamstown, KY
+1 PUBL Section 5, Site 0196
+1 NOTE Records U.S. Army Specialist Fourth Class (SP4) Robert E. Linton Sr. (1938–2016) buried at Kentucky Veterans Cemetery North.
+2 CONT URL: https://www.interment.net/united-states/kentucky/veterans-burials/records.php?page=654&sort=za
+0 @S_SL1@ SOUR
+1 TITL 1850 census, Bath Co KY, James Manley household
+1 AUTH NARA via Internet Archive
+1 PUBL M432 roll 191, 1st District, 7 Aug 1850, dw/fam 313, frame n533 lines 40-42, continued n534
+1 NOTE James Manley 64, shoemaker, b. Pennsylvania; Elizabeth 74, b. Pennsylvania; Eliza 40, b. Kentucky; then Rebecca Nester 11, James Baird 16, Matilda Nester 28, two small children. N
+2 CONC o relationships stated. No William.
+2 CONT URL: https://archive.org/details/populationschedu0191unix/page/n533/mode/1up
+0 @S_SL4_1@ SOUR
+1 TITL Obituary of Robert E. Lee Linton Sr. (1938-2016)
+1 AUTH Serenity Funeral Care / Legacy.com
+1 PUBL Published June 2016 (died 24 Jun 2016, Memorial Mass 1 Jul 2016)
+1 NOTE Died Friday 24 Jun 2016 age 77 at St. Elizabeth Hospice, Edgewood KY; U.S. Army veteran; member St. Barbara Church (Erlanger), former member/employee Mother of God Church (Covingto
+2 CONC n), 12-year volunteer St. Elizabeth Hospital; known as Sam; survived by wife of 60 years Emilie Linton, children Debbie Hollon, Linda Hollon, Constance Norman (Damian Pelster), Rob
+2 CONC ert Linton Jr., grandchildren incl. Audrey Lee Pelster.
+2 CONT URL: https://www.serenityfuneralcare.com/obituaries/Robert-E-Lee-Linton-Sr?obId=33409284
+0 @S_SL4_13@ SOUR
+1 TITL 1840 U.S. Census, West of Slate Creek, Bath Co KY — William Manley, James Manley, and James R. Manley
+1 AUTH NARA via Internet Archive
+1 PUBL M704 roll 104, Bath Co, West of Slate Creek: p. 31 frame n39 (James [R.] Manley), p. 33 frame n41 (Wm Manley), p. 51 frames n59-n60 (James Manley)
+1 NOTE p. 33 (n41 line 5): Wm Manley, 1M 20-30, 1F 20-30, 0 children (newlywed William & Lydia Manley). p. 51 (n59 line 9): James Manley, 1M 50-60, 1F 20-30, 1F 60-70. p. 31 (n39 line 12)
+2 CONC : James Manley, 1M <5, 2M 10-15, 1M 20-30, 1F 20-30, 1F 50-60 (James R. & Ann Manley). Full West of Slate Creek scan also found John, James, and Alvin Mitchell, and zero Linton hou
+2 CONC seholds.
+2 CONT URL: https://archive.org/details/populationsc18400104unit/page/n41/mode/1up
+0 @S_SL4_16@ SOUR
+1 TITL 1860 U.S. Census, Owingsville PO, Bath Co KY — James Manly & Peter Manly
+1 AUTH NARA via Internet Archive
+1 PUBL M653 roll 355, p. 52, 16 Jun 1860, dw/fam 174-175, frame n54, lines 10-19
+1 NOTE Dw 174: Peter Manly 36 farmer KY, Julia 33, Jemima 11, Sarah 8, Willis 6, Laura E 3. Dw 175: James Manly 73 shoemaker PA ($100 pers.), Betsy 86 PA, Eliza 49 KY, Matilda Nester.
+2 CONT URL: https://archive.org/details/populationschedu355unit/page/n54/mode/1up
+0 @S_SL4_2@ SOUR
+1 TITL Obituary of Emilie Lucy (Obermeier) Linton (1936-2025)
+1 AUTH Chambers & Grubbs Funeral Home / Northern Kentucky Tribune / Legacy.com
+1 PUBL Published Oct 2025 (died 27 Oct 2025, age 89)
+1 NOTE Emilie Lucy Linton (12 Oct 1936 - 27 Oct 2025), retired from Procter & Gamble; preceded by husband of 60 years Robert Sam Linton Sr., parents Alois and Balbina Obermeier, four sist
+2 CONC ers; survived by children incl. Constance Norman (Damian Pelster) and grandchildren incl. Audrey Lee Pelster Colson (Hunter); interred alongside husband at NKY Veterans Cemetery No
+2 CONC rth.
+2 CONT URL: https://www.chambersandgrubbs.com/obituaries/Emilie-Lucy-Linton
+0 @S_SL4_3@ SOUR
+1 TITL Walton Advertiser OCR archive (1938-1975) — Linton & Obermeier notices
+1 AUTH Boone County Public Library via Internet Archive (cached in codex-original/work/bob/w19*.txt)
+1 PUBL w1940, w1944, w1945, w1951-1958, w1962, w1965-1966, w1973, w1974, w1975
+1 NOTE Documents Robert E. Linton s 1955 Army enlistment, 1956 Ordnance School graduation (wife Emily on Rt. 1 Independence), 1957-58 service with 587th Engineer Co. in Hanau Germany (Sev
+2 CONC enth Army Safe Driver Award), A. M. Linton Barber Shop ads, Alonzo Linton in Walton/Verona, 1962 & 1974 Obermeier obituaries naming Mrs. Emilie Linton, and 1973 letter from Viola L
+2 CONC inton.
+2 CONT URL: https://archive.org/details/Walton_Advertiser_Vol_40_1955
+0 @S_SL4_4@ SOUR
+1 TITL Obituary of Arthur M. Linton Sr., Walton Advertiser (May 1962)
+1 AUTH Boone County Public Library via Internet Archive
+1 PUBL Walton Advertiser Vol. 47 (1962), early May 1962 issue (codex-original/work/bob/w1962.txt)
+1 NOTE Arthur M. Linton, 65, operated barber shop in Walton 27 years; died Saturday [28 Apr 1962] in Booth Hospital; member Walton Methodist Church & Walton Masonic Lodge F&A.M. No. 719
+2 CONC ; buried Independence Cemetery; survived by wife, 6 sons (Thomas, Eddie, Arthur Jr., Randolph, Robert Lee of Independence, Walter), 7 daughters (Wanda Baker, Florence Ward, Genevie
+2 CONC ve Rapier, Elota Riley, Lydia Wilson, Emma Chavis, Alice Faye Linton), 2 brothers, 2 sisters, 34 grandchildren, 3 great-grandchildren.
+2 CONT URL: https://archive.org/details/Walton_Advertiser_Vol_47_1962
+0 @S_SL4_5@ SOUR
+1 TITL Kentucky Death Index, 1911-1989 (Reclaim the Records) — Linton family entries
+1 AUTH Kentucky Office of Vital Statistics via Reclaim the Records / Internet Archive
+1 PUBL Years 1922 (cert 18727), 1933 (cert 28452), 1940 (cert 17774), 1958 (cert 21176), 1959 (cert 20153), 1962 (cert 11301), 1967 (cert 11925), 1969 (cert 05065), 1987 (cert 24115)
+1 NOTE Extracts exact death dates and certificate numbers for William Linton (10 Aug 1922, age 68, Montgomery), Greenberry Linton (26 Dec 1933, age 77, Fayette), Rose A. Linton (2 Jul 194
+2 CONC 0, age 83, Montgomery), Artie Linton (4 Oct 1958, age 61, Fayette/Montgomery), Lawrence Linton (10 Sep 1959, age 75, Montgomery), Arthur M. Linton (28 Apr 1962, age 65, Kenton/Boon
+2 CONC e), Walter G. Linton (22 May 1967, age 75, Montgomery), Alonzo R. Linton (22 Feb 1969, age 79, Clark), and Viola M. Linton (25 Oct 1987, age 87, Boone).
+2 CONT URL: https://archive.org/details/reclaim-the-records-kentucky-death-index-01911-1989
+0 @S_SL4_7@ SOUR
+1 TITL 1900 U.S. Census, Peaks Mill Precinct, Franklin Co KY — Greenberry Linton Jr.
+1 AUTH NARA via Internet Archive
+1 PUBL T623 roll 521, ED 72, sheets 6B-7A, 19 Jun 1900, dw 121 fam 122, lines 49-52+, frames n265-n266
+1 NOTE Greenberry Linton, Head, b. Mar 1857 KY, age 43, married 25 yrs, farm laborer, parents b. KY; wife Lizzy/Kizzy, b. Jun 1860 KY, age 40, married 25 yrs, 12 children born / 7 living
+2 CONC ; daughters Annie (May 1879, 21), Sara (Jun 1881, 19), etc. Proves Greenberry Jr. was living in Franklin Co simultaneously with William & Belle Linton in Bath Co.
+2 CONT URL: https://archive.org/details/12thcensusofpopu521unit/page/n265/mode/1up
+0 @S_SL4_8@ SOUR
+1 TITL Kentucky Death Index 1933 — Greenberry Linton (age 77, Fayette Co)
+1 AUTH Reclaim the Records / Internet Archive
+1 PUBL 1933, vol 057, cert 28452 (26 Dec 1933, Fayette Co KY)
+1 NOTE LINTON, GREENBERRY, age 77, died 12/26/1933, Fayette Co KY, vol 057 cert 28452. Eleven years after William Linton (c24) died 10 Aug 1922, definitively disproving identity between W
+2 CONC illiam and Greenberry Jr.
+2 CONT URL: https://archive.org/download/reclaim-the-records-kentucky-death-index-01911-1989/Reclaim_The_Records_-_Kentucky_Death_Index_-_01933.TXT
+0 @S_SL8@ SOUR
+1 TITL William Linton death certificate no. 18727, Montgomery Co KY, 10 Aug 1922 (transcription)
+1 AUTH FamilySearch via WikiTree Linton-3015
+1 PUBL FHL film 1943750
+1 NOTE Father Green Berry Linton, mother Sallie Membow, age 68. Original image not seen (login needed).
+2 CONT URL: https://www.wikitree.com/wiki/Linton-3015
+0 @S_SL9@ SOUR
+1 TITL Roger W. Wells family tree: Manley pages
+1 AUTH RootsMagic
+1 PUBL individuals 383, 384, 387, 412, 5515, 5516, 7954
+1 NOTE Makes William Simon Manley (1814-1885) son of James Manley (b. 1787 Northampton Co PA, d. Dec 1873) and Elizabeth Reid (m. 16 Feb 1808 Montgomery Co KY). Cites Curtis and Manley, T
+2 CONC he Family of James Manley Jr. (1997) and an 1871 War of 1812 pension application. Names Rose's husband Greenberry Edward Linton, m. about 1880. Names Lydia Mitchell's mother only a
+2 CONC s Rosie, without a citation.
+2 CONT URL: https://sites.rootsmagic.com/RWFamilyHistory/individual.php?p=383
+0 @S_SPel1@ SOUR
+1 TITL Willard Conrad Pelster obituary, Long Beach Press-Telegram, 10 November 2002 (via Legacy.com)
+1 AUTH Legacy.com / Long Beach Press-Telegram
+1 PUBL Obituary ID 27995484, published 10 November 2002
+1 NOTE States Willard Conrad Pelster (5 Apr 1915–5 Nov 2002, age 87), born in St. Joseph, Missouri, a 54-year resident of Norwalk, CA, died in Crescent City, CA; graveside services 12 No
+2 CONC v 2002 at Rose Hills Memorial Park, Whittier, CA. Survived by daughter Roberta Elexon, sons Richard and Gary Pelster, sister Pearl Pelster, 7 grandchildren, and 13 great-grandchild
+2 CONC ren (grandchildren not named).
+2 CONT URL: https://www.legacy.com/us/obituaries/lbpresstelegram/name/willard-pelster-obituary?id=27995484
+0 @S_SPel11@ SOUR
+1 TITL Missouri Birth Index 1910–1919 and 1920–1929 (Reclaim The Records)
+1 AUTH Internet Archive / Reclaim The Records
+1 PUBL Reclaim_The_Records_-_Missouri_Birth_Index_-_1910-1919.csv and 1920-1929.csv
+1 NOTE Indexes Robert Clark Price born 18 June 1917 and Earl Kenneth Price born 17 Feb 1912. Contains no entry for Daisy June Price (1910–1929) or Willard Conrad Pelster (only unrelated W
+2 CONC ilbert Pelster 25 Oct 1919 and 1920s entries).
+2 CONT URL: https://archive.org/download/Missouri_Birth_Index_-_1910-1919/Reclaim_The_Records_-_Missouri_Birth_Index_-_1910-1919.csv
+0 @S_SPel12@ SOUR
+1 TITL California Death Index 1940–1970 (Clyde D. Price 1960 & Daisy J. Price 1962; Pelster scan)
+1 AUTH Internet Archive (dth1960s)
+1 PUBL DTH1960.CSV, DTH1962.CSV, and 1941–1970 annual CSVs
+1 NOTE Prior Codex extract confirmed Clyde D. Price (b. 23 Jul 1884 MO, d. 25 Oct 1960 LA Co., mother Mayberry) and Daisy J. Price (b. 23 Sep 1886 MO, d. 23 Mar 1962 Sacramento Co., mothe
+2 CONC r McGrew). Full 1941–1970 scan for Pelster returned 20 deaths statewide, none matching Willard, Daisy, Jacob, or Susan (who all died 1974–2002).
+2 CONT URL: https://archive.org/details/dth1960s
+0 @S_SPel13@ SOUR
+1 TITL FamilySearch Collaborative Tree Lead Profiles (Pelster–Kerner & Price–McGrew)
+1 AUTH FamilySearch.org (user-contributed tree — LEADS ONLY)
+1 PUBL IDs LRD6-CJC, LRD6-35P, M3BT-6YX, LRDY-YH1, LRDY-B7Q, LRDB-SZN, LXNN-VHT, K87L-5FN, LRDB-QGQ, LRDB-9JL, LRPP-NXT
+1 NOTE User tree leads proposing Willard Conrad Pelster (1915–2002) as son of Jacob Emery Pelster (1885–1978, son of Henry Conrad Pelster & Josephine Lauxen) and Susan Elizabeth Kerner (1
+2 CONC 890–1981, dau of Martin Franklin Kerner Sr & Sarah Jane Gordon), with sisters Catharine R. (1912) & Pearl Elizabeth (1917–2011); and proposing Daisy June Price (1917–1974) as daugh
+2 CONC ter of Clyde Delmar Price (1884–1960) & Daisy Jane McGrew (1886–1962). Treated strictly as leads requiring primary verification.
+2 CONT URL: https://ancestors.familysearch.org/en/LRD6-CJC/willard-conrad-pelster-1915-2002
+0 @S_SPel14@ SOUR
+1 TITL Prior Codex Paternal Evidence Set (1940 & 1950 NARA Censuses, CA Birth Indexes, LA Directories, Rose Hills)
+1 AUTH NARA / LAPL / CaliforniaBirthIndex / Rose Hills (archived in codex-original/work/paternal/round2)
+1 PUBL P21–P33 (1940 CA ED 19-635 sh 5A; 1950 CA ED 19-523 sh 4B; 1950 CA ED 19-646 sh 2; CA Birth Index 1938/1942/1947/1966/1968/1970)
+1 NOTE Documents Damian S. Pelster (b. 1970 Orange Co., mother Cummins), Rhea L. Pelster (1966 LA Co., mother Cummins), Tara M. Pelster (1968 LA Co., mother Cummins); and the separate can
+2 CONC didate household of Willard C. & Daisy J. (June) Pelster (1940 & 1950 LA Co., 1935 residence St. Joseph MO) with children Roberta (1938), Richard (1942), and Gary (1947), mother'
+2 CONC s maiden name Price, living next door in 1950 to Robert C. & Carolyne Price.
+2 CONT URL: https://1950census.archives.gov/iiif/2/1950census%2F43290879-California%2F43290879-California-173497%2F43290879-California-173497-0076.jpg/full/full/0/default.jpg
+0 @S_SPel2@ SOUR
+1 TITL Jack Emery Pelster memorial notice, Rose Hills Memorial Park & Mortuary
+1 AUTH Rose Hills Memorial Park, Whittier, California
+1 PUBL Memorial 8586691; Sequoia Lawn, Gate 1, Section 17, Lot 14809, Grave 1
+1 NOTE Records Jack Emery Pelster born 1 June 1885, died 16 December 1978, interred at Sequoia Lawn, Gate 1, Section 17, Lot 14809, Grave 1, Rose Hills Memorial Park, Whittier, CA. Does n
+2 CONC ot name spouse or children.
+2 CONT URL: https://www.rosehills.com/obituaries/whittier-ca/jack-pelster-8586691
+0 @S_SPel3@ SOUR
+1 TITL 1900 U.S. Census, Nemaha County, Kansas, Gilman Township (Conrad Pelster household)
+1 AUTH National Archives and Records Administration (via Internet Archive)
+1 PUBL T623, roll 492, SD 1, ED 115, sheet 5B, dwelling 107, family 107, lines 81–92, enumerated 9 June 1900 (IA frame 125)
+1 NOTE Conrad Pelster (Head, b. Sept 1857 Germany, age 42, m. 19 yrs, imm. 1860, naturalized, farmer), wife Josephine (b. Oct 1860 Ohio, parents b. Germany, 9 children born/9 living), chi
+2 CONC ldren Maggie (Sept 1883 NE), Jacob (June 1884 KS, age 15), Francis (May 1888 KS), Clements (Mar 1890 KS), Antone (Dec 1891 KS), Josephine (Apr 1894 KS), Mary (Aug 1896 KS), Josep
+2 CONC h (Apr 1899 KS), plus nephews George & Frank Kotte.
+2 CONT URL: https://archive.org/details/12thcensusofpopu492unit/page/n124/mode/1up
+0 @S_SPel4@ SOUR
+1 TITL Missouri Certificate of Death, Martin Kerner (14 August 1912)
+1 AUTH Missouri State Archives (Missouri Digital Heritage)
+1 PUBL Buchanan County, St. Joseph, File No. 25492, Reg. No. 697
+1 NOTE Martin Kerner, married, b. 18 May 1843 'on Steamship While Crossing Atlantic Ocean', age 69y 2m 26d, railroad switchman at Union Station, res. 2228 S. 12th St., St. Joseph (44y 3
+2 CONC m 16d in MO), father John Kerner b. Germany, mother unknown; died 14 Aug 1912 at Sisters Hospital; buried Ashland Cemetery 16 Aug 1912; informant W. R. Hutson.
+2 CONT URL: https://www.sos.mo.gov/images/archives/deathcerts/1912/1912_00025620.PDF
+0 @S_SPel5@ SOUR
+1 TITL Missouri Certificate of Death, Sarah J. Kerner (28 January 1929)
+1 AUTH Missouri State Archives (Missouri Digital Heritage)
+1 PUBL Buchanan County, St. Joseph, File No. 361, Reg. No. 172
+1 NOTE Sarah J. Kerner, widow of Martin F. Kerner, b. 23 Mar 1848 Buchanan Co., MO, age 80y 10m 5d, res. 2228 S. 12th St., St. Joseph (80 yrs in city), father Wilson C. Gordon b. North Ca
+2 CONC rolina, mother Mary Ann Ford b. Kentucky; died 28 Jan 1929 of acute influenza; buried Ashland Cemetery 30 Jan 1929; informant Mrs. B. F. Nelson.
+2 CONT URL: https://www.sos.mo.gov/images/archives/deathcerts/1929/1929_00000372.PDF
+0 @S_Scs1@ SOUR
+1 TITL California Birth Index, 1928-1962 Variant Scan (BRTH1928.CSV-BRTH1962.CSV)
+1 AUTH California Department of Public Health via Internet Archive (brth-1961)
+1 PUBL BRTH1944.CSV (Cherl Gwenn Cummins, Riverside Co., mother Scott); 35-year scan 1928-1962
+1 NOTE Exhaustive 35-year scan (1928-1962) across Cummins, Cummings, Cumming, Commins, Comins, and Cammins + Scott confirms Cherl Gwenn Cummins (1944, Riverside County, CA) is the sole Ca
+2 CONC lifornia birth for any Cummins spelling variant with maternal surname Scott. Separate scan (1943-1969) found 0 Bolles+Scott births and 1 Anderson+Scott birth in Yuba County (1959).
+2 CONT URL: https://archive.org/download/brth-1961/Birth/BRTH1944.CSV
+0 @S_Scs10@ SOUR
+1 TITL Sorrells Family Genealogy Database,  Family Group Sheet F49024 (Lead Only)
+1 AUTH sorrellgenealogy.com (indexed search summary; direct curl returned 403)
+1 PUBL Family Group Sheet F49024
+1 NOTE Authored genealogy database lead stating Earl William Scott (b. 16 August 1906, Hot Springs, Garland County, Arkansas; parents unlinked) married Virdie Lunsford on 14 September 192
+2 CONC 4. Treated strictly as a lead pending primary census/marriage confirmation.
+2 CONT URL: https://sorrellgenealogy.com/
+0 @S_Scs2@ SOUR
+1 TITL 1950 U.S. Census,  Nationwide 51-State/Territory Cummins/Cummings & Visual Elimination
+1 AUTH National Archives and Records Administration (1950census.archives.gov)
+1 PUBL 51 states/territories API scan + 18 original schedule images inspected (cand1950/sheet_1..3.jpg)
+1 NOTE Nationwide scan of Cummins and Cummings households across all 51 states/territories (98 matches), 32-state remaining any-surname scan for Cherl/Gwenn/Sherl, 18-state HTR misreadin
+2 CONC g scan, and nationwide Judy/Judith Cummins scan yielded no verified enumeration of Cherl Gwenn Cummins or Judith Jenet Cummins. Visual inspection of 18 candidate original schedule
+2 CONC s (including KS Harvey ED 40-32 Sherry Ann Cummings, age 5 b. CA, proven via BRTH1944.CSV to be daughter of mother Inghram in San Francisco) ruled out all candidates.
+2 CONT URL: https://1950census.archives.gov/
+0 @S_Scs3@ SOUR
+1 TITL NARA AAD Numerical Identification Files (NUMIDENT), 1936-2007,  Judith Jenet (Scott) Cummins / Bolles / Anderson
+1 AUTH National Archives and Records Administration, Access to Archival Databases (Series 5057)
+1 PUBL dt=3434 (Jul 1942 SS-5), dt=3447 (Nov 1944 SS-5, Ref 67305306772), dt=3446 (Jun 1972 & Nov 1998 SS-5s), dt=3400 (Jan 1999 Death); SSN area 573 (CA)
+1 NOTE Documents full SSN lifecycle of Judith Jenet 'Judy' Scott (b. 15 Feb 1926, Norris/Red Oak, OK; father Earl William / Earl Scott; mother Virdie/Verdi L. Lunsford): Jul 1942 initia
+2 CONC l CA SS-5 (Judith Jenet Scott), Nov 1944 name change (Judy Jenet Cummins), Jun 1972 (Judith Bolles), 5 Nov 1998 (Judy J. Anderson, signed Judith Bolles), and death 27 Jan 1999 (Jud
+2 CONC y J. Bolles, residence ZIP 95901, Marysville, Yuba County, CA). Screening all 62 Cummins+Scott and 131 Cummings+Scott records in dt=3447 (8.83M records) confirms she is the sole Ca
+2 CONC lifornia-SSN Scott-born woman of childbearing age who took surname Cummins in 1944.
+2 CONT URL: https://aad.archives.gov/aad/series-description.jsp?s=5057
+0 @S_Scs4@ SOUR
+1 TITL Clark County, Nevada Marriage Index,  Judith Jenet Cummins & Wallace Bolles (1960)
+1 AUTH Clark County Clerk AcclaimWeb Marriage Search
+1 PUBL Instrument #437932, 7 November 1960; also 1930-1948 paginated Cummins/Cummings screen (80 records)
+1 NOTE Records the marriage of Judith Jenet Cummins and Wallace Bolles on 7 November 1960 in Clark County, Nevada (Instrument #437932), confirming she retained the surname Cummins from 19
+2 CONC 44 to 1960. Paginated screening of 1930-1948 Cummins (36) and Cummings (44) marriages in Clark County yielded 0 Scott spouses.
+2 CONT URL: https://clerk.clarkcountynv.gov/AcclaimWeb/Marriage/FindMyMarriageRecordSearch
+0 @S_Scs5@ SOUR
+1 TITL Round 4 Cummins Research Findings (Umatilla County OR 2011-2012 & Pelster Sibling Cluster)
+1 AUTH Hermiston Herald, East Oregonian, Nevada Union HS Alumni Directory, California Birth Index
+1 PUBL research/round4/cummins/findings.json
+1 NOTE Establishes Cherl Gwenn Cummins (age 66 in May 2011, of Fairview, OR) and the Grass Valley / Nevada County connection of her daughters Rhea L. Pelster (Class of 1984) and Tara M. P
+2 CONC elster (Class of 1986) at Nevada Union High School, 25 miles from Marysville (ZIP 95901).
+2 CONT URL: https://hermistonherald.com/2011/05/03/courts-may-4-2011/
+0 @S_Scs6@ SOUR
+1 TITL NARA AAD NUMIDENT,  Wanda Lee (Scott) Solomon / Jordan (1932-2001)
+1 AUTH National Archives and Records Administration, Access to Archival Databases (Series 5057)
+1 PUBL dt=3434 (Nov 1954 & Apr 1970 SS-5s), dt=3429 (May 1982 SS-5), dt=3403 (Dec 2001 Death); SSN area 548 (CA)
+1 NOTE Documents Judith Jenet Scott's younger sister Wanda Lee Scott (b. 24 May 1932, Red Oak, Latimer County, OK; father Earl W. Scott; mother Virdie L. Lunsford), later Wanda Lee Solomo
+2 CONC n (1970) and Wanda Lee Jordan (1982), died 14 Dec 2001 at ZIP 92543 (Hemet, Riverside County, CA).
+2 CONT URL: https://aad.archives.gov/aad/series-description.jsp?s=5057
+0 @S_Scs7@ SOUR
+1 TITL NARA AAD NUMIDENT,  Leonard William Lunsford (1926-2001) & Ethel Viola (Lunsford) Ames (1920-2002)
+1 AUTH National Archives and Records Administration, Access to Archival Databases (Series 5057)
+1 PUBL dt=3430 & dt=3404 (Leonard William Lunsford, SSN area 573, Jun 1942 SS-5, d. 28 Jul 2001 ZIP 92544); dt=3446 (Ethel Viola Ames, Nov 1977 SS-5)
+1 NOTE Confirms children of Henry A. Lunsford and Nancy L. Miller born in Red Oak, Latimer County, OK: Ethel Viola Lunsford (b. 11 Nov 1920, formerly Timko, later Ames) and Leonard Willia
+2 CONC m Lunsford (b. 16 Jun 1926; CA [redacted] issued June 1942 in exact same Riverside-area batch as Judith Jenet Scott's July 1942 [redacted]; died 28 Jul 2001 in Hemet ZIP 92544).
+2 CONT URL: https://aad.archives.gov/aad/series-description.jsp?s=5057
+0 @S_Scs8@ SOUR
+1 TITL Obituaries of Ethel Viola (Lunsford) Ames (2002) & Alek Lewis Lunsford (2010), plus NUMIDENT Fred W. Frankenhoff (2003)
+1 AUTH The Daily Democrat (Woodland, CA) via okcemeteries.net; The Press-Enterprise (Riverside, CA) via Legacy.com; NARA AAD dt=3402
+1 PUBL Daily Democrat 20 Jun 2002; Press-Enterprise Mar 2010; NARA AAD dt=3402 Fred W. Frankenhoff d. 22 Jun 2003 ZIP 92543
+1 NOTE Ethel Viola Ames's 20 June 2002 obituary identifies her as daughter of Henry A. and Nancy Lunsford (b. 11 Nov 1920, Red Oak, OK) and names surviving siblings Virdie Frankenhoff, Al
+2 CONC ek Lunsford, and Grace Limbaugh of Hemet, CA, and Jim Lunsford of Woodland, CA. Alek Lewis Lunsford's 2010 Press-Enterprise obituary gives his birth 9 June 1916 in Shady Point, O
+2 CONC K (fourth child of Henry & Nancy Lunsford) and death 17 March 2010 in Hemet. Fred W. Frankenhoff (1909-2003) died in Hemet ZIP 92543.
+2 CONT URL: https://www.okcemeteries.net/
+0 @S_Scs9@ SOUR
+1 TITL California Death Index, 1968,  Henry A. Lunsford
+1 AUTH California Department of Public Health via Internet Archive (dth1960s)
+1 PUBL DTH1968.CSV
+1 NOTE Records Henry A. Lunsford, male, born 26 February 1886 in Oklahoma, died 30 December 1968 in San Bernardino County, California, mother's maiden surname Roland, Oklahoma SSN (area 4
+2 CONC 42).
+2 CONT URL: https://archive.org/download/dth1960s/DTH1968.CSV
+0 @S_Scummins1@ SOUR
+1 TITL California Birth Index, 1944 (BRTH1944.CSV & californiabirthindex.org)
+1 AUTH California Department of Public Health via Internet Archive (brth-1961) and CaliforniaBirthIndex.org
+1 PUBL BRTH1944.CSV; record 2782889
+1 NOTE Cherl Gwenn Cummins, female, born 1944 in Riverside County, California; mother's maiden surname Scott. Exhaustive scan of 1930–1962 California Birth Index CSVs confirms no other Cu
+2 CONC mmins+Scott birth in California during that span.
+2 CONT URL: https://archive.org/download/brth-1961/Birth/BRTH1944.CSV
+0 @S_Scummins2@ SOUR
+1 TITL Courts May 4, 2011 — Umatilla County Marriage Licenses
+1 AUTH Hermiston Herald (Hermiston, Oregon)
+1 PUBL Published 3 May 2011 (Courts May 4, 2011)
+1 NOTE Reports Umatilla County marriage license registered for Jake Clarence Reyolds [Reynolds], 60, of Pendleton and Cherl Gwenn Cummins, 66, of Fairview. Exact age 66 in May 2011 matche
+2 CONC s the mid-1944 Riverside County birth of Cherl Gwenn Cummins.
+2 CONT URL: https://hermistonherald.com/2011/05/03/courts-may-4-2011/
+0 @S_Scummins3@ SOUR
+1 TITL Courts Saturday, June 2, 2012 — Umatilla County Divorces
+1 AUTH East Oregonian (Pendleton, Oregon)
+1 PUBL Published 2 June 2012 (Courts Saturday, June 2, 2012)
+1 NOTE Reports Umatilla County Court divorce decree signed for Cherl G. Cummins-Reynolds and Jake Reynolds.
+2 CONT URL: https://eastoregonian.com/2012/06/02/courts-saturday-june-2-2012/
+0 @S_Scummins4@ SOUR
+1 TITL California Birth Index, 1966 (BRTH1966.CSV)
+1 AUTH California Department of Public Health via Internet Archive (brth-1961)
+1 PUBL BRTH1966.CSV
+1 NOTE Rhea L. Pelster, female, born 1966 in Los Angeles County, California; mother's maiden surname Cummins.
+2 CONT URL: https://archive.org/download/brth-1961/Birth/BRTH1966.CSV
+0 @S_Scummins5@ SOUR
+1 TITL California Birth Index, 1968 (BRTH1968.CSV)
+1 AUTH California Department of Public Health via Internet Archive (brth-1961)
+1 PUBL BRTH1968.CSV
+1 NOTE Tara M. Pelster, female, born 1968 in Los Angeles County, California; mother's maiden surname Cummins.
+2 CONT URL: https://archive.org/download/brth-1961/Birth/BRTH1968.CSV
+0 @S_Scummins6@ SOUR
+1 TITL California Birth Index, 1970 (Damian S. Pelster)
+1 AUTH CaliforniaBirthIndex.org
+1 PUBL Record 11066274
+1 NOTE Damian S. Pelster, male, born 1970 in Orange County, California; mother's maiden surname Cummins.
+2 CONT URL: https://californiabirthindex.org/birth/damian_s_pelster_born_1970_11066274
+0 @S_Scummins7@ SOUR
+1 TITL Nevada Union High School Alumni Directory — Class of 1984
+1 AUTH Nevada Union High School Alumni Website (Grass Valley, California)
+1 PUBL class-of-1984.html
+1 NOTE Lists Rhea Pelster in Nevada Union High School Class of 1984 (Grass Valley, Nevada County, CA); verified via search index (direct curl returned HTTP 403).
+2 CONT URL: https://nevadaunionhighschool.org/class-of-1984.html
+0 @S_Scummins8@ SOUR
+1 TITL Nevada Union High School Alumni Directory — Class of 1986
+1 AUTH Nevada Union High School Alumni Website (Grass Valley, California)
+1 PUBL class-of-1986.html
+1 NOTE Lists Tara Pelster in Nevada Union High School Class of 1986 (Grass Valley, Nevada County, CA); verified via search index (direct curl returned HTTP 403).
+2 CONT URL: https://nevadaunionhighschool.org/class-of-1986.html
+0 @S_Scummins9@ SOUR
+1 TITL Obituary of Willard Conrad Pelster (1915–2002)
+1 AUTH Long Beach Press-Telegram via Legacy.com
+1 PUBL Legacy.com ID 27995484 (Nov 2002)
+1 NOTE Willard Conrad Pelster, b. 5 April 1915 St. Joseph, MO, d. 5 November 2002 Crescent City, CA, 54-year resident of Norwalk, CA; survived by daughter Roberta Elexon, sons Richard Pel
+2 CONC ster and Gary Pelster, sister Pearl Pelster, 7 grandchildren, and 13 great-grandchildren; graveside service 12 November 2002 at Rose Hills Memorial Park, Whittier, CA.
+2 CONT URL: https://www.legacy.com/us/obituaries/lbpresstelegram/name/willard-pelster-obituary?id=27995484
+0 @S_a24@ SOUR
+1 TITL New York arrival · “Als. Obermeier”
+1 PUBL NARA T715, roll 3532, frame 20, list 7, line 15. Ellis Island JNCQ-GNG. Republic, Bremen August 21 to New York September 1, 1924. Age 27, single, farm laborer, father Joh. Obermeie
+2 CONC r in Kruckenberg near Regensburg. Bound for Covington, Kentucky.
+1 NOTE NARA T715, roll 3532, frame 20, list 7, line 15. Ellis Island JNCQ-GNG. Republic, Bremen August 21 to New York September 1, 1924. Age 27, single, farm laborer, father Joh. Obermeie
+2 CONC r in Kruckenberg near Regensburg. Bound for Covington, Kentucky.
+2 CONT URL: https://www.statueofliberty.org/arrival-details/?id=JNCQ-GNG
+0 @S_a24b@ SOUR
+1 TITL Republic · passenger sheet, right half
+1 PUBL At the same record enter frame 22, list 7, line 15. Frame 21 repeats the first half. Lists a cousin in Covington, no previous U.S. stay, intended permanent residence and Kruckenber
+2 CONC g, Germany, as place of birth.
+1 NOTE At the same record enter frame 22, list 7, line 15. Frame 21 repeats the first half. Lists a cousin in Covington, no previous U.S. stay, intended permanent residence and Kruckenber
+2 CONC g, Germany, as place of birth.
+2 CONT URL: https://www.statueofliberty.org/arrival-details/?id=JNCQ-GNG
+0 @S_a24i@ SOUR
+1 TITL Republic · printed passenger booklet
+1 PUBL T612, roll 405, frame 830. Q2CQ-6R1Z. The O column prints Mr. Alois Obermeier. Frame 827 gives the departure from Bremen on August 21, 1924, via Queenstown. The voyage cover at fra
+2 CONC me 826 gives September 1 arrival.
+1 NOTE T612, roll 405, frame 830. Q2CQ-6R1Z. The O column prints Mr. Alois Obermeier. Frame 827 gives the departure from Bremen on August 21, 1924, via Queenstown. The voyage cover at fra
+2 CONC me 826 gives September 1 arrival.
+2 CONT URL: https://www.statueofliberty.org/arrival-details/?id=Q2CQ-6R1Z
+0 @S_af@ SOUR
+1 TITL FamilySearch · Arthur Mason Linton
+1 PUBL Collaborative tree. The named parents and dates need independent verification.
+1 NOTE Collaborative tree. The named parents and dates need independent verification.
+2 CONT URL: https://ancestors.familysearch.org/en/LHVZ-R6W/arthur-mason-linton-1897-1962
+0 @S_alice@ SOUR
+1 TITL Alice Faye Diehl · obituary
+1 PUBL Chambers & Grubbs · identifies Arthur Mason Linton and Viola Mae Brooks Linton as her parents.
+1 NOTE Chambers & Grubbs · identifies Arthur Mason Linton and Viola Mae Brooks Linton as her parents.
+2 CONT URL: https://chambersandgrubbs.com/tribute/details/5504
+0 @S_alo@ SOUR
+1 TITL Walton Advertiser · 24 Jan 1974
+1 PUBL Death notices, 24 January 1974. The printed page names Emilie, three sisters and Bonn, Germany. Image checked.
+1 NOTE Death notices, 24 January 1974. The printed page names Emilie, three sisters and Bonn, Germany. Image checked.
+2 CONT URL: https://archive.org/details/Walton_Advertiser_Vol_59_1974/page/n27/mode/1up
+0 @S_anna@ SOUR
+1 TITL Walton Advertiser · 12 March 1942
+1 PUBL Front page, first column, “Verona Woman Succumbs March 5.” Anna’s survivors include daughter Viola Linton of Walton.
+1 NOTE Front page, first column, “Verona Woman Succumbs March 5.” Anna’s survivors include daughter Viola Linton of Walton.
+2 CONT URL: https://archive.org/details/Walton_Advertiser_Vol_27_1942/page/n72/mode/1up
+0 @S_annat@ SOUR
+1 TITL FamilySearch · Anna Stacey Guthrie
+1 PUBL Contributor tree LHVH-3GG. Guthrie and the exact birth date remain leads.
+1 NOTE Contributor tree LHVH-3GG. Guthrie and the exact birth date remain leads.
+2 CONT URL: https://ancestors.familysearch.org/en/LHVH-3GG
+0 @S_army@ SOUR
+1 TITL Walton Advertiser · 14 Nov 1957 · p. 1
+1 PUBL Seventh Army safe-driving award and parents. The newspaper uses the initials E. L.
+1 NOTE Seventh Army safe-driving award and parents. The newspaper uses the initials E. L.
+2 CONT URL: https://archive.org/details/Walton_Advertiser_Vol_42_1957/page/n404/mode/1up
+0 @S_arth@ SOUR
+1 TITL Walton Advertiser · 3 May 1962 · p. 1
+1 PUBL Arthur M. Linton obituary. Newspaper text read through OCR.
+1 NOTE Arthur M. Linton obituary. Newspaper text read through OCR.
+2 CONT URL: https://archive.org/details/Walton_Advertiser_Vol_47_1962/page/n157/mode/1up
+0 @S_b00@ SOUR
+1 TITL 1900 census · Brooks household
+1 PUBL Bourbon County, Kentucky · Flat Rock, ED 5, sheet 18A, lines 24–30. NARA T623, roll 508, frame 837.
+1 NOTE Bourbon County, Kentucky · Flat Rock, ED 5, sheet 18A, lines 24–30. NARA T623, roll 508, frame 837.
+2 CONT URL: https://archive.org/details/12thcensusofpopu508unit/page/n836/mode/1up
+0 @S_bal@ SOUR
+1 TITL Walton Advertiser · 5 Apr 1962
+1 PUBL Balbina Obermeier obituary. Newspaper text read through OCR.
+1 NOTE Balbina Obermeier obituary. Newspaper text read through OCR.
+2 CONT URL: https://archive.org/details/Walton_Advertiser_Vol_47_1962/page/n121/mode/1up
+0 @S_bh00@ SOUR
+1 TITL 1900 census · Joseph and Martha
+1 PUBL Nicholas County, Kentucky · Buzzard Roost, ED 105 sheet 3A lines 1–2. Joseph and Martha J., 39 years married. The proposed 1870 households are inconsistent with that duration.
+1 NOTE Nicholas County, Kentucky · Buzzard Roost, ED 105 sheet 3A lines 1–2. Joseph and Martha J., 39 years married. The proposed 1870 households are inconsistent with that duration.
+2 CONT URL: https://archive.org/details/12thcensusofpopu546unit/page/n497/mode/1up
+0 @S_bh60@ SOUR
+1 TITL 1860 census · Vane and Guthrie
+1 PUBL Sprigg Township, Adams County, Ohio · p. 113 lines 19–25, household 775. Emeline Vane and Martha J. Guthrie appear together.
+1 NOTE Sprigg Township, Adams County, Ohio · p. 113 lines 19–25, household 775. Emeline Vane and Martha J. Guthrie appear together.
+2 CONT URL: https://archive.org/details/populationschedu928unit/page/n279/mode/1up
+0 @S_bh70@ SOUR
+1 TITL 1870 census · Brooks
+1 PUBL Sprigg Township, Adams County, Ohio · p. 12 lines 16–22, dwelling 105 family 99. Joseph, Matilda, Charles and other children. No relationship column.
+1 NOTE Sprigg Township, Adams County, Ohio · p. 12 lines 16–22, dwelling 105 family 99. Joseph, Matilda, Charles and other children. No relationship column.
+2 CONT URL: https://archive.org/details/populationschedu1167unit/page/n382/mode/1up
+0 @S_bh71@ SOUR
+1 TITL 1870 census · Vane and McDaniel
+1 PUBL Sprigg Township, Adams County, Ohio · p. 41 lines 3–6, dwelling 322, family 312. Emeline Vane, Martha McDaniel, Anna and John. No relationship column.
+1 NOTE Sprigg Township, Adams County, Ohio · p. 41 lines 3–6, dwelling 322, family 312. Emeline Vane, Martha McDaniel, Anna and John. No relationship column.
+2 CONT URL: https://archive.org/details/populationschedu1167unit/page/n411/mode/1up
+0 @S_bh80@ SOUR
+1 TITL 1880 census · Brooks and Guthery
+1 PUBL Bath County, Kentucky · Sharpsburg ED 1 p. 20, June 11, lines 26–35. Household 166/171. Joseph, wife Martha J., son Charles, 16, and stepdaughter Anna B. Guthery, 17.
+1 NOTE Bath County, Kentucky · Sharpsburg ED 1 p. 20, June 11, lines 26–35. Household 166/171. Joseph, wife Martha J., son Charles, 16, and stepdaughter Anna B. Guthery, 17.
+2 CONT URL: https://archive.org/details/10thcensus0402unit/page/n500/mode/1up
+0 @S_bhm@ SOUR
+1 TITL Nicholas County · marriage bonds
+1 PUBL County resources identify surviving marriage bonds. The original for Charles and Anna has not been examined.
+1 NOTE County resources identify surviving marriage bonds. The original for Charles and Anna has not been examined.
+2 CONT URL: https://www.carlisle-nicholascounty.org/historical-resources
+0 @S_bhs@ SOUR
+1 TITL Guthrie · compiled family account
+1 PUBL Proposes a marriage in 1875. Conflicts with the earlier household and proposed paternity. Used to find leads only.
+1 NOTE Proposes a marriage in 1875. Conflicts with the earlier household and proposed paternity. Used to find leads only.
+2 CONT URL: https://guthriegenealogy.blog/b-william-guthrie-katy-boyles/
+0 @S_bht@ SOUR
+1 TITL Brooks · collaborative tree
+1 PUBL FamilySearch KNH7-B2K. A lead to Matilda Williams and a son Charles. The profile does not prove the link.
+1 NOTE FamilySearch KNH7-B2K. A lead to Matilda Williams and a son Charles. The profile does not prove the link.
+2 CONT URL: https://ancestors.familysearch.org/en/KNH7-B2K
+0 @S_birth@ SOUR
+1 TITL Kentucky birth index · Obermeier daughters
+1 PUBL Kenton County · Emilie 095-47047-1936, Rosemary 016-07576-1935, Elizabeth 118-58846-1932. See the annual text files.
+1 NOTE Kenton County · Emilie 095-47047-1936, Rosemary 016-07576-1935, Elizabeth 118-58846-1932. See the annual text files.
+2 CONT URL: https://archive.org/details/reclaim-the-records-kentucky-birth-index-01911-1989
+0 @S_bny1@ SOUR
+1 TITL New York passenger book · image 664
+1 PUBL T612 roll 432, frame 664, Q2CQ-B638. The F page lists both travelers, crossed out and referred to H. The same voyage appears at frame 666.
+1 NOTE T612 roll 432, frame 664, Q2CQ-B638. The F page lists both travelers, crossed out and referred to H. The same voyage appears at frame 666.
+2 CONT URL: https://www.statueofliberty.org/arrival-details/?id=Q2CQ-B638
+0 @S_bny2@ SOUR
+1 TITL New York passenger book · image 666
+1 PUBL T612 roll 432, frame 666, Q2CQ-BXZP. Group 1, lines 26 and 27. Balbina, 30, and Georg, 22, both bound for Erlanger, Ohio as written. Compare Bremen numbers 23 and 24.
+1 NOTE T612 roll 432, frame 666, Q2CQ-BXZP. Group 1, lines 26 and 27. Balbina, 30, and Georg, 22, both bound for Erlanger, Ohio as written. Compare Bremen numbers 23 and 24.
+2 CONT URL: https://www.statueofliberty.org/arrival-details/?id=Q2CQ-BXZP
+0 @S_br40@ SOUR
+1 TITL 1940 census · Charlie and Annie Brooks
+1 PUBL Boone County, Kentucky, Verona ED 8-10, sheet 17B, April 26, lines 44–45, dwelling 359. T627 roll 1281 image 295. Charlie, 75, and Annie, 76. Both recorded as Kentucky-born and i
+2 CONC n the same house in 1935.
+1 NOTE Boone County, Kentucky, Verona ED 8-10, sheet 17B, April 26, lines 44–45, dwelling 359. T627 roll 1281 image 295. Charlie, 75, and Annie, 76. Both recorded as Kentucky-born and i
+2 CONC n the same house in 1935.
+2 CONT URL: https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/ky/boone-county/ed/8-10/m-t0627-01281-00295.jpg
+0 @S_bro@ SOUR
+1 TITL Walton Advertiser · 5 July 1951
+1 PUBL Thomas Lee Brooks obituary, p. 1. Names a sister, Mrs. Arthur M. Linton of Walton. Reports a wound in France during World War I.
+1 NOTE Thomas Lee Brooks obituary, p. 1. Names a sister, Mrs. Arthur M. Linton of Walton. Reports a wound in France during World War I.
+2 CONT URL: https://archive.org/details/Walton_Advertiser_Vol_36_1951/page/n218/mode/1up
+0 @S_bt40@ SOUR
+1 TITL 1940 census · preceding household
+1 PUBL Same ED, sheet 17A, lines 36–40, household 358. Thomas L. Brooks and Loretta. The household continues at the top of 17B. The schedule does not identify kinship between the househol
+2 CONC ds.
+1 NOTE Same ED, sheet 17A, lines 36–40, household 358. Thomas L. Brooks and Loretta. The household continues at the top of 17B. The schedule does not identify kinship between the househol
+2 CONC ds.
+2 CONT URL: https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/ky/boone-county/ed/8-10/m-t0627-01281-00294.jpg
+0 @S_c22@ SOUR
+1 TITL Pondorf · Catharina’s baptism
+1 PUBL Book Pondorf004, p. 349, no. 54, 3 November 1822. First November baptism on the left. Catharina of Niederachdorf, daughter of Johann Prandl and Magdalena of Kirchroth.
+1 NOTE Book Pondorf004, p. 349, no. 54, 3 November 1822. First November baptism on the left. Catharina of Niederachdorf, daughter of Johann Prandl and Magdalena of Kirchroth.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/pondorf_donau/Pondorf004/?pg=180
+0 @S_ca@ SOUR
+1 TITL California Birth Index · Orange County
+1 PUBL 1970 · Damian S. Pelster, record 11066274. The maternal surname is Cummins. Public transcription, no father field.
+1 NOTE 1970 · Damian S. Pelster, record 11066274. The maternal surname is Cummins. Public transcription, no father field.
+2 CONT URL: https://californiabirthindex.org/birth/damian_s_pelster_born_1970_11066274
+0 @S_cap@ SOUR
+1 TITL California Birth Index · Pelster entries
+1 PUBL The 1966 and 1968 Los Angeles County entries also have the maternal surname Cummins. A 1942 Richard entry has Price. None names a parent of Damian.
+1 NOTE The 1966 and 1968 Los Angeles County entries also have the maternal surname Cummins. A 1942 Richard entry has Price. None names a parent of Damian.
+2 CONT URL: https://californiabirthindex.org/lastname/pelster
+0 @S_cen@ SOUR
+1 TITL New York arrival · Crescentia Obermeier
+1 PUBL SS George Washington, 20 July 1923. Passenger JNF9-BNB, T715 roll 3334, frames 45–46, line 4. The two pages name father Johann, Kruckenberg and a cousin in Covington.
+1 NOTE SS George Washington, 20 July 1923. Passenger JNF9-BNB, T715 roll 3334, frames 45–46, line 4. The two pages name father Johann, Kruckenberg and a cousin in Covington.
+2 CONT URL: https://www.statueofliberty.org/arrival-details/?id=JNF9-BNB
+0 @S_cenalt@ SOUR
+1 TITL Crescentia Obermeier · competing account
+1 PUBL Ancestry member tree. It pairs Crescentia with George Hofmann, gives Kruckenberg, and proposes a different mother, Theresia Maier. No baptism was available to verify that claim.
+1 NOTE Ancestry member tree. It pairs Crescentia with George Hofmann, gives Kruckenberg, and proposes a different mother, Theresia Maier. No baptism was available to verify that claim.
+2 CONT URL: https://www.ancestry.com/genealogy/records/crescentia-obermeier-24-1x4szmy
+0 @S_cency@ SOUR
+1 TITL Kenton County births · Hofmann household
+1 PUBL Mother recorded as Cenci Obermeier in 1927 (070-34768), Crescentia in 1931 (063-31377), Cency in 1938 (059-29059).
+1 NOTE Mother recorded as Cenci Obermeier in 1927 (070-34768), Crescentia in 1931 (063-31377), Cency in 1938 (059-29059).
+2 CONT URL: https://archive.org/details/reclaim-the-records-kentucky-birth-index-01911-1989
+0 @S_chas@ SOUR
+1 TITL Walton Advertiser · 9 April 1942
+1 PUBL Front page, “Charles Brooks Dies at Verona.” Wife Anna Stacy and daughter Viola Linton named.
+1 NOTE Front page, “Charles Brooks Dies at Verona.” Wife Anna Stacy and daughter Viola Linton named.
+2 CONT URL: https://archive.org/details/Walton_Advertiser_Vol_27_1942/page/n104/mode/1up
+0 @S_cher@ SOUR
+1 TITL California birth index · Riverside County
+1 PUBL Riverside County, 1944 · 2782889, also in BRTH1944.CSV. Mother’s surname Scott. Two copies of a single index.
+1 NOTE Riverside County, 1944 · 2782889, also in BRTH1944.CSV. Mother’s surname Scott. Two copies of a single index.
+2 CONT URL: https://californiabirthindex.org/birth/cherl_gwenn_cummins_born_1944_2782889
+0 @S_cita@ SOUR
+1 TITL Kentucky Post · citizenship grants
+1 PUBL 6 Nov 1931 · p. 10. Library index for Alois. Both entries describe one article, not two separate accounts.
+1 NOTE 6 Nov 1931 · p. 10. Library index for Alois. Both entries describe one article, not two separate accounts.
+2 CONT URL: https://kdl.kyvl.org/digital/collection/Kenton-nkni/id/48369
+0 @S_citb@ SOUR
+1 TITL Kentucky Post · citizenship grants
+1 PUBL 6 Nov 1931 · p. 10. Library index for Balbina. Both entries describe one article, not two separate accounts.
+1 NOTE 6 Nov 1931 · p. 10. Library index for Balbina. Both entries describe one article, not two separate accounts.
+2 CONT URL: https://kdl.kyvl.org/digital/collection/Kenton-nkni/id/43266
+0 @S_con@ SOUR
+1 TITL Kentucky birth index · Linton
+1 PUBL Kenton County · Kentucky births, BRCI64, row 39896. Constance Linton, mother Emilie L. Obermeier. No father field.
+1 NOTE Kenton County · Kentucky births, BRCI64, row 39896. Constance Linton, mother Emilie L. Obermeier. No father field.
+2 CONT URL: https://archive.org/download/reclaim-the-records-kentucky-birth-index-01911-1989/Reclaim_The_Records_-_Kentucky_Birth_Index_-_01964-BRCI64.TXT
+0 @S_cover@ SOUR
+1 TITL New York passenger book · voyage cover
+1 PUBL T612 roll 432. Open the frame selector and go to 658. United States Lines, Republic, third class, book 8579. Arrival at New York on December 19, 1925.
+1 NOTE T612 roll 432. Open the frame selector and go to 658. United States Lines, Republic, third class, book 8579. Arrival at New York on December 19, 1925.
+2 CONT URL: https://www.statueofliberty.org/arrival-details/?id=Q2CQ-B638
+0 @S_crkx@ SOUR
+1 TITL California marriage index · finding aid
+1 PUBL FHL 6332554 and 6332557 cover brides and grooms in the 1960s. The guide describes the columns. No matching entry has been verified.
+1 NOTE FHL 6332554 and 6332557 cover brides and grooms in the 1960s. The guide describes the columns. No matching entry has been verified.
+2 CONT URL: https://files.lib.byu.edu/family-history-library/research-outlines/US/California.pdf#page=81
+0 @S_d22@ SOUR
+1 TITL Kentucky death index · 1922
+1 PUBL William Linton · Montgomery County, 10 August. Vol. 038, certificate 18727, age 68. Identity in question.
+1 NOTE William Linton · Montgomery County, 10 August. Vol. 038, certificate 18727, age 68. Identity in question.
+2 CONT URL: https://archive.org/download/reclaim-the-records-kentucky-death-index-01911-1989/Reclaim_The_Records_-_Kentucky_Death_Index_-_01922.TXT
+0 @S_d40@ SOUR
+1 TITL Kentucky death index · 1940
+1 PUBL Rose A. Linton · Montgomery County, 2 July. Vol. 036, certificate 17774, age 83.
+1 NOTE Rose A. Linton · Montgomery County, 2 July. Vol. 036, certificate 17774, age 83.
+2 CONT URL: https://archive.org/download/reclaim-the-records-kentucky-death-index-01911-1989/Reclaim_The_Records_-_Kentucky_Death_Index_-_01940.TXT
+0 @S_d42@ SOUR
+1 TITL Kentucky death index · 1942
+1 PUBL Boone County · Anna S. Brooks, vol. 011, certificate 05311. Charley Brooks, vol. 017, certificate 08111.
+1 NOTE Boone County · Anna S. Brooks, vol. 011, certificate 05311. Charley Brooks, vol. 017, certificate 08111.
+2 CONT URL: https://archive.org/download/reclaim-the-records-kentucky-death-index-01911-1989/Reclaim_The_Records_-_Kentucky_Death_Index_-_01942.TXT
+0 @S_d65@ SOUR
+1 TITL Library of Congress · 1965 directory
+1 PUBL Los Angeles, Southern Section. Richard in Downey. W. C. listed separately in Norwalk. Image 116.
+1 NOTE Los Angeles, Southern Section. Richard in Downey. W. C. listed separately in Norwalk. Image 116.
+2 CONT URL: https://www.loc.gov/resource/gdcmassbookdig.usteledirec02555/?sp=116
+0 @S_d66@ SOUR
+1 TITL Library of Congress · 1966 directory
+1 PUBL Los Angeles, Southern Section. A Richard in Norwalk. Image 24.
+1 NOTE Los Angeles, Southern Section. A Richard in Norwalk. Image 24.
+2 CONT URL: https://www.loc.gov/resource/gdcmassbookdig.usteledirec02556/?sp=24
+0 @S_d69@ SOUR
+1 TITL Library of Congress · 1969 directory
+1 PUBL Orange County · Huntington Beach listing for Richard. No spouse or child named. Image 316.
+1 NOTE Orange County · Huntington Beach listing for Richard. No spouse or child named. Image 316.
+2 CONT URL: https://www.loc.gov/resource/gdcmassbookdig.usteledirec02946/?sp=316
+0 @S_d75@ SOUR
+1 TITL Library of Congress · 1975 directory
+1 PUBL Bellflower Area. Gary appears at the same location as the 1966 Richard entry. No relationship is specified. Image 200.
+1 NOTE Bellflower Area. Gary appears at the same location as the 1966 Richard entry. No relationship is specified. Image 200.
+2 CONT URL: https://www.loc.gov/resource/gdcmassbookdig.usteledirec01465/?sp=200
+0 @S_dai@ SOUR
+1 TITL Rose Hills · Daisy June Pelster
+1 PUBL Memorial, 1917–1974. No children named. June appears as the spouse name in the Los Angeles directories.
+1 NOTE Memorial, 1917–1974. No children named. June appears as the spouse name in the Los Angeles directories.
+2 CONT URL: https://www.rosehills.com/obituaries/whittier-ca/daisy-pelster-8586212
+0 @S_dir@ SOUR
+1 TITL Family-supplied directory image
+1 PUBL Whitepages result dated 17 December 2026. The uncommon spelling, Kentucky connection and a Pelster association are clues only. Contact details and the screenshot are withheld.
+1 NOTE Whitepages result dated 17 December 2026. The uncommon spelling, Kentucky connection and a Pelster association are clues only. Contact details and the screenshot are withheld.
+0 @S_e@ SOUR
+1 TITL Emilie Lucy Linton · memorial portrait and obituary
+1 PUBL Chambers & Grubbs · 2025. Names Audrey, Constance, Damian, Robert and the Obermeiers.
+1 NOTE Chambers & Grubbs · 2025. Names Audrey, Constance, Damian, Robert and the Obermeiers.
+2 CONT URL: https://www.tributearchive.com/obituaries/46241335/emilie-lucy-linton
+0 @S_ed@ SOUR
+1 TITL Cincinnati Enquirer · Edward Hofmann
+1 PUBL November 2003. The notice identifies his parents as George and Crescentia Hofmann.
+1 NOTE November 2003. The notice identifies his parents as George and Crescentia Hofmann.
+2 CONT URL: https://www.legacy.com/us/obituaries/cincinnati/name/edward-hofmann-obituary?id=48024659
+0 @S_film@ SOUR
+1 TITL Kentucky State Archives · microfilm guide
+1 PUBL Kenton · Marriage Bond Books. Roll 7053305 covers book 200 in 1926. Roll 7053397 covers book 540 in 1955–56.
+1 NOTE Kenton · Marriage Bond Books. Roll 7053305 covers book 200 in 1926. Roll 7053397 covers book 540 in 1955–56.
+2 CONT URL: https://microfilm.ky.gov/films
+0 @S_fisc@ SOUR
+1 TITL Boone County Fiscal Court
+1 PUBL 20 Jan 2015 · p. 1, item III A. Both parents are named.
+1 NOTE 20 Jan 2015 · p. 1, item III A. Both parents are named.
+2 CONT URL: https://cms7files.revize.com/boonecountyky/0120.pdf#page=1
+0 @S_geo@ SOUR
+1 TITL Bremen passenger list · Georg Hofmann
+1 PUBL Republic, 8 December 1925, third class, no. 24. Georg, age 22, immediately follows Balbina. Both give Nieder Achdorf and Erlanger, OH.
+1 NOTE Republic, 8 December 1925, third class, no. 24. Georg, age 22, immediately follows Balbina. Both give Nieder Achdorf and Erlanger, OH.
+2 CONT URL: https://www.public-juling.de/passagierlisten/listen.php?ArchivIdent=AIII15-08.12.1925_N&pass=Hofmann&ID=36457&ankunftshafen=New%20York&lang=en#36457
+0 @S_ger@ SOUR
+1 TITL Walton Advertiser · 20 Feb 1958 · p. 5
+1 PUBL Family news from Germany and Emily’s parents. Newspaper text read through OCR.
+1 NOTE Family news from Germany and Emily’s parents. Newspaper text read through OCR.
+2 CONT URL: https://archive.org/details/Walton_Advertiser_Vol_43_1958/page/n62/mode/1up
+0 @S_grave@ SOUR
+1 TITL St. Cecilia Cemetery · family memorial index
+1 PUBL Independence, Kentucky · paired years for Balbina and Alois. Secondary compilation.
+1 NOTE Independence, Kentucky · paired years for Balbina and Alois. Secondary compilation.
+2 CONT URL: https://peoplelegacy.com/balbina_obermeier-160P0V
+0 @S_gsh@ SOUR
+1 TITL Bavarian State Office for Monument Protection · Wörth
+1 PUBL Monument list for Wörth an der Donau, p. 6. Entry D-3-6940-0081 identifies the abandoned Gschwellhof settlement. The entry immediately above it refers to Gschwellmühle. This is pla
+2 CONC ce evidence only.
+1 NOTE Monument list for Wörth an der Donau, p. 6. Entry D-3-6940-0081 identifies the abandoned Gschwellhof settlement. The entry immediately above it refers to Gschwellmühle. This is pla
+2 CONC ce evidence only.
+2 CONT URL: https://geodaten.bayern.de/denkmal_static_data/externe_denkmalliste/pdf/denkmalliste_merge_375210.pdf#page=6
+0 @S_gw@ SOUR
+1 TITL Bremen passenger list · George Washington
+1 PUBL 11 Jul 1923 · Crescentia Obermeier, 17, from Kruckenberg, bound for Covington, Kentucky. A possible sister.
+1 NOTE 11 Jul 1923 · Crescentia Obermeier, 17, from Kruckenberg, bound for Covington, Kentucky. A possible sister.
+2 CONT URL: https://www.public-juling.de/passagierlisten/listen.php?ArchivIdent=AIII15-11.07.1923_N&pass=Obermeier&ID=21721&ankunftshafen=New%20York&lang=en#21721
+0 @S_j13@ SOUR
+1 TITL Wörth an der Donau · Joseph’s baptism
+1 PUBL Baptisms 005, p. 338, second entry, 17 February 1813. Josephus Obermair, Kruckenberg no. 28, parents Joseph and Elisabeth. Baptized in Bach. A cross with a date appears in the marg
+2 CONC in.
+1 NOTE Baptisms 005, p. 338, second entry, 17 February 1813. Josephus Obermair, Kruckenberg no. 28, parents Joseph and Elisabeth. Baptized in Bach. A cross with a date appears in the marg
+2 CONC in.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/woerth_donau/Woerth-Donau+005/?pg=174
+0 @S_j62@ SOUR
+1 TITL Wörth an der Donau · Joseph’s burial
+1 PUBL Burials 016, p. 36, second entry. A Kruckenberg winegrower, Josephus Obermaier. Death on November 8 at 11 p.m., burial on November 11, 1862. The baptismal margin appears to say Nov
+2 CONC ember 9.
+1 NOTE Burials 016, p. 36, second entry. A Kruckenberg winegrower, Josephus Obermaier. Death on November 8 at 11 p.m., burial on November 11, 1862. The baptismal margin appears to say Nov
+2 CONC ember 9.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/woerth_donau/Woerth-Donau+016/?pg=21
+0 @S_l00@ SOUR
+1 TITL 1900 census · Lenton household
+1 PUBL Bath County, Kentucky · Sharpsburg, ED 2, sheet 13B, lines 61–70. NARA T623, roll 508, frame 51.
+1 NOTE Bath County, Kentucky · Sharpsburg, ED 2, sheet 13B, lines 61–70. NARA T623, roll 508, frame 51.
+2 CONT URL: https://archive.org/details/12thcensusofpopu508unit/page/n50/mode/1up
+0 @S_l10@ SOUR
+1 TITL 1910 census · Lynton household
+1 PUBL Montgomery County, Kentucky · Howards Mill, ED 140, sheet 7B, household 145/146. NARA T624, roll 496, frame 586.
+1 NOTE Montgomery County, Kentucky · Howards Mill, ED 140, sheet 7B, household 145/146. NARA T624, roll 496, frame 586.
+2 CONT URL: https://archive.org/details/13thcensus1910po496unit/page/n585/mode/1up
+0 @S_l20@ SOUR
+1 TITL 1920 census · Lenton household
+1 PUBL Bath County, Kentucky, Sharpsburg · T625, roll 558, ED 1, sheet 9B, lines 51–58. William, Bell and Artie in Steve Manley’s household.
+1 NOTE Bath County, Kentucky, Sharpsburg · T625, roll 558, ED 1, sheet 9B, lines 51–58. William, Bell and Artie in Steve Manley’s household.
+2 CONT URL: https://archive.org/details/14thcensusofpopu558unit/page/n552/mode/1up
+0 @S_l50@ SOUR
+1 TITL 1950 census · Linton household
+1 PUBL Walton, Boone County, Kentucky · ED 8-12, sheet 10, dwelling 113, lines 5–12.
+1 NOTE Walton, Boone County, Kentucky · ED 8-12, sheet 10, dwelling 113, lines 5–12.
+2 CONT URL: https://nara-1950-census.s3.us-east-2.amazonaws.com/1950census/43290879-Kentucky/43290879-Kentucky-188333/43290879-Kentucky-188333-0011.jpg
+0 @S_la37@ SOUR
+1 TITL Los Angeles city directory · 1937
+1 PUBL LAPL scan 1542. A possible Willard C. Pelster listed as a gas station attendant. No spouse given.
+1 NOTE LAPL scan 1542. A possible Willard C. Pelster listed as a gas station attendant. No spouse given.
+2 CONT URL: https://rescarta.lapl.org/ResCarta-Web/jsp/RcWebImageViewer.jsp?doc_id=040428be-8b21-4de1-9b1e-3421068c0f1c/cl000000/20180218/00000006&pg_seq=1542
+0 @S_la40@ SOUR
+1 TITL Los Angeles city directory · 1940
+1 PUBL LAPL scan 1530. Willard C. with June. Name association only, no children listed.
+1 NOTE LAPL scan 1530. Willard C. with June. Name association only, no children listed.
+2 CONT URL: https://rescarta.lapl.org/ResCarta-Web/jsp/RcWebImageViewer.jsp?doc_id=040428be-8b21-4de1-9b1e-3421068c0f1c/cl000000/20180218/00000007&pg_seq=1530
+0 @S_la41@ SOUR
+1 TITL Los Angeles city directory · 1941
+1 PUBL LAPL scan 1767, p. 1763 first column. Willard with June. Occupation abbreviated jan.
+1 NOTE LAPL scan 1767, p. 1763 first column. Willard with June. Occupation abbreviated jan.
+2 CONT URL: https://rescarta.lapl.org/ResCarta-Web/jsp/RcWebImageViewer.jsp?doc_id=040428be-8b21-4de1-9b1e-3421068c0f1c/cl000000/20180218/00000008&pg_seq=1767
+0 @S_la42@ SOUR
+1 TITL Los Angeles city directory · 1942
+1 PUBL LAPL scan 1876. Willard C. with June, occupation abbreviated lab.
+1 NOTE LAPL scan 1876. Willard C. with June, occupation abbreviated lab.
+2 CONT URL: https://rescarta.lapl.org/ResCarta-Web/jsp/RcWebImageViewer.jsp?doc_id=040428be-8b21-4de1-9b1e-3421068c0f1c/LPU00000/LL000004/00000001&pg_seq=1876
+0 @S_land@ SOUR
+1 TITL Walton Advertiser · 6 September 1962
+1 PUBL Classified ad. Alois offered hay, a 36-by-40-foot barn and lots in the Obermeier subdivision. The ad does not establish legal title.
+1 NOTE Classified ad. Alois offered hay, a 36-by-40-foot barn and lots in the Obermeier subdivision. The ad does not establish legal title.
+2 CONT URL: https://archive.org/details/Walton_Advertiser_Vol_47_1962/page/n338/mode/1up
+0 @S_lb@ SOUR
+1 TITL Kentucky birth index · Linton children
+1 PUBL Arthur Mason 006-02617-1933, Randolph 031-15229-1936 and Alice Fay 061-30118-1945 name Viola Brooks.
+1 NOTE Arthur Mason 006-02617-1933, Randolph 031-15229-1936 and Alice Fay 061-30118-1945 name Viola Brooks.
+2 CONT URL: https://archive.org/details/reclaim-the-records-kentucky-birth-index-01911-1989
+0 @S_license@ SOUR
+1 TITL Kenton County Clerk · license information
+1 PUBL The application requests parent names. Only the index entry was accessible.
+1 NOTE The application requests parent names. Only the index entry was accessible.
+2 CONT URL: https://kentonkyclerk.gov/marriage-license/
+0 @S_lin@ SOUR
+1 TITL Kentucky birth index · sibling entry
+1 PUBL Kenton County · BRCI59, row 43375. Linda Kay Linton, mother Emilie L. Obermeier.
+1 NOTE Kenton County · BRCI59, row 43375. Linda Kay Linton, mother Emilie L. Obermeier.
+2 CONT URL: https://archive.org/download/reclaim-the-records-kentucky-birth-index-01911-1989/Reclaim_The_Records_-_Kentucky_Birth_Index_-_01959-BRCI59.TXT
+0 @S_m1@ SOUR
+1 TITL Kenton County · Pelster and Norman
+1 PUBL Marriage Index → book 756, p. 172 · no. 240611, 2000. Opens the clerk’s search portal.
+1 NOTE Marriage Index → book 756, p. 172 · no. 240611, 2000. Opens the clerk’s search portal.
+2 CONT URL: https://clerkrecords.kentoncountyky.gov/
+0 @S_m2@ SOUR
+1 TITL Kenton County · Robert Linton and Emily Obermeier
+1 PUBL Marriage Index → book 540, p. 333 · no. 176038. Opens the clerk’s search portal.
+1 NOTE Marriage Index → book 540, p. 333 · no. 176038. Opens the clerk’s search portal.
+2 CONT URL: https://clerkrecords.kentoncountyky.gov/
+0 @S_m3@ SOUR
+1 TITL Kenton County · Alois Obermeier and Balbina Hoffman
+1 PUBL Marriage Index → book 200, p. 105 · no. 68743. Opens the clerk’s search portal.
+1 NOTE Marriage Index → book 200, p. 105 · no. 68743. Opens the clerk’s search portal.
+2 CONT URL: https://clerkrecords.kentoncountyky.gov/
+0 @S_m4@ SOUR
+1 TITL Kenton County · George Hofmann and Kreszenz Obermeier
+1 PUBL Marriage Index → book 206, p. 24 · no. 70343. Opens the clerk’s search portal.
+1 NOTE Marriage Index → book 206, p. 24 · no. 70343. Opens the clerk’s search portal.
+2 CONT URL: https://clerkrecords.kentoncountyky.gov/
+0 @S_m60@ SOUR
+1 TITL 1860 census · Manley household
+1 PUBL Bath County, Kentucky, Owingsville · M653, roll 355, p. 80, lines 37–40. Household 592 continues onto the following page.
+1 NOTE Bath County, Kentucky, Owingsville · M653, roll 355, p. 80, lines 37–40. Household 592 continues onto the following page.
+2 CONT URL: https://archive.org/details/populationschedu355unit/page/n82/mode/1up
+0 @S_m61@ SOUR
+1 TITL 1860 census · Rosana
+1 PUBL Same dwelling on p. 81, lines 1–4. Rosana, age two. This is the continuation of the same census entry.
+1 NOTE Same dwelling on p. 81, lines 1–4. Rosana, age two. This is the continuation of the same census entry.
+2 CONT URL: https://archive.org/details/populationschedu355unit/page/n83/mode/1up
+0 @S_m70@ SOUR
+1 TITL 1870 census · Manly household
+1 PUBL Owen County, Kentucky, Harmony precinct · M593, roll 493, p. 3, lines 33–37. Roseanna is 12.
+1 NOTE Owen County, Kentucky, Harmony precinct · M593, roll 493, p. 3, lines 33–37. Roseanna is 12.
+2 CONT URL: https://archive.org/details/populationschedu0493unit/page/n327/mode/1up
+0 @S_mech@ SOUR
+1 TITL Walton Advertiser · 7 Aug 1958 · p. 1
+1 PUBL Engineer company assignment and wife. Newspaper text read through OCR.
+1 NOTE Engineer company assignment and wife. Newspaper text read through OCR.
+2 CONT URL: https://archive.org/details/Walton_Advertiser_Vol_43_1958/page/n258/mode/1up
+0 @S_mil@ SOUR
+1 TITL St. Walburg Monastery · Sister Mildred
+1 PUBL Memorial and portrait. Frances Obermeier was born March 1, 1899 to John and Maria Schutz Obermeier in Bavaria. Her community records emigration in 1910 and her service as a librari
+2 CONC an.
+1 NOTE Memorial and portrait. Frances Obermeier was born March 1, 1899 to John and Maria Schutz Obermeier in Bavaria. Her community records emigration in 1910 and her service as a librari
+2 CONC an.
+2 CONT URL: https://www.stwalburg.org/1983/01/01/sr-mildred-obermeier-1983/
+0 @S_mm@ SOUR
+1 TITL Mt. Sterling Advocate · 17 August 1922
+1 PUBL Front page, “M. M. Linton Dead.” Library of Congress, sn86069675. Names Arthur but conflicts with the state index.
+1 NOTE Front page, “M. M. Linton Dead.” Library of Congress, sn86069675. Names Arthur but conflicts with the state index.
+2 CONT URL: https://www.loc.gov/resource/sn86069675/1922-08-17/ed-1/?sp=1
+0 @S_ms35@ SOUR
+1 TITL Wörth an der Donau · Michael’s baptism
+1 PUBL Book 005, corrected p. 631, November 1835, first entry on right. Michael, born November 8, parents Martin Schütz and Anna Maria. Date agrees with the March 1858 marriage, unlike th
+2 CONC e other groom that May.
+1 NOTE Book 005, corrected p. 631, November 1835, first entry on right. Michael, born November 8, parents Martin Schütz and Anna Maria. Date agrees with the March 1858 marriage, unlike th
+2 CONC e other groom that May.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/woerth_donau/Woerth-Donau+005/?pg=322
+0 @S_nfl@ SOUR
+1 TITL Cincinnati Bengals · photo and announcement
+1 PUBL 8 Jan 2015 · The heading and county minutes agree. The release itself says 2014.
+1 NOTE 8 Jan 2015 · The heading and county minutes agree. The release itself says 2014.
+2 CONT URL: https://www.bengals.com/news/local-youth-represent-bengals-in-nfl-punt-pass-kick-national-finals-14742866
+0 @S_nor@ SOUR
+1 TITL Norwalk High School · 1986
+1 PUBL Sophomore section, printed p. 55, third row of names. “Pelster, Damien” is a possible match.
+1 NOTE Sophomore section, printed p. 55, third row of names. “Pelster, Damien” is a possible match.
+2 CONT URL: https://archive.org/details/classmates-yearbook-32733-1986-norwalk-high-school/page/n58/mode/1up
+0 @S_o50@ SOUR
+1 TITL 1950 census · Obermeier household
+1 PUBL Kenton County, Kentucky · ED 59-58, sheet 76, dwelling 193, lines 10–15. See columns 13 and 14.
+1 NOTE Kenton County, Kentucky · ED 59-58, sheet 76, dwelling 193, lines 10–15. See columns 13 and 14.
+2 CONT URL: https://nara-1950-census.s3.us-east-2.amazonaws.com/1950census/43290879-Kentucky/43290879-Kentucky-204926/43290879-Kentucky-204926-0061.jpg
+0 @S_p40@ SOUR
+1 TITL 1940 census · Willard and June
+1 PUBL Los Angeles County · San Antonio Judicial Township, ED 19-635, sheet 5A, lines 2–4, household 109. T627 roll 249 image 625. Both adults lived in St. Joseph, Missouri, in 1935.
+1 NOTE Los Angeles County · San Antonio Judicial Township, ED 19-635, sheet 5A, lines 2–4, household 109. T627 roll 249 image 625. Both adults lived in St. Joseph, Missouri, in 1935.
+2 CONT URL: https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/ca/los-angeles-county/ed/19-635/m-t0627-00249-00625.jpg
+0 @S_p50@ SOUR
+1 TITL 1950 census · Pelster household
+1 PUBL Downey Judicial Township, Los Angeles County, ED 19-523, schedule 576130, image 76, lines 13–17, household 702. Willard, Daisy and three children.
+1 NOTE Downey Judicial Township, Los Angeles County, ED 19-523, schedule 576130, image 76, lines 13–17, household 702. Willard, Daisy and three children.
+2 CONT URL: https://1950census.archives.gov/iiif/2/1950census%2F43290879-California%2F43290879-California-173497%2F43290879-California-173497-0076.jpg/full/full/0/default.jpg
+0 @S_parish@ SOUR
+1 TITL Regensburg diocesan archive · Wörth
+1 PUBL Parish history. Kruckenberg transferred to Wiesent in 1875. Earlier records remain in Wörth.
+1 NOTE Parish history. Kruckenberg transferred to Wiesent in 1875. Earlier records remain in Wörth.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/woerth_donau/
+0 @S_pod95@ SOUR
+1 TITL Pondorf · 1895 baptisms
+1 PUBL Pondorf007. Child-name columns around frames 216–227 were inspected, including the 1895 sequence, with no convincing Balbina Hofmann identified. Residence at emigration need not ha
+2 CONC ve been the place of birth.
+1 NOTE Pondorf007. Child-name columns around frames 216–227 were inspected, including the 1895 sequence, with no convincing Balbina Hofmann identified. Residence at emigration need not ha
+2 CONC ve been the place of birth.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/pondorf_donau/Pondorf007/?pg=221
+0 @S_pond@ SOUR
+1 TITL Pondorf · baptism index
+1 PUBL Pondorf 014, pp. 81–83. No clear matching entry among H surnames for 1895. The passenger list describes residence.
+1 NOTE Pondorf 014, pp. 81–83. No clear matching entry among H surnames for 1895. The passenger list describes residence.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/pondorf_donau/Pondorf014/?pg=43
+0 @S_r@ SOUR
+1 TITL Rosemary Fahey · obituary
+1 PUBL Linnemann · 2022. Names her parents and her sister Emilie Linton.
+1 NOTE Linnemann · 2022. Names her parents and her sister Emilie Linton.
+2 CONT URL: https://linnemannfuneralhomes.com/obituary/rosemary-fahey/
+0 @S_rb@ SOUR
+1 TITL Kentucky birth index · Robert E Lee Lenton
+1 PUBL Boone County · 8 September 1938. Vol. 110, certificate 54934, row 40635. Mother recorded as Viola Brooks.
+1 NOTE Boone County · 8 September 1938. Vol. 110, certificate 54934, row 40635. Mother recorded as Viola Brooks.
+2 CONT URL: https://archive.org/download/reclaim-the-records-kentucky-birth-index-01911-1989/Reclaim_The_Records_-_Kentucky_Birth_Index_-_01938-BRCI38.TXT
+0 @S_rep@ SOUR
+1 TITL Bremen passenger list · Republic
+1 PUBL 8 Dec 1925 · third class, no. 23. Balbina Hofmann, age 30, from Nieder Achdorf, Bavaria. Destination transcribed as Erlanger, OH.
+1 NOTE 8 Dec 1925 · third class, no. 23. Balbina Hofmann, age 30, from Nieder Achdorf, Bavaria. Destination transcribed as Erlanger, OH.
+2 CONT URL: https://www.public-juling.de/passagierlisten/listen.php?ArchivIdent=AIII15-08.12.1925_N&pass=Hofmann&ID=36456&ankunftshafen=New%20York&lang=en#36456
+0 @S_rf@ SOUR
+1 TITL FamilySearch · Rose Anna Belle Manley
+1 PUBL Collaborative tree. The named parents and dates need independent verification.
+1 NOTE Collaborative tree. The named parents and dates need independent verification.
+2 CONT URL: https://ancestors.familysearch.org/en/LH3P-4RG
+0 @S_ric@ SOUR
+1 TITL California birth index · Richard Pelster
+1 PUBL 1942 · Los Angeles County. Record 2528954 gives the maternal surname Price. It supplies no link to Damian.
+1 NOTE 1942 · Los Angeles County. Record 2528954 gives the maternal surname Price. It supplies no link to Damian.
+2 CONT URL: https://californiabirthindex.org/birth/richard_earl_pelster_born_1942_2528954
+0 @S_rma@ SOUR
+1 TITL Kentucky death entry · Rose Anna Bell Linton
+1 PUBL DGS 004180994, image 1282. The cited transcription names Wm Manley, Lyda Mitchell and husband W. N. Linton. Image not seen.
+1 NOTE DGS 004180994, image 1282. The cited transcription names Wm Manley, Lyda Mitchell and husband W. N. Linton. Image not seen.
+2 CONT URL: https://www.familysearch.org/ark:/61903/1:1:N9YW-JZ7
+0 @S_rmb@ SOUR
+1 TITL Bath County birth entry · Roseanne Manley
+1 PUBL DGS 004003312, record 346. Transcribed as 1 May 1857, parents Wm Manley and Lydia Mitchell. Image not seen.
+1 NOTE DGS 004003312, record 346. Transcribed as 1 May 1857, parents Wm Manley and Lydia Mitchell. Image not seen.
+2 CONT URL: https://www.familysearch.org/ark:/61903/1:1:FWV8-VQX
+0 @S_rmw@ SOUR
+1 TITL WikiTree · Manley-3865
+1 PUBL Contributor page reproducing two indexed records. The birth and death entries were read through this secondary source.
+1 NOTE Contributor page reproducing two indexed records. The birth and death entries were read through this secondary source.
+2 CONT URL: https://www.wikitree.com/wiki/Manley-3865
+0 @S_rose@ SOUR
+1 TITL Walton Advertiser · 4 July 1940
+1 PUBL Page 4. A. M. and Alonzo Linton reached Mount Sterling just before their mother died on Tuesday. Her age is given as 82.
+1 NOTE Page 4. A. M. and Alonzo Linton reached Mount Sterling just before their mother died on Tuesday. Her age is given as 82.
+2 CONT URL: https://archive.org/details/Walton_Advertiser_Vol_25_1940/page/n211/mode/1up
+0 @S_rules40@ SOUR
+1 TITL U.S. Census Bureau · 1940 manual
+1 PUBL Paragraph 458. The reference date for age was April 1, 1940.
+1 NOTE Paragraph 458. The reference date for age was April 1, 1940.
+2 CONT URL: https://www.census.gov/content/dam/Census/programs-surveys/decennial/technical-documentation/questionnaires/1940instructions.pdf#page=53
+0 @S_sibling@ SOUR
+1 TITL Linda Hollon · obituary
+1 PUBL Chambers & Grubbs · identifies Constance Norman and Robert Linton Jr. as siblings.
+1 NOTE Chambers & Grubbs · identifies Constance Norman and Robert Linton Jr. as siblings.
+2 CONT URL: https://chambersgrubbs.funeraltechweb.com/tribute/details/5537/Linda-Hollon/obituary.html
+0 @S_ss@ SOUR
+1 TITL Alois Obermeier · date lead
+1 PUBL AncientFaces directory entry, 20 Jun 1896 – Jan 1974. A derivative index with shifting pagination. Verify against the original.
+1 NOTE AncientFaces directory entry, 20 Jun 1896 – Jan 1974. A derivative index with shifting pagination. Verify against the original.
+2 CONT URL: https://www.ancientfaces.com/directory/person/atoz/26/222
+0 @S_train@ SOUR
+1 TITL Walton Advertiser · 10 May 1956 · p. 1
+1 PUBL Army training and wife Emily. Newspaper text read through OCR.
+1 NOTE Army training and wife Emily. Newspaper text read through OCR.
+2 CONT URL: https://archive.org/details/Walton_Advertiser_Vol_41_1956/page/n176/mode/1up
+0 @S_vet@ SOUR
+1 TITL Veterans’ burial index · Robert E. Linton Sr.
+1 PUBL U.S. Army, SP4 · section 5, site 0196. Interment.net transcription of VA data.
+1 NOTE U.S. Army, SP4 · section 5, site 0196. Interment.net transcription of VA data.
+2 CONT URL: https://www.interment.net/united-states/kentucky/veterans-burials/records.php?page=654&sort=za
+0 @S_vio@ SOUR
+1 TITL Viola M. Linton · death index transcription
+1 PUBL Walton, Kentucky · birth and death dates.
+1 NOTE Walton, Kentucky · birth and death dates.
+2 CONT URL: https://www.locateancestors.com/linton-born-in-1899/
+0 @S_w93@ SOUR
+1 TITL Wiesent parish · Baptism of Anna
+1 PUBL 1893 · pp. 231–232, entry 37. Same parents and house. The birth date matches a U.S. index entry for Hilda.
+1 NOTE 1893 · pp. 231–232, entry 37. Same parents and house. The birth date matches a U.S. index entry for Hilda.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/wiesent/Wiesent+005/?pg=119
+0 @S_w96@ SOUR
+1 TITL Wiesent parish · Baptism of Alois
+1 PUBL 1896 · pp. 261–262, entry 24, last row. Born 20 June, baptized 21 June. Kruckenberg, house 1.
+1 NOTE 1896 · pp. 261–262, entry 24, last row. Born 20 June, baptized 21 June. Kruckenberg, house 1.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/wiesent/Wiesent+005/?pg=134
+0 @S_w99@ SOUR
+1 TITL Wiesent parish · Baptism of Francisca
+1 PUBL Wiesent 005, pp. 289–290, entry 8. March 1 birth, March 2 baptism. Same parents, village and house as Alois.
+1 NOTE Wiesent 005, pp. 289–290, entry 8. March 1 birth, March 2 baptism. Same parents, village and house as Alois.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/wiesent/Wiesent+005/?pg=148
+0 @S_wa45@ SOUR
+1 TITL Wörth an der Donau · Obermaier and Brandl
+1 PUBL Book 011 · p. 33, 18 June 1845. Joseph’s father witnessed the marriage. Both fathers and both mothers appear in the Latin text.
+1 NOTE Book 011 · p. 33, 18 June 1845. Joseph’s father witnessed the marriage. Both fathers and both mothers appear in the Latin text.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/woerth_donau/Woerth-Donau+011/?pg=18
+0 @S_wa58@ SOUR
+1 TITL Wörth an der Donau · Schütz and Heitzer
+1 PUBL Book 011 · pp. 96–97, 16 March 1858. The final lines give the birth dates of both spouses. Distinguish the other Michael Schütz who married in May.
+1 NOTE Book 011 · pp. 96–97, 16 March 1858. The final lines give the birth dates of both spouses. Distinguish the other Michael Schütz who married in May.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/woerth_donau/Woerth-Donau+011/?pg=50
+0 @S_wal@ SOUR
+1 TITL St. Walburg Monastery · Our History
+1 PUBL The community records Sister Hilda Obermeier’s election as sixth prioress on 17 September 1955. A portrait appears in the 1955 section.
+1 NOTE The community records Sister Hilda Obermeier’s election as sixth prioress on 17 September 1955. A portrait appears in the 1955 section.
+2 CONT URL: https://www.stwalburg.org/our-community/our-history/
+0 @S_wf@ SOUR
+1 TITL FamilySearch · William N. Linton
+1 PUBL Collaborative tree. The named parents and dates need independent verification.
+1 NOTE Collaborative tree. The named parents and dates need independent verification.
+2 CONT URL: https://ancestors.familysearch.org/en/LWF2-L86/William-N-Linton-1854-1922
+0 @S_wh40@ SOUR
+1 TITL Wörth an der Donau · Anna’s baptism
+1 PUBL Book 006 · p. 53, 28 May 1840, Vorderzirnberg. Anna Haitzer, daughter of Joseph and Anna. The mother’s surname is corrected in the register.
+1 NOTE Book 006 · p. 53, 28 May 1840, Vorderzirnberg. Anna Haitzer, daughter of Joseph and Anna. The mother’s surname is corrected in the register.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/woerth_donau/Woerth-Donau+006/?pg=29
+0 @S_wi@ SOUR
+1 TITL Wiesent parish · Marriage register index
+1 PUBL Right page, 156, under O. Confirms the page and year of the marriage entry.
+1 NOTE Right page, 156, under O. Confirms the page and year of the marriage entry.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/wiesent/Wiesent+012/?pg=163
+0 @S_will@ SOUR
+1 TITL Rose Hills · Willard Conrad Pelster
+1 PUBL Memorial, 1915–2002. No children identified. The match depends on the name and chronological fit.
+1 NOTE Memorial, 1915–2002. No children identified. The match depends on the name and chronological fit.
+2 CONT URL: https://www.rosehills.com/obituaries/whittier-ca/willard-pelster-8586121
+0 @S_wj@ SOUR
+1 TITL Wörth an der Donau · Johann’s baptism
+1 PUBL Book 006 · p. 343, fourth entry, 4 December 1860. Joannes Evang., son of Joseph and Catharina, Kruckenberg.
+1 NOTE Book 006 · p. 343, fourth entry, 4 December 1860. Joannes Evang., son of Joseph and Catharina, Kruckenberg.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/woerth_donau/Woerth-Donau+006/?pg=174
+0 @S_wji@ SOUR
+1 TITL Wörth an der Donau · Obermeier index
+1 PUBL Book 020 · Left page. The index directs the reader to vol. VI, p. 343 for Johann Ev., born 1860.
+1 NOTE Book 020 · Left page. The index directs the reader to vol. VI, p. 343 for Johann Ev., born 1860.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/woerth_donau/Woerth-Donau+020/?pg=57
+0 @S_wm@ SOUR
+1 TITL Wiesent parish · Marriage of Johann and Maria
+1 PUBL 17 Nov 1885 · pp. 145–146, entry 11. Both sets of parents are named.
+1 NOTE 17 Nov 1885 · pp. 145–146, entry 11. Both sets of parents are named.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/wiesent/Wiesent+009/?pg=78
+0 @S_wml@ SOUR
+1 TITL Kentucky death entry · William Linton
+1 PUBL DGS 004184822, image 2236, state certificate 18727. A transcription gives Green Berry Linton and Sallie Membow. The underlying image was unavailable.
+1 NOTE DGS 004184822, image 2236, state certificate 18727. A transcription gives Green Berry Linton and Sallie Membow. The underlying image was unavailable.
+2 CONT URL: https://www.familysearch.org/ark:/61903/1:1:NSXC-BBH
+0 @S_wmm@ SOUR
+1 TITL WikiTree · Linton-3015
+1 PUBL Contributor profile. The parents in the cited death transcription conflict with the accompanying account.
+1 NOTE Contributor profile. The parents in the cited death transcription conflict with the accompanying account.
+2 CONT URL: https://www.wikitree.com/wiki/Linton-3015
+0 @S_ws@ SOUR
+1 TITL Wörth an der Donau · Maria’s baptism
+1 PUBL Book 006 · p. 434, first entry, September 1865, Pfraumbach. Michael Schütz and Anna. The day and surname spelling need comparison.
+1 NOTE Book 006 · p. 434, first entry, September 1865, Pfraumbach. Michael Schütz and Anna. The day and surname spelling need comparison.
+2 CONT URL: https://data.matricula-online.eu/de/deutschland/regensburg/woerth_donau/Woerth-Donau+006/?pg=221
+0 @S_x45@ SOUR
+1 TITL Wörth marriages · 1837-1849
+1 PUBL Manfred Hanglberger’s finding aid, linked by the diocesan catalogue. Derived from the same marriage book.
+1 NOTE Manfred Hanglberger’s finding aid, linked by the diocesan catalogue. Derived from the same marriage book.
+2 CONT URL: https://hanglberger-manfred.de/trauungen-woerth-donau-1837-1849.htm
+0 @S_x58@ SOUR
+1 TITL Wörth marriages · 1850-1860
+1 PUBL Manfred Hanglberger’s finding aid, linked by the diocesan catalogue. Derived from the same marriage book.
+1 NOTE Manfred Hanglberger’s finding aid, linked by the diocesan catalogue. Derived from the same marriage book.
+2 CONT URL: https://hanglberger-manfred.de/trauungen-woerth-donau-1850-1860.htm
+0 TRLR

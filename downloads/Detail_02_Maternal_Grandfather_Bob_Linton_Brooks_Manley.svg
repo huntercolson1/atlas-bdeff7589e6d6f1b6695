@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="18.0in" height="12.0in"
+     viewBox="0 0 1728 1152"
+     font-family="'FamilySerif', Georgia, 'Times New Roman', serif">
+  <title>Detail 02 — Maternal Grandfather Robert E. Lee &#x27;Bob/Sam&#x27; Linton Sr. (Kentucky &amp; Adams Co., Ohio)</title>
+  <defs>
+    <pattern id="hatch-olive" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fafaf7"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#465229" stroke-width="1.1" stroke-opacity="0.22"/>
+    </pattern>
+    <pattern id="hatch-russet" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fafaf7"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#96491f" stroke-width="1.1" stroke-opacity="0.24"/>
+    </pattern>
+    <pattern id="hatch-slate" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#fafaf7"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#57574f" stroke-width="0.9" stroke-opacity="0.18"/>
+    </pattern>
+    
+  </defs>
+  <style>
+    text { font-family: 'FamilySerif', Georgia, 'Times New Roman', serif; }
+  </style>
+  <rect x="0" y="0" width="1728" height="1152" fill="#fafaf7"/>
+
+<g id="archival-border">
+  <rect x="42" y="42" width="1644" height="1068" fill="none" stroke="#24231a" stroke-width="2.0" stroke-opacity="0.82"/>
+  <rect x="50" y="50" width="1628" height="1052" fill="none" stroke="#cbcec1" stroke-width="1.0"/>
+  <rect x="42" y="42" width="8" height="8" fill="#fafaf7" stroke="#24231a" stroke-width="1.2" stroke-opacity="0.75"/>
+  <rect x="45" y="45" width="2" height="2" fill="#465229" fill-opacity="0.55"/>
+  <rect x="1678" y="42" width="8" height="8" fill="#fafaf7" stroke="#24231a" stroke-width="1.2" stroke-opacity="0.75"/>
+  <rect x="1681" y="45" width="2" height="2" fill="#465229" fill-opacity="0.55"/>
+  <rect x="42" y="1102" width="8" height="8" fill="#fafaf7" stroke="#24231a" stroke-width="1.2" stroke-opacity="0.75"/>
+  <rect x="45" y="1105" width="2" height="2" fill="#465229" fill-opacity="0.55"/>
+  <rect x="1678" y="1102" width="8" height="8" fill="#fafaf7" stroke="#24231a" stroke-width="1.2" stroke-opacity="0.75"/>
+  <rect x="1681" y="1105" width="2" height="2" fill="#465229" fill-opacity="0.55"/>
+</g>
+<g id="detail-header">
+  <text x="86" y="100" font-size="11.5" font-weight="700" letter-spacing="2.4" fill="#465229">DETAIL CHART 02  ·  MATERNAL GRANDFATHER LINEAGE (G2–G7)</text>
+  <text x="86" y="138" font-size="31" font-weight="700" letter-spacing="-0.2" fill="#24231a">Robert E. Lee “Bob/Sam” Linton Sr. — Kentucky &amp; Adams County, Ohio</text>
+  <text x="86" y="162" font-size="13.5" font-style="italic" fill="#57574f">Linton, Manley, Mitchell, Brooks, Guthrie &amp; Vane lineages — verified chains clearly separated from probable &amp; unresolved research leads</text>
+  <line x1="86" y1="178" x2="1642" y2="178" stroke="#24231a" stroke-width="1.3" stroke-opacity="0.72"/>
+  <line x1="86" y1="182" x2="1642" y2="182" stroke="#cbcec1" stroke-width="0.8"/>
+</g>
+<rect x="86.0" y="192" width="238.0" height="28" rx="2" fill="#f3f3ec" stroke="#dfe1d7" stroke-width="0.8"/>
+<text x="205.0" y="210" text-anchor="middle" font-size="10.2" font-weight="700" letter-spacing="1.1" fill="#465229">G2 · GRANDFATHER</text>
+<rect x="352.0" y="192" width="236.0" height="28" rx="2" fill="#f3f3ec" stroke="#dfe1d7" stroke-width="0.8"/>
+<text x="470.0" y="210" text-anchor="middle" font-size="10.2" font-weight="700" letter-spacing="1.1" fill="#465229">G3 · GREAT-GRANDPARENTS</text>
+<rect x="616.0" y="192" width="240.0" height="28" rx="2" fill="#f3f3ec" stroke="#dfe1d7" stroke-width="0.8"/>
+<text x="736.0" y="210" text-anchor="middle" font-size="10.2" font-weight="700" letter-spacing="1.1" fill="#465229">G4 · 2× GREAT</text>
+<rect x="884.0" y="192" width="238.0" height="28" rx="2" fill="#f3f3ec" stroke="#dfe1d7" stroke-width="0.8"/>
+<text x="1003.0" y="210" text-anchor="middle" font-size="10.2" font-weight="700" letter-spacing="1.1" fill="#465229">G5 · 3× GREAT</text>
+<rect x="1150.0" y="192" width="238.0" height="28" rx="2" fill="#f3f3ec" stroke="#dfe1d7" stroke-width="0.8"/>
+<text x="1269.0" y="210" text-anchor="middle" font-size="10.2" font-weight="700" letter-spacing="1.1" fill="#465229">G6 · 4× GREAT</text>
+<rect x="1416.0" y="192" width="226.0" height="28" rx="2" fill="#f3f3ec" stroke="#dfe1d7" stroke-width="0.8"/>
+<text x="1529.0" y="210" text-anchor="middle" font-size="10.2" font-weight="700" letter-spacing="1.1" fill="#465229">G7 · 5× GREAT</text>
+<line x1="344.0" y1="556.5" x2="1642" y2="556.5" stroke="#cbcec1" stroke-width="0.9" stroke-dasharray="3,4"/>
+<text x="1640" y="550.5" text-anchor="end" font-size="9.4" font-weight="700" letter-spacing="1.1" fill="#465229">▲ LINTON &amp; MANLEY (BATH · OWEN · MONTGOMERY COS., KY)</text>
+<text x="1640" y="569.5" text-anchor="end" font-size="9.4" font-weight="700" letter-spacing="1.1" fill="#465229">▼ BROOKS, GUTHRIE &amp; VANE (ADAMS CO., OH · BOURBON &amp; BOONE COS., KY)</text>
+<g id="linton-connectors">
+  <path d="M 324.0 592.7 C 338.6 592.7, 338.6 374.8, 352.0 374.8" fill="none" stroke="#465229" stroke-width="1.75" stroke-linecap="round"/>
+  <path d="M 324.0 592.7 C 338.6 592.7, 338.6 810.7, 352.0 810.7" fill="none" stroke="#465229" stroke-width="1.75" stroke-linecap="round"/>
+  <path d="M 588.0 374.8 C 602.6 374.8, 602.6 286.5, 616.0 286.5" fill="none" stroke="#465229" stroke-width="1.75" stroke-linecap="round"/>
+  <path d="M 588.0 374.8 C 602.6 374.8, 602.6 463.0, 616.0 463.0" fill="none" stroke="#465229" stroke-width="1.4" stroke-dasharray="8,4" stroke-linecap="round"/>
+  <path d="M 588.0 810.7 C 602.6 810.7, 602.6 733.9, 616.0 733.9" fill="none" stroke="#465229" stroke-width="1.75" stroke-linecap="round"/>
+  <path d="M 588.0 810.7 C 602.6 810.7, 602.6 887.5, 616.0 887.5" fill="none" stroke="#465229" stroke-width="1.75" stroke-linecap="round"/>
+  <path d="M 856.0 286.5 C 870.6 286.5, 870.6 256.0, 884.0 256.0" fill="none" stroke="#7a7a70" stroke-width="1.2" stroke-dasharray="2.2,3.5" stroke-linecap="round"/>
+  <path d="M 856.0 286.5 C 870.6 286.5, 870.6 317.1, 884.0 317.1" fill="none" stroke="#7a7a70" stroke-width="1.2" stroke-dasharray="2.2,3.5" stroke-linecap="round"/>
+  <path d="M 856.0 463.0 C 870.6 463.0, 870.6 417.2, 884.0 417.2" fill="none" stroke="#465229" stroke-width="1.4" stroke-dasharray="8,4" stroke-linecap="round"/>
+  <path d="M 856.0 463.0 C 870.6 463.0, 870.6 508.8, 884.0 508.8" fill="none" stroke="#465229" stroke-width="1.4" stroke-dasharray="8,4" stroke-linecap="round"/>
+  <path d="M 856.0 733.9 C 870.6 733.9, 870.6 680.4, 884.0 680.4" fill="none" stroke="#465229" stroke-width="1.4" stroke-dasharray="8,4" stroke-linecap="round"/>
+  <path d="M 856.0 733.9 C 870.6 733.9, 870.6 787.3, 884.0 787.3" fill="none" stroke="#7a7a70" stroke-width="1.2" stroke-dasharray="5,4" stroke-linecap="round"/>
+  <path d="M 856.0 887.5 C 870.6 887.5, 870.6 887.5, 884.0 887.5" fill="none" stroke="#465229" stroke-width="1.4" stroke-dasharray="8,4" stroke-linecap="round"/>
+  <path d="M 1122.0 417.2 C 1136.6 417.2, 1136.6 386.7, 1150.0 386.7" fill="none" stroke="#7a7a70" stroke-width="1.2" stroke-dasharray="5,4" stroke-linecap="round"/>
+  <path d="M 1122.0 417.2 C 1136.6 417.2, 1136.6 447.8, 1150.0 447.8" fill="none" stroke="#7a7a70" stroke-width="1.2" stroke-dasharray="5,4" stroke-linecap="round"/>
+  <path d="M 1122.0 680.4 C 1136.6 680.4, 1136.6 634.6, 1150.0 634.6" fill="none" stroke="#465229" stroke-width="1.4" stroke-dasharray="8,4" stroke-linecap="round"/>
+  <path d="M 1122.0 680.4 C 1136.6 680.4, 1136.6 726.2, 1150.0 726.2" fill="none" stroke="#465229" stroke-width="1.4" stroke-dasharray="8,4" stroke-linecap="round"/>
+  <path d="M 1122.0 887.5 C 1136.6 887.5, 1136.6 856.9, 1150.0 856.9" fill="none" stroke="#7a7a70" stroke-width="1.2" stroke-dasharray="2.2,3.5" stroke-linecap="round"/>
+  <path d="M 1122.0 887.5 C 1136.6 887.5, 1136.6 918.0, 1150.0 918.0" fill="none" stroke="#465229" stroke-width="1.4" stroke-dasharray="8,4" stroke-linecap="round"/>
+  <path d="M 1388.0 634.6 C 1402.6 634.6, 1402.6 604.1, 1416.0 604.1" fill="none" stroke="#7a7a70" stroke-width="1.2" stroke-dasharray="5,4" stroke-linecap="round"/>
+  <path d="M 1388.0 634.6 C 1402.6 634.6, 1402.6 665.2, 1416.0 665.2" fill="none" stroke="#7a7a70" stroke-width="1.2" stroke-dasharray="5,4" stroke-linecap="round"/>
+</g>
+<g id="linton-cards">
+<g class="person-card" data-id="6" data-tier="confirmed">
+  <rect x="86.0" y="548.7" width="238.0" height="88.0" rx="3.5" fill="#eef1e6" stroke="#465229" stroke-width="1.5"/>
+  <rect x="86.0" y="548.7" width="4.2" height="88.0" rx="2" fill="#465229"/>
+  <circle cx="86.0" cy="592.7" r="3.2" fill="#465229" stroke="#465229" stroke-width="1.4"/>
+  <text x="99.0" y="567.7" font-size="9.9" font-weight="700" fill="#465229" opacity="0.88">#6</text>
+  <text x="117.1" y="567.7" font-size="11.0" font-weight="700" font-style="normal" fill="#24231a">Robert E. Lee “Bob/Sam” Linton…</text>
+  <text x="99.0" y="585.2" font-size="10.4" font-style="normal" fill="#57574f">1938–2016</text>
+  <g transform="translate(0,18.6)">
+  <rect x="276.5" y="555.7" width="38.5" height="13.4" rx="2.2" fill="#fbf1e1" stroke="#d99b52" stroke-width="0.8"/>
+  <text x="295.8" y="565.8" text-anchor="middle" font-size="8.4" font-weight="700" fill="#7a4c12">★ Army</text>
+  </g>
+  <text x="99.0" y="601.7" font-size="9.8" fill="#7a7a70">Walton &amp; Independence, Kentucky</text>
+  <text x="99.0" y="618.2" font-size="9.3" font-style="italic" fill="#465229">587th Eng. Co., Hanau, W. Germany</text>
+</g>
+<g class="person-card" data-id="12" data-tier="confirmed">
+  <rect x="352.0" y="335.8" width="236.0" height="78.0" rx="3.5" fill="#eef1e6" stroke="#465229" stroke-width="1.5"/>
+  <rect x="352.0" y="335.8" width="4.2" height="78.0" rx="2" fill="#465229"/>
+  <circle cx="352.0" cy="374.8" r="3.2" fill="#465229" stroke="#465229" stroke-width="1.4"/>
+  <text x="365.0" y="354.8" font-size="9.9" font-weight="700" fill="#465229" opacity="0.88">#12</text>
+  <text x="386.1" y="354.8" font-size="13.4" font-weight="700" font-style="normal" fill="#24231a">Arthur Mason Linton Sr.</text>
+  <text x="365.0" y="372.3" font-size="10.4" font-style="normal" fill="#57574f">1897–1962</text>
+  <text x="365.0" y="388.8" font-size="9.8" fill="#7a7a70">Bath, Montgomery &amp; Boone counties, KY</text>
+</g>
+<g class="person-card" data-id="13" data-tier="confirmed">
+  <rect x="352.0" y="771.7" width="236.0" height="78.0" rx="3.5" fill="#eef1e6" stroke="#465229" stroke-width="1.5"/>
+  <rect x="352.0" y="771.7" width="4.2" height="78.0" rx="2" fill="#465229"/>
+  <circle cx="352.0" cy="810.7" r="3.2" fill="#465229" stroke="#465229" stroke-width="1.4"/>
+  <text x="365.0" y="790.7" font-size="9.9" font-weight="700" fill="#465229" opacity="0.88">#13</text>
+  <text x="386.1" y="790.7" font-size="13.4" font-weight="700" font-style="normal" fill="#24231a">Viola Mae Brooks</text>
+  <text x="365.0" y="808.2" font-size="10.4" font-style="normal" fill="#57574f">1899–1987</text>
+  <text x="365.0" y="824.7" font-size="9.8" fill="#7a7a70">Bourbon &amp; Boone counties, Kentucky</text>
+</g>
+<g class="person-card" data-id="24" data-tier="confirmed">
+  <rect x="616.0" y="249.5" width="240.0" height="74.0" rx="3.5" fill="#eef1e6" stroke="#465229" stroke-width="1.5"/>
+  <rect x="616.0" y="249.5" width="4.2" height="74.0" rx="2" fill="#465229"/>
+  <circle cx="616.0" cy="286.5" r="3.2" fill="#465229" stroke="#465229" stroke-width="1.4"/>
+  <text x="628.0" y="267.0" font-size="9.3" font-weight="700" fill="#465229" opacity="0.88">#24</text>
+  <text x="650.6" y="267.0" font-size="12.4" font-weight="700" font-style="normal" fill="#24231a">William Linton</text>
+  <text x="628.0" y="282.5" font-size="9.8" font-style="normal" fill="#57574f">c. 1854–1922</text>
+  <text x="628.0" y="297.5" font-size="9.3" fill="#7a7a70">Bath &amp; Montgomery counties, Kentucky</text>
+</g>
+<g class="person-card" data-id="25" data-tier="highly_probable">
+  <rect x="616.0" y="426.0" width="240.0" height="74.0" rx="3.5" fill="#f5f7f0" stroke="#465229" stroke-width="1.15" stroke-dasharray="7,3"/>
+  <line x1="619.2" y1="430.0" x2="619.2" y2="496.0" stroke="#465229" stroke-width="2.2" stroke-dasharray="5,3"/>
+  <circle cx="616.0" cy="463.0" r="3.4" fill="#fafaf7" stroke="#465229" stroke-width="1.5"/>
+  <circle cx="616.0" cy="463.0" r="1.4" fill="#465229"/>
+  <text x="628.0" y="443.5" font-size="9.3" font-weight="700" fill="#465229" opacity="0.88">#25</text>
+  <text x="650.6" y="443.5" font-size="12.4" font-weight="600" font-style="normal" fill="#24231a">Rose Anna “Belle” Manley</text>
+  <text x="628.0" y="459.0" font-size="9.8" font-style="normal" fill="#57574f">1857–1940</text>
+  <g transform="translate(0,15.7)">
+  <rect x="784.2" y="433.0" width="63.8" height="12.8" rx="2.2" fill="#fafaf7" stroke="#68754a" stroke-width="0.8"/>
+  <text x="816.1" y="442.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="#465229">HIGHLY PROB.</text>
+  </g>
+  <text x="628.0" y="474.0" font-size="9.3" fill="#7a7a70">Bath, Owen, Montgomery &amp; Boone counties, KY</text>
+</g>
+<g class="person-card" data-id="26" data-tier="confirmed">
+  <rect x="616.0" y="696.9" width="240.0" height="74.0" rx="3.5" fill="#eef1e6" stroke="#465229" stroke-width="1.5"/>
+  <rect x="616.0" y="696.9" width="4.2" height="74.0" rx="2" fill="#465229"/>
+  <circle cx="616.0" cy="733.9" r="3.2" fill="#465229" stroke="#465229" stroke-width="1.4"/>
+  <text x="628.0" y="714.4" font-size="9.3" font-weight="700" fill="#465229" opacity="0.88">#26</text>
+  <text x="650.6" y="714.4" font-size="12.4" font-weight="700" font-style="normal" fill="#24231a">Charles Brooks</text>
+  <text x="628.0" y="729.9" font-size="9.8" font-style="normal" fill="#57574f">c. 1864–1942</text>
+  <text x="628.0" y="744.9" font-size="9.3" fill="#7a7a70">Adams Co., OH · Bourbon &amp; Boone counties, KY</text>
+</g>
+<g class="person-card" data-id="27" data-tier="confirmed">
+  <rect x="616.0" y="850.5" width="240.0" height="74.0" rx="3.5" fill="#eef1e6" stroke="#465229" stroke-width="1.5"/>
+  <rect x="616.0" y="850.5" width="4.2" height="74.0" rx="2" fill="#465229"/>
+  <circle cx="616.0" cy="887.5" r="3.2" fill="#465229" stroke="#465229" stroke-width="1.4"/>
+  <text x="628.0" y="868.0" font-size="9.3" font-weight="700" fill="#465229" opacity="0.88">#27</text>
+  <text x="650.6" y="868.0" font-size="12.4" font-weight="700" font-style="normal" fill="#24231a">Anna S. “Stasey” Brooks</text>
+  <text x="628.0" y="883.5" font-size="9.8" font-style="normal" fill="#57574f">c. 1863–1942</text>
+  <text x="628.0" y="898.5" font-size="9.3" fill="#7a7a70">Adams Co., OH · Bourbon &amp; Boone counties, KY</text>
+</g>
+<g class="person-card" data-id="48" data-tier="unproven">
+  <rect x="884.0" y="228.5" width="238.0" height="55.0" rx="3.5" fill="#fafaf7" stroke="#7a7a70" stroke-width="1.15" stroke-dasharray="2.5,3"/>
+  <circle cx="884.0" cy="256.0" r="3.2" fill="#fafaf7" stroke="#7a7a70" stroke-width="1.4"/>
+  <text x="895.0" y="244.0" font-size="8.6" font-weight="700" fill="#465229" opacity="0.88">#48</text>
+  <text x="916.4" y="244.0" font-size="11.5" font-weight="400" font-style="italic" fill="#24231a">Green Berry Linton?</text>
+  <rect x="1054.3" y="234.0" width="60.7" height="12.6" rx="2.2" fill="#fafaf7" stroke="#7a7a70" stroke-width="0.8"/>
+  <text x="1084.7" y="243.3" text-anchor="middle" font-size="7.6" font-weight="700" fill="#7a7a70">UNRESOLVED</text>
+  <text x="895.0" y="258.0" font-size="9.1" font-style="italic" fill="#57574f">Unresolved</text>
+  <text x="895.0" y="271.5" font-size="8.7" fill="#7a7a70">Kentucky</text>
+</g>
+<g class="person-card" data-id="49" data-tier="unproven">
+  <rect x="884.0" y="289.6" width="238.0" height="55.0" rx="3.5" fill="#fafaf7" stroke="#7a7a70" stroke-width="1.15" stroke-dasharray="2.5,3"/>
+  <circle cx="884.0" cy="317.1" r="3.2" fill="#fafaf7" stroke="#7a7a70" stroke-width="1.4"/>
+  <text x="895.0" y="305.1" font-size="8.6" font-weight="700" fill="#465229" opacity="0.88">#49</text>
+  <text x="916.4" y="305.1" font-size="11.5" font-weight="400" font-style="italic" fill="#24231a">Sallie Membow?</text>
+  <rect x="1054.3" y="295.1" width="60.7" height="12.6" rx="2.2" fill="#fafaf7" stroke="#7a7a70" stroke-width="0.8"/>
+  <text x="1084.7" y="304.4" text-anchor="middle" font-size="7.6" font-weight="700" fill="#7a7a70">UNRESOLVED</text>
+  <text x="895.0" y="319.1" font-size="9.1" font-style="italic" fill="#57574f">Unresolved</text>
+  <text x="895.0" y="332.6" font-size="8.7" fill="#7a7a70">Kentucky</text>
+</g>
+<g class="person-card" data-id="50" data-tier="highly_probable">
+  <rect x="884.0" y="389.7" width="238.0" height="55.0" rx="3.5" fill="#f5f7f0" stroke="#465229" stroke-width="1.15" stroke-dasharray="7,3"/>
+  <line x1="887.2" y1="393.7" x2="887.2" y2="440.7" stroke="#465229" stroke-width="2.2" stroke-dasharray="5,3"/>
+  <circle cx="884.0" cy="417.2" r="3.4" fill="#fafaf7" stroke="#465229" stroke-width="1.5"/>
+  <circle cx="884.0" cy="417.2" r="1.4" fill="#465229"/>
+  <text x="895.0" y="405.2" font-size="8.6" font-weight="700" fill="#465229" opacity="0.88">#50</text>
+  <text x="916.4" y="405.2" font-size="11.5" font-weight="600" font-style="normal" fill="#24231a">William Manley</text>
+  <rect x="1052.6" y="395.2" width="62.4" height="12.6" rx="2.2" fill="#fafaf7" stroke="#68754a" stroke-width="0.8"/>
+  <text x="1083.8" y="404.5" text-anchor="middle" font-size="7.6" font-weight="700" fill="#465229">HIGHLY PROB.</text>
+  <text x="895.0" y="419.2" font-size="9.1" font-style="normal" fill="#57574f">c. 1814–c. 1885</text>
+  <text x="895.0" y="432.7" font-size="8.7" fill="#7a7a70">Bath &amp; Owen counties, Kentucky</text>
+</g>
+<g class="person-card" data-id="51" data-tier="highly_probable">
+  <rect x="884.0" y="481.3" width="238.0" height="55.0" rx="3.5" fill="#f5f7f0" stroke="#465229" stroke-width="1.15" stroke-dasharray="7,3"/>
+  <line x1="887.2" y1="485.3" x2="887.2" y2="532.3" stroke="#465229" stroke-width="2.2" stroke-dasharray="5,3"/>
+  <circle cx="884.0" cy="508.8" r="3.4" fill="#fafaf7" stroke="#465229" stroke-width="1.5"/>
+  <circle cx="884.0" cy="508.8" r="1.4" fill="#465229"/>
+  <text x="895.0" y="496.8" font-size="8.6" font-weight="700" fill="#465229" opacity="0.88">#51</text>
+  <text x="914.2" y="496.8" font-size="11.5" font-weight="600" font-style="normal" fill="#24231a">Lydia Mitchell</text>
+  <rect x="1052.6" y="486.8" width="62.4" height="12.6" rx="2.2" fill="#fafaf7" stroke="#68754a" stroke-width="0.8"/>
+  <text x="1083.8" y="496.1" text-anchor="middle" font-size="7.6" font-weight="700" fill="#465229">HIGHLY PROB.</text>
+  <text x="895.0" y="510.8" font-size="9.1" font-style="normal" fill="#57574f">c. 1819–after 1870</text>
+  <text x="895.0" y="524.3" font-size="8.7" fill="#7a7a70">Bath &amp; Owen counties, Kentucky</text>
+</g>
+<g class="person-card" data-id="52" data-tier="highly_probable">
+  <rect x="884.0" y="652.9" width="238.0" height="55.0" rx="3.5" fill="#f5f7f0" stroke="#465229" stroke-width="1.15" stroke-dasharray="7,3"/>
+  <line x1="887.2" y1="656.9" x2="887.2" y2="703.9" stroke="#465229" stroke-width="2.2" stroke-dasharray="5,3"/>
+  <circle cx="884.0" cy="680.4" r="3.4" fill="#fafaf7" stroke="#465229" stroke-width="1.5"/>
+  <circle cx="884.0" cy="680.4" r="1.4" fill="#465229"/>
+  <text x="895.0" y="668.4" font-size="8.6" font-weight="700" fill="#465229" opacity="0.88">#52</text>
+  <text x="916.4" y="668.4" font-size="11.5" font-weight="600" font-style="normal" fill="#24231a">Joseph Brooks</text>
+  <rect x="1067.5" y="658.4" width="47.5" height="12.6" rx="2.2" fill="#fbf1e1" stroke="#d99b52" stroke-width="0.8"/>
+  <text x="1091.3" y="667.7" text-anchor="middle" font-size="7.6" font-weight="700" fill="#7a4c12">★ 70th OVI</text>
+  <text x="895.0" y="682.4" font-size="9.1" font-style="normal" fill="#57574f">1839–1913</text>
+  <text x="895.0" y="695.9" font-size="8.7" fill="#7a7a70">Adams Co., OH · Bath and Nicholas counties, KY · W…</text>
+</g>
+<g class="person-card" data-id="53" data-tier="unproven">
+  <rect x="884.0" y="759.8" width="238.0" height="55.0" rx="3.5" fill="#fafaf7" stroke="#7a7a70" stroke-width="1.15" stroke-dasharray="5,3.5"/>
+  <circle cx="884.0" cy="787.3" r="3.2" fill="#fafaf7" stroke="#7a7a70" stroke-width="1.4"/>
+  <text x="895.0" y="775.3" font-size="8.6" font-weight="700" fill="#465229" opacity="0.88">#53</text>
+  <text x="916.4" y="775.3" font-size="11.5" font-weight="400" font-style="italic" fill="#24231a">Matilda [Brooks]?</text>
+  <rect x="1064.7" y="765.3" width="50.3" height="12.6" rx="2.2" fill="#fafaf7" stroke="#7a7a70" stroke-width="0.8"/>
+  <text x="1089.8" y="774.6" text-anchor="middle" font-size="7.6" font-weight="700" fill="#7a7a70">PROBABLE</text>
+  <text x="895.0" y="789.3" font-size="9.1" font-style="italic" fill="#57574f">b. c. 1838</text>
+  <text x="895.0" y="802.8" font-size="8.7" fill="#7a7a70">Adams County, Ohio</text>
+</g>
+<g class="person-card" data-id="55" data-tier="highly_probable">
+  <rect x="884.0" y="860.0" width="238.0" height="55.0" rx="3.5" fill="#f5f7f0" stroke="#465229" stroke-width="1.15" stroke-dasharray="7,3"/>
+  <line x1="887.2" y1="864.0" x2="887.2" y2="911.0" stroke="#465229" stroke-width="2.2" stroke-dasharray="5,3"/>
+  <circle cx="884.0" cy="887.5" r="3.4" fill="#fafaf7" stroke="#465229" stroke-width="1.5"/>
+  <circle cx="884.0" cy="887.5" r="1.4" fill="#465229"/>
+  <text x="895.0" y="875.5" font-size="8.6" font-weight="700" fill="#465229" opacity="0.88">#55</text>
+  <text x="916.4" y="875.5" font-size="11.5" font-weight="600" font-style="normal" fill="#24231a">Martha Jane Guthrie</text>
+  <rect x="1052.6" y="865.5" width="62.4" height="12.6" rx="2.2" fill="#fafaf7" stroke="#68754a" stroke-width="0.8"/>
+  <text x="1083.8" y="874.8" text-anchor="middle" font-size="7.6" font-weight="700" fill="#465229">HIGHLY PROB.</text>
+  <text x="895.0" y="889.5" font-size="9.1" font-style="normal" fill="#57574f">c. 1841–c. 1909</text>
+  <text x="895.0" y="903.0" font-size="8.7" fill="#7a7a70">Adams County, OH · Bath County, KY</text>
+</g>
+<g class="person-card" data-id="100" data-tier="unproven">
+  <rect x="1150.0" y="359.2" width="238.0" height="55.0" rx="3.5" fill="#fafaf7" stroke="#7a7a70" stroke-width="1.15" stroke-dasharray="5,3.5"/>
+  <circle cx="1150.0" cy="386.7" r="3.2" fill="#fafaf7" stroke="#7a7a70" stroke-width="1.4"/>
+  <text x="1161.0" y="374.7" font-size="8.6" font-weight="700" fill="#465229" opacity="0.88">#100</text>
+  <text x="1185.0" y="374.7" font-size="11.5" font-weight="400" font-style="italic" fill="#24231a">James Manley</text>
+  <rect x="1330.7" y="364.7" width="50.3" height="12.6" rx="2.2" fill="#fafaf7" stroke="#7a7a70" stroke-width="0.8"/>
+  <text x="1355.8" y="374.0" text-anchor="middle" font-size="7.6" font-weight="700" fill="#7a7a70">PROBABLE</text>
+  <rect x="1298.0" y="364.7" width="28.6" height="12.6" rx="2.2" fill="#fbf1e1" stroke="#d99b52" stroke-width="0.8"/>
+  <text x="1312.4" y="374.0" text-anchor="middle" font-size="7.6" font-weight="700" fill="#7a4c12">★ 1812</text>
+  <text x="1161.0" y="388.7" font-size="9.1" font-style="italic" fill="#57574f">c. 1786–c. 1873</text>
+  <text x="1161.0" y="402.2" font-size="8.7" fill="#7a7a70">Pennsylvania · Montgomery &amp; Bath counties, KY</text>
+</g>
+<g class="person-card" data-id="101" data-tier="unproven">
+  <rect x="1150.0" y="420.3" width="238.0" height="55.0" rx="3.5" fill="#fafaf7" stroke="#7a7a70" stroke-width="1.15" stroke-dasharray="5,3.5"/>
+  <circle cx="1150.0" cy="447.8" r="3.2" fill="#fafaf7" stroke="#7a7a70" stroke-width="1.4"/>
+  <text x="1161.0" y="435.8" font-size="8.6" font-weight="700" fill="#465229" opacity="0.88">#101</text>
+  <text x="1182.8" y="435.8" font-size="11.5" font-weight="400" font-style="italic" fill="#24231a">Elizabeth Reid</text>
+  <rect x="1330.7" y="425.8" width="50.3" height="12.6" rx="2.2" fill="#fafaf7" stroke="#7a7a70" stroke-width="0.8"/>
+  <text x="1355.8" y="435.1" text-anchor="middle" font-size="7.6" font-weight="700" fill="#7a7a70">PROBABLE</text>
+  <text x="1161.0" y="449.8" font-size="9.1" font-style="italic" fill="#57574f">c. 1774–1860s</text>
+  <text x="1161.0" y="463.3" font-size="8.7" fill="#7a7a70">Pennsylvania · Bath County, KY</text>
+</g>
+<g class="person-card" data-id="104" data-tier="highly_probable">
+  <rect x="1150.0" y="607.1" width="238.0" height="55.0" rx="3.5" fill="#f5f7f0" stroke="#465229" stroke-width="1.15" stroke-dasharray="7,3"/>
+  <line x1="1153.2" y1="611.1" x2="1153.2" y2="658.1" stroke="#465229" stroke-width="2.2" stroke-dasharray="5,3"/>
+  <circle cx="1150.0" cy="634.6" r="3.4" fill="#fafaf7" stroke="#465229" stroke-width="1.5"/>
+  <circle cx="1150.0" cy="634.6" r="1.4" fill="#465229"/>
+  <text x="1161.0" y="622.6" font-size="8.6" font-weight="700" fill="#465229" opacity="0.88">#104</text>
+  <text x="1185.0" y="622.6" font-size="11.5" font-weight="600" font-style="normal" fill="#24231a">Henry Brooks</text>
+  <rect x="1318.6" y="612.6" width="62.4" height="12.6" rx="2.2" fill="#fafaf7" stroke="#68754a" stroke-width="0.8"/>
+  <text x="1349.8" y="621.9" text-anchor="middle" font-size="7.6" font-weight="700" fill="#465229">HIGHLY PROB.</text>
+  <text x="1161.0" y="636.6" font-size="9.1" font-style="normal" fill="#57574f">c. 1817–c. 1906</text>
+  <text x="1161.0" y="650.1" font-size="8.7" fill="#7a7a70">Kentucky · Sprigg Township, Adams County, OH</text>
+</g>
+<g class="person-card" data-id="105" data-tier="highly_probable">
+  <rect x="1150.0" y="698.7" width="238.0" height="55.0" rx="3.5" fill="#f5f7f0" stroke="#465229" stroke-width="1.15" stroke-dasharray="7,3"/>
+  <line x1="1153.2" y1="702.7" x2="1153.2" y2="749.7" stroke="#465229" stroke-width="2.2" stroke-dasharray="5,3"/>
+  <circle cx="1150.0" cy="726.2" r="3.4" fill="#fafaf7" stroke="#465229" stroke-width="1.5"/>
+  <circle cx="1150.0" cy="726.2" r="1.4" fill="#465229"/>
+  <text x="1161.0" y="714.2" font-size="8.6" font-weight="700" fill="#465229" opacity="0.88">#105</text>
+  <text x="1185.0" y="714.2" font-size="11.5" font-weight="600" font-style="normal" fill="#24231a">Elizabeth [Brooks]</text>
+  <rect x="1318.6" y="704.2" width="62.4" height="12.6" rx="2.2" fill="#fafaf7" stroke="#68754a" stroke-width="0.8"/>
+  <text x="1349.8" y="713.5" text-anchor="middle" font-size="7.6" font-weight="700" fill="#465229">HIGHLY PROB.</text>
+  <text x="1161.0" y="728.2" font-size="9.1" font-style="normal" fill="#57574f">c. 1822–c. 1910</text>
+  <text x="1161.0" y="741.7" font-size="8.7" fill="#7a7a70">Sprigg Township, Adams County, Ohio</text>
+</g>
+<g class="person-card" data-id="110" data-tier="unproven">
+  <rect x="1150.0" y="829.4" width="238.0" height="55.0" rx="3.5" fill="#fafaf7" stroke="#7a7a70" stroke-width="1.15" stroke-dasharray="2.5,3"/>
+  <circle cx="1150.0" cy="856.9" r="3.2" fill="#fafaf7" stroke="#7a7a70" stroke-width="1.4"/>
+  <text x="1161.0" y="844.9" font-size="8.6" font-weight="700" fill="#465229" opacity="0.88">#110</text>
+  <text x="1182.8" y="844.9" font-size="11.5" font-weight="400" font-style="italic" fill="#24231a">William Guthrie?</text>
+  <rect x="1318.0" y="834.9" width="63.0" height="12.6" rx="2.2" fill="#fafaf7" stroke="#7a7a70" stroke-width="0.8"/>
+  <text x="1349.5" y="844.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#7a7a70">SPECULATIVE</text>
+  <text x="1161.0" y="858.9" font-size="9.1" font-style="italic" fill="#57574f">Speculative lead</text>
+  <text x="1161.0" y="872.4" font-size="8.7" fill="#7a7a70">Adams County, Ohio</text>
+</g>
+<g class="person-card" data-id="111" data-tier="highly_probable">
+  <rect x="1150.0" y="890.5" width="238.0" height="55.0" rx="3.5" fill="#f5f7f0" stroke="#465229" stroke-width="1.15" stroke-dasharray="7,3"/>
+  <line x1="1153.2" y1="894.5" x2="1153.2" y2="941.5" stroke="#465229" stroke-width="2.2" stroke-dasharray="5,3"/>
+  <circle cx="1150.0" cy="918.0" r="3.4" fill="#fafaf7" stroke="#465229" stroke-width="1.5"/>
+  <circle cx="1150.0" cy="918.0" r="1.4" fill="#465229"/>
+  <text x="1161.0" y="906.0" font-size="8.6" font-weight="700" fill="#465229" opacity="0.88">#111</text>
+  <text x="1180.6" y="906.0" font-size="11.5" font-weight="600" font-style="normal" fill="#24231a">Emeline Vane</text>
+  <rect x="1318.6" y="896.0" width="62.4" height="12.6" rx="2.2" fill="#fafaf7" stroke="#68754a" stroke-width="0.8"/>
+  <text x="1349.8" y="905.3" text-anchor="middle" font-size="7.6" font-weight="700" fill="#465229">HIGHLY PROB.</text>
+  <text x="1161.0" y="920.0" font-size="9.1" font-style="normal" fill="#57574f">c. 1818–c. 1887</text>
+  <text x="1161.0" y="933.5" font-size="8.7" fill="#7a7a70">Adams County, Ohio</text>
+</g>
+<g class="person-card" data-id="208" data-tier="unproven">
+  <rect x="1416.0" y="576.6" width="226.0" height="55.0" rx="3.5" fill="#fafaf7" stroke="#7a7a70" stroke-width="1.15" stroke-dasharray="5,3.5"/>
+  <circle cx="1416.0" cy="604.1" r="3.2" fill="#fafaf7" stroke="#7a7a70" stroke-width="1.4"/>
+  <text x="1427.0" y="592.1" font-size="8.6" font-weight="700" fill="#465229" opacity="0.88">#208</text>
+  <text x="1453.3" y="592.1" font-size="11.5" font-weight="400" font-style="italic" fill="#24231a">William Brooks</text>
+  <rect x="1584.7" y="582.1" width="50.3" height="12.6" rx="2.2" fill="#fafaf7" stroke="#7a7a70" stroke-width="0.8"/>
+  <text x="1609.8" y="591.4" text-anchor="middle" font-size="7.6" font-weight="700" fill="#7a7a70">PROBABLE</text>
+  <text x="1427.0" y="606.1" font-size="9.1" font-style="italic" fill="#57574f">c. 1795–after 1850</text>
+  <text x="1427.0" y="619.6" font-size="8.7" fill="#7a7a70">Kentucky · Sprigg Township, Adams County, OH</text>
+</g>
+<g class="person-card" data-id="209" data-tier="unproven">
+  <rect x="1416.0" y="637.7" width="226.0" height="55.0" rx="3.5" fill="#fafaf7" stroke="#7a7a70" stroke-width="1.15" stroke-dasharray="5,3.5"/>
+  <circle cx="1416.0" cy="665.2" r="3.2" fill="#fafaf7" stroke="#7a7a70" stroke-width="1.4"/>
+  <text x="1427.0" y="653.2" font-size="8.6" font-weight="700" fill="#465229" opacity="0.88">#209</text>
+  <text x="1453.3" y="653.2" font-size="11.5" font-weight="400" font-style="italic" fill="#24231a">Malinda [Brooks]</text>
+  <rect x="1584.7" y="643.2" width="50.3" height="12.6" rx="2.2" fill="#fafaf7" stroke="#7a7a70" stroke-width="0.8"/>
+  <text x="1609.8" y="652.5" text-anchor="middle" font-size="7.6" font-weight="700" fill="#7a7a70">PROBABLE</text>
+  <text x="1427.0" y="667.2" font-size="9.1" font-style="italic" fill="#57574f">c. 1797–after 1850</text>
+  <text x="1427.0" y="680.7" font-size="8.7" fill="#7a7a70">Virginia · Sprigg Township, Adams County, OH</text>
+</g>
+</g>
+<g id="linton-callouts">
+<g class="callout-box">
+  <rect x="86.0" y="962.0" width="815.0" height="92.0" rx="4" fill="#fbf1e1" stroke="#d99b52" stroke-width="1.1"/>
+  <text x="100.0" y="982.0" font-size="10.6" font-weight="700" letter-spacing="1.1" fill="#7a4c12">★  THREE GENERATIONS OF MILITARY SERVICE ON THE LINTON–BROOKS–MANLEY LINE</text>
+  <text x="100.0" y="1000.0" font-size="9.5" fill="#24231a">• #6 Robert E. Lee “Bob/Sam” Linton Sr. (Confirmed): U.S. Army SP4, 587th Engineer Co. (Field Maintenance), Hanau, W. Germany (1955–58).</text>
+  <text x="100.0" y="1016.5" font-size="9.5" fill="#24231a">• #52 Joseph Brooks (Highly probable): Union Civil War Pvt., Co. G, 70th Ohio Vol. Inf. (1864 Atlanta Campaign; Pension Cert. 564602).</text>
+  <text x="100.0" y="1033.0" font-size="9.5" fill="#24231a">• #100 James Manley (Probable lead): War of 1812 Pvt., Capt. George Pugh’s Co., Col. John Scott’s 1st Regt., KY Militia (Pension SC 10362).</text>
+</g>
+<g class="callout-box">
+  <rect x="917.0" y="962.0" width="725.0" height="92.0" rx="4" fill="#f3f3ec" stroke="#cbcec1" stroke-width="1.1"/>
+  <text x="931.0" y="982.0" font-size="10.6" font-weight="700" letter-spacing="1.1" fill="#24231a">PROOF FRONTIER — UNPROVEN &amp; UNRESOLVED LEADS SEPARATED</text>
+  <text x="931.0" y="1000.0" font-size="9.4" fill="#57574f">• #48 Green Berry Linton? &amp; #49 Sallie Membow? (Unresolved): Pending KY Cert #18727 (1922); Mary Edmonds rejected.</text>
+  <text x="931.0" y="1016.5" font-size="9.4" fill="#57574f">• #53 Matilda [Brooks]? (Probable): 1870–80 census wife of Joseph; awaits NARA Pension File 564602 for maiden name.</text>
+  <text x="931.0" y="1033.0" font-size="9.4" fill="#57574f">• #100–101 Manley/Reid, #208–209 Wm. &amp; Malinda Brooks (Probable), #110 Wm. Guthrie? (Speculative): italic hollow nodes.</text>
+</g>
+</g>
+<g id="detail-footer">
+  <line x1="86" y1="1066" x2="1642" y2="1066" stroke="#cbcec1" stroke-width="1.0"/>
+  <text x="86" y="1086" font-size="10.2" fill="#57574f">Solid bold = Confirmed (#6, 12, 13, 24, 26, 27)   ·   Long-dashed = Highly probable (#25, 50–52, 55, 104–105, 111)   ·   Dashed/dotted italic hollow = Probable / Unresolved leads (#48–49, 53, 100–101, 110, 208–209)</text>
+  <text x="1642" y="1086" text-anchor="end" font-size="10.2" font-style="italic" fill="#7a7a70">Audrey Lee Pelster Colson Archive (2026-12-24)  ·  18 × 12 in Detail Plate</text>
+</g>
+</svg>

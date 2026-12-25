@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="36in" height="24in"
+     viewBox="0 0 3456 2304"
+     font-family="'FamilySerif', Georgia, 'Times New Roman', serif">
+  <title>Audrey Lee Pelster Colson</title>
+  <defs>
+    <pattern id="hatch-olive" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fafaf7"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#465229" stroke-width="1.1" stroke-opacity="0.22"/>
+    </pattern>
+    <pattern id="hatch-russet" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fafaf7"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#96491f" stroke-width="1.1" stroke-opacity="0.24"/>
+    </pattern>
+    <pattern id="hatch-slate" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#fafaf7"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#57574f" stroke-width="0.9" stroke-opacity="0.18"/>
+    </pattern>
+    
+  </defs>
+  <style>
+    text { font-family: 'FamilySerif', Georgia, 'Times New Roman', serif; }
+  </style>
+  <rect x="0" y="0" width="3456" height="2304" fill="#fafaf7"/>
+
+<g id="archival-border">
+  <rect x="44" y="44" width="3368" height="2216" fill="none" stroke="#24231a" stroke-width="2.0" stroke-opacity="0.82"/>
+  <rect x="52" y="52" width="3352" height="2200" fill="none" stroke="#cbcec1" stroke-width="1.0"/>
+  <rect x="44" y="44" width="8" height="8" fill="#fafaf7" stroke="#24231a" stroke-width="1.2" stroke-opacity="0.75"/>
+  <rect x="47" y="47" width="2" height="2" fill="#465229" fill-opacity="0.55"/>
+  <rect x="3404" y="44" width="8" height="8" fill="#fafaf7" stroke="#24231a" stroke-width="1.2" stroke-opacity="0.75"/>
+  <rect x="3407" y="47" width="2" height="2" fill="#465229" fill-opacity="0.55"/>
+  <rect x="44" y="2252" width="8" height="8" fill="#fafaf7" stroke="#24231a" stroke-width="1.2" stroke-opacity="0.75"/>
+  <rect x="47" y="2255" width="2" height="2" fill="#465229" fill-opacity="0.55"/>
+  <rect x="3404" y="2252" width="8" height="8" fill="#fafaf7" stroke="#24231a" stroke-width="1.2" stroke-opacity="0.75"/>
+  <rect x="3407" y="2255" width="2" height="2" fill="#465229" fill-opacity="0.55"/>
+</g>
+<text x="100.00" y="88.00" fill="#465229" font-size="21.0" font-weight="620" letter-spacing="3">SEVEN GENERATIONS</text>
+<text x="100.00" y="186.00" fill="#465229" font-size="63.0" font-weight="530" >Audrey Lee Pelster Colson</text>
+<text x="3356.00" y="138.00" fill="#465229" font-size="31.0" font-weight="600" text-anchor="end">54 supported ancestors   ·   38 research leads</text>
+<text x="3356.00" y="188.00" fill="#57574f" font-size="24.0" font-weight="430" text-anchor="end">329 sources in the family archive</text>
+<text x="101.00" y="253.00" fill="#57574f" font-size="16.8" font-weight="650" letter-spacing="1.25">AUDREY</text>
+<text x="482.43" y="253.00" fill="#57574f" font-size="16.8" font-weight="650" letter-spacing="1.25">PARENTS</text>
+<text x="863.86" y="253.00" fill="#57574f" font-size="16.8" font-weight="650" letter-spacing="1.25">GRANDPARENTS</text>
+<text x="1245.29" y="253.00" fill="#57574f" font-size="16.8" font-weight="650" letter-spacing="1.25">GREAT-GRANDPARENTS</text>
+<text x="1626.71" y="253.00" fill="#57574f" font-size="16.8" font-weight="650" letter-spacing="1.25">2× GREAT</text>
+<text x="2008.14" y="253.00" fill="#57574f" font-size="16.8" font-weight="650" letter-spacing="1.25">3× GREAT</text>
+<text x="2389.57" y="253.00" fill="#57574f" font-size="16.8" font-weight="650" letter-spacing="1.25">4× GREAT</text>
+<text x="2771.00" y="253.00" fill="#57574f" font-size="16.8" font-weight="650" letter-spacing="1.25">5× GREAT</text>
+<path d="M100 267 H3356 M100 2132 H3356" stroke="#cbcec1" stroke-width="2" fill="none"/>
+<path d="M2015.1428571428573 304.8225806451613 V284.94086021505376 H2396.5714285714284" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M1633.7142857142858 384.3494623655914 V304.8225806451613 H2015.1428571428573" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M2396.5714285714284 344.5860215053764 V324.7043010752688 H2778.0" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M2015.1428571428573 304.8225806451613 V344.5860215053764 H2396.5714285714284" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M2396.5714285714284 344.5860215053764 V364.4677419354839 H2778.0" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M1252.2857142857142 463.8763440860215 V384.3494623655914 H1633.7142857142858" stroke="#96491f" stroke-width="2"  fill="none"/>
+<path d="M2015.1428571428573 424.11290322580646 V404.23118279569894 H2396.5714285714284" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M1633.7142857142858 384.3494623655914 V424.11290322580646 H2015.1428571428573" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M2015.1428571428573 424.11290322580646 V443.994623655914 H2396.5714285714284" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M870.8571428571429 762.1021505376344 V463.8763440860215 H1252.2857142857142" stroke="#96491f" stroke-width="2"  fill="none"/>
+<path d="M2396.5714285714284 503.63978494623655 V483.758064516129 H2778.0" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M2015.1428571428573 543.4032258064517 V503.63978494623655 H2396.5714285714284" stroke="#96491f" stroke-width="2" stroke-dasharray="10 5" fill="none"/>
+<path d="M2396.5714285714284 503.63978494623655 V523.5215053763441 H2778.0" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M1633.7142857142858 622.9301075268818 V543.4032258064517 H2015.1428571428573" stroke="#96491f" stroke-width="2" stroke-dasharray="10 5" fill="none"/>
+<path d="M2396.5714285714284 583.1666666666667 V563.2849462365591 H2778.0" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M2015.1428571428573 543.4032258064517 V583.1666666666667 H2396.5714285714284" stroke="#96491f" stroke-width="2" stroke-dasharray="10 5" fill="none"/>
+<path d="M2396.5714285714284 583.1666666666667 V603.0483870967741 H2778.0" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M1252.2857142857142 463.8763440860215 V622.9301075268818 H1633.7142857142858" stroke="#96491f" stroke-width="2" stroke-dasharray="10 5" fill="none"/>
+<path d="M2396.5714285714284 662.6935483870968 V642.8118279569892 H2778.0" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M2015.1428571428573 702.4569892473119 V662.6935483870968 H2396.5714285714284" stroke="#96491f" stroke-width="2" stroke-dasharray="10 5" fill="none"/>
+<path d="M2396.5714285714284 662.6935483870968 V682.5752688172043 H2778.0" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M1633.7142857142858 622.9301075268818 V702.4569892473119 H2015.1428571428573" stroke="#96491f" stroke-width="2" stroke-dasharray="10 5" fill="none"/>
+<path d="M2396.5714285714284 742.2204301075269 V722.3387096774194 H2778.0" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M2015.1428571428573 702.4569892473119 V742.2204301075269 H2396.5714285714284" stroke="#96491f" stroke-width="2" stroke-dasharray="10 5" fill="none"/>
+<path d="M489.42857142857144 1080.2096774193549 V762.1021505376344 H870.8571428571429" stroke="#96491f" stroke-width="2"  fill="none"/>
+<path d="M2015.1428571428573 801.8655913978495 V781.983870967742 H2396.5714285714284" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M1633.7142857142858 841.6290322580645 V801.8655913978495 H2015.1428571428573" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M2015.1428571428573 801.8655913978495 V821.747311827957 H2396.5714285714284" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M1252.2857142857142 921.1559139784947 V841.6290322580645 H1633.7142857142858" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M2015.1428571428573 881.3924731182796 V861.510752688172 H2396.5714285714284" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M1633.7142857142858 841.6290322580645 V881.3924731182796 H2015.1428571428573" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M2015.1428571428573 881.3924731182796 V901.2741935483871 H2396.5714285714284" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M870.8571428571429 762.1021505376344 V921.1559139784947 H1252.2857142857142" stroke="#96491f" stroke-width="2" stroke-dasharray="10 5" fill="none"/>
+<path d="M2015.1428571428573 960.9193548387098 V941.0376344086022 H2396.5714285714284" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M1633.7142857142858 1000.6827956989248 V960.9193548387098 H2015.1428571428573" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M2015.1428571428573 960.9193548387098 V980.8010752688173 H2396.5714285714284" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M1252.2857142857142 921.1559139784947 V1000.6827956989248 H1633.7142857142858" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M2015.1428571428573 1040.4462365591398 V1020.5645161290323 H2396.5714285714284" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M1633.7142857142858 1000.6827956989248 V1040.4462365591398 H2015.1428571428573" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M2015.1428571428573 1040.4462365591398 V1060.3279569892475 H2396.5714285714284" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M108.0 1259.1451612903227 V1080.2096774193549 H489.42857142857144" stroke="#96491f" stroke-width="2"  fill="none"/>
+<path d="M870.8571428571429 1119.97311827957 V1100.0913978494623 H1252.2857142857142" stroke="#96491f" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M489.42857142857144 1080.2096774193549 V1119.97311827957 H870.8571428571429" stroke="#96491f" stroke-width="2"  fill="none"/>
+<path d="M1252.2857142857142 1159.736559139785 V1139.8548387096776 H1633.7142857142858" stroke="#96491f" stroke-width="2" stroke-dasharray="10 5" fill="none"/>
+<path d="M870.8571428571429 1119.97311827957 V1159.736559139785 H1252.2857142857142" stroke="#96491f" stroke-width="2" stroke-dasharray="10 5" fill="none"/>
+<path d="M1633.7142857142858 1219.3817204301076 V1179.6182795698924 H2015.1428571428573" stroke="#96491f" stroke-width="2" stroke-dasharray="10 5" fill="none"/>
+<path d="M2015.1428571428573 1179.6182795698924 V1199.5 H2396.5714285714284" stroke="#96491f" stroke-width="2" stroke-dasharray="10 5" fill="none"/>
+<path d="M1252.2857142857142 1159.736559139785 V1219.3817204301076 H1633.7142857142858" stroke="#96491f" stroke-width="2" stroke-dasharray="10 5" fill="none"/>
+<path d="M1633.7142857142858 1219.3817204301076 V1239.2634408602153 H2015.1428571428573" stroke="#96491f" stroke-width="2" stroke-dasharray="10 5" fill="none"/>
+<path d="M1633.7142857142858 1298.9086021505377 V1279.02688172043 H2015.1428571428573" stroke="#465229" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M1252.2857142857142 1338.6720430107528 V1298.9086021505377 H1633.7142857142858" stroke="#465229" stroke-width="2"  fill="none"/>
+<path d="M1633.7142857142858 1298.9086021505377 V1318.7903225806451 H2015.1428571428573" stroke="#465229" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M870.8571428571429 1457.9623655913979 V1338.6720430107528 H1252.2857142857142" stroke="#465229" stroke-width="2"  fill="none"/>
+<path d="M2015.1428571428573 1378.4354838709678 V1358.5537634408602 H2396.5714285714284" stroke="#465229" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M1633.7142857142858 1418.1989247311828 V1378.4354838709678 H2015.1428571428573" stroke="#465229" stroke-width="2" stroke-dasharray="10 5" fill="none"/>
+<path d="M2015.1428571428573 1378.4354838709678 V1398.3172043010754 H2396.5714285714284" stroke="#465229" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M1252.2857142857142 1338.6720430107528 V1418.1989247311828 H1633.7142857142858" stroke="#465229" stroke-width="2" stroke-dasharray="10 5" fill="none"/>
+<path d="M1633.7142857142858 1418.1989247311828 V1438.0806451612905 H2015.1428571428573" stroke="#465229" stroke-width="2" stroke-dasharray="10 5" fill="none"/>
+<path d="M489.42857142857144 1716.4247311827958 V1457.9623655913979 H870.8571428571429" stroke="#465229" stroke-width="2"  fill="none"/>
+<path d="M2396.5714285714284 1497.725806451613 V1477.8440860215055 H2778.0" stroke="#465229" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M2015.1428571428573 1537.489247311828 V1497.725806451613 H2396.5714285714284" stroke="#465229" stroke-width="2" stroke-dasharray="10 5" fill="none"/>
+<path d="M2396.5714285714284 1497.725806451613 V1517.6075268817206 H2778.0" stroke="#465229" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M1633.7142857142858 1577.252688172043 V1537.489247311828 H2015.1428571428573" stroke="#465229" stroke-width="2" stroke-dasharray="10 5" fill="none"/>
+<path d="M2015.1428571428573 1537.489247311828 V1557.3709677419356 H2396.5714285714284" stroke="#465229" stroke-width="2" stroke-dasharray="10 5" fill="none"/>
+<path d="M1252.2857142857142 1617.016129032258 V1577.252688172043 H1633.7142857142858" stroke="#465229" stroke-width="2"  fill="none"/>
+<path d="M1633.7142857142858 1577.252688172043 V1597.1344086021506 H2015.1428571428573" stroke="#465229" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M870.8571428571429 1457.9623655913979 V1617.016129032258 H1252.2857142857142" stroke="#465229" stroke-width="2"  fill="none"/>
+<path d="M1252.2857142857142 1617.016129032258 V1636.8978494623657 H1633.7142857142858" stroke="#465229" stroke-width="2"  fill="none"/>
+<path d="M2015.1428571428573 1676.6612903225807 V1656.779569892473 H2396.5714285714284" stroke="#465229" stroke-width="2" stroke-dasharray="2 5" fill="none"/>
+<path d="M1633.7142857142858 1636.8978494623657 V1676.6612903225807 H2015.1428571428573" stroke="#465229" stroke-width="2" stroke-dasharray="10 5" fill="none"/>
+<path d="M2015.1428571428573 1676.6612903225807 V1696.5430107526881 H2396.5714285714284" stroke="#465229" stroke-width="2" stroke-dasharray="10 5" fill="none"/>
+<path d="M108.0 1259.1451612903227 V1716.4247311827958 H489.42857142857144" stroke="#465229" stroke-width="2"  fill="none"/>
+<path d="M2015.1428571428573 1756.1881720430108 V1736.3064516129034 H2396.5714285714284" stroke="#465229" stroke-width="2"  fill="none"/>
+<path d="M1633.7142857142858 1815.8333333333335 V1756.1881720430108 H2015.1428571428573" stroke="#465229" stroke-width="2"  fill="none"/>
+<path d="M2396.5714285714284 1795.9516129032259 V1776.0698924731184 H2778.0" stroke="#465229" stroke-width="2"  fill="none"/>
+<path d="M2015.1428571428573 1756.1881720430108 V1795.9516129032259 H2396.5714285714284" stroke="#465229" stroke-width="2"  fill="none"/>
+<path d="M1252.2857142857142 1915.241935483871 V1815.8333333333335 H1633.7142857142858" stroke="#465229" stroke-width="2"  fill="none"/>
+<path d="M2015.1428571428573 1855.5967741935485 V1835.715053763441 H2396.5714285714284" stroke="#465229" stroke-width="2"  fill="none"/>
+<path d="M1633.7142857142858 1815.8333333333335 V1855.5967741935485 H2015.1428571428573" stroke="#465229" stroke-width="2"  fill="none"/>
+<path d="M2396.5714285714284 1895.3602150537636 V1875.478494623656 H2778.0" stroke="#465229" stroke-width="2"  fill="none"/>
+<path d="M2015.1428571428573 1855.5967741935485 V1895.3602150537636 H2396.5714285714284" stroke="#465229" stroke-width="2"  fill="none"/>
+<path d="M870.8571428571429 2074.2956989247314 V1915.241935483871 H1252.2857142857142" stroke="#465229" stroke-width="2"  fill="none"/>
+<path d="M2015.1428571428573 1955.005376344086 V1935.1236559139786 H2396.5714285714284" stroke="#465229" stroke-width="2"  fill="none"/>
+<path d="M1633.7142857142858 1994.768817204301 V1955.005376344086 H2015.1428571428573" stroke="#465229" stroke-width="2"  fill="none"/>
+<path d="M2015.1428571428573 1955.005376344086 V1974.8870967741937 H2396.5714285714284" stroke="#465229" stroke-width="2"  fill="none"/>
+<path d="M1252.2857142857142 1915.241935483871 V1994.768817204301 H1633.7142857142858" stroke="#465229" stroke-width="2"  fill="none"/>
+<path d="M2015.1428571428573 2034.5322580645163 V2014.6505376344087 H2396.5714285714284" stroke="#465229" stroke-width="2" stroke-dasharray="10 5" fill="none"/>
+<path d="M1633.7142857142858 1994.768817204301 V2034.5322580645163 H2015.1428571428573" stroke="#465229" stroke-width="2" stroke-dasharray="10 5" fill="none"/>
+<path d="M2015.1428571428573 2034.5322580645163 V2054.4139784946237 H2396.5714285714284" stroke="#465229" stroke-width="2" stroke-dasharray="10 5" fill="none"/>
+<path d="M489.42857142857144 1716.4247311827958 V2074.2956989247314 H870.8571428571429" stroke="#465229" stroke-width="2"  fill="none"/>
+<path d="M1252.2857142857142 2114.0591397849466 V2094.177419354839 H1633.7142857142858" stroke="#465229" stroke-width="2"  fill="none"/>
+<path d="M870.8571428571429 2074.2956989247314 V2114.0591397849466 H1252.2857142857142" stroke="#465229" stroke-width="2"  fill="none"/>
+<rect x="2392.936055990783" y="281.3054876344086" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2408.09" y="289.33" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">Johann Henry Pelster<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">about 1822 or 1825–1886   ·   lead   ·   #64</tspan></text>
+<rect x="2011.507484562212" y="301.18720806451614" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2026.67" y="309.21" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">Conrad Pelster<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1857–1932   ·   lead   ·   #32</tspan></text>
+<rect x="2774.3646274193547" y="321.06892849462366" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2789.52" y="329.09" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">Heinrich Arnold Lange<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1780–1838   ·   lead   ·   #130</tspan></text>
+<rect x="2392.936055990783" y="340.95064892473124" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2408.09" y="348.98" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">Maria Elizabeth Lange<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1830–1875   ·   lead   ·   #65</tspan></text>
+<rect x="2774.3646274193547" y="360.83236935483876" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2789.52" y="368.86" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">Maria Engel Lange<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">born about 1803   ·   lead   ·   #131</tspan></text>
+<rect x="1630.0789131336405" y="380.7140897849463" width="7.270745161290323" height="7.270745161290323" fill="#96491f" stroke="#96491f" stroke-width="2.3"/>
+<text x="1645.24" y="388.74" font-size="13.7" font-weight="640" font-style="normal" fill="#96491f">Jacob Emery Pelster<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1884 or 1885–1978   ·   #16</tspan></text>
+<rect x="2392.936055990783" y="400.5958102150538" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2408.09" y="408.62" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">John Lauxen<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">about 1815–about 1871   ·   lead   ·   #66</tspan></text>
+<rect x="2011.507484562212" y="420.4775306451613" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2026.67" y="428.50" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">Josephine Lauxen<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1860–1943   ·   lead   ·   #33</tspan></text>
+<rect x="2392.936055990783" y="440.35925107526884" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2408.09" y="448.38" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">Cunigunda<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">about 1815–1892   ·   lead   ·   #67</tspan></text>
+<rect x="1248.650341705069" y="460.24097150537636" width="7.270745161290323" height="7.270745161290323" fill="#96491f" stroke="#96491f" stroke-width="2.3"/>
+<text x="1263.81" y="468.27" font-size="13.7" font-weight="640" font-style="normal" fill="#96491f">Willard Conrad Pelster<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1915–2002   ·   #8</tspan></text>
+<rect x="2774.3646274193547" y="480.1226919354839" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2789.52" y="488.15" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">Augustini Koerner<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">born about 1789   ·   lead   ·   #136</tspan></text>
+<rect x="2392.936055990783" y="500.0044123655914" width="7.270745161290323" height="7.270745161290323" fill="#96491f" stroke="#96491f" stroke-width="2.3"/>
+<text x="2408.09" y="508.03" font-size="13.7" font-weight="640" font-style="normal" fill="#96491f">John Casper Koerner<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1817–1877   ·   highly probable   ·   #68</tspan></text>
+<rect x="2774.3646274193547" y="519.8861327956989" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2789.52" y="527.91" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">Maria Agnes Leitze<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">born about 1797   ·   lead   ·   #137</tspan></text>
+<rect x="2011.507484562212" y="539.7678532258066" width="7.270745161290323" height="7.270745161290323" fill="#96491f" stroke="#96491f" stroke-width="2.3"/>
+<text x="2026.67" y="547.79" font-size="13.7" font-weight="640" font-style="normal" fill="#96491f">Martin Franklin Kerner<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1843–1912   ·   highly probable   ·   #34</tspan></text>
+<rect x="2774.3646274193547" y="559.649573655914" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2789.52" y="567.67" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">Jacob Keller<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">born about 1790   ·   lead   ·   #138</tspan></text>
+<rect x="2392.936055990783" y="579.5312940860216" width="7.270745161290323" height="7.270745161290323" fill="#96491f" stroke="#96491f" stroke-width="2.3"/>
+<text x="2408.09" y="587.56" font-size="13.7" font-weight="640" font-style="normal" fill="#96491f">Elizabeth Catherine Keller<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1820–1917   ·   highly probable   ·   #69</tspan></text>
+<rect x="2774.3646274193547" y="599.413014516129" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2789.52" y="607.44" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">Elizabeth Flumhood<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">born about 1800   ·   lead   ·   #139</tspan></text>
+<rect x="1630.0789131336405" y="619.2947349462366" width="7.270745161290323" height="7.270745161290323" fill="#96491f" stroke="#96491f" stroke-width="2.3"/>
+<text x="1645.24" y="627.32" font-size="13.7" font-weight="640" font-style="normal" fill="#96491f">Susan Elizabeth Kerner<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1890–1981   ·   highly probable   ·   #17</tspan></text>
+<rect x="2774.3646274193547" y="639.176455376344" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2789.52" y="647.20" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">Thomas Gordon Jr.<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">born about 1779   ·   lead   ·   #140</tspan></text>
+<rect x="2392.936055990783" y="659.0581758064517" width="7.270745161290323" height="7.270745161290323" fill="#96491f" stroke="#96491f" stroke-width="2.3"/>
+<text x="2408.09" y="667.08" font-size="13.7" font-weight="640" font-style="normal" fill="#96491f">Wilson C. Gordon<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">about 1810–after 1880   ·   highly probable   ·   #70</tspan></text>
+<rect x="2774.3646274193547" y="678.9398962365592" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2789.52" y="686.97" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">Sarah “Sally” Creed<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">born about 1779   ·   lead   ·   #141</tspan></text>
+<rect x="2011.507484562212" y="698.8216166666667" width="7.270745161290323" height="7.270745161290323" fill="#96491f" stroke="#96491f" stroke-width="2.3"/>
+<text x="2026.67" y="706.85" font-size="13.7" font-weight="640" font-style="normal" fill="#96491f">Sarah Jane Gordon<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1848–1929   ·   highly probable   ·   #35</tspan></text>
+<rect x="2774.3646274193547" y="718.7033370967742" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2789.52" y="726.73" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">William Ford<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">lead   ·   #142</tspan></text>
+<rect x="2392.936055990783" y="738.5850575268818" width="7.270745161290323" height="7.270745161290323" fill="#96491f" stroke="#96491f" stroke-width="2.3"/>
+<text x="2408.09" y="746.61" font-size="13.7" font-weight="640" font-style="normal" fill="#96491f">Mary Ann Ford<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1813–1894   ·   highly probable   ·   #71</tspan></text>
+<rect x="867.2217702764978" y="758.4667779569893" width="7.270745161290323" height="7.270745161290323" fill="#96491f" stroke="#96491f" stroke-width="2.3"/>
+<text x="882.38" y="766.49" font-size="13.7" font-weight="640" font-style="normal" fill="#96491f">Richard Earl Pelster<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">#4</tspan></text>
+<rect x="2392.936055990783" y="778.3484983870968" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2408.09" y="786.37" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">John or James Price<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">lead   ·   #72</tspan></text>
+<rect x="2011.507484562212" y="798.2302188172043" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2026.67" y="806.26" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">John Albert Price<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1858–1926   ·   lead   ·   #36</tspan></text>
+<rect x="2392.936055990783" y="818.1119392473119" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2408.09" y="826.14" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">Sarah Price<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">born about 1828   ·   lead   ·   #73</tspan></text>
+<rect x="1630.0789131336405" y="837.9936596774194" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="1645.24" y="846.02" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">Clyde Delmar Price<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1884–1960   ·   lead   ·   #18</tspan></text>
+<rect x="2392.936055990783" y="857.8753801075269" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2408.09" y="865.90" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">Green Maberry<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">lead   ·   #74</tspan></text>
+<rect x="2011.507484562212" y="877.7571005376344" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2026.67" y="885.78" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">Martha Matilda Mayberry<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1861–1922   ·   lead   ·   #37</tspan></text>
+<rect x="2392.936055990783" y="897.6388209677419" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2408.09" y="905.66" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">Lucinda Hamand<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">lead   ·   #75</tspan></text>
+<rect x="1248.650341705069" y="917.5205413978496" width="7.270745161290323" height="7.270745161290323" fill="#96491f" stroke="#96491f" stroke-width="2.3"/>
+<text x="1263.81" y="925.55" font-size="13.7" font-weight="640" font-style="normal" fill="#96491f">Daisy June Price<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">c. 1917–1974   ·   highly probable   ·   #9</tspan></text>
+<rect x="2392.936055990783" y="937.4022618279571" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2408.09" y="945.43" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">Blackburn McGrew<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">born about 1805   ·   lead   ·   #76</tspan></text>
+<rect x="2011.507484562212" y="957.2839822580646" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2026.67" y="965.31" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">Francis Marion McGrew<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">died before 1938   ·   lead   ·   #38</tspan></text>
+<rect x="2392.936055990783" y="977.1657026881721" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2408.09" y="985.19" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">Rebecca McGrew<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">born about 1813   ·   lead   ·   #77</tspan></text>
+<rect x="1630.0789131336405" y="997.0474231182797" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="1645.24" y="1005.07" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">Daisy Jane McGrew<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1886–1962   ·   lead   ·   #19</tspan></text>
+<rect x="2392.936055990783" y="1016.9291435483872" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2408.09" y="1024.95" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">Benjamin T. Davis<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">born about 1820   ·   lead   ·   #78</tspan></text>
+<rect x="2011.507484562212" y="1036.8108639784946" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2026.67" y="1044.84" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">Susanah Davis<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1854–1938   ·   lead   ·   #39</tspan></text>
+<rect x="2392.936055990783" y="1056.6925844086022" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="2408.09" y="1064.72" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">Eliza J. Davis<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">lead   ·   #79</tspan></text>
+<rect x="485.7931988479263" y="1076.5743048387096" width="7.270745161290323" height="7.270745161290323" fill="#96491f" stroke="#96491f" stroke-width="2.3"/>
+<text x="500.95" y="1084.60" font-size="13.7" font-weight="640" font-style="normal" fill="#96491f">Damian Shane Pelster<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">#2</tspan></text>
+<rect x="1248.650341705069" y="1096.456025268817" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#96491f" stroke-width="2.3"/>
+<text x="1263.81" y="1104.48" font-size="13.7" font-weight="450" font-style="italic" fill="#96491f">Unknown Cummins<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">lead   ·   #10</tspan></text>
+<rect x="867.2217702764978" y="1116.3377456989247" width="7.270745161290323" height="7.270745161290323" fill="#96491f" stroke="#96491f" stroke-width="2.3"/>
+<text x="882.38" y="1124.36" font-size="13.7" font-weight="640" font-style="normal" fill="#96491f">Cherl Gwenn Cummins<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">#5</tspan></text>
+<rect x="1630.0789131336405" y="1136.2194661290323" width="7.270745161290323" height="7.270745161290323" fill="#96491f" stroke="#96491f" stroke-width="2.3"/>
+<text x="1645.24" y="1144.24" font-size="13.7" font-weight="640" font-style="normal" fill="#96491f">Earl William Scott<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">Possibly born 1906   ·   highly probable   ·   #22</tspan></text>
+<rect x="1248.650341705069" y="1156.1011865591397" width="7.270745161290323" height="7.270745161290323" fill="#96491f" stroke="#96491f" stroke-width="2.3"/>
+<text x="1263.81" y="1164.13" font-size="13.7" font-weight="640" font-style="normal" fill="#96491f">Judith Jenet Scott<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1926–1999   ·   highly probable   ·   #11</tspan></text>
+<rect x="2011.507484562212" y="1175.982906989247" width="7.270745161290323" height="7.270745161290323" fill="#96491f" stroke="#96491f" stroke-width="2.3"/>
+<text x="2026.67" y="1184.01" font-size="13.7" font-weight="640" font-style="normal" fill="#96491f">Henry A. Lunsford<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1886–1968   ·   highly probable   ·   #46</tspan></text>
+<rect x="2392.936055990783" y="1195.8646274193547" width="7.270745161290323" height="7.270745161290323" fill="#96491f" stroke="#96491f" stroke-width="2.3"/>
+<text x="2408.09" y="1203.89" font-size="13.7" font-weight="640" font-style="normal" fill="#96491f">Unknown Roland<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">highly probable   ·   #93</tspan></text>
+<rect x="1630.0789131336405" y="1215.7463478494624" width="7.270745161290323" height="7.270745161290323" fill="#96491f" stroke="#96491f" stroke-width="2.3"/>
+<text x="1645.24" y="1223.77" font-size="13.7" font-weight="640" font-style="normal" fill="#96491f">Virdie L. Lunsford<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">Born c. 1907–10   ·   highly probable   ·   #23</tspan></text>
+<rect x="2011.507484562212" y="1235.62806827957" width="7.270745161290323" height="7.270745161290323" fill="#96491f" stroke="#96491f" stroke-width="2.3"/>
+<text x="2026.67" y="1243.65" font-size="13.7" font-weight="640" font-style="normal" fill="#96491f">Nancy L. Miller<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">highly probable   ·   #47</tspan></text>
+<rect x="103.2671564516129" y="1254.4123177419356" width="9.465687096774193" height="9.465687096774193" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="119.52" y="1263.54" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Audrey Lee Pelster Colson<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">#1</tspan></text>
+<rect x="2011.507484562212" y="1275.3915091397848" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#465229" stroke-width="2.3"/>
+<text x="2026.67" y="1283.42" font-size="13.7" font-weight="450" font-style="italic" fill="#465229">Green Berry Linton?<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">Unresolved   ·   lead   ·   #48</tspan></text>
+<rect x="1630.0789131336405" y="1295.2732295698925" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="1645.24" y="1303.30" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">William Linton<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">c. 1854–1922   ·   #24</tspan></text>
+<rect x="2011.507484562212" y="1315.1549499999999" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#465229" stroke-width="2.3"/>
+<text x="2026.67" y="1323.18" font-size="13.7" font-weight="450" font-style="italic" fill="#465229">Sallie Membow?<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">Unresolved   ·   lead   ·   #49</tspan></text>
+<rect x="1248.650341705069" y="1335.0366704301075" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="1263.81" y="1343.06" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Arthur Mason Linton Sr.<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1897–1962   ·   #12</tspan></text>
+<rect x="2392.936055990783" y="1354.918390860215" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#465229" stroke-width="2.3"/>
+<text x="2408.09" y="1362.94" font-size="13.7" font-weight="450" font-style="italic" fill="#465229">James Manley<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">c. 1786–c. 1873   ·   lead   ·   #100</tspan></text>
+<rect x="2011.507484562212" y="1374.8001112903225" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="2026.67" y="1382.83" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">William Manley<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">c. 1814–c. 1885   ·   highly probable   ·   #50</tspan></text>
+<rect x="2392.936055990783" y="1394.6818317204302" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#465229" stroke-width="2.3"/>
+<text x="2408.09" y="1402.71" font-size="13.7" font-weight="450" font-style="italic" fill="#465229">Elizabeth Reid<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">c. 1774–1860s   ·   lead   ·   #101</tspan></text>
+<rect x="1630.0789131336405" y="1414.5635521505376" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="1645.24" y="1422.59" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Rose Anna “Belle” Manley<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1857–1940   ·   highly probable   ·   #25</tspan></text>
+<rect x="2011.507484562212" y="1434.4452725806452" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="2026.67" y="1442.47" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Lydia Mitchell<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">c. 1819–after 1870   ·   highly probable   ·   #51</tspan></text>
+<rect x="867.2217702764978" y="1454.3269930107526" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="882.38" y="1462.35" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Robert E. Lee “Bob/Sam” Linton Sr.<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1938–2016   ·   #6</tspan></text>
+<rect x="2774.3646274193547" y="1474.2087134408603" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#465229" stroke-width="2.3"/>
+<text x="2789.52" y="1482.23" font-size="13.7" font-weight="450" font-style="italic" fill="#465229">William Brooks<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">c. 1795–after 1850   ·   lead   ·   #208</tspan></text>
+<rect x="2392.936055990783" y="1494.0904338709677" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="2408.09" y="1502.12" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Henry Brooks<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">c. 1817–c. 1906   ·   highly probable   ·   #104</tspan></text>
+<rect x="2774.3646274193547" y="1513.9721543010753" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#465229" stroke-width="2.3"/>
+<text x="2789.52" y="1522.00" font-size="13.7" font-weight="450" font-style="italic" fill="#465229">Malinda [Brooks]<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">c. 1797–after 1850   ·   lead   ·   #209</tspan></text>
+<rect x="2011.507484562212" y="1533.8538747311827" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="2026.67" y="1541.88" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Joseph Brooks<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1839–1913   ·   highly probable   ·   #52</tspan></text>
+<rect x="2392.936055990783" y="1553.7355951612903" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="2408.09" y="1561.76" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Elizabeth [Brooks]<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">c. 1822–c. 1910   ·   highly probable   ·   #105</tspan></text>
+<rect x="1630.0789131336405" y="1573.6173155913978" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="1645.24" y="1581.64" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Charles Brooks<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">c. 1864–1942   ·   #26</tspan></text>
+<rect x="2011.507484562212" y="1593.4990360215054" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#465229" stroke-width="2.3"/>
+<text x="2026.67" y="1601.52" font-size="13.7" font-weight="450" font-style="italic" fill="#465229">Matilda [Brooks]?<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">b. c. 1838   ·   lead   ·   #53</tspan></text>
+<rect x="1248.650341705069" y="1613.3807564516128" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="1263.81" y="1621.41" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Viola Mae Brooks<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1899–1987   ·   #13</tspan></text>
+<rect x="1630.0789131336405" y="1633.2624768817204" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="1645.24" y="1641.29" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Anna S. “Stasey” Brooks<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">c. 1863–1942   ·   #27</tspan></text>
+<rect x="2392.936055990783" y="1653.1441973118278" width="7.270745161290323" height="7.270745161290323" fill="#fafaf7" stroke="#465229" stroke-width="2.3"/>
+<text x="2408.09" y="1661.17" font-size="13.7" font-weight="450" font-style="italic" fill="#465229">William Guthrie?<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">Speculative lead   ·   lead   ·   #110</tspan></text>
+<rect x="2011.507484562212" y="1673.0259177419355" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="2026.67" y="1681.05" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Martha Jane Guthrie<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">c. 1841–c. 1909   ·   highly probable   ·   #55</tspan></text>
+<rect x="2392.936055990783" y="1692.9076381720429" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="2408.09" y="1700.93" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Emeline Vane<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">c. 1818–c. 1887   ·   highly probable   ·   #111</tspan></text>
+<rect x="485.7931988479263" y="1712.7893586021505" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="500.95" y="1720.81" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Constance “Connie” Norman<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">#3</tspan></text>
+<rect x="2392.936055990783" y="1732.6710790322581" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="2408.09" y="1740.70" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Joseph Obermeier<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">fl. 1810–1845   ·   #112</tspan></text>
+<rect x="2011.507484562212" y="1752.5527994623656" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="2026.67" y="1760.58" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Joseph Obermeier<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1813–1862   ·   #56</tspan></text>
+<rect x="2774.3646274193547" y="1772.4345198924732" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="2789.52" y="1780.46" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Stephan Dratzl<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">b. c. 1760s   ·   #226</tspan></text>
+<rect x="2392.936055990783" y="1792.3162403225806" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="2408.09" y="1800.34" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Elisabeth Dratzl<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">d. before 1845   ·   #113</tspan></text>
+<rect x="1630.0789131336405" y="1812.1979607526882" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="1645.24" y="1820.22" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Johann Evangelist Obermeier<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1860–after 1924   ·   #28</tspan></text>
+<rect x="2392.936055990783" y="1832.0796811827956" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="2408.09" y="1840.10" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Johann Brandl<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">fl. 1822–1860   ·   #114</tspan></text>
+<rect x="2011.507484562212" y="1851.9614016129033" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="2026.67" y="1859.99" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Catharina Brandl<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">born 1822   ·   #57</tspan></text>
+<rect x="2774.3646274193547" y="1871.8431220430107" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="2789.52" y="1879.87" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Joseph Faerber<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">b. c. 1760s–1770s   ·   #230</tspan></text>
+<rect x="2392.936055990783" y="1891.7248424731183" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="2408.09" y="1899.75" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Magdalena Faerber<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">fl. 1822–1845   ·   #115</tspan></text>
+<rect x="1248.650341705069" y="1911.6065629032257" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="1263.81" y="1919.63" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Alois Obermeier<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1896–1974   ·   #14</tspan></text>
+<rect x="2392.936055990783" y="1931.4882833333334" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="2408.09" y="1939.51" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Martin Schütz<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">fl. 1834–1858   ·   #116</tspan></text>
+<rect x="2011.507484562212" y="1951.3700037634408" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="2026.67" y="1959.40" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Michael Schütz<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">born 1835   ·   #58</tspan></text>
+<rect x="2392.936055990783" y="1971.2517241935484" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="2408.09" y="1979.28" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Anna Maria Stangl<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">fl. 1834–1858   ·   #117</tspan></text>
+<rect x="1630.0789131336405" y="1991.1334446236558" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="1645.24" y="1999.16" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Maria Schütz<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1865–?   ·   #29</tspan></text>
+<rect x="2392.936055990783" y="2011.0151650537634" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="2408.09" y="2019.04" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Joseph Heitzer<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">fl. 1839–1858   ·   highly probable   ·   #118</tspan></text>
+<rect x="2011.507484562212" y="2030.896885483871" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="2026.67" y="2038.92" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Anna Heitzer<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">born 1840   ·   highly probable   ·   #59</tspan></text>
+<rect x="2392.936055990783" y="2050.7786059139785" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="2408.09" y="2058.80" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Anna Maria Semmelmann<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">d. before 1858   ·   highly probable   ·   #119</tspan></text>
+<rect x="867.2217702764978" y="2070.660326344086" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="882.38" y="2078.69" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Emilie Lucy Obermeier<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">1936–2025   ·   #7</tspan></text>
+<rect x="1630.0789131336405" y="2090.5420467741938" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="1645.24" y="2098.57" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Jakob Hofmann<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">fl. 1895–1925   ·   #30</tspan></text>
+<rect x="1248.650341705069" y="2110.4237672043014" width="7.270745161290323" height="7.270745161290323" fill="#465229" stroke="#465229" stroke-width="2.3"/>
+<text x="1263.81" y="2118.45" font-size="13.7" font-weight="640" font-style="normal" fill="#465229">Balbina Hofmann<tspan font-size="11.7" font-style="normal" font-weight="400" fill="#57574f" dx="11.660629032258065">c. 1895–1962   ·   #15</tspan></text>
+<text x="100.00" y="2192.00" fill="#465229" font-size="22.0" font-weight="650" >Solid lines mark confirmed paths. Long dashes mark highly probable paths. Open squares and dotted lines mark unproven paths.</text>
+<text x="100.00" y="2231.00" fill="#24231a" font-size="20.0" font-weight="400" >Russet follows Audrey’s father. Moss follows her mother. The family book and the workbook use the same numbers.</text>
+<text x="3356.00" y="2231.00" fill="#465229" font-size="18.0" font-weight="650" text-anchor="end" letter-spacing="2">2026-12-24</text>
+</svg>
