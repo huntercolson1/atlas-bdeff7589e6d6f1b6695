@@ -40,6 +40,8 @@ export function createLives(ctx) {
 
     const families = base === 1 ? [0, ...SITE.branches.map((_, i) => i + 1)] : [-1];
     shown = [];
+    const focused = groups.contains(document.activeElement) && document.activeElement.dataset.id;
+    if (focused) requestAnimationFrame(() => document.activeElement === document.body && $(`[data-id="${focused}"]`, groups)?.focus({ preventScroll: true }));
     groups.innerHTML = String(
       html`${families.map((f) => {
         const mine = list.filter((p) => f < 0 || familyOf(p.id) === f).sort((a, b) => genOf(a.id) - genOf(b.id) || (a.birth.year || 9999) - (b.birth.year || 9999) || a.id - b.id);

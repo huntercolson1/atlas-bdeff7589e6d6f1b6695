@@ -161,10 +161,15 @@ export function createChart(ctx) {
     const families = whole ? SITE.branches.length : 1;
     const between = whole ? (families - 1) * 8 : 0;
     const opening = [...open].every((id) => genOf(id) - genOf(base) < ctx.depth());
-    if (opening || !layout) row = clamp((h - (ctx.paper ? 20 : 32) - between - families * FIELD_PAD) / Math.max(4, n), ctx.paper ? 44 : 52, 62);
+    if (opening || !layout) row = clamp((h - (ctx.paper ? 20 : 32) - between - families * FIELD_PAD) / Math.max(4, n), ctx.paper ? 44 : 52, ctx.paper ? 62 : 84);
     // A low window shows the tree a little smaller, but never so small that dates fall under 11 px. The rest is a drag away.
     if (opening || !layout) shrink = clamp((h - (ctx.paper ? 16 : 32)) / (n * row + between + families * FIELD_PAD), ctx.paper ? 0.7 : 0.87, 1);
-    gap = clamp((w / shrink - 24 - used - (whole ? 60 : 0)) / Math.max(1, first), apart, ctx.paper || w < 1600 ? (whole ? 96 : 72) : w * 0.08);
+    gap = clamp((w / shrink - 24 - used - (whole ? 60 : 0)) / Math.max(1, first), apart, ctx.paper ? (whole ? 96 : 72) : Math.max(whole ? 96 : 72, w * 0.1));
+    // What is left then makes the lines longer.
+    if (!ctx.paper) {
+      const more = clamp((w / shrink - 24 - used - (whole ? 60 : 0) - gap * first) / (first + 1), 0, 72);
+      byDepth = byDepth.map((width, d) => (d <= first ? width + more : width));
+    }
     const columns = [];
     let x = 0;
     byDepth.forEach((width, d) => {
@@ -348,10 +353,17 @@ export function createChart(ctx) {
     if (chosen && nodes.has(chosen)) {
       const fam = familyClass(chosen) || familyClass(ctx.other() || 0);
       for (const id of [chosen, ctx.other()].filter((k) => k && nodes.has(k))) {
-        const points = lineTo(id).filter((k) => nodes.has(k)).reverse().flatMap((k) => hot.find(([n]) => n.id === k)?.[1] || []);
+        const parts = lineTo(id).filter((k) => nodes.has(k)).reverse().map((k) => [lineStyle(P[k]) === "dashed", hot.find(([n]) => n.id === k)?.[1] || []]);
+        const points = parts.flatMap(([, part]) => part);
         if (!points.length) continue;
         ribbon.innerHTML += `<path class="${familyClass(id) || fam}" d="${flow(points)}"/>`;
-        path.innerHTML += `<path d="${brush(points, 5, 4, 3, ctx.paper ? 0 : 0.05)}"/>`;
+        // Links that are only a lead stay broken lines, here too.
+        const runs = [];
+        for (const [lead, part] of parts) {
+          if (runs.at(-1)?.[0] === lead) runs.at(-1)[1].push(...part);
+          else runs.push([lead, [...part]]);
+        }
+        for (const [lead, run] of runs) if (run.length) path.innerHTML += lead ? `<path class="lead" d="${flow(run)}"/>` : `<path d="${brush(run, 5, 4, 3, ctx.paper ? 0 : 0.05)}"/>`;
       }
     }
     // Fields

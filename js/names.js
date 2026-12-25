@@ -8,7 +8,7 @@ export const sentence = (s) => {
 };
 export const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : "");
 export const own = (s) => s + (/s$/.test(s) ? "’" : "’s");
-export const plural = (n, one, many = one + "s") => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
+export const plural = (n, one, many = one + "s") => `${String(n).replace(/\B(?=(\d{3})+$)/g, ",")} ${n === 1 ? one : many}`;
 // The data is typed with straight quotes. Print them as a book would; the words themselves stay as they are.
 export const curl = (s) =>
   String(s ?? "")
@@ -38,9 +38,13 @@ export function dateText(value, qualifier = "") {
       +m > +y.slice(2) ? all : `${MONTHS[m - 1]} ${y}`,
     )
     .replace(/\b(abt|ca)\b\.?/gi, "about")
-    .replace(/\bbet\b\.?/gi, "between");
-  const word = QUALIFIERS[qualifier];
-  if (word && word !== "between" && /^(\d|(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) )/.test(text)) text = `${word} ${text}`;
+    .replace(/\bbet\b\.?/gi, "between")
+    .replace(/\bbef\b\.?(?= )/gi, "before")
+    .replace(/\baft\b\.?(?= )/gi, "after");
+  let word = QUALIFIERS[qualifier];
+  // "Between" needs two years. With one, the date is only about right.
+  if (word === "between") word = /\d{4}\D+\d{4}/.test(text) ? "" : "about";
+  if (word && /^(\d|(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) )/.test(text)) text = `${word} ${text}`;
   return text;
 }
 const YEAR_PREFIX = { about: "c. ", estimated: "c. ", between: "c. ", before: "bef. ", after: "aft. " };

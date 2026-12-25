@@ -35,7 +35,8 @@ main:focus-visible, h1:focus-visible, h2:focus-visible { outline: none; }
 [data-layout="app"] .view { position: relative; height: calc(100dvh - var(--head) - var(--tabbar)); display: flex; flex-direction: column; overflow: hidden; }
 [data-layout="page"] .view { padding-bottom: calc(var(--tabbar) + var(--space-8)); }
 .page { max-width: calc(var(--measure) + 2 * var(--gutter)); margin: 0 auto; padding: var(--space-6) var(--gutter) 0; }
-.backlink { display: inline-flex; align-items: center; gap: 4px; height: var(--h); margin-left: -4px; padding-right: 8px; color: var(--ink-soft); }
+.backlink { display: inline-flex; align-items: center; gap: 4px; height: var(--h); margin-left: -4px; padding-right: 8px; max-width: 100%; color: var(--ink-soft); }
+.backlink span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (hover: hover) { .backlink:hover { color: var(--ink); } }
 
 /* The tools under the bar: tabs at the left, filter, view and share at the right */

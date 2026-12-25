@@ -5,6 +5,7 @@
 .stage { position: relative; flex: 1; min-height: 0; overflow: hidden; outline: 0; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .stage:active { cursor: grabbing; }
 .world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.stage.moving .world { will-change: transform; }
 .chart .lines { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
 .chart rect { fill: var(--tint); transition: opacity var(--move); }
 .chart rect.away { opacity: 0.5; }
@@ -18,6 +19,7 @@
 .strokes.quiet .s { stroke-width: 1.2; }
 .ribbon path { fill: none; stroke: var(--mid, var(--fill-strong)); stroke-opacity: 0.6; stroke-width: 48; stroke-linejoin: round; stroke-linecap: round; }
 .path path { fill: var(--ink); }
+.path .lead { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 1 7; stroke-linecap: round; }
 
 /* A name stands on its line, the dates hang under it */
 .node { position: absolute; left: 0; top: 0; height: 0; }

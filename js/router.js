@@ -53,6 +53,7 @@ let serial = Date.now();
 const last = {}; // section -> { hash, key }, so that a section opens where the reader left it
 const keep = () => {
   if (!current) return;
+  kept.delete(current.key); // the latest stands last
   kept.set(current.key, { y: scrollY, state: current.view.leave?.() });
   last[current.section] = { hash: current.hash, key: current.key };
 };
@@ -130,7 +131,7 @@ async function render() {
 // "‹ Tree": the page the reader really came from, or a sensible one after a direct link.
 export const backLink = (label, hash) => {
   const from = history.state?.from;
-  return html`<a class="backlink" href="${from?.hash || hash}" ${from ? html`data-back` : ""}>${icon("chevron-left")}${from?.title || label}</a>`;
+  return html`<a class="backlink" href="${from?.hash || hash}" ${from ? html`data-back` : ""}>${icon("chevron-left")}<span>${from?.title || label}</span></a>`;
 };
 document.addEventListener("click", (e) => {
   if (e.metaKey || e.ctrlKey || e.shiftKey || !e.target.closest("[data-back]")) return;
@@ -141,18 +142,17 @@ document.addEventListener("click", (e) => {
 export function start() {
   history.scrollRestoration = "manual";
   addEventListener("hashchange", () => render().catch(failed));
-  // Refreshing the page returns to the same place.
+  // Refreshing the page returns to the same place, and so does going back from there.
   addEventListener("pagehide", () => {
     keep();
     try {
-      sessionStorage.setItem("family:at", JSON.stringify([current.key, kept.get(current.key)]));
+      sessionStorage.setItem("family:at", JSON.stringify([...kept].slice(-60)));
     } catch {
       /* not available */
     }
   });
   try {
-    const [key, memo] = JSON.parse(sessionStorage.getItem("family:at")) || [];
-    if (key && history.state?.key === key) kept.set(key, memo);
+    if (history.state?.key) for (const [key, memo] of JSON.parse(sessionStorage.getItem("family:at")) || []) kept.set(key, memo);
   } catch {
     /* not available */
   }

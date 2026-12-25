@@ -120,6 +120,7 @@ export function loadResearch() {
 }
 export const sizeOf = (file) => research.sizes?.[file] || [4, 3];
 export const thumbOf = (file) => "thumbs/" + file.replace(/\.\w+$/, ".webp");
+export const smallOf = (file) => "thumbs/small/" + file.replace(/\.\w+$/, ".webp");
 
 // ---------- Kinship
 export const GENERATIONS = (gen) =>

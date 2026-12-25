@@ -3,7 +3,7 @@
 // Drag, flick, pinch, wheel and double tap come from camera.js. On a phone the words beside the picture are a sheet.
 import { $, $$, clamp, el, html, icon, memory, narrow, raw, say } from "./dom.js";
 import { createCamera, settle } from "./camera.js";
-import { P, everyone, loadResearch, research, sizeOf, stories, thumbOf } from "./model.js";
+import { P, everyone, loadResearch, research, sizeOf, stories, thumbOf, smallOf } from "./model.js";
 import { cap, curl, sentence } from "./names.js";
 import { replace } from "./router.js";
 import { createSheet } from "./sheet.js";
@@ -16,7 +16,7 @@ export const imageIn = (hash) => {
 };
 // A picture by its id or file name. A file without an entry of its own is named after the file.
 export const findImage = (id) =>
-  research.image?.[id] ||
+  (Object.hasOwn(research.image || {}, id) && research.image[id]) ||
   research.images?.find((i) => i.file === id) ||
   (/\.(jpe?g|png|webp)$/i.test(id) && research.sizes?.[id]
     ? { id, file: id, kind: /(^|[_\W])map([_\W]|$)/i.test(id) ? "Map" : "", unlisted: true, title: id.split("/").pop().replace(/\.\w+$/, "").split(/[_-]+/).map((w) => w[0]?.toUpperCase() + w.slice(1)).join(" "), people: [], sources: [] }
@@ -604,7 +604,7 @@ function about(image) {
     ${read.map((s, i) => part("Transcription", html`<div class="vw-script" data-script="${i}">${String(s.transcription).split(/\n+/).map((t) => html`<p>${curl(t)}</p>`)}</div>${s.images.length > 1 && html`<p class="soft small">This covers all ${s.images.length} pictures of the source.</p>`}`, copyButton(`[data-script="${i}"]`)))}
     <div data-reading></div>
     <div class="buttons">${/^https?:/.test(image.url || "") && html`<a class="btn" href="${image.url}" target="_blank" rel="noopener noreferrer">Open the original${icon("external-link")}</a>`}<a class="btn" href="${image.file}" download>${icon("download")}Download</a><button type="button" class="btn" data-do="share">${icon("share")}Share</button></div>
-    ${near.length > 0 && part("Compare with", some(near, ({ other, why }) => html`<button type="button" class="item two" data-do="with" data-id="${other.id}" aria-pressed="false"><img class="vw-mini" src="${thumbOf(other.file)}" alt="" loading="lazy" decoding="async"><span class="grow"><span class="name">${tidy(other.title)}</span><small>${why}</small></span></button>`))}
+    ${near.length > 0 && part("Compare with", some(near, ({ other, why }) => html`<button type="button" class="item two" data-do="with" data-id="${other.id}" aria-pressed="false"><img class="vw-mini" src="${smallOf(other.file)}" alt="" loading="lazy" decoding="async"><span class="grow"><span class="name">${tidy(other.title)}</span><small>${why}</small></span></button>`))}
     ${people.length > 0 && part("People", people.map((id) => personRow(P[id])))}
     ${events.length > 0 && part("Used for", some(events, ([p, e]) => html`<a class="pair vw-event" href="#person/${p.id}"><span class="name">${curl(P[p.id].short)}</span><span>${tidy([cap(e.type || ""), e.date, e.place].filter(Boolean).join(", "))}</span></a>`))}
     ${cites.map((s, i) => part(cites.length > 1 ? `Source ${i + 1} of ${cites.length}` : "Source", html`<a class="pair vw-event" href="#records/source/${encodeURIComponent(s.id)}"><span class="name">${ofResearch(s.title)}</span><span>${tidy(s.where)}</span></a>${s.citation && html`<p class="vw-cite" data-cite="${i}">${ofResearch(s.citation)}</p>`}${(s.significance || (!says.length && s.summary)) && html`<p class="soft">${ofResearch(s.significance || s.summary)}</p>`}`, s.citation && copyButton(`[data-cite="${i}"]`)))}

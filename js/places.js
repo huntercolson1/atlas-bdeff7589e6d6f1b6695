@@ -9,13 +9,13 @@
 // years=1750-1810, at=1790 (one year), map=latitude,longitude,zoom.
 import { quietArt } from "./art.js";
 import { $, $$, el, html, icon, memory, narrow, say } from "./dom.js";
-import { EVENT_TYPES, GENERATIONS, P, PRECISION, datesOf, doubt, evidence, everyone, genOf, loadResearch, research, stops, thumbOf, sizeOf } from "./model.js";
+import { EVENT_TYPES, GENERATIONS, P, PRECISION, datesOf, doubt, evidence, everyone, genOf, loadResearch, research, stops, thumbOf, smallOf, sizeOf } from "./model.js";
 import { curl, own, placeName, plain, plural } from "./names.js";
 import { activeParts, clearFilter, matcher, onFilter, openFilter, readFilter } from "./filter.js";
 import { createSheet } from "./sheet.js";
 import { createTimeline, decade } from "./places-timeline.js";
 import { ONLY, Y, countyOf, createMap, familiesIn, gapText, gather, isIn, isSpot, latOf, legsBetween, nameOf, peopleIn, portOf, radius, routeOf } from "./geo.js";
-import { go, params, replace, setParams } from "./router.js";
+import { go, params, parse, replace, setParams } from "./router.js";
 import { SITE } from "./site.js";
 import { popover, segmented, select, sourceFold, toggleRow } from "./ui.js";
 import { findImage, imageUrl } from "./viewer.js";
@@ -788,7 +788,7 @@ function build(root, args, saved) {
     if (!x) return "";
     const image = research.ready && findImage(x.image);
     if (research.ready && !image) return "";
-    return html`<span class="placethumb">${image && html`<img src="${thumbOf(image.file)}" alt="" width="44" height="44" decoding="async">`}</span>`;
+    return html`<span class="placethumb">${image && html`<img src="${smallOf(image.file)}" alt="" width="44" height="44" decoding="async">`}</span>`;
   };
   let listNow = "";
   function drawList() {
@@ -937,7 +937,7 @@ function build(root, args, saved) {
     place({ before, memo, first: first || (opened && !was.map), reason });
     was.map = true;
   }
-  const pathArgs = () => location.hash.replace(/^#/, "").split("?")[0].split("/").map(decodeURIComponent).slice(1);
+  const pathArgs = () => parse().slice(1);
   // Where the map stands: where the address says, else on what was asked for, else where it was.
   function place({ before, first, reason }) {
     const text = params.get("map");

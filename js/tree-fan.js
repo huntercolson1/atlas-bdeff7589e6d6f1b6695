@@ -23,8 +23,9 @@ export function createFan(ctx) {
   const low = !ctx.paper && sideways.matches;
   let INNER = low ? 44 : small ? 56 : 92;
   const START = INNER;
+  let thin = 1; // on a phone the rings may be somewhat thinner, so that the whole fan fits above the tools
   // Rings where names follow the curve are thinner than rings where names stand on end.
-  const ring = (d) => (low ? [0, 64, 80, 104][d] || 104 : small ? [0, 68, 84, 96][d] || 100 : d <= 2 ? 92 : d === 3 ? 124 : 140);
+  const ring = (d) => (low ? [0, 64, 80, 104][d] || 104 : small ? ([0, 68, 84, 96][d] || 140) * (d < 4 ? thin : 1) : d <= 2 ? 92 : d === 3 ? 124 : 140);
   const edge = (d) => {
     let r = INNER;
     for (let i = 1; i < d; i++) r += ring(i);
@@ -52,18 +53,33 @@ export function createFan(ctx) {
       }
       if (out.length <= lines && out.every((l) => wide(l, size) <= room)) return { size, lines: out };
     }
-    const short = words.length > 2 ? `${words[0]} ${words.at(-1)}` : text;
+    // First name and surname; “Sr.” or “III” is not a surname
+    const short = words.length > 2 ? `${words[0]} ${words.findLast((w, i) => i && !/^(Sr|Jr)\.?$|^[IVX]+$/.test(w)) || words.at(-1)}`.replace(/,$/, "") : text;
     if (short !== text) return fitName(short, room, lines, sizes);
     return { size: sizes.at(-1), lines: words.length <= lines ? words : [text] };
   }
 
   function update() {
+    thin = 1;
+    draw();
+    if (!small || ctx.depth() > 3) return;
+    const { w, h } = ctx.size();
+    const fits = () => 2 * outer * Math.min(1, (w - 16) / (INNER + outer)) <= h - 16;
+    while (!fits() && thin > 0.72) {
+      thin -= 0.04;
+      draw();
+    }
+    if (fits()) return;
+    thin = 1;
+    draw();
+  }
+  function draw() {
     const base = ctx.base();
     const chosen = ctx.selected();
     const line = new Set([...lineTo(chosen || 0), ...lineTo(ctx.other() || 0)]);
     const above = (id) => (id && isAbove(id, base) ? genOf(id) - genOf(base) : 0);
     // As many rings as asked for, and always the ring of whoever is chosen.
-    const asked = Math.max(small || ctx.paper ? 3 : 2, ctx.depth() + (small || low ? 0 : 1));
+    const asked = Math.max(ctx.paper ? 3 : 2, ctx.depth() + (small || low ? 0 : 1));
     const most = ctx.paper ? Math.min(asked, 7) : Math.max(asked, above(chosen), above(ctx.other()));
     // Everyone gets half of their child’s arc, unless the names of one side need more than that. The gaps in the research make room.
     // Enough for a name, the years and how sure we are, as long as there is room for that; at the least for one line.
@@ -78,7 +94,7 @@ export function createFan(ctx) {
     };
     INNER = START;
     for (wish of [75, 57, 38, 19]) if (need(base) <= SPREAD) break;
-    while (need(base) > SPREAD && INNER < START * 6) INNER += 20;
+    while (need(base) > SPREAD && INNER < START * 30) INNER += 20;
     const circles = []; // the +N already placed
     places = new Map();
     outer = INNER;
@@ -110,7 +126,7 @@ export function createFan(ctx) {
         inner = html`${t.lines.map((l, i) => html`<text class="n" font-size="${t.size}" x="0" y="${(small || low ? 4 : -INNER * 0.28) + i * (t.size + 3) - (t.lines.length - 1) * (t.size / 2)}">${l}</text>`)}`;
       } else {
         // The name follows the curve, or stands on end where that is roomier (on a phone, where that is more level).
-        const along = low ? d < 4 : small ? Math.abs(mid) > 0.75 : arc > 118;
+        const along = low ? d < 4 : small ? Math.abs(mid) > 0.75 && arc > 90 : arc > 118;
         const room = along ? arc - 20 : r1 - r0 - 16;
         const cross = along ? r1 - r0 : arc;
         const withDates = dates && cross >= 50;
@@ -157,8 +173,10 @@ export function createFan(ctx) {
     svg.setAttribute("width", across);
     svg.setAttribute("height", high);
     svg.style.cssText = `position:absolute;left:${left}px;top:${-w}px`;
+    const focused = svg.contains(document.activeElement) && document.activeElement.closest(".cell")?.dataset.id;
     svg.innerHTML = wedges + `<g class="hot">${hot}</g>` + labels;
     svg.classList.toggle("quiet", !!chosen);
+    if (focused) $(`.cell[data-id="${focused}"]`, svg)?.focus({ preventScroll: true });
   }
   svg.addEventListener("click", (e) => {
     const far = e.target.closest("[data-open]");

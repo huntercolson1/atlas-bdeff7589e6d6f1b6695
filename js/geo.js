@@ -508,7 +508,7 @@ export function createMap(root, { still = false, label = "Map", inset = () => ({
       if (x1 <= x0 || y1 <= y0) return null;
       const [mx, my] = [clamp(shape.x * k + cam.x, x0, x1), clamp(shape.y * k + cam.y, y0, y1)];
       const spots = [[mx, my, 0]];
-      const [nx, ny] = [14, 12];
+      const [nx, ny] = [8, 6];
       for (let a = 0; a <= nx; a++)
         for (let b = 0; b <= ny; b++) {
           const [sx, sy] = [x0 + ((x1 - x0) * a) / nx, y0 + ((y1 - y0) * b) / ny];

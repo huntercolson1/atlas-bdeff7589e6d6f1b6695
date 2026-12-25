@@ -29,9 +29,16 @@ function readAddress(args, name) {
   const [a, b] = args.map((x) => +x || 0);
   let base = name === "branch" && P[a] ? a : 1;
   let selected = name === "branch" ? b : a;
+  const lost = [name === "branch" ? a : 0, selected].some((id) => id > 0 && !P[id]);
   if (!P[selected]) selected = 0;
   if (selected && !isAbove(selected, base)) base = 1;
-  return { base, selected };
+  return { base, selected, lost };
+}
+// An address with a number nobody has: say so, and do not pass it on.
+function explain({ base, lost }) {
+  if (!lost) return;
+  replace(address(base, 0));
+  toast("We couldn’t find that person. Here’s everyone.");
 }
 const address = (base, selected) => (base > 1 ? `#branch/${base}${selected ? "/" + selected : ""}` : `#family${selected ? "/" + selected : ""}`);
 
@@ -57,6 +64,7 @@ function colouring() {
 
 function build(root, args, saved, name) {
   const at = readAddress(args, name);
+  explain(at);
   const state = {
     ...at,
     show: { dates: true, places: false, ...memory.get("show", {}) },
@@ -155,8 +163,11 @@ function build(root, args, saved, name) {
 
   const paintCamera = (c) => {
     world.style.transform = `translate(${c.x.toFixed(2)}px, ${c.y.toFixed(2)}px) scale(${c.k.toFixed(4)})`;
-    stage.dataset.far = c.k < 0.42 ? "2" : c.k < 0.68 ? "1" : "0";
-    stage.style.setProperty("--back", (1 / c.k).toFixed(3));
+    const far = c.k < 0.42 ? "2" : c.k < 0.68 ? "1" : "0";
+    if (stage.dataset.far !== far) stage.dataset.far = far;
+    // Only the names seen from far away use --back; every change of it restyles the whole tree, so it moves in steps.
+    const back = far === "2" ? (Math.ceil(10 / c.k) / 10).toFixed(1) : "";
+    if (back && back !== stage.style.getPropertyValue("--back")) stage.style.setProperty("--back", back);
   };
   function fit({ animate = true } = {}) {
     if (!cam) return;
@@ -178,7 +189,18 @@ function build(root, args, saved, name) {
   // generation fewer, and the +N open the rest. Only a number of generations someone asked for goes beyond the window.
   function settle({ animate = false } = {}) {
     if (upright.matches) {
+      fewer = 0;
       view.update({ animate: false });
+      // A low phone shows the fan with one generation fewer, if that brings all of it above the tools.
+      const all = () => ((b, { w, h }) => (b.bottom - b.top) * Math.min(1, (w - 16) / (b.right - b.left)) <= h - 16)(view.box(), ctx.size());
+      if (kind() === "fan" && !params.get("gen") && !state.selected && !all()) {
+        fewer = 1;
+        view.update({ animate: false });
+        if (!all()) {
+          fewer = 0;
+          view.update({ animate: false });
+        }
+      }
       return opening({ animate });
     }
     const fits = () => {
@@ -224,7 +246,9 @@ function build(root, args, saved, name) {
     k = fan ? Math.max(Math.min(1, across), depth() > 3 ? 0.93 : 0) : view.scale();
     const x = fan ? Math.max((w - wide * k) / 2, 8) - b.left * k : 0;
     const room = h - high * k;
-    const y = room >= 0 ? room / 2 - b.top * k : h / 2 - view.place(state.base).y * k;
+    // What is taller than the screen starts at its top edge and goes on downwards, like a page. Very many generations
+    // start around the first person.
+    const y = room >= 0 ? room / 2 - b.top * k : depth() > 3 ? h / 2 - view.place(state.base).y * k : 4 - b.top * k;
     cam.moveTo({ k, x, y }, { animate });
     atStart = true;
   }
@@ -414,9 +438,11 @@ function build(root, args, saved, name) {
     looked(p);
     const same = shownFor === p.id;
     const kept = same ? panel.scrollTop : y;
+    const inside = !same && panel.contains(document.activeElement);
     const focused = same && document.activeElement?.closest(".panel") && ["save", "more", "alone"].find((k) => k in document.activeElement.dataset);
     panel.innerHTML = String(personPanel(p, { base: state.base, other: other() }));
     if (focused) $(`[data-${focused}]`, panel)?.focus({ preventScroll: true });
+    if (inside) $("h2", panel).focus({ preventScroll: true });
     side.setAttribute("aria-label", p.name);
     if (!same) say(`${p.name} chosen`);
     shownFor = p.id;
@@ -716,6 +742,7 @@ function build(root, args, saved, name) {
     node,
     go(args, memo, name) {
       const to = readAddress(args, name);
+      explain(to);
       const other = to.base !== state.base;
       const was = state.selected;
       const stay = shutting;

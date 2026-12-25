@@ -19,6 +19,8 @@ const event = (word, e) => {
 export function personPanel(p, { base = 1, other = 0, chart } = {}) {
   const e = evidence(p);
   const partners = [...new Set(p.person.unions.map((u) => u.partner))].filter((id) => P[id]);
+  // Someone can stand in two places of the tree: the husband or wife beside this person comes first.
+  const beside = (id) => (P[id].person.ids.includes(p.id ^ 1) ? p.id ^ 1 : id);
   const line = lineTo(p.id).slice(1).filter((id) => id >= base);
   const told = p.person.stories.length;
   return html`
@@ -36,7 +38,7 @@ export function personPanel(p, { base = 1, other = 0, chart } = {}) {
     ${other && P[other] ? meeting(p, P[other]) : ""}
     ${(p.birth.date || p.birth.place || p.death.date || p.death.place) && !p.living && html`<section class="section"><dl class="facts">${event("Born", p.birth)}${event("Died", p.death)}</dl></section>`}
     ${parentsOf(p.id).length ? part("Parents", parentsOf(p.id).map((id) => row(id))) : part("Parents", html`<p class="soft">Not found yet</p>`)}
-    ${partners.length ? part("Married", partners.map((id) => row(id))) : ""}
+    ${partners.length ? part("Married", partners.map((id) => row(beside(id)))) : ""}
     ${p.id > 1 && part(isMale(childOf(p.id)) ? "Son in this line" : "Daughter in this line", row(childOf(p.id)))}
     ${p.id > 1 &&
     part(

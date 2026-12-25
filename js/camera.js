@@ -59,8 +59,14 @@ export function createCamera(
     frame = 0;
     gliding = 0;
   };
+  // While it moves, the drawing is a picture of its own that is only pushed around; at rest it is drawn sharp again.
+  const still = () => {
+    node.classList.remove("moving");
+    onRest?.(cam);
+  };
   const run = (step) => {
     stop();
+    node.classList.add("moving");
     drift = { x: 0, y: 0 };
     let before = performance.now();
     const tick = (now) => {
@@ -69,7 +75,7 @@ export function createCamera(
       if (more) frame = requestAnimationFrame(tick);
       else {
         frame = 0;
-        onRest?.(cam);
+        still();
       }
     };
     frame = requestAnimationFrame(tick);
@@ -79,7 +85,7 @@ export function createCamera(
     if (!animate || calm.matches || !size.w) {
       stop();
       set(next);
-      onRest?.(cam);
+      still();
       return;
     }
     // Keep the middle of the view travelling in a straight line while the scale changes evenly.
@@ -111,7 +117,7 @@ export function createCamera(
     if (c.k < min || c.k > max) c = zoomed(c, clamp(c.k, min, max), about.x, about.y);
     c = inBounds(c);
     if (Math.hypot(c.x - cam.x, c.y - cam.y) > 0.5 || c.k !== cam.k) moveTo(c, { time: 320 });
-    else onRest?.(cam);
+    else still();
   };
   function glide(v) {
     if (calm.matches || Math.hypot(v.x, v.y) < 0.08) return rest();
@@ -170,6 +176,7 @@ export function createCamera(
   function down(e) {
     if (e.button || e.target.closest?.("[data-nopan]")) return;
     if (e.isPrimary) fingers.clear(); // a finger whose end was never told
+    if (!fingers.size) size = place();
     const moving = gliding > 0.12;
     stop();
     finger = e.pointerType !== "mouse";
@@ -182,6 +189,7 @@ export function createCamera(
       node.dataset.caught = moving ? "1" : ""; // a press that only stops a flick isn't a tap
     } else {
       dragging = true;
+      node.classList.add("moving");
       onGrab?.();
     }
     for (const id of dragging ? fingers.keys() : []) node.setPointerCapture?.(id);
@@ -189,13 +197,13 @@ export function createCamera(
   }
   function move(e) {
     if (!fingers.has(e.pointerId)) return;
-    fingers.set(e.pointerId, at(e));
+    fingers.set(e.pointerId, { x: e.clientX - size.left, y: e.clientY - size.top });
     const m = middle();
     if (!dragging) {
       if (Math.hypot(m.x - from.x, m.y - from.y) < (e.pointerType === "mouse" ? MOUSE_SLOP : TOUCH_SLOP)) return;
       dragging = true;
       node.setPointerCapture?.(e.pointerId);
-      node.classList.add("grabbing");
+      node.classList.add("grabbing", "moving");
       onGrab?.();
       grip(); // start from here, so nothing jumps
     }
@@ -266,7 +274,7 @@ export function createCamera(
       set(inBounds({ ...cam, x: cam.x - dx, y: cam.y - dy }));
     }
     clearTimeout(onWheel.later);
-    onWheel.later = setTimeout(() => onRest?.(cam), 120);
+    onWheel.later = setTimeout(() => still(), 120);
   }
   // Safari reports a trackpad pinch in its own way.
   let turn = 1;
@@ -288,7 +296,15 @@ export function createCamera(
       zoomBy(e.altKey ? 0.5 : 2, p.x, p.y);
     },
   };
-  const listeners = { pointerdown: down, pointermove: move, pointerup: up, pointercancel: up, ...gestures };
+  // A browser that brings something into view scrolls the frame itself. The camera takes that over, so that both agree.
+  const scrolled = () => {
+    const { scrollLeft: x, scrollTop: y } = node;
+    if (!x && !y) return;
+    node.scrollLeft = node.scrollTop = 0;
+    set({ ...cam, x: cam.x - x, y: cam.y - y });
+    still();
+  };
+  const listeners = { scroll: scrolled, pointerdown: down, pointermove: move, pointerup: up, pointercancel: up, ...gestures };
   for (const [type, act] of Object.entries(listeners)) node.addEventListener(type, act);
   node.addEventListener("wheel", onWheel, { passive: false });
   const watch = new ResizeObserver(() => {

@@ -1,6 +1,6 @@
 // Start here. Loads the family, draws the page for the current address, then fetches the research in the background.
 import { $, el, html, narrow } from "./dom.js";
-import { loadFamily, loadResearch } from "./model.js";
+import { loadFamily } from "./model.js";
 import { again, onFail, openSection, register, start } from "./router.js";
 import { empty } from "./ui.js";
 import "./print.js";
@@ -82,7 +82,6 @@ try {
   await start();
   (await import("./you.js")).paintYou();
   import("./viewer.js").catch(console.warn);
-  (window.requestIdleCallback || setTimeout)(() => loadResearch().catch(console.warn));
 } catch (error) {
   fail(error);
 }

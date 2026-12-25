@@ -60,8 +60,11 @@ export function popover(anchor, content, { align = "start", className = "", done
   const same = open?.anchor === anchor;
   closePopover();
   if (same) return null;
-  const box = el(html`<div class="menu pop ${className}"></div>`);
-  if (label) box.setAttribute("aria-label", label);
+  const box = el(html`<div class="menu pop ${className}" tabindex="-1"></div>`);
+  if (label) {
+    box.setAttribute("aria-label", label);
+    box.setAttribute("role", "dialog");
+  }
   box.append(content);
   // Inside an open dialog, the popover has to live in that dialog to stay on top.
   (anchor.closest?.("dialog") || $("#layer")).append(box);
@@ -75,6 +78,8 @@ export function popover(anchor, content, { align = "start", className = "", done
     e.stopPropagation();
     closePopover(true);
   });
+  // Opened with the keyboard, it goes on inside.
+  if (label && anchor.matches?.(":focus-visible")) ($("button:not(:disabled), input, a[href]", box) || box).focus({ preventScroll: true });
   return box;
 }
 
@@ -197,6 +202,7 @@ export function select({ label, options, value, initial, onChange, showLabel = t
       }
     };
     draw();
+    if (open?.box === box) place(open); // only now is it known how tall the list is
     owner.focus({ preventScroll: true });
   }
   node.onclick = show;
