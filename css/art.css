@@ -1,0 +1,14 @@
+/* Brush and ink scenes (js/art.js). The colors come from the family around them, or are quiet greys without one. */
+.scene { display: block; width: 100%; height: auto; background: var(--tint, var(--quiet)); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.art > .scene { aspect-ratio: inherit; }
+.scene .ink { fill: var(--ink); }
+.scene .mid { fill: var(--mid, var(--fill-strong)); }
+.scene .page { fill: var(--page); }
+/* On an empty page, above its heading */
+.scene.sketch { width: 160px; max-width: 100%; margin-bottom: var(--space-2); background: none; }
+.scene.sketch .mid { fill: var(--fill-strong); }
+/* Beside a story in a list of names */
+.pair.story:has(.mini) { flex-wrap: nowrap; align-items: center; justify-content: flex-start; padding-block: 6px; }
+.pair .mini { flex: none; width: 44px; height: 44px; border-radius: var(--radius-s); overflow: hidden; }
+/* Beside a story among the search results: a little larger than the icons, with the words where the others have them */
+.hit .pic:has(.scene) { width: 32px; height: 32px; margin: 0 -2px; }

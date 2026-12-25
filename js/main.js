@@ -1,0 +1,88 @@
+// Start here. Loads the family, draws the page for the current address, then fetches the research in the background.
+import { $, el, html, narrow } from "./dom.js";
+import { loadFamily, loadResearch } from "./model.js";
+import { again, onFail, openSection, register, start } from "./router.js";
+import { empty } from "./ui.js";
+import "./print.js";
+
+// Each page loads the first time it is opened, then stays in memory.
+const tree = () => import("./tree.js");
+register("family", "family", tree);
+register("branch", "family", tree);
+register("line", "family", () => import("./journey.js"));
+register("places", "places", () => import("./places.js"));
+register("people", "people", () => import("./people.js"));
+register("person", "people", () => import("./person.js"));
+register("stories", "stories", () => import("./stories.js"));
+register("records", "records", () => import("./records.js"));
+
+// Search is fetched the first time it is wanted. What someone types until it opens goes into its field.
+let search;
+let fetching;
+async function ask() {
+  if (search) return search.openSearch();
+  if (fetching) return;
+  fetching = true;
+  let typed = "";
+  const keep = (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "Backspace") typed = typed.slice(0, -1);
+    else if (e.key.length === 1) typed += e.key;
+    else return;
+    e.preventDefault();
+    e.stopPropagation();
+  };
+  addEventListener("keydown", keep, true);
+  try {
+    search = await import("./search.js");
+    search.openSearch(typed);
+  } finally {
+    fetching = false;
+    removeEventListener("keydown", keep, true);
+  }
+}
+
+document.addEventListener("click", async (e) => {
+  if (e.target.closest("[data-search]")) ask();
+  if (e.target.closest("[data-you]")) (await import("./you.js")).chooseYou();
+  if (e.target.closest("[data-skip]")) {
+    e.preventDefault();
+    $("#view").focus();
+  }
+  // The section already open: go back to its beginning.
+  const link = e.target.closest(".nav a, .brand");
+  if (link && document.body.dataset.section === link.dataset.section && link.getAttribute("aria-current") !== "true") {
+    e.preventDefault();
+    if (document.body.dataset.layout === "page") scrollTo({ top: 0, behavior: narrow.matches ? "smooth" : "instant" });
+    else again();
+  } else if (link && !e.metaKey && !e.ctrlKey && document.body.dataset.section !== link.dataset.section && openSection(link.dataset.section))
+    e.preventDefault();
+});
+document.addEventListener("keydown", (e) => {
+  const typing = e.target.closest?.("input, textarea, [contenteditable]");
+  if ((e.key === "/" && !typing) || (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey))) {
+    if ($("dialog[open]:not(.palette)")) return;
+    e.preventDefault();
+    ask();
+  }
+});
+
+const fail = (error) => {
+  console.error(error);
+  document.body.dataset.layout = "page";
+  $("#view").replaceChildren(
+    el(html`<div class="page">${empty("This page didn’t load", "Check the connection, then try again.", html`<button class="btn" data-retry>Try again</button>`)}</div>`),
+  );
+  $("[data-retry]").onclick = () => location.reload();
+};
+onFail(fail);
+try {
+  await loadFamily();
+  await Promise.all(['500 16px "STIX Two Text"', '500 14px "Hanken Grotesk"'].map((f) => document.fonts.load(f)));
+  await start();
+  (await import("./you.js")).paintYou();
+  import("./viewer.js").catch(console.warn);
+  (window.requestIdleCallback || setTimeout)(() => loadResearch().catch(console.warn));
+} catch (error) {
+  fail(error);
+}

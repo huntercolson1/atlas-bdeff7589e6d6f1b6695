@@ -1,0 +1,66 @@
+/* Made from design/tokens.json by tools/design.mjs. Change it there. */
+@font-face { font-family: "Hanken Grotesk"; src: url(../assets/fonts/hanken.woff2) format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Hanken Grotesk"; src: url(../assets/fonts/hanken-ext.woff2) format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F; }
+@font-face { font-family: "STIX Two Text"; src: url(../assets/fonts/stix.woff2) format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "STIX Two Text"; src: url(../assets/fonts/stix-ext.woff2) format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F; }
+@font-face { font-family: "STIX Two Text"; src: url(../assets/fonts/stix-italic.woff2) format("woff2"); font-weight: 400 600; font-style: italic; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "STIX Two Text"; src: url(../assets/fonts/stix-italic-ext.woff2) format("woff2"); font-weight: 400 600; font-style: italic; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F; }
+:root {
+  --page: #ffffff;
+  --quiet: #f7f6f3;
+  --fill: #eeede9;
+  --fill-strong: #e3e1db;
+  --line: #eae9e4;
+  --line-strong: #8a887f;
+  --grey-3: #a9a79f;
+  --grey-2: #d3d1ca;
+  --ink: #141413;
+  --ink-soft: #5e5d59;
+  --ink-quiet: #77756d;
+  --on-ink: #ffffff;
+  --family-1: #dbe9f5;
+  --family-2: #e0ecd3;
+  --family-3: #e8e3f7;
+  --family-4: #fae3d6;
+  --family-1-mid: #a9cbe6;
+  --family-2-mid: #bcd6a0;
+  --family-3-mid: #cbbff0;
+  --family-4-mid: #f3bfa3;
+  --key-1: #cfe0cf;
+  --key-3: #f6e7bd;
+  --key-6: #f3d9e2;
+  --branch-probable: #7f7e7a;
+  --branch-speculative: #8f8e8a;
+  --land: #f6f5f1;
+  --land-ours: #eceae3;
+  --water: #e4ecf1;
+  --shade: rgba(20,20,19,0.14);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --control: 28px;
+  --control-touch: 36px;
+  --row: 32px;
+  --row-touch: 44px;
+  --bar: 52px;
+  --panel: 312px;
+  --measure: 1096px;
+  --radius-s: 5px;
+  --radius-m: 6px;
+  --radius-touch: 9px;
+  --radius-l: 12px;
+  --radius-xl: 16px;
+  --radius-sheet: 20px;
+  --float: 0 0 0 1px rgba(20,20,19,0.08), 0 8px 28px rgba(20,20,19,0.12);
+  --float-small: 0 0 0 1px rgba(20,20,19,0.09), 0 2px 8px rgba(20,20,19,0.06);
+  --quick: 120ms;
+  --move: 320ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --font-serif: 'STIX Two Text', Georgia, serif;
+  --font-sans: 'Hanken Grotesk', system-ui, sans-serif;
+}

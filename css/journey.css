@@ -1,0 +1,104 @@
+/* Following one line: the words scroll, the map and the ink line stay. */
+.journeypage { --zone: calc(100svh - var(--head)); display: grid; grid-template-columns: minmax(320px, 432px) 88px minmax(0, 1fr); grid-template-rows: auto auto auto; margin-bottom: calc(-1 * var(--space-8)); }
+.journeypage .opening, .journeypage .tale, .journeypage .ending { grid-column: 1; padding: 0 var(--space-5) 0 var(--gutter); }
+.journeypage .opening { min-height: calc(var(--zone) * 0.8); padding-top: var(--space-6); }
+.journeypage .opening .title { margin-bottom: var(--space-2); }
+.journeypage .ways { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-4); }
+
+.journeypage .ways .seg > * { white-space: nowrap; }
+
+/* The scene */
+.journeypage .beside { grid-column: 2 / 4; grid-row: 1 / 4; position: sticky; top: var(--head); align-self: start; display: grid; grid-template-columns: 88px minmax(0, 1fr); height: var(--zone); }
+.journeypage .picture { grid-column: 2; grid-row: 1; position: relative; min-width: 0; overflow: hidden; }
+.journeypage .geomap { pointer-events: none; touch-action: auto; cursor: auto; }
+.journeypage .trail { width: 100%; height: 100%; }
+.journeypage .pin { animation: journey-pin var(--move) var(--ease); }
+@keyframes journey-pin { from { opacity: 0; } }
+.journeypage .jump { position: absolute; z-index: 2; left: 104px; top: var(--space-4); font-variant-numeric: tabular-nums; }
+.journeypage .jump .where { font-weight: 400; }
+.journeypage .jump .year:empty { display: none; }
+.journeypage .mapkey { position: absolute; z-index: 2; left: 104px; bottom: var(--space-4); display: flex; flex-wrap: wrap; gap: 0 var(--space-4); font-size: var(--ts); line-height: var(--ts-lh); color: var(--ink-soft); }
+.journeypage .mapkey > span { display: flex; align-items: center; gap: 6px; padding: 0 4px; border-radius: 4px; background: var(--page); }
+.journeypage .mapkey path { stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 1.5 5; stroke-linecap: round; }
+.journeypage .mapkey .sea path { stroke-dasharray: 7 5; }
+
+/* The ink line */
+.journeypage .rail { grid-column: 1; grid-row: 1; position: relative; }
+.journeypage .rail svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.journeypage .rail path { fill: var(--ink); }
+.journeypage .rail .thin { fill: var(--ink-soft); }
+.journeypage .rail .ahead { fill: none; stroke: var(--fill-strong); stroke-width: 1; }
+.journeypage .rail .lead { fill: none; stroke: var(--ink-soft); stroke-width: 1.4; stroke-dasharray: 2 4.5; stroke-linecap: round; }
+.journeypage .rail circle { fill: var(--page); stroke: var(--line-strong); stroke-width: 1; }
+.journeypage .rail .met { stroke: var(--ink); stroke-width: 1.5; }
+.journeypage .rail .here { fill: var(--ink); stroke: var(--page); stroke-width: 2; }
+.journeypage .joint { position: absolute; left: 0; right: 0; height: 28px; margin-top: -14px; padding-left: 24px; font: 400 var(--ts)/28px var(--font-sans); color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; }
+.journeypage .joint:hover, .journeypage .joint.current { color: var(--ink); }
+.journeypage .joint.current { font-weight: 500; }
+
+/* One person */
+.journeypage .someone { min-height: calc(var(--zone) * 0.46); }
+.journeypage .someone > p { margin-top: 4px; }
+.journeypage .heading a:hover { text-decoration: underline; text-decoration-color: var(--line-strong); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.journeypage .someone > .turn { margin-top: var(--space-3); }
+.journeypage .record { display: grid; gap: var(--space-2); margin-top: var(--space-4); }
+.journeypage .record .event { display: grid; grid-template-columns: 72px 1fr; }
+.journeypage .record dt { color: var(--ink-soft); }
+.journeypage .record dd > span { display: block; }
+.journeypage .someone > .nowhere { margin-top: var(--space-3); }
+.journeypage .someone > .telling { margin-top: var(--space-4); font: 400 17px/26px var(--font-serif); text-wrap: pretty; }
+.journeypage .paper { display: grid; grid-template-columns: 88px 1fr; align-items: center; gap: var(--space-3); margin-top: var(--space-4); }
+.journeypage .paper.plain { grid-template-columns: 1fr; }
+.journeypage .paper .picture { grid-column: auto; grid-row: auto; display: block; height: 64px; border-radius: var(--r); background: var(--quiet); }
+.journeypage .paper img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.journeypage .paper p > * { display: block; width: fit-content; }
+.journeypage .paper .link { position: relative; }
+.journeypage .paper .link::after { content: ""; position: absolute; inset: -12px 0; }
+.journeypage .someone > .told { margin-top: var(--space-3); }
+
+/* The words between two people: the map travels while they pass */
+.journeypage .passage { display: grid; align-content: center; min-height: calc(var(--zone) * 0.42); }
+.journeypage .passage b { font: 500 var(--n)/var(--n-lh) var(--font-serif); }
+.journeypage .passage span { color: var(--ink-soft); }
+.journeypage .ending { min-height: calc(var(--zone) * 0.62); padding-bottom: var(--space-6); }
+.journeypage .ending p { margin-top: var(--space-2); }
+.journeypage .ending h3 { margin-top: var(--space-4); font: 400 var(--ts)/20px var(--font-sans); color: var(--ink-soft); }
+.journeypage .ending .pair { width: calc(100% + 2 * var(--space-2)); }
+
+@media (max-width: 1000px) and (min-width: 761px) {
+  .journeypage { grid-template-columns: minmax(280px, 340px) 80px minmax(0, 1fr); }
+  .journeypage .beside { grid-template-columns: 80px minmax(0, 1fr); }
+  .journeypage .jump, .journeypage .mapkey { left: 92px; }
+}
+/* A phone: the map above, the words below */
+@media (max-width: 760px) {
+  .journeypage { --zone: calc(60svh - var(--head) - var(--tabbar)); display: flex; flex-direction: column; }
+  .journeypage .opening, .journeypage .tale, .journeypage .ending { padding: 0 var(--gutter); }
+  .journeypage .opening { min-height: calc(var(--zone) * 0.7); padding-top: var(--space-4); padding-bottom: var(--space-5); }
+  /* What the keyboard reaches stops below the map, not under it. */
+  .journeypage .opening :is(a, button), .journeypage .tale :is(a, button), .journeypage .ending a { scroll-margin-top: calc(40svh + var(--head)); }
+  .journeypage .beside { order: -1; z-index: 5; grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) 24px; align-self: stretch; height: 40svh; background: var(--page); box-shadow: 0 1px 0 var(--line); }
+  .journeypage .picture { grid-column: 1; }
+  .journeypage .rail { grid-row: 2; }
+  .journeypage .jump { left: var(--space-3); top: var(--space-2); }
+  .journeypage .mapkey { left: var(--space-3); bottom: 28px; }
+  .journeypage .record .event { grid-template-columns: 76px 1fr; }
+}
+@media (pointer: coarse) { .journeypage .joint { pointer-events: none; } }
+
+@media print {
+  .journeypage { display: block; margin: 0; }
+  .journeypage .opening, .journeypage .tale, .journeypage .ending { padding: 0; }
+  .journeypage .opening, .journeypage .someone, .journeypage .passage, .journeypage .ending { min-height: 0; }
+  .journeypage .opening { padding-bottom: 12pt; }
+  .journeypage .beside, .journeypage .paper .picture, .journeypage .turn a { display: none; }
+  .journeypage .paper { display: block; }
+  .journeypage .tale > li { break-inside: auto; }
+  .journeypage .someone { break-inside: avoid; }
+  .journeypage .record { gap: 2pt; margin-top: 4pt; }
+  .journeypage .someone > .telling { margin-top: 5pt; font-size: 10.5pt; line-height: 15pt; }
+  .journeypage .passage { display: block; padding: 8pt 0; break-after: avoid; }
+  .journeypage .passage b::after { content: ", "; }
+  .journeypage .passage b:only-child::after { content: ""; }
+  .journeypage .passage span { display: inline; }
+}

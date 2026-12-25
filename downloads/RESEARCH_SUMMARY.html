@@ -2,221 +2,118 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#3b4427">
-<title>Audrey’s family</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 fill=%22%23465229%22/><text x=%2216%22 y=%2223%22 text-anchor=%22middle%22 fill=%22%23fafaf7%22 font-family=%22Georgia,serif%22 font-size=%2220%22>A</text></svg>">
-<link rel="stylesheet" href="../css/style.css">
-<link rel="stylesheet" href="../css/tree.css">
-<link rel="stylesheet" href="../css/map.css">
+<title>Family Tree</title>
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/ui.css">
+<style>body { margin: 0 auto; max-width: 46rem; padding: var(--space-6) var(--space-4); overflow-x: auto; } td, th { padding: var(--space-1) var(--space-3) var(--space-1) 0; text-align: left; vertical-align: top; }</style>
 </head>
-<body>
-<a class="skip" href="#view" data-skip>Skip to content</a>
-<header id="top" class="top">
-  <a class="home" href="#family"
-    ><i
-      ><svg
-        aria-hidden="true"
-        class="lucide lucide-tree-deciduous"
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path
-          d="M8 19a4 4 0 0 1-2.24-7.32A3.5 3.5 0 0 1 9 6.03V6a3 3 0 1 1 6 0v.04a3.5 3.5 0 0 1 3.24 5.65A4 4 0 0 1 16 19Z"
-        />
-        <path d="M12 19v3" /></svg></i
-    >Audrey’s family</a
-  >
-  <nav aria-label="Sections">
-    <a href="#family"
-      ><svg
-        aria-hidden="true"
-        class="lucide lucide-network"
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <rect x="16" y="16" width="6" height="6" rx="1" />
-        <rect x="2" y="16" width="6" height="6" rx="1" />
-        <rect x="9" y="2" width="6" height="6" rx="1" />
-        <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
-        <path d="M12 12V8" /></svg
-      >Family</a
-    ><a href="#stories"
-      ><svg
-        aria-hidden="true"
-        class="lucide lucide-book-open"
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M12 5v16" />
-        <path
-          d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"
-        /></svg
-      >Stories</a
-    ><a href="#places"
-      ><svg
-        aria-hidden="true"
-        class="lucide lucide-map-pin"
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path
-          d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
-        />
-        <circle cx="12" cy="10" r="3" /></svg
-      >Places</a
-    ><a href="#records"
-      ><svg
-        aria-hidden="true"
-        class="lucide lucide-archive"
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <rect width="20" height="5" x="2" y="3" rx="1" />
-        <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" />
-        <path d="M10 12h4" /></svg
-      >Records</a
-    ><a href="#people"
-      ><svg
-        aria-hidden="true"
-        class="lucide lucide-users"
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-        <path d="M16 3.128a4 4 0 0 1 0 7.744" />
-        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-        <circle cx="9" cy="7" r="4" /></svg
-      >People</a
-    >
-  </nav>
-  <button id="findopen" aria-label="Find someone" aria-haspopup="dialog">
-    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
-      <circle cx="8.500" cy="8.500" r="5.750" />
-      <path d="M12.800 12.800L18 18" /></svg
-    ><span>Find someone</span><kbd aria-hidden="true">/</kbd>
-  </button>
-</header>
+<body><p><a href="../index.html">Family Tree</a></p>
+<main class="reading"><h1 id="audreys-family--live-research-dashboard">Audrey’s Family — Live Research Dashboard</h1>
 
-<h1 id="genealogical-research-summary--audrey-lee-pelster-colson">Genealogical Research Summary — Audrey Lee Pelster Colson</h1>
-
-<p><strong>Date:</strong> 24 December 2026 · <strong>Evidence:</strong> Family testimony and historical records · <strong>Status:</strong> Private Family Research Archive</p>
-
-<hr />
-
-<h2 id="the-family-tree-at-a-glance">The family tree at a glance</h2>
+<p><strong>Updated:</strong> 25 December 2026 · <strong>Database Version:</strong> <code class="language-plaintext highlighter-rouge">round6-unified</code> · <strong>Audit Verdict:</strong> PASS (0 errors)</p>
 
 <table>
   <thead>
     <tr>
-      <th>Coverage</th>
-      <th style="text-align: right">Count</th>
+      <th>Metric</th>
+      <th style="text-align: right">Codex (Dec 17)</th>
+      <th style="text-align: right">Round 5 (Dec 24)</th>
+      <th style="text-align: right"><strong>Round 6 (Dec 25)</strong></th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>Supported ancestors</td>
-      <td style="text-align: right"><strong>54</strong></td>
+      <td>Total Ahnentafel Ancestor Slots Recorded</td>
+      <td style="text-align: right">37</td>
+      <td style="text-align: right">92</td>
+      <td style="text-align: right"><strong>154</strong></td>
     </tr>
     <tr>
-      <td>Confirmed through every generation</td>
+      <td><strong>Supported Ancestors (Confirmed + Highly Probable Path)</strong></td>
+      <td style="text-align: right">20</td>
+      <td style="text-align: right">54</td>
+      <td style="text-align: right"><strong>93</strong></td>
+    </tr>
+    <tr>
+      <td><strong>Fully Confirmed Path Ancestors</strong></td>
+      <td style="text-align: right">10</td>
       <td style="text-align: right">29</td>
+      <td style="text-align: right"><strong>37</strong></td>
     </tr>
     <tr>
-      <td>Paths with at least one highly probable link</td>
+      <td>Highly Probable Path Ancestors</td>
+      <td style="text-align: right">10</td>
       <td style="text-align: right">25</td>
+      <td style="text-align: right"><strong>56</strong></td>
     </tr>
     <tr>
-      <td>Additional leads in the tree</td>
+      <td>Unproven Direct Leads (Probable / Speculative / Unresolved)</td>
+      <td style="text-align: right">17</td>
       <td style="text-align: right">38</td>
+      <td style="text-align: right"><strong>61</strong></td>
     </tr>
     <tr>
-      <td>Entries for relatives and other people</td>
-      <td style="text-align: right">40</td>
+      <td>Maximum Verified Generation</td>
+      <td style="text-align: right">G5</td>
+      <td style="text-align: right">G7</td>
+      <td style="text-align: right"><strong>G8 (1776 VA)</strong></td>
     </tr>
     <tr>
-      <td>Sources</td>
+      <td>Maximum Documented Lead Generation</td>
+      <td style="text-align: right">G6</td>
+      <td style="text-align: right">G7</td>
+      <td style="text-align: right"><strong>G10 (~1730)</strong></td>
+    </tr>
+    <tr>
+      <td>Verified Sources</td>
+      <td style="text-align: right">129</td>
       <td style="text-align: right">329</td>
+      <td style="text-align: right"><strong>493</strong></td>
+    </tr>
+    <tr>
+      <td>Geographic Timeline Stops</td>
+      <td style="text-align: right">26</td>
+      <td style="text-align: right">155</td>
+      <td style="text-align: right"><strong>181</strong></td>
+    </tr>
+    <tr>
+      <td>Historical Stories</td>
+      <td style="text-align: right">9</td>
+      <td style="text-align: right">15</td>
+      <td style="text-align: right"><strong>22</strong></td>
+    </tr>
+    <tr>
+      <td>Evidence Archive Items</td>
+      <td style="text-align: right">36</td>
+      <td style="text-align: right">268</td>
+      <td style="text-align: right"><strong>590</strong></td>
+    </tr>
+    <tr>
+      <td>Documented Direct-Line Immigrants (Supported)</td>
+      <td style="text-align: right">2</td>
+      <td style="text-align: right">2</td>
+      <td style="text-align: right"><strong>7</strong></td>
+    </tr>
+    <tr>
+      <td>Military Veterans (Verified + Probable RevWar)</td>
+      <td style="text-align: right">1</td>
+      <td style="text-align: right">4</td>
+      <td style="text-align: right"><strong>9</strong></td>
     </tr>
   </tbody>
 </table>
 
-<ul>
-  <li><strong>Family testimony.</strong> Audrey confirmed that Richard Earl Pelster and Cherl Gwenn Cummins are Damian’s parents, and the California census places Richard with Willard and Daisy Pelster. Willard’s obituary names Richard as a son. The identification of Daisy June Price as his mother remains highly probable. In the 1920 St. Joseph census, Willard appears as Jacob Pelster’s son. Susie’s answer that her father was born at sea points to the family of Martin Kerner.</li>
-  <li><strong>Oldest documented confirmed ancestors (Generation 7 — 5× great-grandparents):</strong> <strong>Stephan Dratzl</strong> (<code class="language-plaintext highlighter-rouge">AHN-226</code>, smallholder in Auburg, parish Illkofen, Bavaria, born c. 1760s) and <strong>Joseph Faerber</strong> (<code class="language-plaintext highlighter-rouge">AHN-230</code>, of Kirchroth, Bavaria, born c. 1760s–1770s).</li>
-  <li><strong>Earliest documented exact birth date:</strong> <strong>17 February 1813</strong> (Joseph Obermeier, <code class="language-plaintext highlighter-rouge">AHN-56</code>, Kruckenberg, Bavaria, baptized same day in Bach an der Donau because of breaking Danube ice). Earlier approximate/estimated births reach the <strong>1760s</strong> in Bavaria (<code class="language-plaintext highlighter-rouge">AHN-226</code>, <code class="language-plaintext highlighter-rouge">AHN-230</code>) and <strong>c. 1774–1786</strong> in Pennsylvania (<code class="language-plaintext highlighter-rouge">AHN-101</code> Elizabeth Reid, <code class="language-plaintext highlighter-rouge">AHN-100</code> James Manley, probable).</li>
-  <li><strong>Documented countries &amp; regions of origin (strictly documentary, not genetic inference):</strong>
-    <ul>
-      <li><strong>Germany (Bavaria — Oberpfalz &amp; Lower Bavaria along the Danube):</strong> Kruckenberg, Bach an der Donau, Wörth an der Donau, Wiesent, Gschwellhof, Vorderzirnberg, Niederachdorf (parish Pondorf), Kirchroth, Auburg (parish Illkofen), Rettenbach, and Konzell.</li>
-      <li><strong>United States.</strong> The records follow families through Kentucky, Ohio, Missouri, Kansas, Oklahoma and California. Proposed earlier homes include Pennsylvania for the Manley and Reid lines and Virginia for Malinda Brooks.</li>
-    </ul>
-  </li>
-  <li><strong>Two direct ancestors who came to the United States</strong>
-    <ol>
-      <li><strong>Alois Obermeier</strong> (<code class="language-plaintext highlighter-rouge">AHN-14</code>): Departed Bremen 21 Aug 1924 aboard <em>SS Republic</em>, arrived New York 1 Sep 1924 (NARA T715 r3532 f20/22); naturalized 1931.</li>
-      <li><strong>Balbina Hofmann</strong> (<code class="language-plaintext highlighter-rouge">AHN-15</code>): Departed Bremen 8 Dec 1925 aboard <em>SS Republic</em> with brother Georg Hofmann, arrived New York 19 Dec 1925 (NARA T715 r3773 f98–99); naturalized by 1950.
-        <ul>
-          <li><em>(Collateral immigrants: Franziska/Sr. Mildred Obermeier, age 11, 1910 on SS Grosser Kurfürst; Anna/Mother Hilda Obermeier, OSB; Crescentia ‘Cency’ Obermeier, 1923 on SS George Washington; Georg Hofmann, 1925 on SS Republic.)</em></li>
-        </ul>
-      </li>
-    </ol>
-  </li>
-</ul>
-
-<hr />
-
-<h2 id="generation-by-generation-coverage">Generation-by-Generation Coverage</h2>
+<h2 id="coverage-by-generation">Coverage by Generation</h2>
 
 <table>
   <thead>
     <tr>
-      <th style="text-align: right">Generation</th>
-      <th>Relationship Tier</th>
+      <th>Generation</th>
       <th style="text-align: right">Possible</th>
       <th style="text-align: right">Supported</th>
       <th style="text-align: right">Fully Confirmed</th>
@@ -226,8 +123,7 @@
   </thead>
   <tbody>
     <tr>
-      <td style="text-align: right">G1</td>
-      <td>Parents</td>
+      <td>G1</td>
       <td style="text-align: right">2</td>
       <td style="text-align: right"><strong>2</strong></td>
       <td style="text-align: right">2</td>
@@ -235,8 +131,7 @@
       <td style="text-align: right"><strong>100.00%</strong></td>
     </tr>
     <tr>
-      <td style="text-align: right">G2</td>
-      <td>Grandparents</td>
+      <td>G2</td>
       <td style="text-align: right">4</td>
       <td style="text-align: right"><strong>4</strong></td>
       <td style="text-align: right">4</td>
@@ -244,8 +139,7 @@
       <td style="text-align: right"><strong>100.00%</strong></td>
     </tr>
     <tr>
-      <td style="text-align: right">G3</td>
-      <td>Great-grandparents</td>
+      <td>G3</td>
       <td style="text-align: right">8</td>
       <td style="text-align: right"><strong>7</strong></td>
       <td style="text-align: right">5</td>
@@ -253,156 +147,111 @@
       <td style="text-align: right"><strong>87.50%</strong></td>
     </tr>
     <tr>
-      <td style="text-align: right">G4</td>
-      <td>2× Great-grandparents</td>
+      <td>G4</td>
       <td style="text-align: right">16</td>
-      <td style="text-align: right"><strong>11</strong></td>
-      <td style="text-align: right">7</td>
-      <td style="text-align: right">2</td>
-      <td style="text-align: right"><strong>68.75%</strong></td>
+      <td style="text-align: right"><strong>13</strong></td>
+      <td style="text-align: right">8</td>
+      <td style="text-align: right">0</td>
+      <td style="text-align: right"><strong>81.25%</strong></td>
     </tr>
     <tr>
-      <td style="text-align: right">G5</td>
-      <td>3× Great-grandparents</td>
+      <td>G5</td>
       <td style="text-align: right">32</td>
-      <td style="text-align: right"><strong>12</strong></td>
-      <td style="text-align: right">3</td>
-      <td style="text-align: right">9</td>
-      <td style="text-align: right"><strong>37.50%</strong></td>
-    </tr>
-    <tr>
-      <td style="text-align: right">G6</td>
-      <td>4× Great-grandparents</td>
-      <td style="text-align: right">64</td>
-      <td style="text-align: right"><strong>16</strong></td>
+      <td style="text-align: right"><strong>20</strong></td>
       <td style="text-align: right">6</td>
-      <td style="text-align: right">15</td>
-      <td style="text-align: right"><strong>25.00%</strong></td>
+      <td style="text-align: right">4</td>
+      <td style="text-align: right"><strong>62.50%</strong></td>
     </tr>
     <tr>
-      <td style="text-align: right">G7</td>
-      <td>5× Great-grandparents</td>
+      <td>G6</td>
+      <td style="text-align: right">64</td>
+      <td style="text-align: right"><strong>33</strong></td>
+      <td style="text-align: right">10</td>
+      <td style="text-align: right">7</td>
+      <td style="text-align: right"><strong>51.56%</strong></td>
+    </tr>
+    <tr>
+      <td>G7</td>
       <td style="text-align: right">128</td>
-      <td style="text-align: right"><strong>2</strong></td>
+      <td style="text-align: right"><strong>12</strong></td>
       <td style="text-align: right">2</td>
-      <td style="text-align: right">11</td>
-      <td style="text-align: right"><strong>1.56%</strong></td>
+      <td style="text-align: right">26</td>
+      <td style="text-align: right"><strong>9.38%</strong></td>
     </tr>
     <tr>
-      <td style="text-align: right"><strong>Total (G1–G7)</strong></td>
-      <td><strong>All 7 Generations</strong></td>
-      <td style="text-align: right"><strong>254</strong></td>
-      <td style="text-align: right"><strong>54</strong></td>
-      <td style="text-align: right"><strong>29</strong></td>
-      <td style="text-align: right"><strong>38</strong></td>
-      <td style="text-align: right"><strong>21.26%</strong></td>
+      <td>G8</td>
+      <td style="text-align: right">256</td>
+      <td style="text-align: right"><strong>2</strong></td>
+      <td style="text-align: right">0</td>
+      <td style="text-align: right">13</td>
+      <td style="text-align: right"><strong>0.78%</strong></td>
+    </tr>
+    <tr>
+      <td>G9</td>
+      <td style="text-align: right">512</td>
+      <td style="text-align: right"><strong>0</strong></td>
+      <td style="text-align: right">0</td>
+      <td style="text-align: right">7</td>
+      <td style="text-align: right"><strong>0.00%</strong></td>
+    </tr>
+    <tr>
+      <td>G10</td>
+      <td style="text-align: right">1024</td>
+      <td style="text-align: right"><strong>0</strong></td>
+      <td style="text-align: right">0</td>
+      <td style="text-align: right">3</td>
+      <td style="text-align: right"><strong>0.00%</strong></td>
     </tr>
   </tbody>
 </table>
 
 <hr />
+<h1 id="research-changelog--audreys-family-round-6">Research Changelog — Audrey’s Family (Round 6)</h1>
 
-<h2 id="selected-military-records">Selected military records</h2>
+<p><strong>Branch:</strong> <code class="language-plaintext highlighter-rouge">research/round6-data</code> · <strong>Date:</strong> 25 December 2026 · <strong>Version:</strong> <code class="language-plaintext highlighter-rouge">round6-unified</code>
+<strong>Previous Baseline (<code class="language-plaintext highlighter-rouge">main</code>):</strong> <code class="language-plaintext highlighter-rouge">round5-family</code> (93 people, 54 supported ancestors, 29 fully confirmed, 329 sources, max G7)
+<strong>Current Snapshot:</strong> <strong>155 people (154 ancestor slots)</strong>, <strong>93 supported ancestors (+39 since Round 5; +73 since Codex)</strong>, <strong>37 fully confirmed</strong>, <strong>493 sources</strong>, <strong>181 map stops</strong>, <strong>22 stories</strong>, <strong>590 archive items</strong>, reaching <strong>Generation 8 supported (1776 Virginia)</strong> and <strong>Generation 10 documented leads (~1730)</strong>.</p>
 
-<table>
-  <thead>
-    <tr>
-      <th>Individual</th>
-      <th>Conflict &amp; Years</th>
-      <th>Unit &amp; Service Details</th>
-      <th>Tree Status</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>Robert E. Lee “Bob/Sam” Linton Sr.</strong> (<code class="language-plaintext highlighter-rouge">AHN-6</code>)</td>
-      <td>Cold War (1955–1958)</td>
-      <td>U.S. Army SP4, 587th Engineer Co. (Field Maintenance), Hanau, West Germany (Seventh Army); Safe Driver Award (8,000 accident-free miles); buried KY Veterans Cemetery North.</td>
-      <td><strong>Confirmed</strong></td>
-    </tr>
-    <tr>
-      <td><strong>Alois Obermeier</strong> (<code class="language-plaintext highlighter-rouge">AHN-14</code>)</td>
-      <td>World War I (1916)</td>
-      <td>Royal Bavarian 11th Infantry Regiment (“von der Tann”, Regensburg), III Bn., 9th Co.; <strong>severely wounded</strong> (<em>schwer verwundet</em>) in the casualty list of November 1916 (<em>Deutsche Verlustlisten</em>, Bayern 315).</td>
-      <td><strong>Confirmed</strong></td>
-    </tr>
-    <tr>
-      <td><strong>Joseph Brooks</strong> (<code class="language-plaintext highlighter-rouge">AHN-52</code>)</td>
-      <td>American Civil War (1864)</td>
-      <td>Union Army, Pvt., Co. G, 70th Ohio Volunteer Infantry; served through the Atlanta Campaign (Dallas, New Hope Church, Kennesaw Mtn., Battle of Atlanta, Ezra Church); disability discharge near Atlanta (Pension Cert. 564602).</td>
-      <td><strong>Highly probable</strong></td>
-    </tr>
-    <tr>
-      <td><strong>James Manley</strong> (<code class="language-plaintext highlighter-rouge">AHN-100</code>)</td>
-      <td>War of 1812 (1812)</td>
-      <td>Pvt., Capt. George Pugh’s Co., Col. John Scott’s 1st Regt., Kentucky Militia (15 Aug–15 Oct 1812); Federal Survivor Pension SO 13671 / SC 10362 (NARA M313 r62).</td>
-      <td><em>Probable (unproven link to AHN-50)</em></td>
-    </tr>
-    <tr>
-      <td><em>Collateral: Thomas Lee Brooks</em></td>
-      <td>World War I (AEF)</td>
-      <td>Son of Charles and Anna Brooks. Wounded in France while serving with the United States Army.</td>
-      <td>Confirmed collateral</td>
-    </tr>
-    <tr>
-      <td><em>Collateral: Gefreiter Johann Obermeier</em></td>
-      <td>World War I (1917)</td>
-      <td>Born 18 Sep 1886 Kruckenberg; probable oldest brother of Alois Obermeier; listed missing (<em>vermißt</em>) 3 Apr 1917 (<em>Verlustlisten</em> Bayern 342).</td>
-      <td>Probable collateral</td>
-    </tr>
-  </tbody>
-</table>
+<h2 id="major-discoveries--confidence-upgrades">Major Discoveries &amp; Confidence Upgrades</h2>
 
-<hr />
+<h3 id="1-ship-françois-1er-12-june-1843--exact-at-sea-birth-manifest-found-34-68-69">1. Ship <em>François 1er</em> (12 June 1843) — Exact At-Sea Birth Manifest Found (<code class="language-plaintext highlighter-rouge">34, 68, 69</code>)</h3>
+<ul>
+  <li>NARA M237 Roll 51, Manifest #344 (Le Havre → New York, 12 Jun 1843) lists Bavaria-born <code class="language-plaintext highlighter-rouge">John K[er]ner</code> (26), <code class="language-plaintext highlighter-rouge">Cath.</code> (23), and <code class="language-plaintext highlighter-rouge">Suzanna</code> (1) flanked by Keller relatives (<code class="language-plaintext highlighter-rouge">George Keller</code> 30; <code class="language-plaintext highlighter-rouge">John &amp; Catharina Keller</code> 54/53), with captain’s remark <strong><em>“Two Born on the Passage and one Died on the Passage”</em></strong> — 25 days after Martin Franklin Kerner’s 18 May 1843 at-sea birth.</li>
+  <li>Upgraded <code class="language-plaintext highlighter-rouge">17</code> <strong>Susan Elizabeth Kerner</strong>, <code class="language-plaintext highlighter-rouge">34</code> <strong>Martin Franklin Kerner</strong>, and <code class="language-plaintext highlighter-rouge">35</code> <strong>Sarah Jane Gordon</strong> to <strong>Confirmed</strong> via NARA AAD NUMIDENT SS-5 records (<code class="language-plaintext highlighter-rouge">dt=3433</code>).</li>
+</ul>
 
-<h2 id="what-the-records-show">What the records show</h2>
+<h3 id="2-pelster-germanohiokansas-chain-proven-16--3233--6465">2. Pelster German→Ohio→Kansas Chain Proven (<code class="language-plaintext highlighter-rouge">16 → 32/33 → 64/65</code>)</h3>
+<ul>
+  <li>Upgraded <code class="language-plaintext highlighter-rouge">32</code> <strong>Conrad Pelster</strong> &amp; <code class="language-plaintext highlighter-rouge">33</code> <strong>Josephine Lauxen</strong> (<code class="language-plaintext highlighter-rouge">Probable → Highly probable</code>), and <code class="language-plaintext highlighter-rouge">64</code> <strong>Johann Henry Pelster</strong> (Hanover) &amp; <code class="language-plaintext highlighter-rouge">65</code> <strong>Maria Elizabeth Lange</strong> (Oldenburg) (<code class="language-plaintext highlighter-rouge">Speculative → Confirmed</code>) via 1860 McLean Twp, Shelby Co., OH census (also recording G7 <code class="language-plaintext highlighter-rouge">131</code> <strong>Maria Engel Lange</strong>, age 57, Hanover), 1912 <em>Compendium of Nebraska</em> biography of brother Joseph Pelster, and 1880 Seneca, KS census.</li>
+</ul>
 
-<ol>
-  <li><strong>Alois Obermeier in World War I.</strong> A Bavarian casualty list published on 9 November 1916 records Alois of Kruckenberg as severely wounded. His regiment had fought on the Somme in September, but the entry gives no date or place for his wound. In another branch of the family, Viola Brooks’s brother Thomas Lee Brooks later served with the U.S. Army and was wounded in France.</li>
-  <li><strong>Balbina Hofmann’s birthplace.</strong> The two pages of the <em>SS Republic</em> manifest (NARA T715, roll 3773, frames 98–99) identify Konzell as Balbina’s birthplace. Her brother Georg gave Niederachdorf as his. Both named their father, Jakob Hofmann, in Niederachdorf. The siblings reached New York on 19 December 1925.</li>
-  <li><strong>Bavarian parish records.</strong> Eight sixth-generation ancestors appear in the Bavarian records. The surnames Dratzl, Faerber, Stangl and Semmelmann connect the families to several villages. The seventh generation includes Stephan Dratzl of Auburg and Joseph Faerber of Kirchroth.</li>
-  <li><strong>The Ohio and Kentucky families.</strong> The Verona census and the moves of Charles and Thomas J. Brooks to Boone County support Joseph Brooks as Charles’s father. The relationships to Joseph, Martha Jane Guthrie, Henry Brooks, Elizabeth Brooks and Emeline Vane remain highly probable. William and Malinda Brooks remain possible ancestors.</li>
-  <li><strong>Robert E. Lee Linton Sr. Confirmed &amp; Greenberry Linton Myth Disproven:</strong> Confirmed Robert’s fatherhood of Constance Norman via both 2016 and 2025 obituaries; traced his exact Cold War unit (587th Engineer Co., Hanau); and <strong>disproved</strong> the widespread online-tree claim that William Linton (<code class="language-plaintext highlighter-rouge">24</code>, d. 1922) was Greenberry Linton Jr. of Peaks Mill (who appears with wife Lizzy in 1900 Franklin County and died in Fayette County in 1933).</li>
-  <li><strong>Notable Collateral Kin — Mother Hilda Obermeier, OSB:</strong> Alois’s sister Anna Obermeier became Mother M. Hilda Obermeier (1893–1987), 6th Prioress of St. Walburg Monastery (Covington, KY) and builder of Villa Madonna Academy.</li>
-  <li><strong>Pelster and Cummins.</strong> The 1950 census places Richard in the household of Willard and Daisy Pelster in California. The California birth index gives Scott as Cherl’s mother’s maiden name. Later name changes connect Judith Jenet Scott to the surnames Cummins and Bolles. Judith is a strong match, but the full birth record is still needed.</li>
-</ol>
+<h3 id="3-price--mayberry--mcgrew--davis--barnard--clement-bottleneck-cracked-17-supported-ancestors">3. Price / Mayberry / McGrew / Davis / Barnard / Clement Bottleneck Cracked (<code class="language-plaintext highlighter-rouge">+17 Supported Ancestors</code>)</h3>
+<ul>
+  <li>High-resolution zoom of 1920 St. Joseph, MO Census (ED 117, sh. 12A) directly reads <strong><code class="language-plaintext highlighter-rouge">June</code>, daughter, <code class="language-plaintext highlighter-rouge">2 6/12</code></strong> (= June 1917) above brother <strong><code class="language-plaintext highlighter-rouge">Robert</code>, <code class="language-plaintext highlighter-rouge">4/12</code></strong>, resolving the 1917/1918 conflict and upgrading <code class="language-plaintext highlighter-rouge">18</code> <strong>Clyde Delmar Price</strong> &amp; <code class="language-plaintext highlighter-rouge">19</code> <strong>Daisy Jane McGrew</strong> to <strong>Confirmed</strong>.</li>
+  <li>Upgraded <code class="language-plaintext highlighter-rouge">38</code> <strong>Francis Marion McGrew</strong> &amp; <code class="language-plaintext highlighter-rouge">39</code> <strong>Susanah Davis</strong> (<code class="language-plaintext highlighter-rouge">Speculative → Highly probable</code>), <code class="language-plaintext highlighter-rouge">72</code> <strong>James Price</strong> &amp; <code class="language-plaintext highlighter-rouge">73</code> <strong>Sarah Campbell Stewart</strong> (<code class="language-plaintext highlighter-rouge">Confirmed</code>), <code class="language-plaintext highlighter-rouge">74</code> <strong>Green Maberry</strong> &amp; <code class="language-plaintext highlighter-rouge">75</code> <strong>Lucinda Barnard</strong> (<code class="language-plaintext highlighter-rouge">Confirmed</code> via official 20 Aug 1840 Greene Co., IL marriage record — correcting the “Hamand” death-cert misreading!), <code class="language-plaintext highlighter-rouge">76</code> <strong>Blackburn McGrew</strong> &amp; <code class="language-plaintext highlighter-rouge">77</code> <strong>Rebecca Blackburn</strong> (<code class="language-plaintext highlighter-rouge">Highly probable</code> — Henry Co., KY marriage index proves maiden name Blackburn!), <code class="language-plaintext highlighter-rouge">78</code> <strong>Benjamin T. Davis</strong> (<code class="language-plaintext highlighter-rouge">Confirmed</code>) &amp; <code class="language-plaintext highlighter-rouge">79</code> <strong>Eliza Jane Clement</strong> (<code class="language-plaintext highlighter-rouge">Highly probable</code>), plus G7 <code class="language-plaintext highlighter-rouge">150</code> <strong>Zadock Barnard Sr.</strong> (<code class="language-plaintext highlighter-rouge">Highly probable</code>) and <code class="language-plaintext highlighter-rouge">158</code> <strong>Francis Clement</strong> &amp; <code class="language-plaintext highlighter-rouge">159</code> <strong>Prudence Shaw</strong> (<code class="language-plaintext highlighter-rouge">Highly probable</code>, 5 Jul 1821 Pendleton Co., KY marriage).</li>
+  <li>Added G7–G8 probable leads: <code class="language-plaintext highlighter-rouge">146</code> <strong>Caldwell Stewart</strong> (sole Irish-born Stewart in 1850 Pulaski Co., KY) &amp; <code class="language-plaintext highlighter-rouge">147</code> <strong>Elizabeth Clare</strong> (m. 9 Sep 1818), <code class="language-plaintext highlighter-rouge">148</code> <strong>Orin Maberry</strong>, <code class="language-plaintext highlighter-rouge">151</code> <strong>Mary “Polly” Short</strong>, <code class="language-plaintext highlighter-rouge">152</code> <strong>Moses McGrew</strong>, <code class="language-plaintext highlighter-rouge">153</code> <strong>Nancy Hoagland</strong>, <code class="language-plaintext highlighter-rouge">304</code> <strong>Alexander McGrew</strong> (1810 Henry Co., KY), <code class="language-plaintext highlighter-rouge">316</code> <strong>Benjamin Clement</strong> (1820 Pendleton Co., KY).</li>
+</ul>
 
-<hr />
+<h3 id="4-scott--strickland--bain--hildreth--lunsford--roland-extended-to-generation-8-verified-1776-va">4. Scott / Strickland / Bain / Hildreth / Lunsford / Roland Extended to Generation 8 Verified (1776 VA)</h3>
+<ul>
+  <li>Confirmed <code class="language-plaintext highlighter-rouge">44</code> <strong>William Ace Scott</strong> &amp; <code class="language-plaintext highlighter-rouge">45</code> <strong>Lear Vesta Strickland</strong>, <code class="language-plaintext highlighter-rouge">88</code> <strong>John Scott</strong> &amp; <code class="language-plaintext highlighter-rouge">89</code> <strong>Rebecca</strong>, <code class="language-plaintext highlighter-rouge">90</code> <strong>John Taylor Strickland</strong> &amp; <code class="language-plaintext highlighter-rouge">91</code> <strong>Sarah Ann Bain</strong>, <code class="language-plaintext highlighter-rouge">92</code> <strong>William A. Lunsford</strong> &amp; <code class="language-plaintext highlighter-rouge">93</code> <strong>Susie Roland</strong>, <code class="language-plaintext highlighter-rouge">181</code> <strong>Milly Hildreth</strong>, <code class="language-plaintext highlighter-rouge">182</code> <strong>Andrew Bain</strong> &amp; <code class="language-plaintext highlighter-rouge">183</code> <strong>Elizabeth</strong> (correcting Elizabeth’s birth from ~1812 to ~1818 via 1850 DeKalb Co., TN Dist. 6 Dw. 1215).</li>
+  <li><strong>Major Disambiguation:</strong> Separated TWO conflated Archibald &amp; Sarah Bains in DeKalb Co., TN across 1820–1850 microfilm, upgrading our true Dist. 6 G8 ancestors <strong><code class="language-plaintext highlighter-rouge">364</code> Archibald Bain</strong> (b. ~1776 VA) &amp; <strong><code class="language-plaintext highlighter-rouge">365</code> Sarah [Spencer]</strong> (b. ~1780 NC, Dw. 1216 next door to Andrew!) to <strong>Highly probable (<code class="language-plaintext highlighter-rouge">supported=True</code>)</strong>.</li>
+  <li>Extended probable G9–G10 Spencer–Kerr line (<code class="language-plaintext highlighter-rouge">730</code> <strong>John Spencer Sr.</strong>, <code class="language-plaintext highlighter-rouge">731</code> <strong>Ann “Nancy” Kerr</strong>, <code class="language-plaintext highlighter-rouge">1462</code> Revolutionary War Patriot <strong>Alexander Kerr</strong>).</li>
+</ul>
 
-<h2 id="unresolved-branches--key-conflicting-records">Unresolved Branches &amp; Key Conflicting Records</h2>
+<h3 id="5-revolutionary-war-war-of-1812-mexican-american-war--civil-war-breakthroughs">5. Revolutionary War, War of 1812, Mexican-American War &amp; Civil War Breakthroughs</h3>
+<ul>
+  <li><strong>American Revolutionary War (<code class="language-plaintext highlighter-rouge">Probable</code> G8–G10 leads):</strong> Verified all 49 original NARA M881 Roll 67 cards for <strong><code class="language-plaintext highlighter-rouge">280</code> Thomas Gordon Sr.</strong> (16th Virginia Regt., signed Valley Forge pay receipt 13 Feb 1778; upgraded <code class="language-plaintext highlighter-rouge">140</code> Thomas Gordon Jr. &amp; <code class="language-plaintext highlighter-rouge">141</code> Sarah “Sally” Creed to <strong>Highly probable</strong>, correcting false 1846 death date via Nov 1850 census); traced <code class="language-plaintext highlighter-rouge">71</code> Mary Ann Ford → <code class="language-plaintext highlighter-rouge">142/143</code> William Ford &amp; Sarah Callis (<code class="language-plaintext highlighter-rouge">Probable</code>) → <strong><code class="language-plaintext highlighter-rouge">284</code> Elisha Ford</strong> (W8821, Siege of Ninety Six) &amp; <code class="language-plaintext highlighter-rouge">285</code> Sarah O’Neall → G10 <code class="language-plaintext highlighter-rouge">1140/1141</code> Hugh O’Neall (~1730) &amp; Annie Cox.</li>
+  <li><strong>War of 1812 (<code class="language-plaintext highlighter-rouge">100</code> James Manley — UPGRADED to <code class="language-plaintext highlighter-rouge">Highly probable</code>):</strong> Full 1830 Bath Co. census eliminated widow Anne Manly and kinsman William Manley (SC 2545), elevating <code class="language-plaintext highlighter-rouge">100</code> James Manley &amp; <code class="language-plaintext highlighter-rouge">101</code> Elizabeth Reid to verified G6 ancestors.</li>
+  <li><strong>Mexican-American War (<code class="language-plaintext highlighter-rouge">50</code> William Manley — NEW):</strong> Documented Privates William Manley and brother Isaac Manley in Capt. James Ewing’s Co., 3rd Regt. KY Foot Volunteers (Sep 1847, Owingsville), explaining Lydia’s “after 24 Jun 1887” widow pension date.</li>
+  <li><strong>Civil War (<code class="language-plaintext highlighter-rouge">104</code> Henry Brooks — NEW):</strong> Father of 70th OVI veteran Joseph Brooks (<code class="language-plaintext highlighter-rouge">52</code>) also served in the Union Army (<strong>Co. H, 182nd Ohio Volunteer Infantry</strong>, 1864–1865) alongside brother William Brooks Jr. — upgrading G7 <code class="language-plaintext highlighter-rouge">208</code> <strong>William Brooks</strong> to <strong>Highly probable</strong> and <code class="language-plaintext highlighter-rouge">111</code> <strong>Emeline Vane</strong> to <strong>Confirmed</strong> (1850 Brown Co., OH census!).</li>
+</ul>
 
-<ol>
-  <li><strong>Cherl’s parents.</strong> The given name of her Cummins father remains unknown. The proposed connection to Judith Jenet Scott affects the entire path to Earl William Scott, Virdie L. Lunsford and their relatives. A strong link within that family cannot by itself establish the full chain to Audrey.</li>
-  <li><strong>Balbina Hofmann’s Mother (<code class="language-plaintext highlighter-rouge">AHN-31</code>):</strong> Not named on the 1925 ship manifest; awaits human inspection of Konzell (~1895) or Pondorf 034 (1903/1906) parish registers on Matricula or Kentucky Death Certificate #08754 (1962).</li>
-  <li><strong>William Linton’s Parents (<code class="language-plaintext highlighter-rouge">AHN-48</code>, <code class="language-plaintext highlighter-rouge">49</code>):</strong> Greenberry Linton Jr. of Peaks Mill is disproven; original 1922 Kentucky Death Certificate #18727 is needed to verify who wrote ‘Green Berry Linton / Sallie Membow’.</li>
-  <li><strong>Anna S. Brooks’s Biological Father (<code class="language-plaintext highlighter-rouge">AHN-54</code>):</strong> Unresolved; online tree attributions (‘John Bryan’, ‘William McDaniel’, ‘John Bryan Guthrie’) are chronologically contradicted.</li>
-  <li><strong>William Manley’s Parents (<code class="language-plaintext highlighter-rouge">AHN-100</code> James Manley &amp; <code class="language-plaintext highlighter-rouge">101</code> Elizabeth Reid):</strong> Upgraded to <strong>Probable</strong> with unbroken 1810–1870 censuses and War of 1812 Pension SC 10362, but needs Bath County probate (1873–75) or the pension packet to rule out neighboring kinsman William Manley (SC 2545). Vermont Revolutionary soldier James Manley Sr. is definitively excluded.</li>
-  <li><strong>Lydia Mitchell’s Parents (<code class="language-plaintext highlighter-rouge">AHN-102</code>, <code class="language-plaintext highlighter-rouge">103</code>):</strong> Unresolved; Bath County Mitchell marriages/wills (1839–40) needed.</li>
-</ol>
-
-<hr />
-
-<h2 id="highest-value-next-research-steps">Highest-Value Next Research Steps</h2>
-
-<ol>
-  <li><strong>Cherl’s parents.</strong> Compare Cherl’s 1944 Riverside County birth certificate with the marriage records of Judith Scott and her 1999 obituary under the surname Bolles. The certificate could name both parents.</li>
-  <li><strong>Balbina Hofmann’s mother (<code class="language-plaintext highlighter-rouge">AHN-31</code> &amp; G5+):</strong> Check the parish registers for Konzell (~1895) and Pondorf 034 p. 124 (1903) / p. 172 (1906) on Matricula, or request Kentucky Death Certificate #08754 (Balbina, 1962) / Kenton County Marriage Bond Book 200 p. 105.</li>
-  <li><strong>Civil War and Kentucky records (<code class="language-plaintext highlighter-rouge">AHN-24</code>, <code class="language-plaintext highlighter-rouge">26</code>, <code class="language-plaintext highlighter-rouge">27</code>, <code class="language-plaintext highlighter-rouge">52</code>, <code class="language-plaintext highlighter-rouge">100</code>):</strong> Order/view NARA Civil War Pension File <strong>Cert. 564602</strong> (Joseph Brooks, 70th OVI), NARA War of 1812 Pension File <strong>SC 10362</strong> (James Manley), Kentucky Death Certificates <strong>#18727</strong> (William Linton, 1922), <strong>#08111</strong> (Charles Brooks, 1942), and <strong>#05311</strong> (Anna Brooks, 1942), and the 1886 Nicholas County marriage bond.</li>
-</ol>
-
-<script src="../data/records.js"></script>
-<script src="../data/content.js"></script>
-<script src="../data/geo.js"></script>
-<script src="../data/archive.js"></script>
-<script src="../data/branches.js"></script>
-<script src="../js/base.js"></script>
-<script src="../js/chart.js"></script>
-<script src="../js/family.js"></script>
-<script src="../js/person.js"></script>
-<script src="../js/places.js"></script>
-<script src="../js/research.js"></script>
-<script src="../js/library.js"></script>
-<script src="../js/pages.js"></script>
-<script src="../js/app.js"></script>
-</body>
+<h3 id="6-maternal-numident-confirmations--bavaria-g7-leads">6. Maternal NUMIDENT Confirmations &amp; Bavaria G7 Leads</h3>
+<ul>
+  <li>Viola Mae (Brooks) Linton’s signed June 1972 SS-5 directly <strong>confirmed</strong> <code class="language-plaintext highlighter-rouge">27</code> Anna S. Brooks’s maiden name = <strong>Guthrie</strong> (<code class="language-plaintext highlighter-rouge">Charles Brooks</code> &amp; <code class="language-plaintext highlighter-rouge">Annie Guthrie</code>, DOB 31 Dec 1899).</li>
+  <li>Sister Crescentia (“Cency”) Obermeier Hofmann’s 1961 SS-5 directly confirmed Kruckenberg, Germany &amp; <code class="language-plaintext highlighter-rouge">John Obermeier</code> / <code class="language-plaintext highlighter-rouge">Maria Schutz</code>; unread local Wörth 006 p. 434 upgraded <code class="language-plaintext highlighter-rouge">59</code> <strong>Anna Heitzer</strong> to <strong>Confirmed</strong>.</li>
+  <li>Staatsarchiv Amberg (<code class="language-plaintext highlighter-rouge">HG Wörth 700, 703, 1213, 1215</code>) + Hanglberger identified 4 probable Bavarian G7 ancestors: <code class="language-plaintext highlighter-rouge">232</code> <strong>Franz Schütz</strong> &amp; <code class="language-plaintext highlighter-rouge">233</code> <strong>Theresia Schambeck</strong>; <code class="language-plaintext highlighter-rouge">236</code> <strong>Johann Heitzer</strong> &amp; <code class="language-plaintext highlighter-rouge">237</code> <strong>Theresia Piendl</strong>.</li>
+</ul>
+</main></body>
 </html>

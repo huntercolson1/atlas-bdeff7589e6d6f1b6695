@@ -1,0 +1,60 @@
+/* The gallery wall. Everything here starts with .wall. --back undoes the zoom, so words and lines keep their size. */
+.wall { position: relative; flex: 1; width: 100%; height: 100%; min-height: 0; overflow: hidden; --back: 1; }
+.wall-stage { position: absolute; inset: 0; overflow: hidden; overflow: clip; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline: 0; }
+.wall-stage.grabbing, .wall-stage.grabbing * { cursor: grabbing; }
+.wall-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+
+/* A piece lies on the page like paper: nearly straight, with a thin soft shadow and no frame. */
+.wall-piece { position: absolute; -webkit-user-drag: none; -webkit-tap-highlight-color: transparent; outline: 0; }
+.wall-paper { position: absolute; inset: 0; background: var(--quiet); transform: rotate(var(--tilt)); box-shadow: 0 0 0 0.5px rgb(20 20 19 / 0.1), 0 1px 2px rgb(20 20 19 / 0.1), 0 5px 12px -4px rgb(20 20 19 / 0.14); transition: transform var(--move) var(--ease), box-shadow var(--move) var(--ease); }
+.wall-paper img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wall-paper .first { animation: wall-in 160ms ease-out; }
+@keyframes wall-in { from { opacity: 0; } }
+/* More pages lie under the first. */
+.wall-piece.many::before { content: ""; position: absolute; inset: 0; background: var(--page); transform: rotate(calc(var(--tilt) + 2deg)) translate(2px, 2px); box-shadow: 0 0 0 0.5px rgb(20 20 19 / 0.14), 0 1px 3px rgb(20 20 19 / 0.1); }
+/* A finger gets 44 px, as far as the air around the piece allows. */
+.wall-piece::after { content: ""; position: absolute; inset: calc(-1 * clamp(0px, (44px * var(--back) - var(--high)) / 2, 28px)) 0; }
+.wall-piece.away { opacity: 0; }
+.wall-piece:focus-visible { z-index: 2; }
+.wall-piece:focus-visible .wall-paper { outline: calc(2px * var(--back)) solid var(--ink); outline-offset: calc(3px * var(--back)); }
+@media (hover: hover) {
+  .wall-piece:hover { z-index: 1; }
+  .wall-piece:hover .wall-paper { transform: rotate(0deg); box-shadow: 0 0 0 0.5px rgb(20 20 19 / 0.14), 0 2px 4px rgb(20 20 19 / 0.1), 0 10px 22px -6px rgb(20 20 19 / 0.22); }
+}
+
+/* Its title and year, under it */
+.wall-words { position: absolute; left: 50%; top: calc(100% + 8px + 3px * var(--back)); width: var(--room); margin-left: calc(var(--room) / -2); font: 400 calc(var(--ts) * var(--back))/calc(var(--ts-lh) * var(--back)) var(--font-sans); text-align: center; opacity: 0; pointer-events: none; transition: opacity var(--quick); }
+.wall-words > * { display: block; }
+.wall-title { text-wrap: balance; overflow: hidden; display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.wall[data-words="all"] .wall-words, .wall[data-words="one"] .wall-piece:focus-visible .wall-words { opacity: 1; }
+@media (hover: hover) { .wall[data-words="one"] .wall-piece:hover .wall-words { opacity: 1; } }
+
+/* The names of the groups */
+.wall-label { position: absolute; transform: translateY(-100%); font: 500 calc(16px * var(--back))/calc(20px * var(--back)) var(--font-serif); white-space: nowrap; pointer-events: none; }
+.wall-label span { font: 400 calc(var(--ts) * var(--back))/1 var(--font-sans); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.wall.far .wall-label { font-size: calc(14px * var(--back)); line-height: calc(13px * var(--back)); }
+.wall.far .wall-label span { display: none; }
+.wall-here { position: absolute; left: calc(var(--gutter) - 8px); top: var(--space-2); padding: 4px 8px; border-radius: var(--r); background: var(--page); font: 500 16px/20px var(--font-serif); pointer-events: none; }
+.wall-none { position: absolute; left: var(--gutter); top: var(--space-6); }
+.wall.empty .wall-bar, .wall.empty .wall-here { display: none; }
+
+/* The zoom buttons are the tree’s own; the arrangement stands beside them. */
+.wall-bar { position: absolute; left: var(--gutter); bottom: var(--space-4); display: flex; align-items: center; gap: var(--space-2); }
+.wall-bar .zoom { position: static; }
+.wall-tools { display: flex; gap: var(--space-2); }
+.wall-all { display: none; }
+@media (pointer: coarse) { .wall-bar { gap: var(--space-3); } }
+@media (max-width: 760px) { .wall-all { display: inline-flex; } }
+
+/* On the way into the viewer and back */
+.wall-fly { position: fixed; z-index: 70; background: var(--page); box-shadow: 0 0 0 0.5px rgb(20 20 19 / 0.1), 0 8px 24px rgb(20 20 19 / 0.14); pointer-events: none; will-change: transform; }
+.wall-fly img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wall-growing [data-picture], .wall-growing .vw-turn { opacity: 0; }
+
+/* On paper */
+.wall-print { display: grid; grid-template-columns: repeat(6, 150px); grid-auto-rows: 184px; justify-content: space-between; align-content: start; row-gap: 12px; width: 968px; height: 576px; margin: 0; padding: 0; list-style: none; }
+.wall-print li { display: flex; flex-direction: column; justify-content: flex-end; font: 400 11px/13px var(--font-sans); color: var(--ink-soft); }
+.wall-print b { margin-top: var(--space-1); font: 500 11px/13px var(--font-serif); color: var(--ink); }
+.wall-print-paper { position: relative; box-shadow: 0 0 0 0.5px var(--line-strong); }
+.wall-print-paper img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wall-print .none .wall-print-paper { visibility: hidden; }

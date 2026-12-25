@@ -1,0 +1,70 @@
+/* Stories: a shelf with one drawing each, then one story to read. */
+.storiespage .tabs { margin-top: var(--space-4); }
+.storiespage .shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); margin-top: var(--space-5); }
+.storiespage .none { grid-column: 1 / -1; }
+.storiespage .tile .name { font-size: 17px; line-height: 24px; text-wrap: pretty; }
+.storiespage .words { display: block; }
+.storiespage .tile:hover .name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+.storypage { display: grid; grid-template-columns: minmax(0, 720px) minmax(0, 308px); grid-template-rows: auto 1fr auto; justify-content: space-between; column-gap: var(--space-7); }
+.storypage.lost { display: block; }
+.storypage .head { grid-area: 1 / 1; }
+.storypage .title { margin-top: var(--space-2); }
+.storypage .when { margin-top: var(--space-2); }
+.storypage .acts { grid-area: 1 / 2; align-self: start; margin-top: calc(var(--h) + var(--space-2) + 6px); }
+.storypage .body { grid-area: 2 / 1; margin-top: var(--space-5); }
+.storypage aside { grid-area: 2 / 2; margin-top: var(--space-3); }
+.storypage .body > .art { display: block; aspect-ratio: 16 / 9; border-radius: var(--radius-l); overflow: hidden; }
+.storypage .body > * + .reading { margin-top: var(--space-6); }
+.storypage .caution { max-width: 66ch; margin-top: var(--space-5); color: var(--ink-soft); }
+.storypage .body section { margin-top: var(--space-6); }
+.storypage .body section > .subheading { margin-bottom: var(--space-3); }
+.storypage figure a { display: block; border-radius: var(--radius-l); overflow: hidden; background: var(--quiet); }
+.storypage figure:not(.handline) img { width: 100%; height: auto; aspect-ratio: var(--w) / var(--h); }
+.storypage figure + figure { margin-top: var(--space-5); }
+.storypage .pictures figure:not(.wide) { max-width: 480px; }
+.storypage .told + .told { margin-top: var(--space-6); }
+.storypage .told .heading { margin-bottom: var(--space-3); }
+.storypage .told figure { margin-top: var(--space-5); }
+.storypage .told .handline .hand a { border-radius: 0; background: none; }
+.storypage .pair .note { flex: 1 0 100%; }
+.storypage figcaption { margin-top: var(--space-2); text-wrap: pretty; }
+.storypage figcaption span { display: block; }
+.storypage .plain li { padding: 4px 0; }
+.storypage aside .small { margin-top: var(--space-1); }
+.storypage .turns { grid-area: 3 / 1 / 4 / 3; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin-top: var(--space-7); padding-top: var(--space-4); border-top: 1px solid var(--line); }
+.storypage .turns .small { display: block; }
+.storypage .turns a:hover .name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.storypage .next { text-align: right; }
+
+.essay > summary { min-height: 40px; font: 500 16px/24px var(--font-serif); color: var(--ink); }
+.essay .reading { margin: var(--space-2) 0 var(--space-4); font-size: 17px; line-height: 28px; }
+.essay .entry { grid-template-columns: 132px minmax(0, 1fr); }
+
+@media (max-width: 1000px) and (min-width: 761px) {
+  .storiespage .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .storypage { grid-template-columns: minmax(0, 1fr) 260px; column-gap: var(--space-6); }
+}
+@media (max-width: 760px) {
+  .storiespage .tabs { margin-top: var(--space-2); }
+  .storiespage .shelf { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin-top: var(--space-4); }
+  .storiespage li:not(:first-child) .tile { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+  .storiespage li:not(:first-child) .name { margin-top: 0; }
+  .storiespage li:first-child .name { font-size: 20px; line-height: 28px; }
+  .storypage { display: block; }
+  .storypage .acts { margin-top: var(--space-4); }
+  .storypage .body { margin-top: var(--space-4); }
+  .storypage .body > * + .reading { margin-top: var(--space-5); }
+  .storypage aside { margin-top: var(--space-6); }
+  .storypage .plain li { padding: 6px 0; }
+  .storypage .turns { margin-top: var(--space-5); }
+  .essay > summary { min-height: 48px; }
+  .essay .entry { grid-template-columns: 1fr; }
+}
+@media print {
+  .storypage { display: block; }
+  .storypage .body > .art { width: max-content; height: 2.6in; }
+  .storypage figure img { max-height: 4.5in; width: auto; max-width: 100%; }
+  .storypage figure a { background: none; }
+  .storypage aside { margin-top: 18pt; }
+}

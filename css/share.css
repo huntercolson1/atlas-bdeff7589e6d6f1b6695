@@ -1,0 +1,54 @@
+/* Share: the dialog, the code, and the cards on paper. */
+@media (min-width: 561px) { .sharebox { width: min(520px, calc(100vw - 32px)); } }
+.sharebox .seg { margin-bottom: var(--space-4); }
+.sharecard { display: flex; align-items: center; gap: var(--space-3); }
+.qr { flex: none; width: var(--qr); height: var(--qr); margin: calc(-1 * var(--space-3)) 0 calc(-1 * var(--space-2)) calc(-1 * var(--space-4)); background: var(--page); fill: var(--ink); }
+.sharetext { min-width: 0; display: grid; gap: 2px; }
+.sharetext .name { text-wrap: balance; }
+.sharetext .address { margin-top: var(--space-2); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.printcards { display: none; }
+
+/* A phone in the hand: one button to a line, and the code from edge to edge when it is asked for */
+@media (max-width: 560px), (max-width: 760px) and (min-height: 481px) {
+  .sharebox .seg { display: flex; }
+  .sharebox .seg > * { flex: 1; padding: 0 6px; }
+  .sharebox .dialogfoot { flex-direction: column; border-top: 0; }
+  .sharebox .dialogfoot .btn { flex: none; }
+  .sharebox:not(.scanning) .sharetext .name { font-size: 20px; line-height: 28px; }
+  .sharebox.scanning .dialogbody { padding-bottom: 0; }
+  .sharebox.scanning .dialogfoot { flex-direction: row; }
+  .sharebox.scanning .dialogfoot .btn { flex: 1 1 auto; padding: 0 var(--space-2); }
+  .scanning .sharecard { flex-direction: column; gap: 0; text-align: center; }
+  .scanning .qr { width: min(100vw, 100dvh - 300px); height: auto; margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-4)) 0; }
+}
+
+@media print {
+  .printing-card > :not(.printcards) { display: none !important; }
+  .printing-card .printcards { display: grid; justify-content: center; color: #000; }
+  .printcard { display: grid; align-content: start; break-inside: avoid; overflow: hidden; }
+  .printcard .code { fill: #000; }
+  .printcard .brand { display: flex; align-items: center; gap: 5pt; font: 500 11pt/14pt var(--font-serif); }
+  .printcard .brand .mark { width: 12pt; height: 12pt; }
+  .printcard .who { font-family: var(--font-serif); font-weight: 500; text-wrap: balance; }
+  .printcard .branch { display: block; fill: #000; }
+
+  /* Five by seven inches, the size of a common frame */
+  .printcards.one { padding-top: 0.7in; }
+  .one .printcard { display: flex; flex-direction: column; width: 5in; height: 7in; padding: 0.45in; border: 0.5pt solid var(--grey-2); font: 400 12pt/16pt var(--font-sans); }
+  .one .brand + .words { margin-top: 0.35in; }
+  .one .who { font-size: 26pt; line-height: 30pt; }
+  .one .branch { width: 4.35in; height: 11pt; margin: 6pt 0 8pt -0.45in; }
+  .one .code { flex: none; margin-top: auto; width: 3in; height: 3in; }
+  .one .long .code { width: 2.3in; height: 2.3in; }
+  .one .where { margin-top: 12pt; font-size: 8.5pt; line-height: 11pt; color: var(--ink-soft); overflow-wrap: anywhere; }
+
+  /* Two by four, 85 by 60 mm each */
+  .printcards.many { grid-template-columns: 85mm 85mm; }
+  .many .printcard { position: relative; align-content: center; width: 85mm; height: 60mm; padding: 0 39mm 0 7mm; outline: 0.5pt solid var(--grey-2); font: 400 8.5pt/11pt var(--font-sans); }
+  .many .brand { position: absolute; left: 7mm; top: 6mm; font-size: 9pt; line-height: 12pt; }
+  .many .brand .mark { width: 10pt; height: 10pt; }
+  .many .who { font-size: 14pt; line-height: 17pt; }
+  .many .long .who { font-size: 10.5pt; line-height: 13pt; }
+  .many .branch { width: 45mm; height: 5pt; margin: 3pt 0 4pt -7mm; }
+  .many .code { position: absolute; right: 6mm; top: 15mm; width: 30mm; height: 30mm; }
+}

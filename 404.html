@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Family Tree</title>
+<style>
+.lost { max-width: 480px; margin: 0 auto; padding: 48px 16px; }
+.lost p { margin: 8px 0 24px; }
+.lost nav { margin: 0 -8px 24px; }
+.lost nav p { margin: 0 8px 4px; }
+</style>
+</head>
+<body>
+<main class="lost" hidden><h1 class="heading">This link has changed</h1><p class="soft">It may be old, or a letter may be missing.</p></main>
+<noscript><p>This page has moved. The family tree is at the beginning of this address.</p></noscript>
+<script type="module">
+// An old or mistyped link still leads to the person, the story or the page it meant, and when that is not certain, to a choice.
+const PAGES = { family: "family", tree: "family", branch: "branch", person: "person", people: "people", place: "places", places: "places", story: "stories", stories: "stories", record: "records", records: "records" };
+const parts = location.pathname.split("/").filter(Boolean).map((x) => {
+  try {
+    return decodeURIComponent(x);
+  } catch {
+    return x;
+  }
+});
+const plain = (text) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+// The site is the folder that holds the list of its people. It is asked for from the top down.
+const folders = parts.map((_, i) => "/" + parts.slice(0, i).map((x) => encodeURIComponent(x) + "/").join("")).slice(0, 4);
+if (folders.length > 1) folders.push(folders.shift());
+let root = "";
+let known = { p: [], s: [] };
+for (const folder of folders) {
+  const answer = await fetch(folder + "p/all.json").catch(() => null);
+  if (!answer?.ok) continue;
+  known = await answer.json();
+  root = folder;
+  break;
+}
+root ||= parts.length > 1 ? `/${parts[0]}/` : "/";
+const [first = "", ...rest] = parts.slice(root.split("/").length - 2);
+const kind = { p: "p", s: "s" }[first.toLowerCase()];
+const open = (hash = "") => location.replace(root + hash);
+
+// How many letters have to change to turn one into the other
+function apart(a, b) {
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) next[j] = Math.min(next[j - 1] + 1, row[j] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    row = next;
+  }
+  return row[b.length];
+}
+function choose() {
+  const asked = plain(rest.join("-"));
+  const number = +(asked.match(/(?:^|-)(\d+)$/)?.[1] || 0);
+  const name = asked.replace(/-?\d+$/, "");
+  const to = (n) => (kind === "p" ? "#person/" : "#stories/") + n;
+  const list = known[kind].map(([key, n, title]) => ({ n, title, far: apart(name, key) / Math.max(name.length, key.length), start: name.length > 5 && key.startsWith(name) }));
+  // The name counts for more than the number, because the research may move someone to another place in the tree.
+  const same = list.filter((x) => !x.far);
+  const begun = list.filter((x) => x.start);
+  const sure = same.find((x) => x.n === number) || (same.length === 1 && same[0]) || (begun.length === 1 && begun[0]) || list.find((x) => x.n === number && (!name || x.far < 0.35));
+  if (sure) return open(to(sure.n));
+  // A story called after someone living is on the site, but not in the list.
+  if (!list.length || (kind === "s" && number && number <= Math.max(...list.map((x) => x.n)) && !list.some((x) => x.n === number))) return open(number ? to(number) : "");
+  const near = (same.length ? same : list.filter((x) => x.start || x.far < 0.5)).sort((a, b) => a.far - b.far).slice(0, 4);
+  for (const sheet of ["tokens", "ui"]) document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: `${root}css/${sheet}.css` }));
+  const page = document.querySelector(".lost");
+  if (near.length) {
+    const nav = document.createElement("nav");
+    nav.append(Object.assign(document.createElement("p"), { className: "soft", textContent: "Did you mean" }));
+    nav.append(...near.map((x) => Object.assign(document.createElement("a"), { className: "item name", href: root + to(x.n), textContent: x.title })));
+    page.append(nav);
+  }
+  page.append(Object.assign(document.createElement("a"), { className: "btn primary", href: root, textContent: "Open the family tree" }));
+  page.hidden = false;
+}
+if (kind && rest.length) choose();
+else {
+  const page = PAGES[first.toLowerCase()];
+  open(page ? "#" + [page, ...rest.map(encodeURIComponent)].join("/") : "");
+}
+</script>
+</body>
+</html>
