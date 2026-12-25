@@ -211,6 +211,6 @@ export function paperLives(ctx, { wide: opened, led, title, sub }) {
     }
     node.append(first, $(".ruler", lives.node).cloneNode(true), holder);
     node.style.setProperty("--press", press);
-    return { title, sub, note, figures: [{ figure: node, box: [0, 0], k: 1, x: 0, y: 0, w: SHEET.w, h, pad: 0 }] };
+    return { title, sub, note, figures: [{ figure: node, box: [0, 0], k: 1, x: 0, y: 0, w: SHEET.w, h: h - BETWEEN, pad: 0 }] }; // nothing follows the last family
   });
 }

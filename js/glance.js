@@ -9,7 +9,8 @@
 import { $, $$, clamp, el, html, icon, narrow, raw } from "./dom.js";
 import { P, datesOf, doubt, everyone, familyOf, genOf, isStrong, levels, lineStyle, loadResearch, research, stops } from "./model.js";
 import { brush, level } from "./brush.js";
-import { curl, plural } from "./names.js";
+import { possibly } from "./geo.js";
+import { curl, plural, was } from "./names.js";
 import { SITE } from "./site.js";
 import { closePopover, dialog, familyClass, personRow, popover } from "./ui.js";
 
@@ -102,7 +103,7 @@ function firstNames() {
   return { rows, first: Math.min(...gens), last: Math.max(...gens) };
 }
 function whereabouts() {
-  const known = stops.filter((s) => s.state && s.year && !P[s.person].person.living);
+  const known = stops.filter((s) => s.state && s.year && !P[s.person].person.living && !possibly(s, s.state)); // “England or Colonial America” is in neither
   const years = known.map((s) => s.year);
   const step = Math.max(...years) - Math.min(...years) > 550 ? 100 : 50;
   const rows = [...by(known, (s) => s.state)]
@@ -185,7 +186,7 @@ const WORK = [
 const ARMY = /\b(?:soldier|militia|army|navy)\b/i;
 // The military notes also say who did not serve, or only may have.
 const NOT_SERVED = /\bno\b[^.;]*\bservice found|\bregistered for\b|\bwidow\b|\bfurnished\b/i;
-const NOT_PROVEN = /^(?:possibl[ey]|candidate)\b|\b(?:tradition|unverified|not verified|unconfirmed|not (?:yet )?proven)\b/i;
+const NOT_PROVEN = /^(?:possibl[ey]|perhaps|candidate)\b|\b(?:tradition|unverified|not verified|unconfirmed|not (?:yet )?proven)\b/i;
 const SERVICE = ["Military service", "Military service, not proven", "Military records without service"];
 const OTHER = "Everything else";
 function worked() {
@@ -202,7 +203,7 @@ function worked() {
     const jobs = fact(p, "Work");
     const army = fact(p, "Military service");
     if (jobs.length) known.push(p);
-    const served = army.length ? army.join(" ") : jobs.join(" ");
+    const served = (army.length ? army : jobs).map(was).join(" "); // as the research puts it, before any rewording
     const service = SERVICE[NOT_SERVED.test(served) ? 2 : NOT_PROVEN.test(served) ? 1 : 0];
     for (const text of army) put(service, p, text);
     for (const text of jobs) {
@@ -500,20 +501,21 @@ export function createGlance(root, memo) {
     const { known, all, rows } = worked();
     if (known.length < 8) return "";
     const most = Math.max(...rows.map((r) => r.people.size));
-    const note = ([p, said]) => [p, `${datesOf(p)}. ${curl(said.join("; "))}`];
+    const plain = (text) => curl(SITE.display.facts?.[was(text)]?.[0] || text); // the words of the profile, not the shorthand of the research
+    const note = ([p, said]) => [p, `${datesOf(p)}. ${[...new Set(said.map(plain))].join("; ")}`];
     return section(
       "work",
       "What they did",
-      html`<p class="soft">An occupation is recorded for ${who("work", `${known.length} of ${people(all.length)}`, "Occupation recorded", () => known.map((p) => [p, `${datesOf(p)}. ${curl(p.person.facts.find(([label]) => label === "Work")[1].join("; "))}`]))}. Someone who did several things counts in each.</p>`,
+      html`<p class="soft">An occupation is recorded for ${who("work", `${known.length} of ${people(all.length)}`, "Occupation recorded", () => known.map((p) => note([p, p.person.facts.find(([label]) => label === "Work")[1]])))}. Someone who did several things counts in each.</p>`,
       html`<div class="rows work"><div class="row head" aria-hidden="true"><span class="label"></span><span class="body"></span><span class="n">People</span></div><ol>${rows.map((r) => {
         const key = "work/" + slug(r.name);
-        const name = curl(r.name);
+        const name = r.own ? plain(r.name) : curl(r.name);
         const n = r.people.size;
         list(key, () => ({ title: name, groups: [["", [...r.people].map(note)]] }));
         list(`${key}/${name}`, lists.get(key));
         return row({ key, label: name, say: people(n), body: stack(key, n, most, [[name, n, SERVICE.indexOf(r.name) > 0 ? "s4" : "s1"]]), end: html`<span class="n">${n}</span>` });
       })}</ol></div>
-      ${table("People by what they did", ["Work", "People"], rows.map((r) => [curl(r.name), r.people.size]))}`,
+      ${table("People by what they did", ["Work", "People"], rows.map((r) => [r.own ? plain(r.name) : curl(r.name), r.people.size]))}`,
     );
   }
 

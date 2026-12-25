@@ -58,3 +58,4 @@
 .wall-print-paper { position: relative; box-shadow: 0 0 0 0.5px var(--line-strong); }
 .wall-print-paper img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .wall-print .none .wall-print-paper { visibility: hidden; }
+@media (max-width: 760px) { body:has(.wall-tools) .toast { bottom: calc(var(--tabbar) + var(--space-3) + var(--control-touch) + var(--space-3)); } } /* above the tools, as on the tree */
