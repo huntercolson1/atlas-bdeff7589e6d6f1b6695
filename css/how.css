@@ -46,6 +46,7 @@
   .how-levels th, .how-levels td { padding-right: var(--space-3); }
   .how-levels tbody th { white-space: normal; }
 }
+@media (pointer: coarse) { .howpage aside a { padding: 12px 0; } }
 @media print {
   .howpage { display: block; padding: 0; }
   .howpage .heading, .howpage .subheading { break-after: avoid; }
