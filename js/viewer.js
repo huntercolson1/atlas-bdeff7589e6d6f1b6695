@@ -500,8 +500,8 @@ function show(id) {
   if (!image) {
     box.image = null;
     node.classList.add("vw-none");
-    $(".vw-words", node).innerHTML = String(html`<h2 class="heading">This picture isn’t here</h2><p class="soft">The address may be out of date.</p>`);
-    return message(box.main, "This picture isn’t in the records. The address may be out of date.");
+    $(".vw-words", node).innerHTML = String(html`<h2 class="heading">We can’t find that picture</h2><p class="soft">The address may be out of date.</p>`);
+    return message(box.main, "We can’t find that picture. The address may be out of date.");
   }
   node.classList.remove("vw-none");
   let at = box.list.findIndex((x) => findImage(x) === image);

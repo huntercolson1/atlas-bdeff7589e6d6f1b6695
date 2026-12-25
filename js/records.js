@@ -585,7 +585,7 @@ function record(page, { back, name, under, status, buttons = [], main, side }) {
 }
 const backTo = (key) => [labelOf(key), "#records/" + key];
 function missing(page, key) {
-  page.append(el(html`<div>${backLink(...backTo(key))}<h1 class="vh" tabindex="-1">Not found</h1>${empty("This record isn’t here", "The address may be out of date.", html`<div class="buttons"><a class="btn" href="#records/${key}">See ${labelOf(key).toLowerCase()}</a></div>`)}</div>`));
+  page.append(el(html`<div>${backLink(...backTo(key))}<h1 class="vh" tabindex="-1">Not found</h1>${empty("We can’t find that record", "The address may be out of date.", html`<div class="buttons"><a class="btn" href="#records/${key}">See ${labelOf(key).toLowerCase()}</a></div>`)}</div>`));
 }
 function titleOf([kind, ...rest]) {
   const id = rest.join("/");

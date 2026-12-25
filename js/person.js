@@ -460,7 +460,7 @@ const open = (root, [id, at], saved) =>
       ).then((here) => here && show(root, [id, at], saved));
 function show(root, [id, at], saved) {
   const p = P[id];
-  if (!p) return void root.append(el(html`<div class="page personpage lost">${empty("No one is here", "The address may be mistyped, or the tree may have changed.", html`<div class="buttons"><a class="btn primary" href="#family">Open the tree</a><a class="btn" href="#people">See everyone</a></div>`, quietArt("nothing"))}</div>`));
+  if (!p) return void root.append(el(html`<div class="page personpage lost">${empty("We can’t find that person", "There may be a typo in the address, or the tree has changed since.", html`<div class="buttons"><a class="btn primary" href="#family">Open the tree</a><a class="btn" href="#people">See everyone</a></div>`, quietArt("nothing"))}</div>`));
   // What was typed or sorted in the list belongs to the list.
   if (params.has("q") || params.has("sort")) setParams({ q: "", sort: "" });
   const hidden = p.living;

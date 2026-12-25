@@ -17,6 +17,15 @@
 .howpage aside section { margin-top: var(--space-5); }
 .howpage aside a { display: block; padding: 5px 0; color: var(--ink); }
 .howpage aside a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.howpage .body ol { margin: var(--space-3) 0; padding-left: 22px; list-style: decimal; }
+.howpage .body ol + p, .howpage .body .how-kinds + p { margin-top: var(--space-4); }
+.how-numbers { width: 100%; margin: var(--space-3) 0 var(--space-4); border-collapse: collapse; }
+.how-numbers th { width: 1%; padding: var(--space-2) var(--space-4) var(--space-2) 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; vertical-align: baseline; }
+.how-numbers td { padding: var(--space-2) 0; vertical-align: baseline; }
+.how-numbers tr + tr > * { border-top: 1px solid var(--line); }
+.how-kinds { margin: var(--space-4) 0; }
+.how-kinds div { padding: var(--space-3) 0; border-top: 1px solid var(--line); }
+.how-kinds dt { font-weight: 600; }
 .how-levels { width: 100%; margin: var(--space-4) 0; border-collapse: collapse; font: 400 var(--t)/20px var(--font-sans); }
 .how-levels th, .how-levels td { padding: var(--space-2) var(--space-4) var(--space-2) 0; border-top: 1px solid var(--line); font-weight: 400; text-align: left; vertical-align: baseline; }
 .how-levels thead th { border-top: 0; font-size: var(--ts); color: var(--ink-soft); }
@@ -40,5 +49,5 @@
 @media print {
   .howpage { display: block; padding: 0; }
   .howpage .heading, .howpage .subheading { break-after: avoid; }
-  .how-levels tr, .how-example { break-inside: avoid; }
+  .how-levels tr, .how-example, .how-kinds div { break-inside: avoid; }
 }

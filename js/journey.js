@@ -834,7 +834,7 @@ function build(root, id, saved) {
 
 async function open(root, [id], saved) {
   const p = P[id];
-  if (!p) return void root.append(el(html`<div class="page">${empty("No one is here", "The address may be mistyped, or the tree may have changed.", html`<div class="buttons"><a class="btn primary" href="#family">Open the tree</a><a class="btn" href="#people">See everyone</a></div>`)}</div>`));
+  if (!p) return void root.append(el(html`<div class="page">${empty("We can’t find that person", "There may be a typo in the address, or the tree has changed since.", html`<div class="buttons"><a class="btn primary" href="#family">Open the tree</a><a class="btn" href="#people">See everyone</a></div>`)}</div>`));
   // Everything is measured once, so the page waits for the records and the outlines instead of growing under the reader.
   const [, base] = await Promise.all([loadResearch().catch(console.warn), loadBase().catch(() => null), loadTexts().catch(console.warn)]);
   if (parse()[0] !== "line" || parse()[1] !== id) return;

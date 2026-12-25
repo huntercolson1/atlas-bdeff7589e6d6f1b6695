@@ -316,7 +316,7 @@ export default {
             el(html`<article class="page storypage"><header class="head">${backLink("Stories", "#stories")}<h1 class="title" tabindex="-1">${curl(s.title)}</h1><p class="when soft">${whenOf(s)}</p></header></article>`),
             Promise.all([loadTexts().catch(console.warn), loadResearch().catch(console.warn)]),
           ).then((here) => here && read(root, s));
-    root.append(el(html`<div class="page storypage lost">${empty("That story isn’t here", "The address may be mistyped, or the story has moved.", html`<div class="buttons"><a class="btn" href="#stories">See all stories</a></div>`, quietArt("nothing"))}</div>`));
+    root.append(el(html`<div class="page storypage lost">${empty("We can’t find that story", "There may be a typo in the address.", html`<div class="buttons"><a class="btn" href="#stories">See all stories</a></div>`, quietArt("nothing"))}</div>`));
   },
   update: () => false,
   leave: () => ({}),
