@@ -8,9 +8,9 @@
      filter     fn(item) -> true to stay, or null for everything. Returns how many are left
    A piece grows into the open viewer when the viewer marks its picture with [data-picture] (or .vw-turn, as today). */
 import { $, calm, clamp, el, html, icon, narrow, say, touch } from "./dom.js";
-import { P, branchLabel, familyOf, everyone, research, sizeOf, stops, thumbOf } from "./model.js";
+import { P, branchLabel, familyOf, everyone, research, sizeOf, smallOf, stops, thumbOf } from "./model.js";
 import { curl } from "./names.js";
-import { createCamera } from "./camera.js";
+import { createCamera, settle } from "./camera.js";
 import { SITE } from "./site.js";
 import { select } from "./ui.js";
 import { docKey, findImage, imageUrl, openImage } from "./viewer.js";
@@ -125,6 +125,7 @@ export function wallItems() {
       image: front.id,
       file: front.file,
       thumbnail: thumbOf(front.file),
+      small: smallOf(front.file),
       size: sizeOf(front.file),
       title: tidy(title),
       ...when,
@@ -284,6 +285,7 @@ const spoken = (item, title = item.title) => [title, item.when || "undated", cou
 
 // ---------- The wall
 const CLOSEST = 6;
+const GLIDE = 325; // ms: how far a flick still goes is its speed times this (camera.js)
 const EASE = "cubic-bezier(0.2, 0.8, 0.2, 1)";
 // False in a browser too old for it: the Records page then shows its plain grid.
 export const canHang = () => "ResizeObserver" in window && "decode" in Image.prototype && "createImageBitmap" in window && "animate" in Element.prototype && CSS.supports("translate", "1px") && CSS.supports("inset", "0");
@@ -375,30 +377,43 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
   }
   const tip = (n) => (words === "none" ? (n.a.dataset.tip = [n.spot.item.title, under(n.spot.item)].filter(Boolean).join(", ")) : delete n.a.dataset.tip);
 
-  // ---------- Pictures: a tiny copy far away, the preview near by, the scan itself close up
-  const SHARP = Math.min(devicePixelRatio || 1, 3);
-  const TINY = items.length > 400 ? 0.7 : 1.25;
+  // ---------- Pictures: from far away to close up a tiny copy, the small picture, the preview, the scan itself.
+  // What counts on a phone is the memory of the unpacked pictures: about 0.1, 0.3 and 2.7 MB each, and a scan can take 100.
+  const [TINY, SMALL, PREVIEW, SCAN] = [0, 1, 2, 3];
+  const SHARP = Math.min(devicePixelRatio || 1, 2);
+  const MANY = items.length > 400; // only then are tiny copies worth making
+  const TINY_SIZE = 0.7;
+  const SCANS = touch.matches ? 16e6 : 60e6; // pixels of all scans in the page together
   const tiny = new Map(); // file -> address of the tiny copy
   const waiting = new Set();
   const failed = new Map();
   let loading = 0;
   let moved = -1e4; // when the wall last moved
   const previewWidth = ([w, h]) => (w / h > 3 ? Math.min(w, (260 * w) / h) : Math.min(w, 720, (960 * w) / h));
+  const smallWidth = ([w, h]) => (w / h > 3 ? Math.min(w, (130 * w) / h) : Math.min(w, 240, (320 * w) / h));
   function level(spot, calmly) {
     const px = spot.w * cam.get().k * SHARP;
     const near = previewWidth(spot.item.size);
-    if (calmly && px > near * 1.2 && spot.item.size[0] > near * 1.2 && inView(spot)) return 2;
-    return px > spot.w * TINY * 1.15 ? 1 : 0;
+    if (calmly && px > near * 1.2 && spot.item.size[0] > near * 1.2 && inView(spot) && affords(spot)) return SCAN;
+    if (px > smallWidth(spot.item.size) * 1.15) return PREVIEW;
+    return MANY && px < spot.w * TINY_SIZE * 1.15 ? TINY : SMALL;
+  }
+  // The scans nearest to the middle come first, as many as there is room for.
+  function affords(spot) {
+    const c = cam.get();
+    const { w, h } = size();
+    const far = (s) => Math.hypot(s.x * c.k + c.x - w / 2, s.y * c.k + c.y - h / 2);
+    let room = SCANS - spot.item.size[0] * spot.item.size[1];
+    for (const { spot: s } of nodes.values()) if (s !== spot && inView(s) && far(s) < far(spot)) room -= s.item.size[0] * s.item.size[1];
+    return room >= 0;
   }
   function feed(calmly) {
     for (const [id, n] of nodes) {
       const want = level(n.spot, calmly);
       if (n.busy) continue; // it asks again when it has arrived
       if (n.level < 0 || want > n.level || (calmly && want < n.level)) {
-        if (want < n.level && (want === 1 || !tiny.has(n.spot.item.file))) {
-          if (n.level === 2) (n.paper.querySelector(".close")?.remove(), (n.level = 1));
-          continue;
-        }
+        if (n.level === SCAN) (n.paper.querySelector(".close")?.remove(), (n.level = PREVIEW));
+        if (want === n.level) continue;
         n.want = want;
         waiting.add(id);
       }
@@ -420,7 +435,7 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
           waiting.delete(id);
           continue;
         }
-        const d = Math.hypot(n.spot.x - mx, n.spot.y - my) + (n.want === 2 ? 1e6 : 0);
+        const d = Math.hypot(n.spot.x - mx, n.spot.y - my) + (n.want === SCAN ? 1e6 : 0);
         if (d < best) [best, next] = [d, id];
       }
       if (!next) return;
@@ -432,7 +447,7 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
         loading--;
         n.busy = false;
         if (over) return;
-        if (nodes.get(next) === n && level(n.spot, false) > Math.max(n.level, 0)) ((n.want = 1), waiting.add(next));
+        if (nodes.get(next) === n && level(n.spot, false) > Math.max(n.level, 0)) ((n.want = level(n.spot, false)), waiting.add(next));
         pump();
       });
     }
@@ -445,33 +460,34 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
     await img.decode();
     return img;
   }
+  // Made small away from the main thread, so that a flick across the wall stays smooth.
+  async function shrink({ small, file }, w, h) {
+    const image = await createImageBitmap(await (await fetch(small)).blob(), { resizeWidth: Math.max(1, Math.round(w * TINY_SIZE)), resizeHeight: Math.max(1, Math.round(h * TINY_SIZE)), resizeQuality: "medium" });
+    const sheet = document.createElement("canvas");
+    [sheet.width, sheet.height] = [image.width, image.height];
+    const pen = sheet.getContext("2d", { alpha: false });
+    pen.fillStyle = "#fff";
+    pen.fillRect(0, 0, image.width, image.height);
+    pen.drawImage(image, 0, 0);
+    image.close();
+    const blob = await new Promise((done) => sheet.toBlob(done, "image/jpeg", 0.82));
+    sheet.width = sheet.height = 0;
+    if (blob && !over && !tiny.has(file)) tiny.set(file, URL.createObjectURL(blob));
+  }
   async function load(n) {
     const { item, w, h } = n.spot;
     const want = n.want;
     try {
-      if (want === 2) {
-        if (n.level < 1) show(n, await picture(item.thumbnail), 1);
-        return show(n, await picture(item.file), 2);
+      if (want === SCAN) {
+        if (n.level < PREVIEW) show(n, await picture(item.thumbnail), PREVIEW);
+        const scan = await picture(item.file);
+        // By now the reader may have moved on. Then it is not worth its memory.
+        return level(n.spot, true) === SCAN && show(n, scan, SCAN);
       }
-      if (want === 1) return show(n, await picture(item.thumbnail), 1);
-      if (!tiny.has(item.file)) {
-        // Decoded and made small away from the main thread, so that a flick across the wall stays smooth.
-        const file = await (await fetch(item.thumbnail)).blob();
-        const small = await createImageBitmap(file, { resizeWidth: Math.max(1, Math.round(w * TINY)), resizeHeight: Math.max(1, Math.round(h * TINY)), resizeQuality: "medium" });
-        const sheet = document.createElement("canvas");
-        [sheet.width, sheet.height] = [small.width, small.height];
-        const pen = sheet.getContext("2d", { alpha: false });
-        pen.fillStyle = "#fff";
-        pen.fillRect(0, 0, small.width, small.height);
-        pen.drawImage(small, 0, 0);
-        small.close();
-        const blob = await new Promise((done) => sheet.toBlob(done, "image/jpeg", 0.82));
-        sheet.width = sheet.height = 0;
-        if (over) return;
-        if (!blob) return show(n, await picture(item.thumbnail), 0);
-        if (!tiny.has(item.file)) tiny.set(item.file, URL.createObjectURL(blob));
-      }
-      show(n, await picture(tiny.get(item.file)), 0);
+      if (want === PREVIEW) return show(n, await picture(item.thumbnail), PREVIEW);
+      if (want === TINY && !tiny.has(item.file)) await shrink(item, w, h).catch(() => {});
+      const src = want === TINY && tiny.get(item.file);
+      show(n, await picture(src || item.small).catch(() => picture(item.thumbnail)), src ? TINY : SMALL);
     } catch {
       // Try once more later. The paper stays, and opening it still works.
       const times = (failed.get(item.id) || 0) + 1;
@@ -481,13 +497,14 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
   }
   function show(n, img, at) {
     if (over || nodes.get(n.spot.item.id) !== n) return;
-    img.className = at === 2 ? "close" : "";
-    if (at === 2) {
+    img.className = at === SCAN ? "close" : "";
+    if (at === SCAN) {
       n.paper.querySelector(".close")?.remove();
       n.paper.append(img);
     } else {
       const old = [...n.paper.children];
-      if (!old.length) img.className = "first";
+      // It fades in only at rest and close by. Safari gives every fading picture a layer of its own, and hundreds of them stop it for seconds.
+      if (!old.length && performance.now() - moved > 250 && !node.classList.contains("far")) img.className = "first";
       n.paper.append(img);
       for (const x of old) x.remove();
     }
@@ -495,8 +512,8 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
   }
 
   // ---------- What is near
-  const inView = (s, more = 0) => {
-    const { x, y, k } = cam.get();
+  const inView = (s, more = 0, c = cam.get()) => {
+    const { x, y, k } = c;
     const { w, h } = size();
     return (s.x + s.w / 2) * k + x > -more && (s.x - s.w / 2) * k + x < w + more && (s.y + s.h / 2) * k + y > -more && (s.y - s.h / 2) * k + y < h + more;
   };
@@ -580,20 +597,49 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
 
   // ---------- Camera
   let quiet = 0;
+  let sailing = null; // where the wall was a frame ago, after a hand let go of it
+  let flung = false; // a hand has moved the wall, and it has not come to rest yet
   function paint(c) {
     world.style.transform = `translate(${c.x.toFixed(2)}px, ${c.y.toFixed(2)}px) scale(${c.k.toFixed(5)})`;
     if (Math.abs(c.k / back - 1) > 0.02 || !back) scale(c.k);
     if (!cam) return;
+    if (sailing) sail(c);
     moved = performance.now();
     sweep(false);
     clearTimeout(quiet);
     quiet = setTimeout(rested, 180);
   }
+  // Rows end where they end, so a flick can be on its way past the edge or to a place without pictures. Where it will end is
+  // known from its speed. Then it bends towards the edge or the nearest picture, no slower and no faster than it was going.
+  const empty = (c) => lay.order.length && !lay.order.some((s) => inView(s, -24, c));
+  const within = (c) => settle(c, bounds(), { ...size(), inset: inset() });
+  const apart = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  function sail(c) {
+    const now = performance.now();
+    const { x, y, t } = sailing;
+    if (now - t < 12) return;
+    const v = { x: (c.x - x) / (now - t), y: (c.y - y) / (now - t) };
+    const fast = Math.hypot(v.x, v.y);
+    sailing = { x: c.x, y: c.y, t: now };
+    if (fast < 0.05) return;
+    const end = { k: c.k, x: c.x + v.x * GLIDE, y: c.y + v.y * GLIDE };
+    let to = within(end);
+    if (empty(to)) to = within(beside(middle(to), to));
+    else if (apart(to, end) < 1) return;
+    sailing = null;
+    // After the camera has finished this frame
+    queueMicrotask(() => over || !flung || cam.moveTo(to, { time: clamp((4 * apart(to, c)) / fast, 260, 1100) }));
+  }
+  function landed() {
+    sailing = null;
+    if (!flung || over || !cam || !lay || apart(cam.get(), within(cam.get())) > 0.5) return; // the camera is about to go back to the edge
+    flung = false;
+    if (empty()) bring(middle());
+  }
   function rested() {
     if (over || !cam || !lay) return;
     if (cam.get().k !== back) scale(cam.get().k);
-    // A flick can end beside the last short row. There is always something to see.
-    if (lay.order.length && !lay.order.some((s) => inView(s, -8))) return bring(middle());
+    if (empty()) return bring(middle());
     sweep(true);
     feed(true);
     // The Tab key reaches the wall where the reader is looking.
@@ -610,8 +656,7 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
     mount(lay.spots.get(id)).a.tabIndex = 0;
   }
   // The piece nearest to the middle of the view
-  function middle() {
-    const c = cam.get();
+  function middle(c = cam.get()) {
     const { w, h } = size();
     const [x, y] = [(w / 2 - c.x) / c.k, ((h - 56) / 2 - c.y) / c.k];
     let best = null;
@@ -636,8 +681,7 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
     cam.moveTo({ k, x: wide < size().w - 2 * left ? (size().w - wide) / 2 : left, y: 12 }, options);
   }
   // Move only as far as needed to see a whole piece with its words.
-  function bring(s, options) {
-    const c = cam.get();
+  function beside(s, c = cam.get()) {
     const { w, h } = size();
     const m = 20;
     const [l, r] = [(s.x - s.w / 2) * c.k + c.x, (s.x + s.w / 2) * c.k + c.x];
@@ -647,7 +691,12 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
     if (l + dx < m) dx = m - l;
     if (b > h - inset().bottom) dy = h - inset().bottom - b;
     if (t + dy < m) dy = m - t;
-    if (dx || dy) cam.moveTo({ ...c, x: c.x + dx, y: c.y + dy }, options);
+    return { ...c, x: c.x + dx, y: c.y + dy };
+  }
+  function bring(s, options) {
+    const c = cam.get();
+    const to = beside(s, c);
+    if (to.x !== c.x || to.y !== c.y) cam.moveTo(to, options);
   }
 
   // ---------- A new order: everything glides from where it was on the screen
@@ -818,21 +867,30 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
   }
 
   // ---------- Hands
+  const bounds = () => (lay ? [-64, -40, lay.w + 64, lay.h + 40] : [0, 0, 1, 1]);
   cam = createCamera(stage, {
-    bounds: () => (lay ? [-64, -40, lay.w + 64, lay.h + 40] : [0, 0, 1, 1]),
+    bounds,
     limits: () => (lay ? [Math.min(natural() * 0.8, whole()), CLOSEST] : [0.01, CLOSEST]),
     inset,
     wheel: "pan",
     onMove: paint,
-    onGrab: () => (roamed = true),
+    onGrab: () => (roamed = flung = true),
+    onRest: landed,
   });
-  stage.addEventListener("pointerdown", (e) => (held = e.target.closest(".wall-piece")?.dataset.id || null));
-  const letGo = () => (held = null);
+  const hands = new Set();
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.isPrimary) hands.clear();
+    hands.add(e.pointerId);
+    sailing = null;
+    held = e.target.closest(".wall-piece")?.dataset.id || null;
+  });
+  const letGo = (e) => {
+    held = null;
+    if (hands.delete(e.pointerId) && !hands.size && flung) sailing = { ...cam.get(), t: performance.now() };
+  };
   addEventListener("pointerup", letGo);
   addEventListener("pointercancel", letGo);
   stage.addEventListener("dragstart", (e) => e.preventDefault());
-  // The browser may scroll a focused piece into view by itself. Only the camera moves this surface.
-  stage.addEventListener("scroll", () => (stage.scrollTop = stage.scrollLeft = 0));
   node.addEventListener("click", (e) => {
     const zoom = e.target.closest("[data-zoom]")?.dataset.zoom;
     if (zoom) {
@@ -852,11 +910,20 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
     }
     open(item, a);
   });
+  // Focus also comes back by itself, when a picture closes or the window returns, and Safari shows a ring then too.
+  // The wall moves only for a key that was pressed to get here.
+  let keyed = false;
+  const byKey = (e) => {
+    if (!["Tab", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) return;
+    keyed = true;
+    setTimeout(() => (keyed = false));
+  };
+  addEventListener("keydown", byKey, true);
   stage.addEventListener("focusin", (e) => {
     const id = e.target.closest?.(".wall-piece")?.dataset.id;
     if (!id) return;
     reach(id);
-    if (e.target.matches(":focus-visible") && !away) bring(lay.spots.get(id));
+    if (keyed && !away) bring(lay.spots.get(id));
   });
   let aim = null; // the column the up and down keys keep to
   function step(key) {
@@ -970,6 +1037,10 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
   };
   function begin() {
     relay({ animate: false, start: true });
+    comeBack();
+  }
+  let settled = false; // the first search or filter belongs to the page the reader comes back to
+  function comeBack() {
     const spot = lay.spots.get(saved?.at?.id);
     if (!spot) return;
     const { w, h } = size();
@@ -1008,7 +1079,8 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
       const before = lay.order.map((s) => s.item.id).sort().join();
       const next = items.filter((i) => !passes || passes(i)).map((i) => i.id).sort().join();
       // The start is where results are looked for. The spot is kept only when hardly anything changes.
-      if (before !== next) relay({ start: true });
+      if (before !== next) (relay({ start: true, animate: settled }), settled || comeBack());
+      settled = true;
       return lay.order.length;
     },
     arrange: (next) => rearrange(next, { quiet: true }),
@@ -1033,6 +1105,7 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
       removeEventListener("beforeprint", hang);
       removeEventListener("afterprint", printed);
       removeEventListener("keydown", printKeys);
+      removeEventListener("keydown", byKey, true);
       removeEventListener("pointerup", letGo);
       removeEventListener("pointercancel", letGo);
       for (const url of tiny.values()) URL.revokeObjectURL(url);

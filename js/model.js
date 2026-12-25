@@ -1,6 +1,6 @@
 // The shared model. site.js turns each family's data file into plain records; everything here is the same for both.
 import { SITE, readFamily, readResearch } from "./site.js";
-import { bare, cap, firstName, own, placeName, placeText, plain, surname } from "./names.js";
+import { bare, cap, firstName, own, placeName, numbered, placeText, plain, surname, speak } from "./names.js";
 
 // ---------- Positions
 // People are numbered so that n's father is 2n and mother is 2n + 1. The starting person is 1.
@@ -28,13 +28,16 @@ export const maxGen = () => everyone.reduce((most, p) => Math.max(most, ...p.ids
 const load = async (name) => {
   const response = await fetch(`data/${name}.json?v=${VERSION}`);
   if (!response.ok) throw new Error(`Could not load ${name} (${response.status})`);
-  return response.json();
+  const raw = await response.json();
+  if (name === "family") for (const [id, p] of Object.entries((raw.family || raw).people || {})) if (p?.name) numbered.set(+(p.id ?? id), p.name);
+  return speak(raw);
 };
 const VERSION = new URL(document.querySelector('script[type="module"]')?.src || location.href).searchParams.get("v") || "";
 
 let family;
+let first; // the first data file, until the long texts have joined it
 export async function loadFamily() {
-  const raw = await load("family");
+  const raw = (first = await load("family"));
   family = readFamily(raw);
   aside.push(...(family.aside || []));
   SITE.display = family.display;
@@ -73,10 +76,7 @@ export async function loadFamily() {
   family.stories.forEach((story, order) => {
     // Its own drawing, from _data/drawings/<story number>.json, when there is one
     const drawing = raw.drawings?.[story.n];
-    // Its retelling, from _data/more.json: search, print and the page read this text; `was` keeps the words it was written from.
-    const parts = raw.more?.[story.n]?.parts || [];
-    const text = parts.length ? parts.flatMap((part) => [part.title, part.text]).filter(Boolean) : story.text;
-    stories.push({ ...story, text, was: story.text, parts, of: raw.more?.[story.n]?.of || "", order, url: `#stories/${story.n}`, drawing: Array.isArray(drawing?.marks) ? drawing : null });
+    stories.push({ ...story, ...retelling(story, raw.more), order, url: `#stories/${story.n}`, drawing: Array.isArray(drawing?.marks) ? drawing : null });
     for (const id of story.people) P[id]?.person.stories.push(stories.at(-1));
   });
   relatives.push(...family.relatives);
@@ -85,28 +85,63 @@ export async function loadFamily() {
   return family;
 }
 
+// A story in its new words, from _data/more.json: search, print and the page read this text; `was` keeps the words it was written from.
+function retelling(story, more) {
+  const { parts = [], of = "" } = more?.[story.n] || {};
+  const text = parts.length ? parts.flatMap((part) => [part.title, part.text]).filter(Boolean) : story.text;
+  return { text, was: story.text, parts, of };
+}
+
+// ---------- The long texts: lives, notes, stories, and why a link is believed
+// They come in data/texts.json, so that the tree does not wait for them. That file has the shape of data/family.json and holds only
+// what is missing there. Until it is here these fields are empty: a page that shows them waits for loadTexts(), or for loadResearch().
+export const texts = { ready: false, failed: false };
+let reading;
+export function loadTexts() {
+  return (reading ??= load("texts")
+    .then((more) => {
+      const raw = join(first, more);
+      const whole = readFamily(raw);
+      const full = new Map(whole.people.map((p) => [p.id, p]));
+      for (const person of family.people) for (const key of ["story", "notes", "conflicts", "questions", "events", "sources"]) person[key] = full.get(person.id)[key];
+      whole.links.forEach((link, i) => Object.assign(family.links[i], link));
+      for (const story of stories) Object.assign(story, retelling(whole.stories.find((s) => s.n === story.n), raw.more));
+      if (research.ready) citePeople();
+      first = null;
+      Object.assign(texts, { ready: true, failed: false });
+      return texts;
+    })
+    .catch((error) => {
+      reading = null;
+      texts.failed = true;
+      throw error;
+    }));
+}
+// What both files hold must be the same. If not, the site was published anew while this page was open, and a text could land on
+// someone else.
+function join(into, more) {
+  for (const [key, value] of Object.entries(more)) {
+    const here = into[key];
+    if (here && typeof here === "object") join(here, value);
+    else if ((here != null && here !== "" && here !== value) || (Array.isArray(into) && here == null && value != null)) throw Object.assign(new Error("The texts belong to another version of the site"), { newer: true });
+    else into[key] = value;
+  }
+  return into;
+}
+
 // ---------- Research: sources, scans and notes
 export const research = { ready: false };
 let pending;
 export function loadResearch() {
-  return (pending ??= load("research")
-    .then((raw) => {
+  // Who cites a source is partly said by the long texts. Without them the records still open.
+  return (pending ??= Promise.all([load("research"), loadTexts().catch(() => null)])
+    .then(([raw]) => {
       Object.assign(research, readResearch(raw, family));
       research.readings = raw.readings || {}; // the text of documents, read by a computer, by image file
       research.byId = Object.fromEntries(research.sources.map((s) => [s.id, s]));
       research.image = Object.fromEntries(research.images.map((i) => [i.id, i]));
       for (const s of research.sources) Object.assign(s, { people: new Set(), images: [], stories: [] });
-      const cite = (ids, key, value) => {
-        for (const id of ids) {
-          const s = research.byId[id];
-          if (s) s[key] instanceof Set ? s[key].add(value) : s[key].includes(value) || s[key].push(value);
-        }
-      };
-      for (const { person } of everyone) {
-        cite(person.sources, "people", person.id);
-        for (const e of person.events) cite(e.sources, "people", person.id);
-        for (const id of person.ids) if (P[id].link) cite(P[id].link.sources, "people", person.id);
-      }
+      citePeople();
       for (const stop of stops) cite(stop.sources, "people", P[stop.person].person.id);
       for (const image of [...research.images, ...research.gallery]) cite(image.sources, "images", image.id);
       for (const story of stories) cite(story.sources, "stories", story);
@@ -117,6 +152,19 @@ export function loadResearch() {
       pending = null;
       throw error;
     }));
+}
+function cite(ids, key, value) {
+  for (const id of ids) {
+    const s = research.byId[id];
+    if (s) s[key] instanceof Set ? s[key].add(value) : s[key].includes(value) || s[key].push(value);
+  }
+}
+function citePeople() {
+  for (const { person } of everyone) {
+    cite(person.sources, "people", person.id);
+    for (const e of person.events) cite(e.sources, "people", person.id);
+    for (const id of person.ids) if (P[id].link) cite(P[id].link.sources, "people", person.id);
+  }
 }
 export const sizeOf = (file) => research.sizes?.[file] || [4, 3];
 export const thumbOf = (file) => "thumbs/" + file.replace(/\.\w+$/, ".webp");

@@ -120,6 +120,7 @@ export function createFan(ctx) {
       const dates = ctx.show.dates ? datesOf(p) : doubt(p).toLowerCase();
       const arc = (a1 - a0) * rMid;
       const label = html`${curl(p.name)}, ${datesOf(p)}`;
+      let beyond = ""; // the number on the rim is a button of its own, beside the person
       let inner = "";
       if (!d) {
         const t = fitName(curl(p.short), INNER * 1.6, 2, low ? [15, 14, 13] : [17, 15, 13]);
@@ -155,10 +156,10 @@ export function createFan(ctx) {
           circles.push(at);
           outer = Math.max(outer, r + 20);
           const [mx, my] = at;
-          inner = html`${inner}<g class="beyond" data-open="${id}" role="button" tabindex="-1" aria-label="Show ${plural(more, "earlier ancestor")} of ${p.first}"><circle cx="${n1(mx)}" cy="${n1(my)}" r="17"/><circle class="reach" cx="${n1(mx)}" cy="${n1(my)}" r="24"/><text class="y" font-size="13" x="${n1(mx)}" y="${n1(my + 4.5)}">+${more}</text></g>`;
+          beyond = html`<g class="beyond" data-open="${id}" role="button" tabindex="-1" aria-label="Show ${plural(more, "earlier ancestor")} of ${p.first}"><circle cx="${n1(mx)}" cy="${n1(my)}" r="17"/><circle class="reach" cx="${n1(mx)}" cy="${n1(my)}" r="24"/><text class="y" font-size="13" x="${n1(mx)}" y="${n1(my + 4.5)}">+${more}</text></g>`;
         }
       }
-      labels += html`<g class="cell ${cls}" data-id="${id}" role="button" tabindex="${id === (chosen || base) ? 0 : -1}" aria-label="${label}" aria-pressed="${String(id === chosen)}"><path class="zone" d="${shape}"/>${inner}</g>`;
+      labels += html`<g class="cell ${cls}" data-id="${id}" role="button" tabindex="${id === (chosen || base) ? 0 : -1}" aria-label="${label}" aria-pressed="${String(id === chosen)}"><path class="zone" d="${shape}"/>${inner}</g>${beyond}`;
       if (d === most) return;
       const [father, mother] = [0, 1].map((i) => needs.get(id * 2 + i) || 0);
       const half = clamp((a1 - a0) / 2, father, Math.max(father, a1 - a0 - mother));
@@ -185,8 +186,20 @@ export function createFan(ctx) {
     if (id) ctx.pick(id);
   });
   svg.addEventListener("keydown", (e) => {
+    const far = e.target.closest("[data-open]");
+    if (far) {
+      if (!["Enter", " ", "ArrowDown", "Escape"].includes(e.key)) return;
+      e.preventDefault();
+      if (e.key === "Enter" || e.key === " ") return ctx.startAt(+far.dataset.open);
+      return $(`.cell[data-id="${far.dataset.open}"]`, svg)?.focus();
+    }
     const id = +e.target.closest("[data-id]")?.dataset.id;
     if (!id) return;
+    if (e.key === "ArrowUp" && !parentsOf(id).some((k) => places.has(k))) {
+      const further = $(`[data-open="${id}"]`, svg);
+      if (further) (e.preventDefault(), further.focus());
+      return;
+    }
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       return ctx.pick(id);

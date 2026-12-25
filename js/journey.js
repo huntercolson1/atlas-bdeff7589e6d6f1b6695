@@ -5,13 +5,13 @@
    The map only travels while the words between two people pass, so that it rests while someone's life is read.
    Lines between places are always dashed: the records hold the places, never the way between them. */
 import { $, $$, calm, clamp, el, html, icon, narrow, say } from "./dom.js";
-import { P, childOf, datesOf, genOf, isMale, isStrong, levels, lineStyle, lineTo, loadResearch, parentsOf, research, stops } from "./model.js";
+import { P, childOf, datesOf, genOf, isMale, isStrong, levels, lineStyle, lineTo, loadResearch, parentsOf, research, stops, loadTexts } from "./model.js";
 import { bare, cap, curl, placeName, placeText, plain, plural } from "./names.js";
 import { Y, countyOf, createMap, gather, hue, isSpot, loadBase, nameOf, portOf } from "./geo.js";
 import { brush } from "./brush.js";
 import { named } from "./people.js";
 import { params, parse, setParams } from "./router.js";
-import { empty, menu, segmented } from "./ui.js";
+import { empty, menu, segmented, lost } from "./ui.js";
 import { docKey, picture } from "./viewer.js";
 import { kinship } from "./you.js";
 
@@ -389,6 +389,7 @@ function build(root, id, saved) {
     <header class="opening">
       <h1 class="title" tabindex="-1">The line to ${curl(bare(end.short))}</h1>
       <p class="soft">${summary(line)}</p>
+      ${lost("What the records say about them")}
       ${weak && html`<p class="soft">${cap(weak.p.status.toLowerCase())} from ${curl(bare(weak.p.short))} on</p>`}
       <div class="ways noprint"></div>
     </header>
@@ -819,7 +820,7 @@ async function open(root, [id], saved) {
   const p = P[id];
   if (!p) return void root.append(el(html`<div class="page">${empty("No one is here", "The address may be mistyped, or the tree may have changed.", html`<div class="buttons"><a class="btn primary" href="#family">Open the tree</a><a class="btn" href="#people">See everyone</a></div>`)}</div>`));
   // Everything is measured once, so the page waits for the records and the outlines instead of growing under the reader.
-  const [, base] = await Promise.all([loadResearch().catch(console.warn), loadBase().catch(() => null)]);
+  const [, base] = await Promise.all([loadResearch().catch(console.warn), loadBase().catch(() => null), loadTexts().catch(console.warn)]);
   if (parse()[0] !== "line" || parse()[1] !== id) return;
   if (base && !regions)
     regions = new Map([...base.states.map((s) => [s.name, "United States"]), ...stops.filter((s) => s.mapped && s.state && s.country !== "United States").map((s) => [s.state, s.country]), ...Object.entries(OUTSIDE)].sort((a, b) => b[0].length - a[0].length));

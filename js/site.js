@@ -81,7 +81,7 @@ function wholePerson(p, id) {
     kin: rowsOf(p.kin).filter((k) => Array.isArray(k) && +k[0]),
     events: rowsOf(p.events)
       .map((e) => (Array.isArray(e) ? e : isRow(e) ? [e.date ?? e.year, e.what ?? e.text, e.sources ?? e.refs] : ["", e, ""]))
-      .map(([when, what, from]) => [text(when), text(what), refs(from).join(" ")])
+      .map(([when, what, from]) => [dateText(text(when)), text(what), refs(from).join(" ")])
       .filter(([when, what]) => when || what),
   };
 }
@@ -122,6 +122,49 @@ function wholeFamily(raw) {
     },
   };
 }
+// Some records are titled with the name of their file: "… · 1850 tn dekalb p284 milly stricklin". It reads better as "1850, Tennessee,
+// DeKalb, page 284, Milly Stricklin". Nothing is added: capitals come from the names and places the research spells out elsewhere.
+const STATES = { ar: "Arkansas", ca: "California", ia: "Iowa", il: "Illinois", ks: "Kansas", ky: "Kentucky", mo: "Missouri", nc: "North Carolina", ny: "New York", oh: "Ohio", ok: "Oklahoma", pa: "Pennsylvania", tn: "Tennessee", va: "Virginia" };
+const NUMBERED = { p: "page", pg: "page", n: "image", img: "image", ed: "district" };
+// Sheets of many small frames, rows of page headings and quick tries: made while searching, told by how their files are named.
+const WORKING = /^(hdr\d*|names|edges|contact|sheet|view_screen|s1[5-9]\d\d|m[5-9]\d\d)_|[_-](probe\d*|contact)\b/i;
+const MADE = [[/^hdr\d*_/i, "page headings"], [/^names_/i, "columns of names"], [/^edges_/i, "page edges"], [/^(crop|zoom|tight)_/i, "detail"], [/^(sheet|contact|s1[5-9]\d\d|m[5-9]\d\d)_/i, "contact sheet"], [/^view_screen_/i, "screen view"]];
+const SHORT = { cont: "continued", idx: "index", bap: "baptisms" };
+function speller(texts) {
+  const forms = new Map();
+  for (const word of texts.join(" ").match(/\p{Lu}[\p{L}’']+/gu) || []) if (/\p{Ll}/u.test(word)) {
+    const at = forms.get(word.toLowerCase()) || forms.set(word.toLowerCase(), new Map()).get(word.toLowerCase());
+    at.set(word, (at.get(word) || 0) + 1);
+  }
+  const known = (word) => [...(forms.get(word.toLowerCase()) || [])].sort((a, b) => b[1] - a[1])[0]?.[0];
+  const short = (word) => (/^(sr|jr|wm)$/i.test(word) ? cap(word.toLowerCase()) : word.toUpperCase());
+  const one = (word) => (/^[a-z]{1,2}\d+$/i.test(word) ? word.toUpperCase() : /\d/.test(word) ? word : word.length < 3 ? short(word) : known(word) || cap(word));
+  // "hlunsford" is H Lunsford and "acescott" Ace Scott: a surname of the tree after initials or a first name that the research uses
+  return (word, surnames) => {
+    const last = !known(word) && surnames.find((n) => word.length > n.length && word.toLowerCase().endsWith(n) && (word.length - n.length < 3 || known(word.slice(0, -n.length))));
+    return last ? `${one(word.slice(0, -last.length))} ${one(last)}` : one(word);
+  };
+}
+function fileTitle(filename, spell, surnames) {
+  const made = MADE.find(([form]) => form.test(filename))?.[1];
+  const words = filename.replace(/\.\w+$/, "").replace(/^(crop|zoom|tight|hdr\d*|names|edges|contact|sheet|view_screen)_/i, "").replace(/^s(?=1[5-9]\d\d_)/i, "").split(/[_\s]+|-(?=[a-z])|(?<=[a-z])-/i).filter(Boolean);
+  let year = "";
+  const parts = [];
+  const run = []; // words that belong together: a name, a township
+  const close = () => run.length && parts.push(run.splice(0).join(" "));
+  for (const [i, word] of words.entries()) {
+    const dated = !year && word.match(/^([a-z]{2})?(1[5-9]\d\d)$/i);
+    const numbered = word.match(/^(pg|p|n|img|ed)(\d[\d-]*)$/i);
+    if (dated && (!dated[1] || STATES[dated[1].toLowerCase()])) {
+      year = dated[2];
+      if (dated[1]) parts.push(STATES[dated[1].toLowerCase()]);
+    } else if (numbered) close(), parts.push(`${NUMBERED[numbered[1].toLowerCase()]}${/-/.test(numbered[2]) ? "s" : ""} ${numbered[2].replace("-", "–")}`);
+    else if (year && i < 3 && STATES[word.toLowerCase()]) close(), parts.push(STATES[word.toLowerCase()]);
+    else run.push(word.replace(/^(cont|idx|bap)(\d*)$/i, (_, w, n) => [SHORT[w.toLowerCase()], n].filter(Boolean).join(" ")).replace(/^[^ ]+$/, (w) => (Object.values(SHORT).includes(w) ? w : spell(w, surnames))));
+  }
+  close();
+  return cap([year, ...parts, made].filter(Boolean).join(", "));
+}
 function wholeResearch(raw, names) {
   const given = raw.family || {};
   const context = given.context_essays || {};
@@ -129,11 +172,24 @@ function wholeResearch(raw, names) {
   const essays = (x) => rowsOf(x).map((e) => ({ ...e, id: text(e.id) || slugOf(e.title), title: text(e.title) || "Untitled", essay: text(e.essay), sources: refs(e.sources) }));
   const row = (x) => (Array.isArray(x) ? x : isRow(x) ? [x.title, x.where, x.url] : [x]).map(text);
   // The first rounds list the files of a record in `pages`, the sixth names one in `path`.
-  const archive = rowsOf(raw.archive).map((a, i) => {
+  const spell = speller([...Object.values(names), ...Object.values(given.sources || {}).flat().map(text).filter((t) => !/^https?:/.test(t))]);
+  const surnames = [...new Set(Object.values(names).map((n) => n.split(" ").at(-1).toLowerCase()))].filter((n) => /^\p{L}{4,}$/u.test(n)).sort((a, b) => b.length - a.length);
+  // Only for a record that the research gave no title of its own
+  const untitled = (a, filename) => filename && [text(a.title)].some((t) => !t || t === filename || t.endsWith(` · ${filename.replace(/\.\w+$/, "").replaceAll("_", " ")}`));
+  // A picture that is kept back is called like the others kept back for the same reason, "Bavarian parish registers · …"
+  const kept = new Map(rowsOf(raw.archive).filter((a) => !a.path && !a.pages?.length && a.rights && !untitled(a, text(a.filename)) && / · /.test(a.title)).map((a) => [a.rights, a.title.split(" · ")[0]]));
+  const nameOf = (a, filename, pages) => {
+    if (!untitled(a, filename)) return "";
+    const title = fileTitle(filename, spell, surnames);
+    return title && !pages.length && kept.has(a.rights) ? `${kept.get(a.rights)} · ${title}` : title;
+  };
+  const rowsIn = rowsOf(raw.archive).map((a, i) => {
     const pages = ids(a.pages?.length ? a.pages : a.path).map(text);
     const filename = text(a.filename) || (pages[0] || "").split("/").pop();
-    return { ...a, id: a.id ?? `row${i + 1}`, title: text(a.title) || filename || "Untitled", branch: text(a.branch) || "Other", filename, rights: text(a.rights), reason: text(a.reason), keys: refs(a.keys), pages };
+    return { ...a, id: a.id ?? `row${i + 1}`, title: nameOf(a, filename, pages) || text(a.title) || "Untitled", working: a.working === true || (pages.length > 0 && untitled(a, filename) && WORKING.test(filename)), branch: text(a.branch) || "Other", filename, rights: text(a.rights), reason: text(a.reason), keys: refs(a.keys), pages };
   });
+  // Working images are all there, in a group of their own at the end.
+  const archive = [...rowsIn.filter((a) => !a.working), ...rowsIn.filter((a) => a.working).map((a) => ({ ...a, collection: a.branch, branch: "Working images" }))];
   // The first notebooks hold every entry in full. Those of the sixth round name people by number, stories and relatives by title, and
   // only count links and couples. Entries stay entries; what is only counted or named becomes a plain fact.
   const notebooks = rowsOf(raw.branches).map((b, i) => {
@@ -369,9 +425,9 @@ export function readResearch(raw, family) {
           id,
           file,
           a.pages.length > 1 ? `${a.title}, page ${i + 1}` : a.title,
-          [a.branch.replaceAll(" · ", ", "), a.rights].filter(Boolean).join(". "),
+          [(a.collection || a.branch).replaceAll(" · ", ", "), a.rights].filter(Boolean).join(". "),
           cited[a.keys[0]]?.[2],
-          { sources: a.keys, group: a.branch },
+          { sources: a.keys, group: a.branch, working: a.working },
         ),
       ),
   );
@@ -415,6 +471,8 @@ export function readResearch(raw, family) {
       id: a.id,
       title: tidy(a.title),
       branch: a.branch,
+      collection: a.collection || a.branch,
+      working: a.working,
       filename: a.filename,
       rights: a.rights,
       reason: a.reason,

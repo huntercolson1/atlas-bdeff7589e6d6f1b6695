@@ -103,3 +103,72 @@ export const otherFields = (record, known) =>
   Object.entries(record)
     .filter(([key, value]) => !known.includes(key) && !key.startsWith("_") && wordsIn(value))
     .map(([key, value]) => [sentence(key), value]);
+
+// ---------- Working notes
+// The research keeps notes on where a copy was saved and which program read it, and shouts its verdicts. Neither is for the reader.
+const WORKING = /codex|\bOCR\b|playwright|\bround\d|\bkb-[0-9a-f]{8}|\w_\w[\w-]*\.\w{3}|\/\w[\w.*-]*\.(?:txt|json|png|jpg)\b/i;
+const SAVED = /codex|playwright|\bround\d|\bkb-[0-9a-f]{8}|(?:\/|\w_)[\w.*-]*\.(?:txt|json|png|jpg)\b/i;
+const GRADE = "(?:HIGHLY PROBABLE|PROBABLE|SPECULATIVE|DISPROVEN|DISPROVED|CONFIRMED|UNCONFIRMED|UNRESOLVED|RESOLVED|UNPROVEN|PROVEN|CONFLICTED|CONFLICT|CANDIDATE|POSSIBLE|UPGRADED|DOWNGRADED|REJECTED|OMITTING|POSITIVE|NEGATIVE|AUDITED|BLOCKED|LITERAL|ZERO|BOTH|ONLY|SOLE|NONE|SAME|FIRST|AFTER|BEFORE|NOT|NEVER|OPEN)";
+// Beside other words in capitals it is the record that is written so, and it stays.
+const SHOUTED = new RegExp(`(?<![\\p{Lu}\\d]{2}[ ,/&-]{1,3})\\b${GRADE}(?:(?: / | & |, |/)${GRADE})*\\b(?![ ,/&-]{1,3}[\\p{Lu}\\d]{2})`, "gu");
+// Whole headings in capitals: "CANDIDATE / SPECULATIVE FATHER OF SHADRACK KNIGHT JR."
+const HEADING = /\b\p{Lu}[\p{Lu}'’-]+\.?(?:(?: \/ | & |[ /])\p{Lu}[\p{Lu}'’-]+\.?)+(?![\p{L}\d])/gu;
+const ROLE = /\b(?:FATHER|MOTHER|PARENTS?|LINK|STORY|TO CONFIRMED|PRIMARY-SOURCE)\b/;
+const PLAIN = new RegExp(`^(?:${GRADE}|FATHER|MOTHER|PARENTS?|LINK|STORY|PRIMARY-SOURCE|HIGHLY|OF|TO|AND|THE)$`);
+const calmer = (run) => (ROLE.test(run) && new RegExp(`\\b${GRADE}\\b`).test(run) ? run.replace(/[^ /]+/g, (w) => (PLAIN.test(w) ? w.toLowerCase() : w[0] + w.slice(1).toLowerCase())) : run);
+// The research's own numbers for people: "James Manley (c100, born about 1786)". Four digits are a year: "(c1850)".
+const NUMBER = "[bc]\\d{1,3}(?!\\d)";
+const NUMBERED = new RegExp(`\\s*\\(${NUMBER}(?:(?:, | and | & )${NUMBER})*\\)|(?<=\\()${NUMBER}(?:, |; )`, "g");
+const SEVERAL = `${NUMBER}(?:/${NUMBER})*`;
+const LINKED = new RegExp(`(?<![\\w/])(${SEVERAL})->(${SEVERAL})`, "g");
+const NAMED = new RegExp(`(?<![\\w/])${NUMBER} (?:\\((\\p{Lu}[^()]*)\\)|(?=\\p{Lu}\\p{Ll}))`, "gu");
+const TWICE = new RegExp(`(?<=\\p{Ll}) ${NUMBER}(?=\\))`, "gu");
+const ALONE = new RegExp(`(?<=\\b(?:of|to|our|is|and|for|upgrade|confirm) )${SEVERAL}(?![\\w-])`, "g");
+export const numbered = new Map(); // a person's number -> the name, from the family file
+const nameOf = (run) => run.split("/").map((n) => numbered.get(+n.slice(1))?.replace(/ \(candidate\)|[?[\]]/gi, "") || n).join(" and ");
+const withoutNumbers = (s) =>
+  s
+    .replace(NUMBERED, "")
+    .replace(LINKED, (all, child, parents) => `${nameOf(child)} to ${nameOf(parents)}`)
+    .replace(NAMED, (all, name = "") => name)
+    .replace(TWICE, "")
+    .replace(ALONE, nameOf);
+const LOUD = /\bIMPORTANT CONFLICT: /g;
+function spoken(text, key) {
+  let s = /transcription/.test(key) || !/[bc]\d/.test(text) ? text : withoutNumbers(text);
+  if (key !== "transcription") s = s.replace(LOUD, "");
+  if (WORKING.test(s))
+    s = s
+      .replace(/(?:\bDev\w* )?\bresearch\/round\d[\w./-]*(?:[;,] )?/g, "")
+      .replace(/\s*\(([^()]*)\)/g, (all, inside) => {
+        if (!SAVED.test(inside) || /https?:/.test(inside)) return all;
+        const kept = inside.split(/[,;] /).filter((part) => !SAVED.test(part));
+        return kept.length ? ` (${kept.join(", ")})` : "";
+      })
+      .replace(/\bAs cited by Codex\b/g, "As cited earlier")
+      .replace(/\bPrior round & Codex (?:original|verified)\b/gi, "Earlier copies of")
+      .replace(/\bPrior Codex\b/g, "Earlier")
+      .replace(/(^|[.!?] )Codex evidence/g, "$1Earlier evidence").replace(/(^|[.!?] )Codex previously/g, "$1Previously").replace(/\bCodex /g, "")
+      .replace(/\bread through OCR\b/g, "read by a computer")
+      .replace(/\bNARA OCR\b/g, "read by computer, NARA")
+      .replace(/\b[a-z\d]+(?:_(?!djvu)[a-z\d]+)+(?:-\d+)?\.(?:png|jpg|txt)\b/g, (name) => name.replace(/\.\w+$/, "").replace(/_/g, " "))
+      .replace(/ +([,.;:])(?=\s|$)/g, "$1")
+      .replace(/ {2,}/g, " ")
+      .trim();
+  // The verdict in front of a text is for the pages to read ("DISPROVEN: James Whaley…"). A transcription keeps every letter.
+  const start = /^[\p{Lu} /()-]+:/u.exec(s)?.[0].length || 0;
+  if (!/title|transcription/.test(key) && /\p{Ll}{3}/u.test(s)) s = s.replace(HEADING, (run, at) => (at ? calmer(run) : cap(calmer(run))));
+  return !/transcription/.test(key) && /\p{Lu}{4}|\bNOT\b/u.test(s) && /\p{Ll}{3}/u.test(s)
+    ? s.replace(SHOUTED, (word, at) => (at < start ? word : /(?:^|[.!?:]\s+|["“'‘([]|\n)$/.test(s.slice(0, at)) && !/[(\[]$/.test(s.slice(0, at)) ? word[0] + word.slice(1).toLowerCase() : word.toLowerCase()))
+    : s;
+}
+// All texts of a loaded file, except what a computer read from a picture, which is shown letter by letter.
+export function speak(node) {
+  for (const key in node) {
+    const value = node[key];
+    if (typeof value === "string") {
+      if (value.length > 12 && (value.includes(" ") || /^(?:locator|logs)$/.test(key)) && !/^(?:file|path|url)$/.test(key)) node[key] = spoken(value, key);
+    } else if (value && typeof value === "object" && key !== "readings") speak(value);
+  }
+  return node;
+}

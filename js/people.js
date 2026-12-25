@@ -7,7 +7,7 @@
    #people/tree       older links to the tree
    #people/candidates older links to possible ancestors: one of them, or the open questions under Records */
 import { $, $$, calm, el, html, icon, say } from "./dom.js";
-import { P, datesOf, everyone, familyOf, genOf, levelText, levels, loadResearch, relatives, research, thumbOf } from "./model.js";
+import { P, datesOf, everyone, familyOf, genOf, isMale, levelText, levels, loadResearch, relatives, research, thumbOf, smallOf } from "./model.js";
 import { cap, curl, placeName, plain, plural, words } from "./names.js";
 import { quietArt } from "./art.js";
 import { createGlance } from "./glance.js";
@@ -24,7 +24,8 @@ const RECORD =
 const NAME_AFTER = /^ ((?:\p{Lu}[\p{L}.'’-]*)(?: (?:\p{Lu}[\p{L}.'’-]*|["“][^"”]+["”]))*)/u;
 // "#4 Johnny Colson (son of #8 & #9)" reads "Johnny Colson (son of William Perry Colson and Annabell Dean)".
 // Every name becomes a link, except the person the page is about. `met` collects the people linked.
-export function named(text, me, met = new Set()) {
+export const named = (text, me, met) => html`${pieces(text, me, met)}`;
+function pieces(text, me, met = new Set(), link = (person, words) => html`<a class="link" href="#person/${person.id}">${words}</a>`) {
   const out = [];
   let at = 0;
   const source = curl(text);
@@ -34,7 +35,7 @@ export function named(text, me, met = new Set()) {
     const people = [...new Set(all.map((id) => P[id].person))];
     const write = (person, text) => {
       met.add(person);
-      return person === me ? text : html`<a class="link" href="#person/${person.id}">${text}</a>`;
+      return person === me ? text : link(person, text);
     };
     out.push(source.slice(at, m.index));
     at = m.index + m[0].length;
@@ -44,7 +45,63 @@ export function named(text, me, met = new Set()) {
       at += name.length + 1;
     } else people.forEach((person, i) => out.push(i ? (i === people.length - 1 ? " and " : ", ") : "", write(person, curl(person.short))));
   }
-  return html`${out}${source.slice(at)}`;
+  return [...out, source.slice(at)];
+}
+/* Names written out in full, as in a story: the first time someone is named, the name leads to them.
+   near: the people the text can be about. A name that also fits someone else among them, or a relative of theirs, stays plain. */
+export function linker(near, me) {
+  const met = new Set();
+  const crowd = new Set(near.map((p) => p.person));
+  const fits = new Map();
+  const add = (name, who) => {
+    const text = curl(name).replace(/\s+/g, " ").trim();
+    if (/ /.test(text) && !/[[\]?(]|^(?:Unknown|Mrs?\.?) /.test(text)) fits.set(text, (fits.get(text) || new Set()).add(who));
+  };
+  for (const p of crowd) for (const n of spellings(p)) add(n, p);
+  for (const r of relatives) if (relativePeople(r).some((p) => crowd.has(p.person))) for (const n of spellings({ name: relativeName(r), alt: [] })) add(n, r);
+  const known = [...fits].filter(([, who]) => who.size === 1 && crowd.has([...who][0])).map(([name, who]) => [name, [...who][0]]).sort((a, b) => b[0].length - a[0].length);
+  // Longer spellings that fit two people still have to be seen, or a shorter one inside them would be linked.
+  const all = [...fits.keys()].sort((a, b) => b.length - a.length).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  if (!known.length) return (text) => named(text, me, met);
+  const who = new Map(known);
+  const test = new RegExp(`(?<![\\p{L}\\p{N}])(?:${all.join("|")})(?![\\p{L}\\p{N}]|,? (?:Sr|Jr|II|III|IV)\\b)`, "gu");
+  return (text) => {
+    const out = pieces(text, me, met).map((part) => {
+      if (typeof part !== "string") return part;
+      const bits = [];
+      let at = 0;
+      for (const m of part.matchAll(test)) {
+        const person = who.get(m[0]);
+        if (!person || person === me || met.has(person)) continue;
+        met.add(person);
+        bits.push(part.slice(at, m.index), html`<a class="link" href="#person/${person.id}">${m[0]}</a>`);
+        at = m.index + m[0].length;
+      }
+      return html`${bits}${part.slice(at)}`;
+    });
+    return html`${out}`;
+  };
+}
+const NICK = /\s*["“‘(]([^"”’)]+)["”’)]\s*/;
+const RANK = /^(?:(?:Col|Capt|Captain|Rev|Dr|Gov|Judge|Lt|Maj|Major|Gen|Sgt|Cpl|Pvt|Deacon|Elder|Hon|Sir)\.? )+/;
+const TAIL = /,? (?:Sr|Jr|II|III|IV)\.?$/;
+// "Robert E. “Sam” Linton Sr." is also Robert E. Linton Sr., Robert Linton and Sam Linton.
+function spellings(p) {
+  const out = new Set();
+  // "Nancy Jump (unproven tradition)": a name with a remark behind it is one we are not sure of.
+  const others = [...(p.alt || []), ...(p.aka || [])].filter((n) => !/\([^)]*\b[a-z]{4,}/.test(n));
+  for (const name of [p.name, p.short, ...others].filter(Boolean)) {
+    const nick = name.match(NICK)?.[1];
+    const clean = name.replace(NICK, " ").trim();
+    const core = clean.replace(RANK, "").replace(TAIL, "");
+    const parts = core.split(" ");
+    const last = parts.at(-1);
+    for (const n of [name, clean, clean.replace(RANK, ""), core, parts.length > 2 && `${parts[0]} ${last}`, nick && !/\s/.test(nick) && `${nick} ${last}`]) if (n) out.add(n);
+  }
+  if (p.maiden && p.first) out.add(`${p.first} ${p.maiden}`);
+  // A wife is often written with her husband's name, which can make her a namesake of her own daughter.
+  if (p.first && p.unions && !isMale(p.id)) for (const u of p.unions) if (P[u.partner]?.surname) out.add(`${p.first} ${P[u.partner].surname}`);
+  return out;
 }
 export const listOf = (items) => items.map((x, i) => html`${i ? (i === items.length - 1 ? " and " : ", ") : ""}${x}`);
 
@@ -126,16 +183,28 @@ export function relativesOf(person) {
   }
   return out;
 }
+// Brothers and sisters the records name for someone, or name as children of the same parents
+export const siblingsOf = (person) => {
+  const parents = person.ids.flatMap((id) => [P[2 * id], P[2 * id + 1]]).filter(Boolean).map((p) => p.person);
+  return relatives.flatMap((r) => {
+    const { list } = ties(r);
+    const tie = list.find((t) => t.of === person && t.kind === "sibling") || (!list.some((t) => t.of === person) && list.find((t) => t.kind === "child" && parents.includes(t.of)));
+    return tie ? [{ r, word: tie.word.replace(/^(?:daughter|dau)$/, "sister").replace(/^son$/, "brother") }] : [];
+  });
+};
 // Written out plainly: no abbreviations, no shouting, and nobody described by what they are to the starting person.
 const relationText = (r) =>
   cap(
     r.relation
       .replace(/ \((?:\d+x |2x )?(?:maternal |paternal )?(?:great-)+(?:uncle|aunt)\)/gi, "")
       .replace(/; family-reported (?:maternal|paternal) (?:uncle|aunt) of [^;]*/i, "")
+      .replace(/([\p{L}.]+) \((\d{1,4})\)/gu, (m, word, id) => (P[id]?.name.includes(word) ? word : m))
       .replace(/\bdau\./g, "daughter")
       .replace(/ (?:—|·) /g, ". ")
       .replace(/\b[A-Z]{4,}\b/g, (w) => w[0] + w.slice(1).toLowerCase()),
   );
+// The same as plain words: "Sister of Johnny Colson (daughter of William Perry Colson and Annabell Catherine Dean)"
+export const relativeText = (r) => pieces(relationText(r), null, new Set(), (person, words) => words).join("");
 
 // ---------- What the pages share
 const has = (text, q) =>
@@ -157,7 +226,7 @@ const tabs = () =>
     ["glance", "At a glance"],
     ["saved", "Saved"],
   ].filter(([, label]) => label);
-const KEPT = ["family", "sure", "born", "place", "how", "story", "picture"];
+const KEPT = ["family", "sure", "born", "place", "how", "story", "picture", "work"];
 // The filter comes along to the next tab; the words typed in this one stay behind.
 const keep = () => "?" + KEPT.filter((k) => params.has(k)).map((k) => `${k}=${encodeURIComponent(params.get(k)).replaceAll("%2C", ",")}`).join("&");
 
@@ -268,7 +337,7 @@ const apart = (p) => {
 };
 const shot = (p) => {
   const image = p.images.map((id) => research.image?.[id]).find(Boolean);
-  return image && html`<a class="shot" data-gallery href="${imageUrl(image.id)}" aria-label="Picture: ${curl(image.title)}"><img src="${thumbOf(image.file)}" width="44" height="32" alt="" loading="lazy" decoding="async"></a>`;
+  return image && html`<a class="shot" data-gallery href="${imageUrl(image.id)}" aria-label="Picture: ${curl(image.title)}"><img src="${smallOf(image.file)}" width="44" height="32" alt="" loading="lazy" decoding="async"></a>`;
 };
 const row = (p) =>
   html`<tr role="row"><th scope="row" role="rowheader" class="c-name"><a class="name" href="#person/${p.id}">${curl(p.name)}</a>${apart(p)}</th><td role="cell" class="c-dates">${cap(datesOf(p))}</td><td role="cell" class="c-born">${p.living ? "Living" : dateIn(p.birth)}</td><td role="cell" class="c-died">${p.living ? "" : dateIn(p.death)}</td><td role="cell" class="c-where">${placeLine(p)}</td><td role="cell" class="c-sure">${p.id > 1 && !p.living && p.status}</td><td role="cell" class="c-shot">${shot(p)}</td></tr>`;
@@ -433,7 +502,7 @@ function surnames(root) {
       const list = shown();
       out.replaceChildren(
         list.length
-          ? el(html`<div>${research.surnames?.length > 0 && html`<p class="lead soft">Meanings and spellings are possibilities. A name alone does not show that people are related or where they came from.</p>`}<ul class="names">${list.map((g) => html`<li class="kin"><div><h2 class="subheading">${g.name}</h2><p class="soft small">${g.people.length ? `${plural(g.people.length, "person", "people")}${years(g.people) && `, ${years(g.people)}`}` : ""}</p></div><div>${g.notes.map(note(g))}<div class="bearers">${g.people.map((p) => html`<a class="pair" href="#person/${p.id}"><span class="name">${curl(p.short)}</span><span>${datesOf(p)}</span></a>`)}</div></div></li>`)}</ul></div>`)
+          ? el(html`<div>${research.surnames?.length > 0 && html`<p class="lead soft">These are possible meanings and spellings. Two people with the same name aren’t always related, and a name alone doesn’t tell you where someone came from.</p>`}<ul class="names">${list.map((g) => html`<li class="kin"><div><h2 class="subheading">${g.name}</h2><p class="soft small">${g.people.length ? `${plural(g.people.length, "person", "people")}${years(g.people) && `, ${years(g.people)}`}` : ""}</p></div><div>${g.notes.map(note(g))}<div class="bearers">${g.people.map((p) => html`<a class="pair" href="#person/${p.id}"><span class="name">${curl(p.short)}</span><span>${datesOf(p)}</span></a>`)}</div></div></li>`)}</ul></div>`)
           : missing("surnames"),
       );
     },

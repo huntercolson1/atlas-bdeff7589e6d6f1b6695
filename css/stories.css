@@ -68,3 +68,6 @@
   .storypage figure a { background: none; }
   .storypage aside { margin-top: 18pt; }
 }
+
+/* Rows copied from an index run on without a space. */
+.storypage .sources { overflow-wrap: anywhere; }

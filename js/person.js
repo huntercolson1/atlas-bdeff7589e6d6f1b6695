@@ -3,20 +3,26 @@
    #person/12/evidence    the same page, open at "How sure we are" */
 import { quietArt } from "./art.js";
 import { $, el, html, icon, narrow } from "./dom.js";
-import { P, childOf, datesOf, doubt, evidence, isMale, isStrong, levelText, lineTo, loadResearch, parentsOf, research } from "./model.js";
-import { bare, cap, curl, placeText, plain, words } from "./names.js";
-import { doubtRank, named, relativeName, relativeYears, relativesOf } from "./people.js";
+import { P, childOf, datesOf, doubt, evidence, isMale, isStrong, levelText, lineTo, loadResearch, parentsOf, research, loadTexts, texts } from "./model.js";
+import { bare, cap, curl, placeText, plain, plural, words } from "./names.js";
+import { sameWork, tradesOf } from "./filter.js";
+import { doubtRank, linker, named, relativeName, relativeYears, relativesOf } from "./people.js";
 import { lifeChart, moment } from "./lifelines.js";
 import { artBox, datedWork, essay, isCrop, linesNaming, serviceOf, strip, workOf } from "./stories.js";
 import { backLink, params, setParams } from "./router.js";
-import { empty, menu, sourceFold, sourceList } from "./ui.js";
+import { empty, menu, sourceFold, sourceList, awaiting, lost } from "./ui.js";
 import { docKey, findImage, isRibbon, picture } from "./viewer.js";
 import { isSaved, kinship, looked, toggleSaved } from "./you.js";
 
 const STRONG = ["Root", "Confirmed", "Highly probable"];
 const SETTLED = ["", "Root", "Confirmed"];
 const part = (title, body, extra = "") => html`<section class="section ${extra}"><h2>${title}</h2>${body}</section>`;
-const prose = (text, me) => String(text).split(/\n+/).filter(Boolean).map((t) => html`<p>${named(t, me)}</p>`);
+const prose = (text, me, tell = (t) => named(t, me)) => String(text).split(/\n+/).filter(Boolean).map((t) => html`<p>${tell(t)}</p>`);
+// The people the story of a life can name: two generations up and down, and everyone they married
+const around = (p) => {
+  const ids = p.person.ids.flatMap((id) => [id, 2 * id, 2 * id + 1, 4 * id, 4 * id + 1, 4 * id + 2, 4 * id + 3, id ^ 1, id >> 1, (id >> 1) ^ 1, id >> 2]);
+  return [...new Set([...ids, ...p.person.unions.map((u) => u.partner)])].filter((id) => id > 0 && P[id]).map((id) => P[id]);
+};
 
 // ---------- One timeline from two records of the same life
 // The profile's events and the map's stops describe many of the same moments. Pair them by year and shared sources.
@@ -34,7 +40,8 @@ export function life(p) {
   const list = p.events.map((e) => {
     const near = open
       .filter((s) => e.year && s.year === e.year)
-      .map((s) => [s, 3 * s.sources.filter((k) => e.sources.includes(k)).length + overlap(s.text, e.text)])
+      // Nobody is born or dies twice: two entries about it in one year are one.
+      .map((s) => [s, (["Birth", "Death"].some((k) => s.types.includes(k) && (e.type === k || (!e.type && KINDS[k].test(e.text)))) ? 2 : 0) + 3 * s.sources.filter((k) => e.sources.includes(k)).length + overlap(s.text, e.text)])
       .filter(([, score]) => score > 1)
       .sort((a, b) => b[1] - a[1])[0]?.[0];
     if (near) open.splice(open.indexOf(near), 1);
@@ -117,16 +124,19 @@ function headline(e, p) {
   if (short && !/\b(?:Mr|Mrs|Dr|St|Jr|Sr|Co|No|Rev|Capt)$/.test(short[1]) && !/#\d/.test(short[1])) return { head: curl(short[1]), text: [first.slice(short[0].length).trim(), ...rest].filter(Boolean) };
   return { head: "" };
 }
-const SHORT = [[/^(?:about|abt\.?|circa|ca?\.|c\.|around|estimated)\s/i, "c. "], [/^(?:before|bef\.|by)\s/i, "bef. "], [/^(?:after|aft\.)\s/i, "aft. "]];
-const yearLabel = (e) => {
+const SHORT = [[/^(?:about|abt\.?|circa|ca?\.|c\.|around|estimated|between|early|mid|late)[\s-]/i, "c. "], [/^(?:before|bef\.?|by)\s/i, "bef. "], [/^(?:after|aft\.?)\s/i, "aft. "]];
+const yearLabel = (e, p) => {
   if (!e.year) return "";
-  const range = String(e.date).match(/^(\d{4})\s*[-–]\s*(\d{2,4})$/);
-  return range ? `${range[1]}–${range[2]}` : (SHORT.find(([test]) => test.test(e.date))?.[1] || "") + e.year;
+  // The entry may give a bare year where the date under the name says "about".
+  const own = { Birth: p.birth, Death: p.death }[e.type];
+  const date = own?.year === e.year && /^\d{4}$/.test(e.date) ? own.date : e.date;
+  const range = String(date).match(/^(\d{4})\s*[-–]\s*(\d{2,4})$/);
+  return range ? `${range[1]}–${range[2]}` : (SHORT.find(([test]) => test.test(date))?.[1] || "") + e.year;
 };
 function entry(e, p, extra = {}) {
   const { head, used, text = e.text } = headline(e, p);
   const doubtful = unsure(e, p);
-  const year = yearLabel(e);
+  const year = yearLabel(e, p);
   const date = e.date && plain(e.date) !== plain(year) && plain(e.date) !== String(e.year) ? curl(e.date) : "";
   const when = [date, !used && e.place && curl(e.place)].filter(Boolean).join(", ");
   return html`<li class="entry"><time>${year ? year + (doubtful ? "?" : "") : "No date"}</time><div>${extra.scrap && picture(extra.scrap.id, { className: "scrap" })}${head && html`<h3 class="what">${head}${doubtful && html` <span class="tag">${doubtful}</span>`}</h3>`}${when && html`<p class="when">${cap(when)}</p>`}${text.map((t) => html`<p>${named(t, p.person)}</p>`)}${!head && doubtful && html`<p><span class="tag">${doubtful}</span></p>`}${extra.strip}${sourceFold(e.sources)}</div></li>`;
@@ -140,7 +150,7 @@ const moments = (events, p) => {
   const working = jobs.map(({ year, job }) => ({ at: year, text: `${curl(job)} ${year}`, first: "", weight: 2.5 }));
   return events
     .filter((e) => e.year && MOMENTS[e.type] && !(e.type === "Census" && jobs.some((j) => j.year === e.year)))
-    .map((e) => ({ at: moment(e.year, e.date), text: `${MOMENTS[e.type]} ${yearLabel(e)}${unsure(e, p) ? "?" : ""}`, first: { Birth: "birth", Death: "death" }[e.type] || "", weight: Object.keys(MOMENTS).indexOf(e.type) }))
+    .map((e) => ({ at: moment(e.year, e.date), text: `${MOMENTS[e.type]} ${yearLabel(e, p)}${unsure(e, p) ? "?" : ""}`, first: { Birth: "birth", Death: "death" }[e.type] || "", weight: Object.keys(MOMENTS).indexOf(e.type) }))
     .concat(working)
     .filter((m) => !seen.has(m.text) && seen.add(m.text))
     .sort((a, b) => a.weight - b.weight);
@@ -161,7 +171,7 @@ function verdict(p) {
   const { status } = P[worst];
   const end = curl(P[1].short);
   const open = steps.filter((k) => !STRONG.includes(P[k].status));
-  if (SETTLED.includes(status)) return p.proven ? html`Every link from ${p.first} down to ${end} is confirmed.` : html`This line hasn’t been marked as proven yet.`;
+  if (SETTLED.includes(status)) return p.proven ? html`We’re sure about every link from ${p.first} down to ${end}.` : html`We haven’t proven this whole line yet.`;
   const who = (x) => (x.id === p.id ? p.first : html`<a class="link" href="#person/${x.id}">${curl(x.short)}</a>`);
   const step = html`${who(P[worst])} as the ${parentWord(worst)} of ${who(P[childOf(worst)])}`;
   const last = stop(P[childOf(worst)].id === p.id ? p.first : P[childOf(worst)].short);
@@ -230,7 +240,8 @@ function facts(p) {
 // ---------- What waits for the research file
 const mentions = (p, list) => (list || []).some((id) => p.person.ids.includes(+id));
 const isMap = (image) => /\b(?:map|plat|excerpt)\b/i.test(image.title);
-const isPhoto = (image) => /photo/i.test(image.kind || "") && !isMap(image);
+// Printed pages are filed with the photographs. A page number gives them away.
+const isPhoto = (image) => /photo/i.test(image.kind || "") && !isMap(image) && !/\bp\. ?\d/.test(image.title);
 const citedBy = (p) => words([...p.sources, ...p.events.flatMap((e) => e.sources), ...p.person.stops.flatMap((s) => s.sources)]);
 /* Every picture the data links to this person: named with it, in a document about them, or behind a source this page cites.
    Working crops stay out. The same page often exists twice, so a title counts once. */
@@ -281,15 +292,20 @@ const everyoneAt = (image) => [...new Set((image.sources || []).flatMap((k) => [
 const doubtIn = (image) => String(image.caption || "").match(/[^.·]*\bpossible match\b[^.]*\./i)?.[0].trim();
 function thumb({ image, cited }, p) {
   const year = yearsIn(image)[0];
-  const note = [year && !image.title.includes(year) && year, cited && `Cited for ${p.first}`].filter(Boolean).join(". ");
-  return html`<li>${picture(image.id, { className: isRibbon(image.file) ? "shown ribbon" : "shown" })}<span class="name">${curl(image.title)}</span>${note && html`<span class="soft small">${note}</span>`}${doubtIn(image) && html`<span class="soft small">${curl(doubtIn(image))}</span>`}</li>`;
+  const note = [year && !image.title.includes(year) && year, cited && `Used as a source for ${p.first}`].filter(Boolean).join(". ");
+  return html`<li class="${isRibbon(image.file) ? "ribbon" : ""}">${picture(image.id, { className: "shown" })}<span class="name">${curl(image.title.replaceAll(" · ", ", "))}</span>${note && html`<span class="soft small">${note}</span>`}${doubtIn(image) && html`<span class="soft small">${curl(doubtIn(image))}</span>`}</li>`;
 }
 function pictures(p, rest) {
   if (!rest.length) return "";
-  const grid = (list) => html`<ul class="shots">${list.map((x) => thumb(x, p))}</ul>`;
+  // Long strips of a page take a row of their own, after the others.
+  const tiles = (list) => list.length > 0 && html`<ul class="shots">${[...list].sort((a, b) => isRibbon(a.image.file) - isRibbon(b.image.file)).map((x) => thumb(x, p))}</ul>`;
+  const grid = (list) => {
+    const photos = list.filter((x) => isPhoto(x.image));
+    return html`${photos.length > 0 && html`<p class="soft">${photos.length > 1 ? "These pictures show" : "This picture shows"} the world around ${p.first}, not ${p.first} in person.</p>`}${tiles(photos)}${tiles(list.filter((x) => !photos.includes(x)))}`;
+  };
   const [first, more] = [rest.slice(0, 6), rest.slice(6)];
   // A ship or a village is part of a life, not a likeness. This says so before anyone looks.
-  return html`<section class="block"><h2 class="subheading">From the archive</h2>${rest.some((x) => isPhoto(x.image)) && html`<p class="soft">The photographs show the world around ${p.first}, not ${p.first} in person.</p>`}${grid(first)}${more.length > 0 && html`<details class="fold"><summary>${icon("chevron-right")}${more.length} more</summary>${grid(more)}</details>`}</section>`;
+  return html`<section class="block"><h2 class="subheading">From the archive</h2>${grid(first)}${more.length > 0 && html`<details class="fold"><summary>${icon("chevron-right")}${more.length} more</summary>${grid(more)}</details>`}</section>`;
 }
 function papers(p) {
   const documents = research.documents.filter((d) => mentions(p, d.people)).sort((a, b) => (parseInt(a.year) || 9999) - (parseInt(b.year) || 9999));
@@ -299,7 +315,7 @@ function papers(p) {
 function questions(p) {
   const list = research.questions.filter((q) => mentions(p, q.people));
   const notes = research.notebooks.filter((b) => p.notebooks.includes(b.id));
-  return html`${list.length > 0 && html`<h3>Open questions</h3><ul class="plain">${list.map((q) => html`<li><a class="link" href="${q.url}">${curl(q.title.replace(/^[A-Z ]+: /, "").replace(/ \(#\d+\)/g, ""))}</a>${q.status && q.status !== "Open" && html` <span class="soft">${q.status}</span>`}</li>`)}</ul>`}${notes.length > 0 && html`<h3>Research notes</h3><ul class="plain">${notes.map((b) => html`<li><a class="link" href="#records/notes/${b.id}">${curl(b.title)}</a></li>`)}</ul>`}`;
+  return html`${list.length > 0 && html`<h3>Open questions</h3><ul class="plain">${list.map((q) => html`<li><a class="link" href="${q.url}">${curl(q.title.replace(/^[A-Z /]+: /, "").replace(/ \(#\d+\)/g, ""))}</a>${q.status && q.status !== "Open" && html` <span class="soft">${q.status}</span>`}</li>`)}</ul>`}${notes.length > 0 && html`<h3>Research notes</h3><ul class="plain">${notes.map((b) => html`<li><a class="link" href="#records/notes/${b.id}">${curl(b.title)}</a></li>`)}</ul>`}`;
 }
 function sources(p) {
   const cited = words([...p.sources, ...p.events.flatMap((e) => e.sources), ...p.person.stops.flatMap((s) => s.sources), ...(p.link?.sources || [])]).filter((k) => research.byId[k]);
@@ -312,13 +328,36 @@ const vital = (word, v) => {
   const place = v.place && curl(placeText(v.place));
   return v.date || place ? html`<p>${word} ${v.date && curl(v.date)}${v.date && place ? ", " : ""}${place}</p>` : "";
 };
+// Work that others in the family did too leads to them.
+const linkedWork = (p) => {
+  const text = workOf(p);
+  const out = [];
+  let at = 0;
+  const places = tradesOf(p)
+    .map(({ job, said }) => ({ job, from: text.toLowerCase().indexOf(curl(said).toLowerCase()), long: curl(said).length, n: sameWork(job).size - 1 }))
+    .filter((x) => x.from >= 0 && x.n > 0)
+    .sort((a, b) => a.from - b.from);
+  for (const { job, from, long, n } of places) {
+    if (from < at) continue;
+    out.push(text.slice(at, from), html`<a class="link" href="#people?work=${encodeURIComponent(job)}" data-tip="${plural(n, "other")} in the family">${text.slice(from, from + long)}</a>`);
+    at = from + long;
+  }
+  return html`${out}${text.slice(at)}`;
+};
 const save = (p) => {
   const on = isSaved(p);
   return html`<button type="button" class="btn only" data-save aria-pressed="${String(on)}" aria-label="${on ? "Remove from saved" : "Save"}" data-tip="${on ? "Saved" : "Save"}">${icon("bookmark")}</button>`;
 };
-// The pictures stand inside the timeline, so the page waits for them a moment rather than move under the reader.
+// The pictures stand inside the timeline, so the page waits for them a moment rather than move under the reader. The life
+// itself, the notes and the records are most of the page, so for those it waits until they are here.
 const open = (root, [id, at], saved) =>
-  research.ready || !P[id] || P[id].living ? show(root, [id, at], saved) : Promise.race([loadResearch().catch(console.warn), new Promise((go) => setTimeout(go, 900))]).then(() => show(root, [id, at], saved));
+  !P[id] || P[id].living || (texts.ready && research.ready)
+    ? show(root, [id, at], saved)
+    : awaiting(
+        root,
+        el(html`<article class="page personpage"><header class="head">${backLink("People", "#people")}<h1 class="title" tabindex="-1">${curl(P[id].name)}</h1></header></article>`),
+        Promise.all([loadTexts().catch(console.warn), Promise.race([loadResearch().catch(console.warn), new Promise((go) => setTimeout(go, 900))])]),
+      ).then((here) => here && show(root, [id, at], saved));
 function show(root, [id, at], saved) {
   const p = P[id];
   if (!p) return void root.append(el(html`<div class="page personpage lost">${empty("No one is here", "The address may be mistyped, or the tree may have changed.", html`<div class="buttons"><a class="btn primary" href="#family">Open the tree</a><a class="btn" href="#people">See everyone</a></div>`, quietArt("nothing"))}</div>`));
@@ -338,7 +377,7 @@ function show(root, [id, at], saved) {
     <header class="head">
       ${backLink("People", "#people")}
       <h1 class="title" tabindex="-1">${curl(p.name)}</h1>
-      <div class="soft vitals">${hidden ? html`<p>Living</p>` : dates.length ? dates : html`<p>${cap(p.years) || "Dates not known"}</p>`}${!hidden && workOf(p) && html`<p>${workOf(p)}</p>`}${!hidden && serviceOf(p) && html`<p>${serviceOf(p)}</p>`}${p.id > 1 && html`<p>${kinship(p)}</p>`}${p.id > 1 && !hidden && doubt(p) && html`<p>${doubt(p)} as the ${parentWord(p.id)} of ${curl(P[childOf(p.id)].first)}</p>`}</div>
+      <div class="soft vitals">${hidden ? html`<p>Living</p>` : dates.length ? dates : html`<p>${cap(p.years) || "Dates not known"}</p>`}${!hidden && workOf(p) && html`<p>${linkedWork(p)}</p>`}${!hidden && serviceOf(p) && html`<p>${serviceOf(p)}</p>`}${p.id > 1 && html`<p>${kinship(p)}</p>`}${p.id > 1 && !hidden && doubt(p) && html`<p>${doubt(p)} as the ${parentWord(p.id)} of ${curl(P[childOf(p.id)].first)}</p>`}</div>
     </header>
     <div class="acts buttons noprint">
       <a class="btn primary" href="#family/${p.id}">Show in the tree</a>
@@ -362,7 +401,8 @@ function show(root, [id, at], saved) {
       </div>
     </div>
     ${!hidden && html`<div class="body" data-gallery>
-      ${p.story && html`<section class="block"><h2 class="vh">Life</h2><div class="reading">${prose(p.story, p.person)}</div></section>`}
+      ${lost("The longer texts on this page")}
+      ${p.story && html`<section class="block"><h2 class="vh">Life</h2><div class="reading">${prose(p.story, p.person, linker(around(p), p.person))}</div></section>`}
       ${events.length > 0 && html`<section class="block"><h2 class="subheading">What the records say</h2><ol class="events">${rows()}</ol></section>`}
       <div class="pictures"></div>
       <div class="papers"></div>
@@ -372,7 +412,7 @@ function show(root, [id, at], saved) {
         ${others.map((k) => html`<p>${p.first} holds two places in the tree. The other line runs through ${curl(P[childOf(k)].short)}${stop(P[childOf(k)].short)} <a class="link" href="#person/${k}">See that line</a></p>`)}
         ${p.id > 1 && html`<h3>Step by step</h3>${chain(p)}`}
         ${p.conflicts && html`<h3>Where the records disagree</h3>${prose(p.conflicts, p.person)}`}
-        ${p.questions && html`<h3>What is still missing</h3>${prose(p.questions, p.person)}`}
+        ${p.questions && html`<h3>What we’re still looking for</h3>${prose(p.questions, p.person)}`}
         ${p.alternatives.length > 0 && html`<h3>Other possible parents</h3>${p.alternatives.map((a) => html`<p>${curl(`${a.name}. ${a.text}`)}</p>${sourceFold(a.sources)}`)}`}
         <div class="asked"></div><div class="cited"></div>
       </div></section>`}

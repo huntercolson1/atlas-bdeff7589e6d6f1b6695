@@ -3,12 +3,12 @@
    #stories/N          one story, numbered as in the data */
 import { artFor, drawIn, quietArt } from "./art.js";
 import { $, el, html, icon } from "./dom.js";
-import { P, datesOf, familyOf, isStrong, loadResearch, research, sizeOf, stops, stories, thumbOf } from "./model.js";
+import { P, datesOf, familyOf, isStrong, loadResearch, research, sizeOf, stops, stories, thumbOf, loadTexts, texts } from "./model.js";
 import { bare, cap, curl, placeName, plain, plural, words } from "./names.js";
-import { named } from "./people.js";
+import { linker } from "./people.js";
 import { backLink, onParams, params, setParams } from "./router.js";
 import { SITE } from "./site.js";
-import { empty, sourceFold, sourceList } from "./ui.js";
+import { empty, sourceFold, sourceList, awaiting, lost } from "./ui.js";
 import { findImage, imageUrl, isRibbon } from "./viewer.js";
 
 export const cast = (s) => [...new Map(s.people.filter((id) => P[id]).map((id) => [P[id].person, P[id]])).values()];
@@ -37,7 +37,7 @@ export const inOrder = () => {
 export const artBox = (s, { told } = {}) => html`<span class="art">${artFor(s, { ratio: "wide", family: familiesOf(s)[0], told })}</span>`;
 
 /* A picture at its own proportions, with what it is and where it comes from. Pressing it opens the viewer. */
-export function figure(image, { sizes = "(max-width: 760px) 100vw, 720px" } = {}) {
+export function figure(image, { sizes = "(max-width: 760px) 50vw, 720px" } = {}) {
   const [w, h] = sizeOf(image.file);
   const thumb = thumbOf(image.file);
   const small = Math.min(w, isRibbon(image.file) ? 1400 : 720);
@@ -150,7 +150,27 @@ function wordsOf(lines, i) {
   const full = /family name|surname/i.test(head[name]) ? `${cells[name]} ${cells[name + 1] || ""}` : cells[name];
   return { said: [full, pick(head, cells, /relation/i), pick(head, cells, AGE), work].filter(Boolean).join(", "), work, head };
 }
-/* The strip: a window on the scan itself, in its own proportions, so its room is kept before the scan arrives. */
+/* The strip is a window on a small picture of the one line, which tools/thumbs.mjs cuts from the scan. cutOf is the piece it cuts,
+   as shares of the page; both have to agree. */
+function cutOf(lines, i) {
+  const [x, y, wide, tall] = lines[i].box;
+  const close = [lines[i - 1], lines[i + 1]].some((l) => l && NOT_SHOWN.test(l.text));
+  const left = Math.max(0, x);
+  const top = Math.max(0, y + tall * (close ? 0.06 : -0.08));
+  return { close, left, top, wide: Math.min(1, x + wide) - left, tall: Math.min(1, y + tall * (close ? 0.96 : 1.22)) - top };
+}
+// Where the small picture is missing, the window looks at the whole scan instead.
+document.addEventListener(
+  "error",
+  (e) => {
+    const { scan, window: place } = e.target.dataset || {};
+    if (!scan) return;
+    delete e.target.dataset.scan;
+    e.target.closest(".cut").style.cssText = place;
+    e.target.src = scan;
+  },
+  true,
+);
 export function strip(image, i, { caption = "" } = {}) {
   const { lines = [], language = "en" } = research.readings?.[image.file] || {};
   const line = lines[i];
@@ -160,13 +180,16 @@ export function strip(image, i, { caption = "" } = {}) {
   const form = head && FORMS.find((f) => head.some((c) => f.is.test(c)));
   const [x, y, width, height] = line.box;
   // The box reaches a little into the lines above and below. A whole line on a tilted page needs more, unless someone living may stand beside it.
-  const roomy = !form && ![lines[i - 1], lines[i + 1]].some((l) => l && NOT_SHOWN.test(l.text));
+  const cut = cutOf(lines, i);
+  const roomy = !form && !cut.close;
   const top = y + height * (roomy ? -0.08 : 0.06);
   const tall = height * (roomy ? 1.3 : 0.9);
   const pieces = (form ? (work ? [form.name, form.work] : [form.long]) : [[0, 1]]).map(([from, to]) => {
     const [left, wide] = [x + from * width, (to - from) * width];
-    const style = `--a:${((wide * w) / (tall * h)).toFixed(3)};--iw:${(100 / wide).toFixed(2)}%;--il:${((-left / wide) * 100).toFixed(2)}%;--it:${((-top / tall) * 100).toFixed(2)}%`;
-    return html`<span class="cut ${roomy ? "roomy" : ""}" style="${style}"><img src="${image.file}" width="${w}" height="${h}" alt="" loading="lazy" decoding="async"></span>`;
+    // The window, seen from a picture that shows this part of the page
+    const seen = (part) =>
+      `--a:${((wide * w) / (tall * h)).toFixed(3)};--iw:${((part.wide / wide) * 100).toFixed(2)}%;--il:${(((part.left - left) / wide) * 100).toFixed(2)}%;--it:${(((part.top - top) / tall) * 100).toFixed(2)}%`;
+    return html`<span class="cut ${roomy ? "roomy" : ""}" style="${seen(cut)}"><img src="thumbs/lines/${image.file.replace(/\.\w+$/, "")}-${i}.webp" data-scan="${image.file}" data-window="${seen({ left: 0, top: 0, wide: 1 })}" width="${Math.round(cut.wide * w)}" height="${Math.round(cut.tall * h)}" alt="" loading="lazy" decoding="async"></span>`;
   });
   return html`<figure class="handline"><div class="hand" tabindex="0" role="group" aria-label="The line on the page"><a href="${imageUrl(image.id)}" aria-label="Open the page: ${curl(image.title)}">${pieces}</a></div><figcaption><span lang="${language}">${curl(said)}</span>${line.english && html`<span>${curl(line.english)}</span>`}${caption && html`<span>${curl(caption)}</span>`}<span class="soft small">Read by computer. Check it against the image.</span></figcaption></figure>`;
 }
@@ -217,7 +240,7 @@ const eventsIn = (s) => {
 };
 const FEW = 12;
 /* A retelling from _data/more.json, in its own order. Each part may carry one picture, or one line cut out of a page. */
-function retold(s) {
+function retold(s, tell) {
   const shown = new Set();
   const paged = [...research.images, ...(research.gallery || [])];
   const parts = s.parts.map((part) => {
@@ -226,7 +249,7 @@ function retold(s) {
     const fresh = image && !shown.has(mark);
     if (fresh) shown.add(mark);
     const show = !fresh ? "" : (part.line != null && strip(image, part.line, { caption: part.caption })) || figure(part.caption ? { ...image, title: part.caption, caption: "" } : image);
-    return html`<section class="told">${part.title && html`<h2 class="heading">${curl(part.title)}</h2>`}<div class="reading">${String(part.text || "").split(/\n+/).filter(Boolean).map((t) => html`<p>${named(t)}</p>`)}</div>${show}${part.sources?.length > 0 && sourceFold(part.sources)}</section>`;
+    return html`<section class="told">${part.title && html`<h2 class="heading">${curl(part.title)}</h2>`}<div class="reading">${String(part.text || "").split(/\n+/).filter(Boolean).map((t) => html`<p>${tell(t)}</p>`)}</div>${show}${part.sources?.length > 0 && sourceFold(part.sources)}</section>`;
   });
   return { parts, used: new Set([...shown].map((m) => m.slice(0, m.lastIndexOf(" ")))) };
 }
@@ -243,7 +266,8 @@ function read(root, s) {
     where.get(name).add(P[e.person].person);
   }
   const mapped = people.filter((p) => p.person.stops.some((x) => x.mapped) && !p.living);
-  const { parts, used } = retold(s);
+  const tell = linker(people);
+  const { parts, used } = retold(s, tell);
   const images = s.images.map((id) => findImage(id)).filter((i) => i && !used.has(i.file));
   const notes = (research.essays || []).filter((e) => (s.background || []).includes(e.title));
   const paragraphs = s.text.filter(Boolean).flatMap((t) => t.split(/\n+/));
@@ -252,7 +276,8 @@ function read(root, s) {
     <div class="acts buttons noprint"><button type="button" class="btn" data-share>${icon("share")}Share</button></div>
     <div class="body" data-gallery>
       ${artBox(s, { told: true })}
-      ${parts.length ? parts : html`<div class="reading">${paragraphs.map((t) => html`<p>${named(t)}</p>`)}</div>`}
+      ${lost("This story")}
+      ${parts.length ? parts : html`<div class="reading">${paragraphs.map((t) => html`<p>${tell(t)}</p>`)}</div>`}
       ${s.caution && html`<p class="caution">${s.caution}</p>`}
       ${images.length > 0 && html`<section class="pictures"><h2 class="subheading">${images.every((i) => /photo/i.test(i.kind || "")) ? "Pictures" : "Pictures and records"}</h2>${images.map((i) => figure(i))}</section>`}
       ${notes.length > 0 && html`<section><h2 class="subheading">Background</h2>${notes.map(essay)}</section>`}
@@ -277,7 +302,14 @@ export default {
   open(root, [n]) {
     if (!n) return list(root);
     const s = stories.find((x) => x.n === +n);
-    if (s) return research.ready ? read(root, s) : loadResearch().catch(console.warn).then(() => read(root, s));
+    if (s)
+      return texts.ready && research.ready
+        ? read(root, s)
+        : awaiting(
+            root,
+            el(html`<article class="page storypage"><header class="head">${backLink("Stories", "#stories")}<h1 class="title" tabindex="-1">${curl(s.title)}</h1><p class="when soft">${whenOf(s)}</p></header></article>`),
+            Promise.all([loadTexts().catch(console.warn), loadResearch().catch(console.warn)]),
+          ).then((here) => here && read(root, s));
     root.append(el(html`<div class="page storypage lost">${empty("That story isn’t here", "The address may be mistyped, or the story has moved.", html`<div class="buttons"><a class="btn" href="#stories">See all stories</a></div>`, quietArt("nothing"))}</div>`));
   },
   update: () => false,

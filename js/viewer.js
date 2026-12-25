@@ -5,14 +5,14 @@ import { $, $$, clamp, el, html, icon, memory, narrow, raw, say } from "./dom.js
 import { createCamera, settle } from "./camera.js";
 import { P, everyone, loadResearch, research, sizeOf, stories, thumbOf, smallOf } from "./model.js";
 import { cap, curl, sentence } from "./names.js";
-import { replace } from "./router.js";
+import { parse, replace } from "./router.js";
 import { createSheet } from "./sheet.js";
 import { personRow, segmented } from "./ui.js";
 
 export const imageUrl = (id) => "#records/image/" + String(id).split("/").map(encodeURIComponent).join("/");
 export const imageIn = (hash) => {
   const path = String(hash || "").split("?")[0];
-  return path.startsWith("#records/image/") ? path.slice(15).split("/").map(decodeURIComponent).join("/") : "";
+  return path.startsWith("#records/image/") ? parse(path).slice(2).join("/") : "";
 };
 // A picture by its id or file name. A file without an entry of its own is named after the file.
 export const findImage = (id) =>
@@ -47,12 +47,33 @@ const tidy = (s) => curl(String(s || "").replaceAll(" Â· ", ", ").replace(/\s*â€
 
 // A picture that opens in the viewer. Pictures that share a [data-gallery] parent can be paged through.
 // more: further pages of the same record, which follow this one.
-export const picture = (id, { className = "", sizes, more = [] } = {}) => {
+// near: for long lists of large pictures. Browsers fetch far ahead, so every picture comes small first and sharp once it is near the screen.
+export const picture = (id, { className = "", sizes, more = [], near } = {}) => {
   const image = findImage(id);
   if (!image) return "";
   const [w, h] = sizeOf(image.file);
-  return html`<a class="picture ${className}" style="--r:${(w / h).toFixed(3)}" href="${imageUrl(image.id)}" ${more.length ? html`data-more="${more.join("|")}"` : ""} aria-label="Open the picture: ${tidy(image.title)}"><img src="${thumbOf(image.file)}" width="${w}" height="${h}" loading="lazy" decoding="async" alt="" ${sizes ? raw(`sizes="${sizes}"`) : ""}></a>`;
+  return html`<a class="picture ${className}" style="--r:${(w / h).toFixed(3)}" href="${imageUrl(image.id)}" ${more.length ? html`data-more="${more.join("|")}"` : ""} aria-label="Open the picture: ${tidy(image.title)}"><img src="${thumbOf(image.file)}" width="${w}" height="${h}" loading="lazy" decoding="async" alt="" ${near ? html`srcset="${set(smallOf(image.file))} 240w, ${set(thumbOf(image.file))} 720w" sizes="80px" data-near` : sizes ? raw(`sizes="${sizes}"`) : ""}></a>`;
 };
+const set = (address) => address.replace(/[ ,]/g, encodeURIComponent); // spaces and commas mean something in a srcset
+const nearby = new IntersectionObserver(
+  (seen) => {
+    for (const { target, isIntersecting } of seen) {
+      if (!isIntersecting) continue;
+      nearby.unobserve(target);
+      target.sizes = "720px";
+    }
+  },
+  { rootMargin: "10% 0px" },
+);
+document.addEventListener(
+  "load",
+  (e) => {
+    if (!e.target.dataset || !("near" in e.target.dataset)) return;
+    delete e.target.dataset.near;
+    nearby.observe(e.target);
+  },
+  true,
+);
 export const listIn = (node) => [...new Set($$('a[href^="#records/image/"]', node).flatMap((a) => [imageIn(a.getAttribute("href")), ...(a.dataset.more || "").split("|")]).filter(Boolean))];
 
 // ---------- The open viewer

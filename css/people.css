@@ -148,12 +148,17 @@
 .personpage .chain li > details > div { padding: 0 0 var(--space-3) 24px; }
 
 /* Pictures keep their own proportions, and their room, before they arrive. */
+/* Rows copied from an index run on without a space. */
+.personpage .sources { overflow-wrap: anywhere; }
 .personpage .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
 .personpage .shots .shown { display: block; aspect-ratio: 4 / 3; margin-bottom: var(--space-2); border-radius: var(--radius-l); overflow: hidden; background: var(--quiet); }
 .personpage .shots .shown img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
-.personpage .shots .shown.ribbon img { object-fit: contain; }
+.personpage .shots .ribbon { grid-column: 1 / -1; }
+.personpage .shots .ribbon .shown { aspect-ratio: auto; }
+.personpage .shots .ribbon img { height: auto; }
 .personpage .shots span { display: block; overflow-wrap: break-word; }
 .personpage .shots .name { font-size: 15px; line-height: 20px; text-wrap: pretty; }
+.personpage .shots + .shots { margin-top: var(--space-5); }
 .personpage .shots + .fold, .personpage .fold .shots { margin-top: var(--space-4); }
 .personpage .scrap { float: right; display: block; width: 96px; aspect-ratio: var(--r); max-height: 128px; margin: 4px 0 var(--space-2) var(--space-4); border-radius: var(--radius-s); overflow: hidden; background: var(--quiet); }
 .personpage .scrap img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
@@ -162,6 +167,7 @@
 /* One line of handwriting, cut out of its page */
 .handline { margin: var(--space-2) 0; }
 .handline .hand { overflow-x: auto; border-radius: var(--radius-s); scrollbar-width: thin; }
+.handline .hand a:focus-visible { outline-offset: -2px; } /* the frame would cut it off */
 .handline .hand:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .handline .hand a { display: flex; gap: var(--space-2); width: max-content; min-height: 44px; align-items: center; background: none; border-radius: 0; }
 .handline .cut { position: relative; flex: none; height: 34px; aspect-ratio: var(--a); overflow: hidden; border-radius: var(--radius-s); background: var(--quiet); }

@@ -7,6 +7,9 @@
 /* A piece lies on the page like paper: nearly straight, with a thin soft shadow and no frame. */
 .wall-piece { position: absolute; -webkit-user-drag: none; -webkit-tap-highlight-color: transparent; outline: 0; }
 .wall-paper { position: absolute; inset: 0; background: var(--quiet); transform: rotate(var(--tilt)); box-shadow: 0 0 0 0.5px rgb(20 20 19 / 0.1), 0 1px 2px rgb(20 20 19 / 0.1), 0 5px 12px -4px rgb(20 20 19 / 0.14); transition: transform var(--move) var(--ease), box-shadow var(--move) var(--ease); }
+/* From far away nobody can see a shadow, and hundreds of them take a phone seconds to draw. */
+.wall.far .wall-paper, .wall.far .wall-piece::before { box-shadow: none; transition: none; }
+.wall.far .wall-words { display: none; }
 .wall-paper img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .wall-paper .first { animation: wall-in 160ms ease-out; }
 @keyframes wall-in { from { opacity: 0; } }

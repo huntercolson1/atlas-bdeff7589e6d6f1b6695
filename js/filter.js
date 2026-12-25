@@ -4,6 +4,8 @@ import { $, $$, clamp, el, html, icon, narrow } from "./dom.js";
 import { P, everyone, familyOf, levels, loadResearch, stops } from "./model.js";
 import { quietArt } from "./art.js";
 import { onParams, params, setParams } from "./router.js";
+import { countyOf } from "./geo.js";
+import { cap } from "./names.js";
 import { SITE } from "./site.js";
 import { dialog, popover, segmented, select, sideways } from "./ui.js";
 
@@ -21,16 +23,49 @@ export function readFilter() {
     how: HOW[params.get("how")] ? params.get("how") : "lived",
     story: params.has("story"),
     picture: params.has("picture"),
+    work: params.get("work") || "",
   };
 }
-// The states and countries of someone's life: from their events, and from the profile where no event names the place.
+const countyIn = (s) => (s.mapped && countyOf(s) ? `${countyOf(s)}, ${s.state}` : "");
+// The counties, states and countries of someone's life: from their events, and from the profile where no event names the place.
 const endOf = (place) => (place || "").replace(/\s*\([^)]*\)/g, "").replace(/,? (USA|United States)$/, "").split(", ").at(-1).trim();
 const placesOf = (p, how) =>
   new Set([
-    ...p.person.stops.filter((s) => s.types.some((t) => HOW[how][1].test(t))).flatMap((s) => [s.state, s.country]),
+    ...p.person.stops.filter((s) => s.types.some((t) => HOW[how][1].test(t))).flatMap((s) => [countyIn(s), s.state, s.country]),
     ...(p.living ? [] : [how !== "died" && endOf(p.birth.place), how !== "born" && endOf(p.death.place)]),
   ]);
 const inPlace = (p, place, how) => placesOf(p, how).has(place);
+// ---------- The same work
+/* "Pioneer farmer (Oil Springs)" and "Farmer / Pioneer" were both farmers. What the data itself doubts counts for nobody.
+   Answers [{ job, said }]: the work everyone who did it shares, and the words it has in this person's entry. */
+const EXTRA = /^(?:(?:later|retired|pioneer|frontier|colonial|early|major|public|local) )+(?=\w)/i;
+const UNSURE = /\b(?:presumed|inferred|probable|possible|tradition|unconfirmed|lead|verify)\b/i;
+const tradeOf = (said) => {
+  const job = said.toLowerCase();
+  if (/^farm ?(?:labou?r(?:er)?|hand|helper)\b/.test(job)) return "farm laborer";
+  if (/^(?:housewife|keeping house|homemaker)$/.test(job)) return "homemaker";
+  if (/teacher$/.test(job)) return "teacher";
+  return job.match(/ (farmer|planter|landowner|homemaker|miller|mariner|merchant)$/)?.[1] || job;
+};
+export const tradesOf = (p) => {
+  const found = new Map();
+  if (p.living) return [];
+  for (const text of p.person.facts.filter(([label]) => label === "Work").flatMap(([, v]) => [v].flat()))
+    for (const part of String(text || "").replace(/\([^)]*\)/g, (note) => (UNSURE.test(note) ? " (?)" : "")).split(/\s*[/;,]\s*|\s+and\s+/)) {
+      if (part.includes("(?)")) continue;
+      const said = part.replace(/\s+/g, " ").trim().replace(EXTRA, "").replace(/ (?:in|at|for) .*$/, "");
+      if (said.length > 3 && !/^(?:retired|none|unknown|pioneer|at home|retired household)$/i.test(said) && !found.has(tradeOf(said))) found.set(tradeOf(said), said);
+    }
+  return [...found].map(([job, said]) => ({ job, said }));
+};
+let trades; // work -> everyone who did it
+export const sameWork = (job) => {
+  if (!trades) {
+    trades = new Map();
+    for (const p of everyone) for (const t of tradesOf(p)) trades.set(t.job, (trades.get(t.job) || new Set()).add(p.person));
+  }
+  return trades.get(job) || new Set();
+};
 // skip: leave one part out, for counting what the other choices would give
 export function matcher(skip) {
   const f = readFilter();
@@ -40,12 +75,13 @@ export function matcher(skip) {
     (skip === "born" || !f.born || (p.birth.year >= f.born[0] && p.birth.year <= f.born[1])) &&
     (skip === "place" || !f.place || inPlace(p, f.place, f.how)) &&
     (!f.story || p.person.stories.length > 0) &&
-    (!f.picture || p.person.images.length > 0);
+    (!f.picture || p.person.images.length > 0) &&
+    (!f.work || sameWork(f.work).has(p.person));
 }
 export const isFiltered = () => activeParts().length > 0;
 export const filtered = () => everyone.filter(matcher());
 export const onFilter = onParams;
-export const clearFilter = () => setParams({ family: "", sure: "", born: "", place: "", how: "", story: "", picture: "" });
+export const clearFilter = () => setParams({ family: "", sure: "", born: "", place: "", how: "", story: "", picture: "", work: "" });
 
 // Every part that is on, in words, with the change that takes it off
 export function activeParts() {
@@ -58,6 +94,7 @@ export function activeParts() {
     f.place && [`${HOW[f.how][0]} ${f.place}`, { place: "", how: "" }],
     f.story && ["In a story", { story: "" }],
     f.picture && ["Has a picture", { picture: "" }],
+    f.work && [cap(f.work), { work: "" }],
   ].filter((x) => x && x[0]);
 }
 
@@ -102,6 +139,9 @@ export function filterChips({ count } = {}) {
 
 // ---------- The menu, or a sheet on a phone
 const box = html`<span class="box">${icon("check")}</span>`;
+// The list of places is redrawn on every letter; just before that it gets the options that fit.
+let moreFor;
+document.addEventListener("input", (e) => e.target.matches?.('.selectbody [aria-label="Find in Place"]') && moreFor?.(e.target.value.trim()), true);
 function content() {
   const f = readFilter();
   const node = el(html`<div class="filterbody"></div>`);
@@ -168,10 +208,20 @@ function content() {
   for (const s of stops) if (s.state && !states.has(s.state)) states.set(s.state, new Set());
   for (const p of everyone) for (const state of placesOf(p, f.how)) states.get(state)?.add(p.person);
   for (const [state, people] of states) if (!people.size && state !== f.place) states.delete(state);
-  const places = [...states].sort((x, y) => y[1].size - x[1].size).map(([label, set]) => ({ value: label, label, count: set.size }));
+  const counties = new Map();
+  for (const p of everyone) for (const name of placesOf(p, f.how)) if (/ (?:County|Parish), /.test(name)) counties.set(name, (counties.get(name) || new Set()).add(p.person));
+  if (f.place && !states.has(f.place) && !counties.has(f.place)) counties.set(f.place, new Set());
+  const rowsOf = (map, more) => [...map].sort((x, y) => y[1].size - x[1].size || x[0].localeCompare(y[0])).map(([label, set]) => ({ value: label, label, count: set.size, ...more }));
+  // The list opens with the states, and with the county that is chosen. The other counties come when someone types.
+  const first = [{ value: "", label: "Anywhere" }, ...rowsOf(states)];
+  const every = [...first, ...rowsOf(counties, { group: "Counties" })];
+  const short = every.filter((o) => first.includes(o) || o.value === f.place);
+  const where = select({ label: "Place", showLabel: false, searchable: true, options: short, value: f.place, onChange: (v) => setParams({ place: v }) });
+  for (const type of ["click", "keydown"]) where.addEventListener(type, () => (where.options = short), true);
+  moreFor = (typed) => (where.options = typed ? every : short);
   const row = el(html`<fieldset><legend class="label">Place</legend><div class="placerow"></div></fieldset>`);
   $(".placerow", row).append(
-    select({ label: "Place", showLabel: false, options: [{ value: "", label: "Anywhere" }, ...places], value: f.place, onChange: (v) => setParams({ place: v }) }),
+    where,
     segmented({ label: "What happened there", options: Object.entries({ born: "Born", lived: "Lived", died: "Died" }).map(([value, label]) => ({ value, label })), value: f.how, onChange: (v) => setParams({ how: v }) }),
   );
   node.append(row, el(html`<fieldset>${check("story", "1", "In a story", null, f.story)}${check("picture", "1", "Has a picture", null, f.picture)}</fieldset>`));

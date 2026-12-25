@@ -1,7 +1,7 @@
 // Interface parts shared by every page. Each function returns an element that looks after itself.
 // Their look is in css/ui.css, which is also the design system’s stylesheet.
-import { $, $$, calm, clamp, el, html, icon, narrow, raw } from "./dom.js";
-import { P, datesOf, familyOf, research } from "./model.js";
+import { $, $$, calm, clamp, el, html, icon, narrow, raw, say } from "./dom.js";
+import { P, datesOf, familyOf, research, loadTexts, texts } from "./model.js";
 import { curl, plain, plural } from "./names.js";
 
 // The shape of the screen, as in css/shell.css: upright is a phone in the hand, sideways a phone turned.
@@ -454,6 +454,34 @@ document.addEventListener(
   },
   true,
 );
+
+// ---------- Texts that come after the page
+/* The long texts have a file of their own. While it is on its way the page shows its name already.
+   Answers false when the reader has gone on in the meantime. */
+export async function awaiting(root, node, ready) {
+  const word = el(html`<p class="soft vh" role="status">Loading</p>`);
+  node.setAttribute("aria-busy", "true");
+  node.append(word);
+  root.append(node);
+  const late = setTimeout(() => word.classList.remove("vh"), 600);
+  await ready;
+  clearTimeout(late);
+  const here = node.isConnected;
+  node.remove();
+  return here;
+}
+// If it didn't come, the page says so and offers to try again.
+export const lost = (what, look = "soft") => texts.failed && html`<p class="${look} lost-texts" role="status">${what} didn’t load. Check the connection. <button type="button" class="link noprint" data-texts>Try again</button></p>`;
+document.addEventListener("click", async (e) => {
+  const again = e.target.closest?.("[data-texts]");
+  if (!again || again.disabled) return;
+  again.disabled = true;
+  // Draw the page anew when the texts are here, or when the site itself has changed.
+  const arrived = await loadTexts().then(() => true, (error) => error.newer);
+  if (arrived) return location.reload();
+  again.disabled = false;
+  say("Still no connection");
+});
 
 export const empty = (title, text, action, picture) =>
   html`<div class="empty">${picture}<h2 class="subheading">${title}</h2>${text && html`<p class="soft">${text}</p>`}${action}</div>`;

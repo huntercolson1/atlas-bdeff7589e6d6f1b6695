@@ -1,22 +1,24 @@
 // Search everything from one field. People first, then places, stories and the records behind them.
 import { $, $$, el, html, icon, memory, raw, say } from "./dom.js";
 import { artFor } from "./art.js";
-import { P, datesOf, everyone, familyOf, genOf, isMale, isStrong, loadResearch, relatives, research, stops, stories, thumbOf } from "./model.js";
-import { curl, plain, plural, words } from "./names.js";
+import { P, datesOf, everyone, familyOf, genOf, isMale, isStrong, loadResearch, relatives, research, stops, stories, thumbOf, smallOf, loadTexts, texts } from "./model.js";
+import { countyOf, isIn } from "./geo.js";
+import { curl, own, plain, plural, words } from "./names.js";
+import { mayLive, relativeLife, relativeName, relativeText, siblingsOf } from "./people.js";
 import { questionTitle, recordTabs } from "./records.js";
 import { go } from "./router.js";
 import { SITE } from "./site.js";
 import { familiesOf } from "./stories.js";
 import { daysAhead } from "./today.js";
-import { familyClass } from "./ui.js";
+import { familyClass, lost } from "./ui.js";
 import { docKey, imageIn, imageUrl, openImage } from "./viewer.js";
 import { kinship, recent, saved, you } from "./you.js";
 
 // ---------- What can be found
 /* An entry: { type, id, label, sub, url, other?, thumb?, lift, fields: [[words, weight, forgiving]] }
-   `forgiving` fields also match with a letter or two wrong. */
+   `forgiving` fields also match with a letter or two wrong. In a long text, `starts`, a word counts from its first letter only. */
 const split = (text) => plain(text).split(/[^a-z0-9]+/).filter(Boolean);
-const field = (text, weight, forgiving) => [[...new Set(split([text].flat(3).filter(Boolean).join(" ")))], weight, forgiving];
+const field = (text, weight, forgiving, starts) => [[...new Set(split([text].flat(3).filter(Boolean).join(" ")))], weight, forgiving, starts];
 const tidy = (s) => String(s || "").replaceAll(" · ", ", ").replace(/\s*—\s*/g, ", ");
 const brief = (s, n = 110) => (s.length > n ? s.slice(0, s.lastIndexOf(" ", n)) + "…" : s);
 const span = (years) => {
@@ -54,7 +56,7 @@ export const personEntry = (p) => {
 let index = [];
 let indexed = "";
 function build() {
-  const want = research.ready ? "all" : "family";
+  const want = ["family", texts.ready && "texts", research.ready && "research"].filter(Boolean).join(" ");
   if (indexed === want) return;
   if (!indexed) {
     index = [
@@ -62,10 +64,10 @@ function build() {
       ...relatives.map((r) => ({
         type: "relatives",
         id: r.url,
-        label: r.name,
-        sub: brief([r.life, tidy(r.relation).replace(/\s*\(?#\d+\)?/g, "")].filter(Boolean).join(", ")),
+        label: relativeName(r),
+        sub: brief([curl(relativeLife(r)), relativeText(r)].filter(Boolean).join(", ")),
         url: r.url,
-        fields: [field(r.name, 8, true), field([r.relation, r.life], 2), field(r.notes, 1)],
+        fields: [field(r.name, 8, true), field([relativeText(r), relativeLife(r)], 2), field(mayLive(r) ? "" : r.notes, 1)],
       })),
       ...placeEntries(),
       ...stories.map((s) => ({
@@ -76,9 +78,9 @@ function build() {
         url: s.url,
         story: s,
         lift: 0.5,
-        fields: [field(s.title, 8, true), field([s.when, s.people.map((id) => P[id]?.name)], 3), field(s.text, 1)],
+        fields: [field(s.title, 8, true), field([s.when, s.people.map((id) => P[id]?.name)], 3)],
       })),
-      ...stops.map((s) => ({
+      ...happened().map((s) => ({
         type: "events",
         id: s.n,
         label: `${s.types[0] === "Other" ? s.label || "Event" : s.types[0]}, ${P[s.person].name}`,
@@ -89,19 +91,34 @@ function build() {
     ];
   }
   index.push(...pageEntries().filter((p) => !index.some((e) => e.type === "pages" && e.url === p.url)));
-  if (research.ready) index.push(...researchEntries());
+  // Lives and stories are searched as soon as their texts are here.
+  if (texts.ready && !indexed.includes("texts"))
+    for (const e of index) {
+      if (e.type === "stories") e.fields.push(field(e.story.text, 1));
+      if (e.type === "people" && !e.person.living) e.fields.push(field([e.person.story, e.person.notes, e.person.events.map((x) => x.text)], 1, false, true));
+    }
+  if (research.ready && !indexed.includes("research")) index.push(...researchEntries());
   indexed = want;
 }
+// The living have no places here, whatever a record says.
+const happened = () => stops.filter((s) => !P[s.person].person.living);
 function placeEntries() {
+  const all = happened();
   const at = new Map();
-  for (const s of stops) at.set(s.place, [...(at.get(s.place) || []), s]);
-  return [...at].filter(([name]) => name).map(([name, here]) => ({
+  for (const s of all) at.set(s.place, [...(at.get(s.place) || []), s]);
+  // Counties and states can be opened too, even when no record stops at just that.
+  for (const s of all) if (s.mapped) for (const name of [countyOf(s) && `${countyOf(s)}, ${s.state}`, s.state]) if (name && !at.has(name)) at.set(name, []);
+  return [...at].filter(([name]) => name).map(([name, exact]) => {
+    // What its own page shows: a county counts the towns in it.
+    const inside = all.filter((s) => isIn(s, name));
+    return [name, exact, inside.length ? inside : exact];
+  }).map(([name, exact, here]) => ({
     type: "places",
     id: name,
     label: name,
     sub: [plural(here.length, "event"), span(here.map((s) => s.year))].filter(Boolean).join(", "),
     url: here.some((s) => s.mapped) ? `#places/in/${encodeURIComponent(name)}` : "#places/unmapped",
-    count: here.filter((s) => !s.lead).length,
+    count: exact.filter((s) => !s.lead).length,
     lift: Math.min(1.5, here.length / 20),
     fields: [field(name, 9, true), field([here[0].state, here[0].country], 3)],
   }));
@@ -181,8 +198,41 @@ function researchEntries() {
   ];
 }
 
+// ---------- "Grandmother", "great-aunt": counted from whoever the reader is, else from the starting person
+const KIN = { mother: [1, "F"], father: [1, "M"], parent: [1, ""], grandmother: [2, "F"], grandfather: [2, "M"], grandparent: [2, ""] };
+const SIDE = { sister: [0, /sister/], brother: [0, /brother/], sibling: [0, /./], aunt: [1, /sister/], uncle: [1, /brother/] };
+const SAME = { mom: "mother", mum: "mother", mama: "mother", dad: "father", papa: "father", grandma: "grandmother", granny: "grandmother", grandpa: "grandfather", grandad: "grandfather", granddad: "grandfather", grandaunt: "great-aunt", granduncle: "great-uncle" };
+function kinFor(query) {
+  let q = plain(query).trim().replace(/^(?:my|your) /, "").replace(/[\s-]+/g, "-").replace(/s$/, "");
+  const word = q.match(/[a-z]+$/)?.[0] || "";
+  if (word.length < 3) return null;
+  // Halfway through typing "grandmo", the word is already clear.
+  const all = [...Object.keys(KIN), ...Object.keys(SIDE), ...Object.keys(SAME)];
+  const full = all.includes(word) ? word : word.length > 4 && all.filter((w) => w.startsWith(word) && !SAME[w]).length === 1 ? all.find((w) => w.startsWith(word) && !SAME[w]) : "";
+  if (!full) return null;
+  q = q.slice(0, -word.length) + (SAME[full] || full);
+  const m = q.match(/^(?:(\d+)(?:x|×|st|nd|rd|th)?-)?((?:great-)*)([a-z]+)$/);
+  if (!m) return null;
+  const greats = m[1] ? +m[1] : m[2].length / 6;
+  const [up, which] = KIN[m[3]] || SIDE[m[3]];
+  const gen = up + greats;
+  if (greats && up === (KIN[m[3]] ? 1 : 0)) return null; // nobody has a great-mother
+  const from = you ? you.id : 1;
+  const above = you ? you.steps : 0;
+  const steps = gen - above; // from the person in the tree
+  const ids = steps < 0 ? [] : Array.from({ length: 2 ** Math.min(steps, 14) }, (_, i) => from * 2 ** Math.min(steps, 14) + i).filter((id) => P[id]);
+  const items = KIN[m[3]]
+    ? ids.filter((id) => id > 1 && (!which || isMale(id) === (which === "M"))).map((id) => entryOf("people", P[id].person.id))
+    : ids.flatMap((id) => siblingsOf(P[id].person)).filter((x) => which.test(x.word)).map((x) => entryOf("relatives", x.r.url));
+  const found = [...new Set(items.filter(Boolean))];
+  if (!found.length) return null;
+  const label = greats > 2 ? `${greats}× great-${m[3]}` : "great-".repeat(greats) + m[3];
+  return { type: "kin", name: `${you ? "Your" : curl(own(SITE.name))} ${label}${found.length > 1 ? "s" : ""}`, items: found, top: Infinity };
+}
+
 // ---------- Finding
 const GROUPS = {
+  kin: ["", 8, 1],
   people: ["People", 7, 1],
   relatives: ["Relatives", 4, 0.8],
   places: ["Places", 4, 0.95],
@@ -229,9 +279,10 @@ function score(entry, tokens, loose) {
   let total = entry.lift || 0;
   for (const token of tokens) {
     let best = 0;
-    for (const [list, weight, forgiving] of entry.fields) {
+    for (const [list, weight, forgiving, starts] of entry.fields) {
       if (weight <= best) continue;
       for (const word of list) {
+        if (starts && !word.startsWith(token)) continue;
         const f = (weight === 1 && token.length < 3 ? 0 : fit(token, word)) || (loose && forgiving ? near(token, word) : 0);
         if (f * weight > best) best = f * weight;
       }
@@ -272,6 +323,11 @@ export function find(query) {
     const wider = run(true);
     if (wider.length && (!groups.length || wider.some((g) => g.type === "people"))) [groups, loose] = [wider, true];
   }
+  const kin = kinFor(query);
+  if (kin) {
+    const rest = loose ? [] : groups.map((g) => ({ ...g, items: g.items.filter((e) => !kin.items.includes(e)) })).filter((g) => g.items.length);
+    return { groups: [kin, ...rest], tokens, loose: false };
+  }
   return { groups, tokens, loose };
 }
 
@@ -310,7 +366,7 @@ export function beginnings() {
   const told = most(strong.filter((p) => p !== far), (p) => p.stories.length * 6 + p.stops.length + p.images.length * 2);
   const place = most(index.filter((e) => e.type === "places"), (e) => e.count);
   return [
-    far && [entryOf("people", far.id), "Earliest ancestor with strong evidence"],
+    far && [entryOf("people", far.id), "The earliest ancestor we’re fairly sure about"],
     told && [entryOf("people", told.id), "The person we know the most about"],
     place && [place, "Where the most happened"],
     stories[0] && [entryOf("stories", stories[0].url), "A story to begin with"],
@@ -320,14 +376,14 @@ export function beginnings() {
 // ---------- The field and what it finds
 const SCOPES = [
   ["all", "Everything", null],
-  ["people", "People", ["people", "relatives"]],
+  ["people", "People", ["kin", "people", "relatives"]],
   ["places", "Places", ["places", "events"]],
   ["stories", "Stories", ["stories"]],
   ["records", "Records", ["documents", "images", "sources", "questions", "notes", "pages"]],
 ];
 const PICS = { people: "tree", relatives: "user-round", places: "map-pin", events: "calendar", stories: "book-open", pages: "corner-down-left", documents: "file-text", images: "image", sources: "archive", questions: "search", notes: "file-text" };
 
-function palette({ title, placeholder, only, from = [], typed = "", onChoose, onClose }) {
+function palette({ title, placeholder, only, not, from = [], typed = "", onChoose, onClose }) {
   const already = $("dialog.palette");
   if (already) return already.close();
   build();
@@ -351,14 +407,14 @@ function palette({ title, placeholder, only, from = [], typed = "", onChoose, on
     const beside = person ? e.years : "";
     const under = [reason, alias && `also ${curl(alias)}`, person && reason ? "" : e.sub].filter(Boolean).join(", ");
     const to = person && !reason ? (you && kinship(e.person).startsWith("Your ") ? kinship(e.person).slice(5) : SITE.branches[familyOf(e.person.id) - 1]?.[1] || "") : "";
-    return html`<div class="hit ${person ? familyClass(e.id) : ""}" role="option" id="hit-${n}" data-n="${n}" aria-selected="false"><span class="pic">${e.story ? artFor(e.story, { ratio: "square", family: familiesOf(e.story)[0] }) : e.thumb ? html`<img src="${thumbOf(e.thumb)}" alt="" loading="lazy">` : icon(PICS[e.type] || "file-text")}</span><span class="words"><span class="${["people", "relatives", "stories"].includes(e.type) ? "name" : ""}">${lit(curl(e.label), tokens)}</span>${beside && html`<small>${lit(beside, tokens)}</small>`}${under && html`<small class="under">${lit(curl(under), tokens)}</small>`}</span>${to && html`<span class="to">${to}</span>`}</div>`;
+    return html`<div class="hit ${person ? familyClass(e.id) : ""}" role="option" id="hit-${n}" data-n="${n}" aria-selected="false"><span class="pic">${e.story ? artFor(e.story, { ratio: "square", family: familiesOf(e.story)[0] }) : e.thumb ? html`<img src="${smallOf(e.thumb)}" alt="" loading="lazy">` : icon(PICS[e.type] || "file-text")}</span><span class="words"><span class="${["people", "relatives", "stories"].includes(e.type) ? "name" : ""}">${lit(curl(e.label), tokens)}</span>${beside && html`<small>${lit(beside, tokens)}</small>`}${under && html`<small class="under">${lit(curl(under), tokens)}</small>`}</span>${to && html`<span class="to">${to}</span>`}</div>`;
   };
   const group = (id, name, body) => html`<div role="group" aria-labelledby="g-${id}"><div class="label" id="g-${id}" role="presentation">${name}</div>${body}</div>`;
   function draw() {
     const q = input.value.trim();
     shown = [];
     if (!q) {
-      const people = (ps) => ps.map((p) => entryOf("people", p.id)).filter(Boolean);
+      const people = (ps) => ps.map((p) => entryOf("people", p.id)).filter((e) => e && (!not || e.id !== P[not].person.id));
       const been = only ? people(recent()) : [...new Set([...memory.get("searched", []).map((r) => entryOf(...r)).filter(Boolean), ...people(recent())])].slice(0, 5);
       const kept = people(saved()).filter((e) => !been.includes(e)).slice(0, 5);
       const ahead = only ? [] : daysAhead(new Date(), 21);
@@ -377,12 +433,13 @@ function palette({ title, placeholder, only, from = [], typed = "", onChoose, on
       return mark(only && shown.length ? 0 : -1);
     }
     const { groups, tokens, loose } = find(q);
-    const wanted = groups.filter((g) => !scope || scope.includes(g.type));
+    const other = (e) => !not || e.id !== P[not].person.id;
+    const wanted = groups.filter((g) => !scope || scope.includes(g.type)).map((g) => ({ ...g, items: g.items.filter(other) })).filter((g) => g.items.length);
     const total = wanted.reduce((n, g) => n + g.items.length, 0);
     list.innerHTML = total
       ? String(
-          html`${loose && html`<p class="label">Nothing is spelled exactly like that. These are close.</p>`}${wanted.map(({ type, items }) => {
-            const [name, some] = GROUPS[type];
+          html`${loose && html`<p class="label" role="presentation">Nothing is spelled exactly like that. These are close.</p>`}${wanted.map(({ type, items, name = GROUPS[type][0] }) => {
+            const some = GROUPS[type][1];
             const most = scope ? 40 : some;
             const part = whole.has(type) ? items : items.slice(0, most);
             const rest = items.length - part.length;
@@ -390,12 +447,19 @@ function palette({ title, placeholder, only, from = [], typed = "", onChoose, on
           })}`,
         )
       : String(html`<div class="nothing"><p class="name">Nothing found for “${q}”</p><p class="soft">Try part of a name, another spelling, a county or a year.</p></div>`);
+    if (!only && texts.failed) list.prepend(el(lost("Lives and stories", "label")));
     list.scrollTop = 0;
     mark(total ? 0 : -1);
     say(total ? plural(total, "result") : "No results");
   }
   function mark(n, scroll = true) {
     at = n;
+    // A list with nothing to choose isn't a list.
+    for (const [name, value] of [["role", "listbox"], ["aria-label", "Results"]]) {
+      if (shown.length) list.setAttribute(name, value);
+      else list.removeAttribute(name);
+    }
+    input.setAttribute("aria-expanded", String(shown.length > 0));
     for (const o of $$('[aria-selected="true"]', list)) o.setAttribute("aria-selected", "false");
     const o = n >= 0 && $(`#hit-${n}`, list);
     if (!o) return input.removeAttribute("aria-activedescendant");
@@ -467,8 +531,8 @@ function palette({ title, placeholder, only, from = [], typed = "", onChoose, on
   input.value = typed;
   input.focus();
   draw();
-  if (!research.ready && !only)
-    loadResearch()
+  if (!(texts.ready && research.ready) && !only)
+    Promise.allSettled([loadTexts(), loadResearch()])
       .then(() => {
         build();
         if (box.isConnected && input.value.trim()) {
@@ -495,5 +559,5 @@ export const pickPerson = (title, { not } = {}) =>
   new Promise((done) => {
     let id = 0;
     const grandparents = SITE.branches.map(([k]) => P[k]).filter((p) => p.id !== not);
-    palette({ title, placeholder: title, only: ["people"], from: [["Families", grandparents]], onChoose: (e) => (id = e.id), onClose: () => done(id) });
+    palette({ title, placeholder: title, only: ["people"], not, from: [["Families", grandparents]], onChoose: (e) => (id = e.id), onClose: () => done(id) });
   });

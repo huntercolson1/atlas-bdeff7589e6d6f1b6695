@@ -652,7 +652,7 @@ function build(root, args, saved) {
         name: "Not on the map",
         shut: "Close",
         images: [],
-        head: html`<h2 class="heading" tabindex="-1">${plural(list.length, "event")} not on the map</h2><p class="soft">The records name more than one possible place, or none exact enough to point to.</p>`,
+        head: html`<h2 class="heading" tabindex="-1">${list.length ? `${plural(list.length, "event")} not on the map` : "Not on the map"}</h2>${list.length > 0 && html`<p class="soft">The records name more than one possible place, or none exact enough to point to.</p>`}`,
         body: html`${vague.length ? part("Only the state is known", html`<ul>${vague.map((n) => html`<li><button type="button" class="pair" data-in="${n.key}"><span class="name">${n.state}</span><span>${people(n.n)}</span></button></li>`)}</ul>`) : ""}${list.length ? part("Not on the map", entries(list, { who: !S.person })) : ""}`,
       };
     }

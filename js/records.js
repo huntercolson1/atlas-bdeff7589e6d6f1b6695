@@ -16,7 +16,7 @@ import { cap, curl, otherFields, plain, plural, sentence } from "./names.js";
 import { filterButton, filterChips, filtered, isFiltered, nothingLeft, onFilter } from "./filter.js";
 import { backLink, params, parse, replace, setParams } from "./router.js";
 import { SITE } from "./site.js";
-import { empty, familyClass, menu, personLink, personRow, searchField, segmented, select, sourceFold, toast } from "./ui.js";
+import { empty, familyClass, menu, personLink, personRow, searchField, segmented, select, sourceFold, toast, lost } from "./ui.js";
 import { closeTo, docKey, documentsWith, findImage, imageIn, imageUrl, listIn, mend, openImage, picture, readingOf } from "./viewer.js";
 import { kinship } from "./you.js";
 
@@ -61,6 +61,7 @@ async function loadWall() {
   if (wallCode !== undefined) return;
   try {
     wallCode = await import("./wall.js");
+    if (!wallCode.canHang()) throw new Error("no gallery here");
     if (!$('link[href*="css/wall.css"]'))
       await new Promise((done) => {
         const sheet = el(html`<link rel="stylesheet" href="css/wall.css">`);
@@ -354,7 +355,17 @@ function drawGallery(root, key, saved) {
   const chips = filterChips({ count: counted });
   const room = el(html`<div class="rec-wall"></div>`);
   root.append(bar, chips, room);
-  wall = wallCode.createWall(room, { items, saved });
+  try {
+    wall = wallCode.createWall(room, { items, saved });
+  } catch (error) {
+    // The list instead of an empty page
+    console.warn(error);
+    wallCode = false;
+    document.body.dataset.layout = "page";
+    root.closest(".recpage").classList.remove("rec-gallery");
+    root.replaceChildren();
+    return drawPictures(root, "pictures");
+  }
   const mine = wall;
   let later;
   function setQuery(v) {
@@ -420,7 +431,7 @@ function looks() {
 const both = () => research.ready ? looks().some((x) => x.photo) && looks().some((x) => !x.photo) : !!(named("images") && named("documents"));
 function tile({ href, images, title: name, under, photo }) {
   const [w, h] = research.sizes?.[findImage(images[0])?.file] || [4, 3];
-  return html`<li class="${photo ? "photo" : ""}">${picture(images[0], { more: images.slice(1), className: w / h > 5 ? "strip" : "" })}<h3 class="name"><a href="${href}" ${href.startsWith("#records/image/") ? raw('tabindex="-1" data-same') : ""}>${name}</a></h3>${under && html`<p class="soft small">${under}</p>`}</li>`;
+  return html`<li class="${photo ? "photo" : ""}">${picture(images[0], { near: true, more: images.slice(1), className: w / h > 5 ? "strip" : "" })}<h3 class="name"><a href="${href}" ${href.startsWith("#records/image/") ? raw('tabindex="-1" data-same') : ""}>${name}</a></h3>${under && html`<p class="soft small">${under}</p>`}</li>`;
 }
 function pictureBlock(items, kinds) {
   const seen = items.filter((x) => x.images.length);
@@ -593,7 +604,7 @@ function drawItem(page, [id]) {
     under: clear(a.branch),
     buttons: files.map((p, i) => html`<a class="btn" href="${p.file}" target="_blank" rel="noopener noreferrer">Open ${files.length > 1 ? `file ${i + 1}, ` : "the "}${p.file.split(".").pop().toUpperCase()}${icon("external-link")}</a>`),
     main: html`${shots(images)}${!a.pages.length && section("No picture here", html`<div class="rec-text">${a.reason ? paras(a.reason) : html`<p>Only its name is recorded here.</p>`}</div>`)}${a.sources.length > 0 && section("Sources", cited(a.sources))}`,
-    side: html`${who.length > 0 && aside(a.sources.length ? "People its sources are used for" : "People", persons(who))}${aside("Details", facts([["Collection", a.branch], ["File name", a.filename], ["Rights", a.rights], ...otherFields(a, ["title", "branch", "filename", "rights", "reason", "sources", "pages"])]))}`,
+    side: html`${who.length > 0 && aside(a.sources.length ? "People its sources are used for" : "People", persons(who))}${aside("Details", facts([["Collection", a.collection || a.branch], ["File name", a.filename], ["Rights", a.rights], ...otherFields(a, ["title", "branch", "collection", "working", "filename", "rights", "reason", "sources", "pages"])]))}`,
   });
   const said = files.map((p, i) => readingOf(p.file, files.length > 1 ? `What file ${i + 1} says` : undefined)).filter(Boolean);
   if (!said.length) return;
@@ -703,7 +714,7 @@ function drawSource(page, rest) {
       ${used.length > 0 &&
       section(
         "Where it is used",
-        html`<ul class="rec-uses">${used.map(([p, says]) => html`<li><p>${personLink(p.id, p.short)} <span class="soft small">${datesOf(p)}</span></p>${says.length > 0 ? says.map(([what, text]) => html`<p class="soft">${what && html`<b>${clear(cap(what))}</b>`}${what && text ? ". " : ""}${clear(text)}</p>`) : html`<p class="soft">Named among the sources on this page</p>`}</li>`)}</ul>`,
+        html`${lost("Some of what the records say")}<ul class="rec-uses">${used.map(([p, says]) => html`<li><p>${personLink(p.id, p.short)} <span class="soft small">${datesOf(p)}</span></p>${says.length > 0 ? says.map(([what, text]) => html`<p class="soft">${what && html`<b>${clear(cap(what))}</b>`}${what && text ? ". " : ""}${clear(text)}</p>`) : html`<p class="soft">Named among the sources on this page</p>`}</li>`)}</ul>`,
       )}
       ${also.length > 0 && section("Also in", links(also))}
       ${section("Citation", html`<p class="rec-text rec-citation">${citation}</p>`, html`<button type="button" class="btn" data-copy>Copy</button>`)}`,
@@ -922,7 +933,7 @@ const CHAPTERS = [
 function drawNotebook(page, b) {
   const known = CHAPTERS.map(([key]) => key);
   const more = Object.entries(b)
-    .filter(([key, v]) => !known.includes(key) && key !== "sources" && Array.isArray(v) && v.length && typeof v[0] === "object")
+    .filter(([key, v]) => !known.includes(key) && !["sources", "counted"].includes(key) && Array.isArray(v) && v.length && typeof v[0] === "object")
     .map(([key]) => [key, sentence(key), (x) => [x.title || x.name || "", ""]]);
   const chapters = [...CHAPTERS, ...more].filter(([key]) => b[key]?.length);
   const contents = [...chapters.map(([key, name]) => [key, name, b[key].length]), ...(b.sources?.length ? [["sources", "Sources", b.sources.length]] : [])];

@@ -104,6 +104,11 @@
 /* The years */
 .timebar { position: relative; z-index: 5; flex: none; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--gutter) var(--space-3); background: var(--page); box-shadow: 0 -1px 0 var(--line); }
 .has-panel .timebar { margin-right: var(--panel); }
+/* Beside the panel on an upright tablet the years take a row of their own. */
+@media (min-width: 761px) and (max-width: 960px) {
+  .has-panel .timebar { flex-wrap: wrap; }
+  .has-panel .timeline { order: 2; flex: 1 0 100%; }
+}
 .timeplay { display: flex; align-items: center; gap: 2px; }
 .timeread { flex: none; width: 176px; min-width: 0; }
 .timeyear { white-space: nowrap; font: 500 20px/24px var(--font-serif); font-variant-numeric: tabular-nums; }
