@@ -134,9 +134,27 @@ const withoutNumbers = (s) =>
     .replace(TWICE, "")
     .replace(ALONE, nameOf);
 const LOUD = /\bIMPORTANT CONFLICT: /g;
+// The research is done in numbered rounds. A reader wants to know what was found, not in which round.
+const FOUND = "(?=(?:further |directly |decisively |also |now )*[a-z]+(?:ed|found|gave|ran|read|saw)\\b|found\\b)";
+const ROUNDS = [
+  [/\bCORRECTION TO ROUND \d+:/g, "Correction:"],
+  [/\bread in Round \d+/g, "read earlier"],
+  [/ \(Rounds? \d+(?:[-–]\d+)?\)/g, ""],
+  [/(?:,|;)? (?:directly )?(?:in|from|during) Rounds? \d+(?=[),;.])/g, (all) => (all.includes("directly") ? " directly" : "")],
+  [/, Rounds? \d+(?=[),;.])/g, ""],
+  [/ in Round \d+ (?=from |to |as |by |because )/g, " "],
+  [new RegExp(`(^|[.!?:] |\\n)Round \\d+ (?:research )?${FOUND}`, "g"), "$1We "],
+  [new RegExp(`\\bRound \\d+ (?:research )?${FOUND}`, "g"), "we "],
+  [/(^|[.!?:] )Round \d+['’]s /g, "$1Our earlier "],
+  [/\bRound \d+['’]s /g, "our earlier "],
+  [/\bthe Round \d+ /g, "the earlier "],
+  [/(^|[.!?] )Round \d+ (\p{L})/gu, (all, before, letter) => before + letter.toUpperCase()],
+  [/\bRound \d+ (?=\p{L})/gu, ""],
+];
 function spoken(text, key) {
   let s = /transcription/.test(key) || !/[bc]\d/.test(text) ? text : withoutNumbers(text);
   if (key !== "transcription") s = s.replace(LOUD, "");
+  if (!/transcription/.test(key) && /\bRounds? \d/i.test(s)) for (const [from, to] of ROUNDS) s = s.replace(from, to);
   if (WORKING.test(s))
     s = s
       .replace(/(?:\bDev\w* )?\bresearch\/round\d[\w./-]*(?:[;,] )?/g, "")

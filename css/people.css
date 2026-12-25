@@ -151,7 +151,7 @@
 /* Rows copied from an index run on without a space. */
 .personpage .sources { overflow-wrap: anywhere; }
 .personpage .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
-.personpage .shots .shown { display: block; aspect-ratio: 4 / 3; margin-bottom: var(--space-2); border-radius: var(--radius-l); overflow: hidden; background: var(--quiet); }
+.personpage .shots .shown { display: block; aspect-ratio: 4 / 3; min-height: 44px; margin-bottom: var(--space-2); border-radius: var(--radius-l); overflow: hidden; background: var(--quiet); }
 .personpage .shots .shown img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
 .personpage .shots .ribbon { grid-column: 1 / -1; }
 .personpage .shots .ribbon .shown { aspect-ratio: auto; }
@@ -160,7 +160,7 @@
 .personpage .shots .name { font-size: 15px; line-height: 20px; text-wrap: pretty; }
 .personpage .shots + .shots { margin-top: var(--space-5); }
 .personpage .shots + .fold, .personpage .fold .shots { margin-top: var(--space-4); }
-.personpage .scrap { float: right; display: block; width: 96px; aspect-ratio: var(--r); max-height: 128px; margin: 4px 0 var(--space-2) var(--space-4); border-radius: var(--radius-s); overflow: hidden; background: var(--quiet); }
+.personpage .scrap { float: right; display: block; width: 96px; aspect-ratio: var(--r); min-height: 44px; max-height: 128px; margin: 4px 0 var(--space-2) var(--space-4); border-radius: var(--radius-s); overflow: hidden; background: var(--quiet); }
 .personpage .scrap img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .personpage .events .entry > div::after { content: ""; display: block; clear: both; }
 

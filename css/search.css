@@ -33,3 +33,8 @@
   .hit .pic { width: 32px; height: 32px; }
   .hit .to { display: none; }
 }
+/* For a thumb. The row of buttons scrolls, so it would cut off the part of a button that answers above it. */
+@media (pointer: coarse) {
+  .palette .scopes { margin-top: -4px; padding-top: 4px; }
+  .hit { min-height: 44px; }
+}

@@ -28,6 +28,10 @@
   .printhead .mark { width: 12pt; height: 12pt; transform: translateY(-1px); }
   .printfoot { display: flex; justify-content: space-between; align-items: flex-end; gap: 24pt; margin-top: 20pt; padding-top: 8pt; border-top: 0.75pt solid var(--line-strong); font: 400 8pt/11pt var(--font-sans); color: var(--ink-soft); break-inside: avoid; break-before: avoid; }
   .printfoot p { display: grid; gap: 1pt; }
+  /* On screen a line of handwriting scrolls sideways. On paper it wraps and stays within the page. */
+  .handline .hand { overflow: visible; }
+  .handline .hand a { width: auto; flex-wrap: wrap; }
+  .handline .cut, .handline .cut.roomy { width: min(100%, 34px * var(--a)); height: auto; }
   .printqr { width: 0.62in; height: 0.62in; fill: var(--ink); }
 
   /* Lists closer together than a finger needs them, and nothing left alone at the foot of a page */

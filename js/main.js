@@ -58,6 +58,16 @@ document.addEventListener("click", async (e) => {
   } else if (link && !e.metaKey && !e.ctrlKey && document.body.dataset.section !== link.dataset.section && openSection(link.dataset.section))
     e.preventDefault();
 });
+// Firefox sometimes moves the focus to a link just below the window and leaves the page where it is. The focus has moved by the next frame.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Tab") return;
+  requestAnimationFrame(() => {
+    const at = document.activeElement;
+    if (!at || at === document.body || at.closest("dialog, svg, .pop")) return;
+    const { top, bottom, height } = at.getBoundingClientRect();
+    if (height < innerHeight && (bottom > innerHeight || top < 0)) at.scrollIntoView({ block: "center" });
+  });
+});
 document.addEventListener("keydown", (e) => {
   const typing = e.target.closest?.("input, textarea, [contenteditable]");
   if ((e.key === "/" && !typing) || (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey))) {

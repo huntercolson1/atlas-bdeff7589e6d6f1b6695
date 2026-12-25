@@ -11,7 +11,7 @@
    Older: report, scans, photographs, downloads, charts */
 import { quietArt } from "./art.js";
 import { $, $$, el, html, icon, raw } from "./dom.js";
-import { P, branchLabel, childOf, datesOf, everyone, evidence, familyOf, genOf, isAbove, isMale, isStrong, levels, lineStyle, loadResearch, maxGen, relatives, research, stories } from "./model.js";
+import { P, branchLabel, childOf, cutNote, datesOf, everyone, evidence, familyOf, genOf, isAbove, isMale, isStrong, levels, lineStyle, loadResearch, maxGen, relatives, research, stories } from "./model.js";
 import { cap, curl, otherFields, plain, plural, sentence } from "./names.js";
 import { filterButton, filterChips, filtered, isFiltered, nothingLeft, onFilter } from "./filter.js";
 import { backLink, params, parse, replace, setParams } from "./router.js";
@@ -22,7 +22,7 @@ import { kinship } from "./you.js";
 
 // ---------- The pages, in the order of their tabs
 const PAGES = {
-  gallery: { label: () => "Gallery", has: () => wallCode !== false && looks().length, draw: drawGallery, filter: true },
+  gallery: { label: () => "Gallery", has: () => wallCode !== false && enough(), draw: drawGallery, filter: true },
   pictures: { label: () => (both() ? "Pictures and documents" : named("images") || named("documents") || "Pictures"), has: () => looks().length, draw: drawPictures, filter: true },
   sources: { label: () => named("sources") || "Sources", has: () => research.sources.length, draw: drawSources, filter: true },
   questions: { label: () => named("questions") || "Questions", has: () => research.questions.length + leads().length, draw: drawQuestions, filter: true },
@@ -55,7 +55,7 @@ function whichList([tab, ...rest]) {
 const partsOf = (key) => (key === "pictures" ? (both() ? ["images", "documents"] : []) : leads().length && research.questions.length ? ["leads"] : []);
 
 // ---------- Opening and leaving
-let wallCode = false; // the gallery waits until it is steady on iPhones; "let wallCode;" brings it back
+let wallCode; // the gallery's own file, loaded when it is first shown; false where it can't run, which leaves the lists
 let wall = null; // the gallery on screen
 async function loadWall() {
   if (wallCode !== undefined) return;
@@ -73,7 +73,9 @@ async function loadWall() {
     wallCode = false;
   }
 }
-const onWall = (args) => wallCode !== false && (!args.length || (args.length === 1 && args[0] === "gallery"));
+// A handful of pictures is quicker to see in the list.
+const enough = () => looks().length >= 30;
+const onWall = (args) => wallCode !== false && (!research.ready || enough()) && (!args.length || (args.length === 1 && args[0] === "gallery"));
 let body = null; // the part under the tabs
 let list = null; // the list on screen, if there is one
 let title = "";
@@ -492,15 +494,15 @@ function drawArchive(root, key, saved) {
       noun: ["record", "records"],
       find: "Search the archive",
       note: "Everything collected during the research, including supporting pages and records checked to rule out a match.",
-      words: (a) => [a.title, a.branch, a.filename, a.rights, ...a.sources, sourceWords(a.sources), nameWords(archivePeople(a))].join(" "),
+      words: (a) => [a.title, a.branch, branchLabel(a.branch), a.filename, a.rights, ...a.sources, sourceWords(a.sources), nameWords(archivePeople(a))].join(" "),
       people: archivePeople,
       choices: [
-        { key: "collection", label: "Collection", all: "All collections", of: (a) => a.branch, name: clear },
+        { key: "collection", label: "Collection", all: "All collections", of: (a) => a.branch, name: (x) => clear(branchLabel(x)) },
         { key: "source", label: "Source", all: "All sources", of: (a) => a.sources, name: (id) => clear(research.byId[id]?.title || id) },
         { key: "format", label: "Format", all: "All formats", of: format },
       ],
       sorts: [
-        { value: "", label: "By collection", group: (a) => clear(a.branch) },
+        { value: "", label: "By collection", group: (a) => clear(branchLabel(a.branch)) },
         { value: "title", label: "By title", by: byTitle },
       ],
       block(items) {
@@ -546,7 +548,7 @@ const cited = (ids) => {
 };
 const shots = (ids) => {
   const found = [...new Set(ids)].map(findImage).filter(Boolean);
-  return found.length ? html`<ul class="rec-shots ${found.length === 1 ? "single" : ""}" data-gallery>${found.map((i) => html`<li>${picture(i.id, { sizes: "720px" })}${found.length > 1 && html`<p class="small soft">${clear(i.title)}</p>`}</li>`)}</ul>` : "";
+  return found.length ? html`<ul class="rec-shots ${found.length === 1 ? "single" : ""}" data-gallery>${found.map((i) => html`<li>${picture(i.id, { sizes: "720px" })}${found.length > 1 && html`<p class="small soft">${clear(i.title)}</p>`}${cutNote(i.file) && html`<p class="small soft">${cutNote(i.file)}</p>`}</li>`)}</ul>` : "";
 };
 function record(page, { back, name, under, status, buttons = [], main, side }) {
   const node = el(html`<article>${backLink(...back)}
@@ -603,10 +605,10 @@ function drawItem(page, [id]) {
   record(page, {
     back: backTo("archive"),
     name: clear(a.title),
-    under: clear(a.branch),
+    under: clear(branchLabel(a.branch)),
     buttons: files.map((p, i) => html`<a class="btn" href="${p.file}" target="_blank" rel="noopener noreferrer">Open ${files.length > 1 ? `file ${i + 1}, ` : "the "}${p.file.split(".").pop().toUpperCase()}${icon("external-link")}</a>`),
     main: html`${shots(images)}${!a.pages.length && section("No picture here", html`<div class="rec-text">${a.reason ? paras(a.reason) : html`<p>Only its name is recorded here.</p>`}</div>`)}${a.sources.length > 0 && section("Sources", cited(a.sources))}`,
-    side: html`${who.length > 0 && aside(a.sources.length ? "People its sources are used for" : "People", persons(who))}${aside("Details", facts([["Collection", a.collection || a.branch], ["File name", a.filename], ["Rights", a.rights], ...otherFields(a, ["title", "branch", "collection", "working", "filename", "rights", "reason", "sources", "pages"])]))}`,
+    side: html`${who.length > 0 && aside(a.sources.length ? "People its sources are used for" : "People", persons(who))}${aside("Details", facts([["Collection", branchLabel(a.collection || a.branch)], ["File name", a.filename], ["Rights", a.rights], ...otherFields(a, ["title", "branch", "collection", "working", "filename", "rights", "reason", "sources", "pages"])]))}`,
   });
   const said = files.map((p, i) => readingOf(p.file, files.length > 1 ? `What file ${i + 1} says` : undefined)).filter(Boolean);
   if (!said.length) return;
@@ -908,7 +910,7 @@ function drawNoteList(page, found) {
       ? html`<li><h2 class="name">${x.surname}</h2><div class="rec-text"><p>${clear(x.origin)}</p>${paras(x.meaning)}${x.variants?.length > 1 && html`<p class="soft">Also written ${x.variants.join(", ")}</p>`}${facts(otherFields(x, ["surname", "origin", "meaning", "variants", "sources"]))}${sourceFold(x.sources || [])}</div></li>`
       : x.event
         ? html`<li><h2 class="name">${x.year}</h2><div class="rec-text">${paras(x.event)}<p class="soft small">${joined([clear(x.region), whom(x.people || [], 6)], ". ")}</p>${facts(otherFields(x, ["year", "event", "region", "people", "sources"]))}${sourceFold(x.sources || [])}</div></li>`
-        : html`<li><h2 class="name">${clear(x.branch)}</h2><div class="rec-text">${paras(x.note)}${facts(otherFields(x, ["branch", "note", "sources"]))}${sourceFold(x.sources || [])}</div></li>`;
+        : html`<li><h2 class="name">${clear(branchLabel(x.branch))}</h2><div class="rec-text">${paras(x.note)}${facts(otherFields(x, ["branch", "note", "sources"]))}${sourceFold(x.sources || [])}</div></li>`;
   record(page, { back: backTo("notes"), name: found.title, under: plural(found.items.length, "entry", "entries"), main: html`<ul class="rec-entries">${found.items.map(line)}</ul>` });
 }
 

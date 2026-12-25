@@ -36,9 +36,17 @@ const outside = (e) => {
   addEventListener("pointerup", lifted, { capture: true, once: true });
   addEventListener("pointercancel", lifted, { capture: true, once: true });
 };
+// After a click, the focus is still on the button, so Escape is heard outside the box too.
+const escaped = (e) => {
+  if (e.key !== "Escape" || !open || open.box.contains(e.target)) return;
+  e.preventDefault();
+  e.stopPropagation();
+  closePopover(true);
+};
 const watch = (on) => {
   const act = on ? addEventListener : removeEventListener;
   act("pointerdown", outside, true);
+  act("keydown", escaped, true);
   act("resize", moved);
   act("scroll", moved, true);
 };
@@ -419,10 +427,17 @@ export async function copyLink(url = location.href) {
     prompt("Copy this link", url);
   }
 }
+// Pictures that are only drawn when they come into view get the chance to load first.
+async function printPage() {
+  const wait = [];
+  document.dispatchEvent(new CustomEvent("printsoon", { detail: { wait } }));
+  await Promise.all(wait);
+  print();
+}
 export const shareItems = (more = []) => [
   { label: "Copy link", icon: "link", act: () => copyLink() },
   navigator.share && narrow.matches && { label: "Send to someone", icon: "share", act: () => navigator.share({ title: document.title, url: location.href }).catch(() => {}) },
-  { label: "Print or save as PDF", icon: "printer", act: () => print() },
+  { label: "Print or save as PDF", icon: "printer", act: printPage },
   ...more,
 ].filter(Boolean);
 

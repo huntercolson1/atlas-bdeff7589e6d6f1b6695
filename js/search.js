@@ -1,7 +1,7 @@
 // Search everything from one field. People first, then places, stories and the records behind them.
 import { $, $$, el, html, icon, memory, raw, say } from "./dom.js";
 import { artFor } from "./art.js";
-import { P, datesOf, everyone, familyOf, genOf, isMale, isStrong, loadResearch, relatives, research, stops, stories, thumbOf, smallOf, loadTexts, texts } from "./model.js";
+import { P, branchLabel, datesOf, everyone, familyOf, genOf, isMale, isStrong, loadResearch, relatives, research, stops, stories, thumbOf, smallOf, loadTexts, texts } from "./model.js";
 import { countyOf, isIn } from "./geo.js";
 import { curl, own, plain, plural, words } from "./names.js";
 import { mayLive, relativeLife, relativeName, relativeText, siblingsOf } from "./people.js";
@@ -159,7 +159,7 @@ function researchEntries() {
       type: "documents",
       id: "archive" + a.id,
       label: tidy(a.title),
-      sub: tidy(a.branch),
+      sub: tidy(branchLabel(a.branch)),
       url: a.sources[0] ? `#records/archive/${a.sources[0]}` : "#records/archive",
       fields: [field(a.title, 5, true), field([a.branch, a.filename], 1)],
     })),

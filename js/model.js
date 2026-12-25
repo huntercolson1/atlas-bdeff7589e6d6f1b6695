@@ -142,6 +142,7 @@ export function loadResearch() {
   return (pending ??= Promise.all([load("research"), loadTexts().catch(() => null)])
     .then(([raw]) => {
       Object.assign(research, readResearch(raw, family));
+      for (const book of research.notebooks || []) book.title = branchLabel(book.title);
       research.readings = raw.readings || {}; // the text of documents, read by a computer, by image file
       research.byId = Object.fromEntries(research.sources.map((s) => [s.id, s]));
       research.image = Object.fromEntries(research.images.map((i) => [i.id, i]));
@@ -210,6 +211,8 @@ export const descent = (id) =>
     .slice(1)
     .map((k, i, line) => ({ word: isMale(i ? line[i - 1] : id) ? "father" : "mother", id: k }));
 export const branchOf = (id) => SITE.branches.find(([root]) => id > 3 && isAbove(id, root));
+// Scans whose file ends before the page does, listed in _data/display.json. tools/check-data.mjs compares the list with the files.
+export const cutNote = (file) => (SITE.display.cutScans?.some((path) => file?.endsWith(path)) ? "This scan is incomplete. The rest of the page is missing from the file we have." : "");
 export const branchLabel = (name) => SITE.display.branchNames?.[name] || name;
 
 // Which of the grandparents’ families someone belongs to: 1, 2, 3, 4, or 0 for the starting person and the parents.

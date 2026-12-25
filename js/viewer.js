@@ -3,7 +3,7 @@
 // Drag, flick, pinch, wheel and double tap come from camera.js. On a phone the words beside the picture are a sheet.
 import { $, $$, clamp, el, html, icon, memory, narrow, raw, say } from "./dom.js";
 import { createCamera, settle } from "./camera.js";
-import { P, everyone, loadResearch, research, sizeOf, stories, thumbOf, smallOf } from "./model.js";
+import { P, branchLabel, cutNote, everyone, loadResearch, research, sizeOf, stories, thumbOf, smallOf } from "./model.js";
 import { cap, curl, sentence } from "./names.js";
 import { parse, replace } from "./router.js";
 import { createSheet } from "./sheet.js";
@@ -616,10 +616,11 @@ function about(image) {
   const near = related(image);
   const part = (title, content, extra = "") => html`<section class="section"><div class="vw-head"><h3>${title}</h3>${extra}</div>${content}</section>`;
   const row = (href, name, note) => html`<a class="pair" href="${href}"><span class="name">${tidy(name)}</span>${note && html`<span>${tidy(note)}</span>`}</a>`;
-  const kind = [image.kind, dateOf(image), image.group && sentence(image.group) !== sentence(image.kind) ? tidy(image.group) + (/family|branch|line/i.test(image.group) ? "" : " family") : ""].filter(Boolean).join(", ");
+  const kind = [image.kind, dateOf(image), image.group && sentence(image.group) !== sentence(image.kind) ? tidy(branchLabel(image.group)) + (/family|branch|line/i.test(image.group) ? "" : " family") : ""].filter(Boolean).join(", ");
   const says = [...new Set([image.caption, ...docs.map((d) => d.text)].filter(Boolean).map(tidy))];
   const rights = [...new Set([...cites.map((s) => s.rights), ...kept.map((a) => a.rights)].filter(Boolean))];
   return html`<header class="vw-top"><h2 class="heading">${tidy(image.title)}</h2>${kind && html`<p class="soft">${kind}</p>`}</header>
+    ${cutNote(image.file) && html`<p>${cutNote(image.file)}</p>`}
     ${image.unlisted && html`<p class="soft">No title, date or credit is recorded for this picture. Its name comes from the file.</p>`}
     ${says.map((t) => html`<p>${t}</p>`)}
     ${read.map((s, i) => part("Transcription", html`<div class="vw-script" data-script="${i}">${String(s.transcription).split(/\n+/).map((t) => html`<p>${curl(t)}</p>`)}</div>${s.images.length > 1 && html`<p class="soft small">This covers all ${s.images.length} pictures of the source.</p>`}`, copyButton(`[data-script="${i}"]`)))}

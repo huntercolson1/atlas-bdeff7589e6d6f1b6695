@@ -8,7 +8,7 @@
      filter     fn(item) -> true to stay, or null for everything. Returns how many are left
    A piece grows into the open viewer when the viewer marks its picture with [data-picture] (or .vw-turn, as today). */
 import { $, calm, clamp, el, html, icon, narrow, say, touch } from "./dom.js";
-import { P, branchLabel, familyOf, everyone, research, sizeOf, smallOf, stops, thumbOf } from "./model.js";
+import { P, branchLabel, cutNote, familyOf, everyone, research, sizeOf, smallOf, stops, thumbOf } from "./model.js";
 import { curl } from "./names.js";
 import { createCamera, settle, speed } from "./camera.js";
 import { SITE } from "./site.js";
@@ -98,7 +98,7 @@ function familyIn(people, texts) {
   return at ? branchLabel(SITE.branches[at - 1][1]) : "";
 }
 const KINDS = [[/census/i, "Census page"], [/passenger|manifest|aboard/i, "Ship record"], [/pension|roster|militia|casualt|verlustliste/i, "Military record"]];
-const kindIn = (kind, title) => (kind && kind !== "Record" ? kind : KINDS.find(([words]) => words.test(title))?.[1] || kind || "Picture");
+const kindIn = (kind, title, other = "Picture") => (kind && kind !== "Record" ? kind : KINDS.find(([words]) => words.test(title))?.[1] || kind || other);
 
 // Made while searching: sheets of many small frames, and rows of page headings. They stay in the archive.
 const isWorking = (x) => x.working === true || /\bcontact sheet\b|\bcensus headings\b/i.test(x.title || "");
@@ -109,6 +109,8 @@ export function wallItems() {
   const used = new Set(); // files
   for (const a of research.archive) if (isWorking(a)) for (const { file } of a.pages) used.add(file);
   for (const i of research.images) if (isWorking(i)) used.add(i.file);
+  // A scan that breaks off shows nothing here. The lists have it, with a note.
+  for (const i of [...research.images, ...research.gallery]) if (cutNote(i.file)) used.add(i.file);
   const placeIn = gazetteer();
   const fresh = (ids) => ids.map(findImage).filter((i) => i && !used.has(i.file) && used.add(i.file));
   const pictures = (a) => a.pages.map((p) => p.image).filter(Boolean);
@@ -155,7 +157,7 @@ export function wallItems() {
     const key = [stem(a.title), a.branch, a.sources[0]].join("|");
     sets.has(key) ? sets.get(key).pages.push(...pages) : sets.set(key, { a, pages });
   }
-  for (const { a, pages } of sets.values()) add(`item/${a.id}`, `#records/item/${a.id}`, stem(a.title), { sources: a.sources, group: a.branch, pages });
+  for (const { a, pages } of sets.values()) add(`item/${a.id}`, `#records/item/${a.id}`, stem(a.title), { kind: kindIn("", stem(a.title), "Other page"), sources: a.sources, group: a.branch, pages });
   const loose = [...plates, ...fresh([...research.images.map((i) => i.id), ...Object.keys(research.sizes || {})])];
   for (const i of loose) add(i.id, imageUrl(i.id), i.title, { kind: i.kind, people: i.people, sources: i.sources, group: i.group, pages: [i] });
   return items;
@@ -163,6 +165,7 @@ export function wallItems() {
 
 // ---------- Order: each arrangement names the group of a piece and says which group comes first
 const LAST = "\uffff";
+const many = (name) => (/ or /.test(name) ? name.split(" or ").map((n) => n + "s").join(" and ") : /s$/.test(name) ? name : /x$/.test(name) ? name + "es" : name + "s");
 const byYear = (a, b) => (a.year || 9999) - (b.year || 9999) || a.title.localeCompare(b.title, "en", { numeric: true });
 const WAYS = {
   time: {
@@ -181,7 +184,7 @@ const WAYS = {
     rank: (name) => String(SITE.branches.findIndex(([, n]) => branchLabel(n) === name) + 1 || 99).padStart(3, "0") + name,
   },
   place: { label: "Place", none: "No place named", of: () => (i) => i.place, rank: (name) => name.split(", ").reverse().join(", ") },
-  kind: { label: "Type", none: "Other", of: () => (i) => i.kind, rank: (name, some) => String(99999 - some.length) + name },
+  kind: { label: "Type", none: "Other", of: () => (i) => i.kind, rank: (name, some) => (/photo|portrait|\bmap\b|drawing/i.test(name) ? "0" : /^Other/.test(name) ? "2" : "1") + String(99999 - some.length) + name, say: many }, // what there is to look at, then what there is to read
 };
 function grouped(items, by) {
   const way = WAYS[by];
@@ -192,7 +195,7 @@ function grouped(items, by) {
     groups.has(name) ? groups.get(name).push(item) : groups.set(name, [item]);
   }
   return [...groups]
-    .map(([name, some]) => ({ name: name || way.none, rank: name ? way.rank(name, some) : LAST, items: some.sort(byYear) }))
+    .map(([name, some]) => ({ name: name ? (way.say?.(name) ?? name) : way.none, rank: name ? way.rank(name, some) : LAST, items: some.sort(byYear) }))
     .sort((a, b) => (a.rank < b.rank ? -1 : a.rank > b.rank ? 1 : 0));
 }
 
@@ -291,7 +294,7 @@ const EASE = "cubic-bezier(0.2, 0.8, 0.2, 1)";
 export const canHang = () => "ResizeObserver" in window && "decode" in Image.prototype && "createImageBitmap" in window && "animate" in Element.prototype && CSS.supports("translate", "1px") && CSS.supports("inset", "0");
 export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
   const byId = new Map(items.map((i) => [i.id, i]));
-  let way = WAYS[saved?.by] ? saved.by : WAYS[by] ? by : "time";
+  let way = WAYS[saved?.by] ? saved.by : WAYS[by] ? by : new Set(items.map(WAYS.kind.of(items))).size > 1 ? "kind" : "time";
   let passes = null;
   let lay = null;
   let cam = null;
@@ -599,14 +602,13 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
   let quiet = 0;
   const hands = new Set(); // fingers on the wall, or the mouse
   let several = false;
-  let trail = []; // where the wall was, while a hand moves it
+  let trail = []; // where the hand was, by the clock of its events: Safari can deliver several at once
   let flung = false; // a hand has moved the wall, and it has not come to rest yet
   function paint(c) {
     world.style.transform = `translate(${c.x.toFixed(2)}px, ${c.y.toFixed(2)}px) scale(${c.k.toFixed(5)})`;
     if (Math.abs(c.k / back - 1) > 0.02 || !back) scale(c.k);
     if (!cam) return;
     moved = performance.now();
-    if (hands.size) (trail.push({ x: c.x, y: c.y, t: moved }), trail.length > 24 && trail.shift());
     sweep(false);
     clearTimeout(quiet);
     quiet = setTimeout(rested, 180);
@@ -616,8 +618,8 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
   const empty = (c) => lay.order.length && !lay.order.some((s) => inView(s, -24, c));
   const within = (c) => settle(c, bounds(), { ...size(), inset: inset() });
   const apart = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-  function released() {
-    const v = speed(trail, performance.now());
+  function released(now) {
+    const v = speed(trail, now); // as the camera reckons it
     const fast = Math.hypot(v.x, v.y);
     if (fast < 0.08 || calm.matches) return; // the camera comes to rest by itself
     const c = cam.get();
@@ -668,12 +670,15 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
     return Math.min((w - 48) / of.w, (h - inset().bottom - 48) / of.h);
   };
   const fit = (options) => cam.show([0, 0, lay.w, lay.h], { pad: 24, most: 1.25, ...options });
+  let margin = 0;
   function opening(options = { animate: false }) {
     roamed = false;
     const k = natural();
     if (whole() >= k * 0.8) return fit(options);
     const wide = lay.w * k;
-    const left = size().w < 620 ? 16 : 24;
+    // The first column stands under the title of the page.
+    const title = node.closest(".page")?.querySelector("h1")?.getBoundingClientRect();
+    const left = (margin = size().w < 620 ? 16 : Math.max(24, title?.width > 1 ? title.left - stage.getBoundingClientRect().left : 0));
     cam.moveTo({ k, x: wide < size().w - 2 * left ? (size().w - wide) / 2 : left, y: 12 }, options);
   }
   // Move only as far as needed to see a whole piece with its words.
@@ -863,7 +868,7 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
   }
 
   // ---------- Hands
-  const bounds = () => (lay ? [-64, -40, lay.w + 64, lay.h + 40] : [0, 0, 1, 1]);
+  const bounds = () => (lay ? [-Math.max(64, margin), -40, lay.w + 64, lay.h + 40] : [0, 0, 1, 1]);
   cam = createCamera(stage, {
     bounds,
     limits: () => (lay ? [Math.min(natural() * 0.8, whole()), CLOSEST] : [0.01, CLOSEST]),
@@ -878,13 +883,18 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
     if (e.isPrimary) hands.clear();
     hands.add(e.pointerId);
     several = hands.size > 1;
-    trail = [];
+    trail = [{ x: e.clientX, y: e.clientY, t: e.timeStamp }];
     held = e.target.closest(".wall-piece")?.dataset.id || null;
+  });
+  stage.addEventListener("pointermove", (e) => {
+    if (!hands.has(e.pointerId)) return;
+    trail.push({ x: e.clientX, y: e.clientY, t: e.timeStamp });
+    if (trail.length > 24) trail.shift();
   });
   const letGo = (e) => {
     held = null;
     if (!hands.delete(e.pointerId) || hands.size) return;
-    if (flung && !several && e.type === "pointerup") released(); // the last finger of a pinch is not a flick
+    if (flung && !several && e.type === "pointerup") released(e.timeStamp); // the last finger of a pinch is not a flick
   };
   addEventListener("pointerup", letGo);
   addEventListener("pointercancel", letGo);
