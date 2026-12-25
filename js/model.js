@@ -73,7 +73,7 @@ export async function loadFamily() {
     ])
       P[me]?.person.unions.push({ ...union, partner: other });
   }
-  family.stories.forEach((story, order) => {
+  toldHere(raw, family).forEach((story, order) => {
     // Its own drawing, from _data/drawings/<story number>.json, when there is one
     const drawing = raw.drawings?.[story.n];
     stories.push({ ...story, ...retelling(story, raw.more), order, url: `#stories/${story.n}`, drawing: Array.isArray(drawing?.marks) ? drawing : null });
@@ -85,9 +85,13 @@ export async function loadFamily() {
   return family;
 }
 
-// A story in its new words, from _data/more.json: search, print and the page read this text; `was` keeps the words it was written from.
+// The stories of the research, then those written for the site in _data/added.json. These carry their own number, from 1001 on,
+// so a story that the research adds later never takes their address.
+const toldHere = (raw, { stories }) => [...stories, ...(raw.added || []).map((s) => ({ when: "", branch: "", caution: "", people: [], sources: [], images: [], background: [], ...s, text: [], added: true }))];
+// A story in its new words, from _data/more.json, or one that was written in parts: search, print and the page read this text;
+// `was` keeps the words a retelling was written from.
 function retelling(story, more) {
-  const { parts = [], of = "" } = more?.[story.n] || {};
+  const { parts = [], of = "" } = story.added ? story : more?.[story.n] || {};
   const text = parts.length ? parts.flatMap((part) => [part.title, part.text]).filter(Boolean) : story.text;
   return { text, was: story.text, parts, of };
 }
@@ -105,7 +109,8 @@ export function loadTexts() {
       const full = new Map(whole.people.map((p) => [p.id, p]));
       for (const person of family.people) for (const key of ["story", "notes", "conflicts", "questions", "events", "sources"]) person[key] = full.get(person.id)[key];
       whole.links.forEach((link, i) => Object.assign(family.links[i], link));
-      for (const story of stories) Object.assign(story, retelling(whole.stories.find((s) => s.n === story.n), raw.more));
+      const told = toldHere(raw, whole);
+      for (const story of stories) Object.assign(story, retelling(told.find((s) => s.n === story.n), raw.more));
       if (research.ready) citePeople();
       first = null;
       Object.assign(texts, { ready: true, failed: false });

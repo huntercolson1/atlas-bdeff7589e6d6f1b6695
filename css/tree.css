@@ -83,6 +83,7 @@
 .panel .buttons { margin: var(--space-4) 0; }
 .panel [aria-pressed="true"] .i { fill: currentColor; }
 .panel .section { border-top: 1px solid var(--line); }
+.panel .who-head + .section { margin-top: var(--space-4); }
 .facts { display: grid; gap: var(--space-2); }
 .fact { display: grid; grid-template-columns: 48px 1fr; }
 .fact dt { color: var(--ink-soft); }

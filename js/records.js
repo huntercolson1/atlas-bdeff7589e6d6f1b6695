@@ -362,7 +362,9 @@ function drawGallery(root, key, saved) {
     console.warn(error);
     wallCode = false;
     document.body.dataset.layout = "page";
-    root.closest(".recpage").classList.remove("rec-gallery");
+    const page = root.closest(".recpage");
+    page.classList.remove("rec-gallery");
+    $("header", page).replaceWith(head("pictures"));
     root.replaceChildren();
     return drawPictures(root, "pictures");
   }

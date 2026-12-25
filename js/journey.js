@@ -762,7 +762,7 @@ function build(root, id, saved) {
     if (!step) return;
     e.preventDefault();
     const now = wanted();
-    visit((step > 0 ? Math.floor(now + 0.02) + 1 : Math.ceil(now - 0.02) - 1) - 1);
+    visit((step > 0 ? Math.floor(now + 0.02) + 1 : Math.ceil(now - 0.5) - 1) - 1); // a short card ends just above the line that is read
   };
   document.addEventListener("keydown", keys);
   addEventListener("scroll", scrolled, { passive: true });

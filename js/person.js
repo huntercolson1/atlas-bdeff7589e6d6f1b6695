@@ -131,7 +131,10 @@ const yearLabel = (e, p) => {
   const own = { Birth: p.birth, Death: p.death }[e.type];
   const date = own?.year === e.year && /^\d{4}$/.test(e.date) ? own.date : e.date;
   const range = String(date).match(/^(\d{4})\s*[-–]\s*(\d{2,4})$/);
-  return range ? `${range[1]}–${range[2]}` : (SHORT.find(([test]) => test.test(date))?.[1] || "") + e.year;
+  if (range) return `${range[1]}–${range[2]}`;
+  // Or only the years beside the name do: "c. 1863–1942".
+  const loose = own && new RegExp(`(?:c\\.|about) ?${e.year}\\b`).test(p.years) ? "c. " : "";
+  return (SHORT.find(([test]) => test.test(date))?.[1] || loose) + e.year;
 };
 function entry(e, p, extra = {}) {
   const { head, used, text = e.text } = headline(e, p);

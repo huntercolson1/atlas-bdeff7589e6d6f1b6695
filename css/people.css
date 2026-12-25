@@ -186,6 +186,9 @@
 .lifechart .ruler path { stroke: #5e5d59; stroke-width: 1; }
 .lifechart .word, .lifechart .at { position: absolute; white-space: nowrap; }
 .lifechart .word { line-height: 22px; }
+/* A line that passes a name stops for it. */
+.lifechart .word > *, .lifechart .moment { background: var(--tint, var(--quiet)); }
+.lifechart .word > * { box-shadow: 0 0 0 2px var(--tint, var(--quiet)); }
 .lifechart .word .name { font-size: 15px; line-height: 22px; }
 .lifechart .word:hover .name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .lifechart .years, .lifechart .year { font-size: 13px; color: #4a4945; }

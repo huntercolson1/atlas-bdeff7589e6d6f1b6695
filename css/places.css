@@ -153,6 +153,9 @@ body:has(.placespage) .filterbody .born { display: none; }
   .has-panel .timeread { width: 132px; }
   .has-panel .placesborders { display: none; }
 }
+/* Names among other words still give the mouse 24 px. */
+.placeevents div > a.name { display: inline-block; line-height: 24px; }
+
 @media (pointer: coarse), (max-width: 760px) {
   .placespage .tabs > * { height: 44px; line-height: 44px; box-shadow: none; }
   .placespage .zoom .btn::after { inset: -4px 0; }

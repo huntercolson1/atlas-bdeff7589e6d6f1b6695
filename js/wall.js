@@ -10,7 +10,7 @@
 import { $, calm, clamp, el, html, icon, narrow, say, touch } from "./dom.js";
 import { P, branchLabel, familyOf, everyone, research, sizeOf, smallOf, stops, thumbOf } from "./model.js";
 import { curl } from "./names.js";
-import { createCamera, settle } from "./camera.js";
+import { createCamera, settle, speed } from "./camera.js";
 import { SITE } from "./site.js";
 import { select } from "./ui.js";
 import { docKey, findImage, imageUrl, openImage } from "./viewer.js";
@@ -381,7 +381,7 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
   // What counts on a phone is the memory of the unpacked pictures: about 0.1, 0.3 and 2.7 MB each, and a scan can take 100.
   const [TINY, SMALL, PREVIEW, SCAN] = [0, 1, 2, 3];
   const SHARP = Math.min(devicePixelRatio || 1, 2);
-  const MANY = items.length > 400; // only then are tiny copies worth making
+  const MANY = items.length > 150; // only then are tiny copies worth making
   const TINY_SIZE = 0.7;
   const SCANS = touch.matches ? 16e6 : 60e6; // pixels of all scans in the page together
   const tiny = new Map(); // file -> address of the tiny copy
@@ -597,41 +597,37 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
 
   // ---------- Camera
   let quiet = 0;
-  let sailing = null; // where the wall was a frame ago, after a hand let go of it
+  const hands = new Set(); // fingers on the wall, or the mouse
+  let several = false;
+  let trail = []; // where the wall was, while a hand moves it
   let flung = false; // a hand has moved the wall, and it has not come to rest yet
   function paint(c) {
     world.style.transform = `translate(${c.x.toFixed(2)}px, ${c.y.toFixed(2)}px) scale(${c.k.toFixed(5)})`;
     if (Math.abs(c.k / back - 1) > 0.02 || !back) scale(c.k);
     if (!cam) return;
-    if (sailing) sail(c);
     moved = performance.now();
+    if (hands.size) (trail.push({ x: c.x, y: c.y, t: moved }), trail.length > 24 && trail.shift());
     sweep(false);
     clearTimeout(quiet);
     quiet = setTimeout(rested, 180);
   }
   // Rows end where they end, so a flick can be on its way past the edge or to a place without pictures. Where it will end is
-  // known from its speed. Then it bends towards the edge or the nearest picture, no slower and no faster than it was going.
+  // known from its speed. Then it goes straight to the edge or the nearest picture, no slower and no faster than the hand did.
   const empty = (c) => lay.order.length && !lay.order.some((s) => inView(s, -24, c));
   const within = (c) => settle(c, bounds(), { ...size(), inset: inset() });
   const apart = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-  function sail(c) {
-    const now = performance.now();
-    const { x, y, t } = sailing;
-    if (now - t < 12) return;
-    const v = { x: (c.x - x) / (now - t), y: (c.y - y) / (now - t) };
+  function released() {
+    const v = speed(trail, performance.now());
     const fast = Math.hypot(v.x, v.y);
-    sailing = { x: c.x, y: c.y, t: now };
-    if (fast < 0.05) return;
+    if (fast < 0.08 || calm.matches) return; // the camera comes to rest by itself
+    const c = cam.get();
     const end = { k: c.k, x: c.x + v.x * GLIDE, y: c.y + v.y * GLIDE };
     let to = within(end);
     if (empty(to)) to = within(beside(middle(to), to));
     else if (apart(to, end) < 1) return;
-    sailing = null;
-    // After the camera has finished this frame
-    queueMicrotask(() => over || !flung || cam.moveTo(to, { time: clamp((4 * apart(to, c)) / fast, 260, 1100) }));
+    cam.moveTo(to, { time: clamp((4 * apart(to, c)) / fast, 260, 1100) });
   }
   function landed() {
-    sailing = null;
     if (!flung || over || !cam || !lay || apart(cam.get(), within(cam.get())) > 0.5) return; // the camera is about to go back to the edge
     flung = false;
     if (empty()) bring(middle());
@@ -877,16 +873,18 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
     onGrab: () => (roamed = flung = true),
     onRest: landed,
   });
-  const hands = new Set();
   stage.addEventListener("pointerdown", (e) => {
+    if (e.button) return;
     if (e.isPrimary) hands.clear();
     hands.add(e.pointerId);
-    sailing = null;
+    several = hands.size > 1;
+    trail = [];
     held = e.target.closest(".wall-piece")?.dataset.id || null;
   });
   const letGo = (e) => {
     held = null;
-    if (hands.delete(e.pointerId) && !hands.size && flung) sailing = { ...cam.get(), t: performance.now() };
+    if (!hands.delete(e.pointerId) || hands.size) return;
+    if (flung && !several && e.type === "pointerup") released(); // the last finger of a pinch is not a flick
   };
   addEventListener("pointerup", letGo);
   addEventListener("pointercancel", letGo);

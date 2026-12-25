@@ -610,7 +610,7 @@ function build(root, args, saved) {
 
   // ---------- One event, in the panel and in the list
   const inPlace = (s, short) => {
-    if (!s.mapped) return html`${curl(s.place)} <span class="soft">(not on the map)</span>`;
+    if (!s.mapped) return S.pick?.unmapped ? curl(s.place) : html`${curl(s.place)} <span class="soft">(not on the map)</span>`;
     if (s.precision === "state") return `${s.state}, place not known`;
     return curl(short ? s.place.replace(`, ${s.state}`, "") : s.place);
   };
