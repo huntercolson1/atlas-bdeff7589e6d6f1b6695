@@ -970,9 +970,9 @@ function greet(node) {
   box.done = done;
   box.onclick = (e) => e.target.closest("button, a") && done();
   $(".bar", node).prepend(box);
-  // The first touch of the tree is answer enough.
-  // Only after its click has arrived: without the line everything moves up, and the click would miss what was pressed.
-  $(".stage", node).addEventListener("pointerup", () => setTimeout(done, 60), { once: true });
+  // The first touch of the tree is answer enough: the line doesn’t come again. It stays for now, because without it
+  // everything would move up, and the next press would miss what it was meant for.
+  $(".stage", node).addEventListener("pointerup", () => memory.set("greeted", 1), { once: true });
   return box;
 }
 

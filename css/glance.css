@@ -147,6 +147,7 @@
 }
 @media (pointer: coarse), (max-width: 760px) {
   .glance .rows button.row, .glance .rows a.row { min-height: 44px; }
+  .glance .beads.rows button.row, .glance .beads button.row { min-height: 48px; } /* the circles reach a little beyond their row */
   .glance .legend { gap: 0 var(--space-4); }
   .glance .legend a { min-width: 44px; min-height: 44px; }
 }

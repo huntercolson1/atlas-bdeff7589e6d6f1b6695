@@ -66,8 +66,10 @@ let was = 0; // how many of the steps the reader stood on
 let returning = 0; // on the way back over a step nothing is left of
 let after = null; // where to go when that is done
 let quiet = false;
+let bound = location.hash; // the address the reader asked for last. On a slow connection its page may still be on the way
 export const noted = () => (address = location.hash);
 function visit(hash) {
+  bound = hash;
   if (returning) after = () => visit(hash);
   else if (level()) swap(hash);
   else location.hash = hash;
@@ -147,6 +149,7 @@ const keep = () => {
 let resumed = null;
 // Open a section from the main navigation: its last view, with whatever filter is on now.
 export function openSection(section) {
+  if (current?.section === section) keep(); // still on the screen, while the page asked for since is loading
   const at = last[section];
   if (!at) return false;
   const [to, asked] = at.hash.slice(1).split("?");
@@ -169,20 +172,37 @@ export const again = () => current?.view.again?.();
 
 let turns = 0;
 let title = "";
-const markSection = (section, inside) => {
-  document.body.dataset.section = section;
+// The section asked for last, which may not be on the screen yet
+export const heading = () => (pages[parse(bound)[0]] || pages.family).section;
+const markMenu = (section, inside) => {
   for (const a of $$(".nav a")) {
     if (a.dataset.section === section) a.setAttribute("aria-current", inside ? "true" : "page");
     else a.removeAttribute("aria-current");
   }
 };
+// A press is answered at once: the menu shows where it leads, and a line runs under it when the page takes a moment.
+let waiting = 0;
 async function render() {
+  const turn = ++turns;
+  bound = location.hash;
+  clearTimeout(waiting);
+  waiting = setTimeout(() => document.body.classList.add("loading"), 180);
+  try {
+    await draw(turn);
+  } finally {
+    if (turn === turns) {
+      clearTimeout(waiting);
+      document.body.classList.remove("loading");
+    }
+  }
+}
+async function draw(turn) {
   const [name, ...rest] = parse();
   const page = pages[name] || pages.family;
-  const turn = ++turns;
+  markMenu(page.section, rest.length > 0);
   const view = (await page.load()).default;
   if (turn !== turns) return; // the reader has already moved on
-  markSection(page.section, rest.length > 0);
+  document.body.dataset.section = page.section;
   const same = current?.view === view;
   let key = history.state?.key;
   const back = key != null && kept.has(key);

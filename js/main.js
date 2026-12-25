@@ -2,7 +2,7 @@
 import { $, el, html, narrow } from "./dom.js";
 import { loadFamily } from "./model.js";
 import { arrive, reset } from "./reset.js";
-import { again, goHome, onFail, openSection, parse, register, start } from "./router.js";
+import { again, goHome, heading, onFail, openSection, parse, register, start } from "./router.js";
 import { empty } from "./ui.js";
 import "./print.js";
 
@@ -57,13 +57,14 @@ document.addEventListener("click", async (e) => {
     return goHome();
   }
   // The section already open: go back to its beginning.
-  const link = e.target.closest(".nav a");
-  if (link && document.body.dataset.section === link.dataset.section && link.getAttribute("aria-current") !== "true") {
+  const link = !e.metaKey && !e.ctrlKey && !e.shiftKey && e.target.closest(".nav a");
+  const to = link && link.dataset.section;
+  if (link && heading() === to && link.getAttribute("aria-current") !== "true") {
     e.preventDefault();
+    if (document.body.dataset.section !== to) return; // on its way
     if (document.body.dataset.layout === "page") scrollTo({ top: 0, behavior: narrow.matches ? "smooth" : "instant" });
     else again();
-  } else if (link && !e.metaKey && !e.ctrlKey && document.body.dataset.section !== link.dataset.section && openSection(link.dataset.section))
-    e.preventDefault();
+  } else if (link && heading() !== to && openSection(to)) e.preventDefault();
 });
 // Firefox sometimes moves the focus to a link just below the window and leaves the page where it is. The focus has moved by the next frame.
 document.addEventListener("keydown", (e) => {
@@ -108,6 +109,13 @@ else try {
   (await import("./you.js")).paintYou();
   arrive();
   import("./viewer.js").catch(console.warn);
+  // The other pages come one after another while nothing else happens, so that the first press on each opens it at once.
+  if (!navigator.connection?.saveData) {
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 300));
+    const rest = [() => import("./people.js"), () => import("./person.js"), () => import("./stories.js"), () => import("./records.js"), () => import("./places.js"), () => import("./search.js")];
+    const next = () => rest.length && idle(() => rest.shift()().then(next, console.warn));
+    setTimeout(next, 600);
+  }
 } catch (error) {
   fail(error);
 }

@@ -24,10 +24,14 @@ export function closePopover(refocus = false) {
 }
 // It stays until a choice, a press outside or Escape. When the page moves by itself, it moves along with its button.
 const moved = (e) => open && !(e.target instanceof Node && open.box.contains(e.target)) && place(open);
+// The ways to other pages: the name of the site, its menu and the path
+const WAYS = ".topbar a, .path a";
+// A dialog lies over the whole page. A press beside it on one of those closes it and is passed on.
+export const passOn = (e) => document.elementFromPoint(e.clientX, e.clientY)?.closest(WAYS)?.click();
 const outside = (e) => {
   if (!open || open.box.contains(e.target) || open.anchor.contains?.(e.target)) return;
   while (open && !(e.target instanceof Node && open.box.contains(e.target))) closePopover();
-  if (e.pointerType === "mouse") return;
+  if (e.pointerType === "mouse" || e.target.closest?.(WAYS)) return;
   // The finger that closes a menu does nothing else: what lies beneath gets neither the touch nor the click after it.
   e.stopPropagation();
   const swallow = (c) => (c.preventDefault(), c.stopPropagation());
@@ -334,7 +338,9 @@ export function dialog({ title, onClose, className = "" }) {
   let pressed = null;
   node.addEventListener("pointerdown", (e) => (pressed = e.target));
   node.addEventListener("click", (e) => {
-    if ((e.target === node && pressed === node) || e.target.closest("[data-close]")) node.close();
+    const beside = e.target === node && pressed === node;
+    if (beside || e.target.closest("[data-close]")) node.close();
+    if (beside) passOn(e);
   });
   node.addEventListener("close", () => {
     closePopover();

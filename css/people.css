@@ -202,6 +202,10 @@
   .personpage .acts { gap: var(--space-1); }
   .personpage .acts [data-print] { display: none; } /* it is under More too, and this way the buttons stay on one line */
 }
+@media (max-width: 1000px) and (min-width: 761px) and (pointer: coarse) {
+  .personpage { grid-template-columns: minmax(0, 1fr) 304px; }
+  .personpage .acts { gap: var(--space-2); } /* 44 px for each, on one line */
+}
 @media (max-width: 760px) {
   .personpage { display: block; }
   .personpage .acts { margin-top: var(--space-4); }

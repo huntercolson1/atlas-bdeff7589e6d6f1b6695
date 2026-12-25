@@ -11,7 +11,7 @@ import { go } from "./router.js";
 import { SITE } from "./site.js";
 import { familiesOf } from "./stories.js";
 import { daysAhead } from "./today.js";
-import { familyClass, lost } from "./ui.js";
+import { familyClass, lost, passOn } from "./ui.js";
 import { docKey, imageIn, imageUrl, openImage } from "./viewer.js";
 import { kinship, recent, saved, you } from "./you.js";
 
@@ -535,7 +535,10 @@ function palette({ title, placeholder, only, not, from = [], typed = "", onChoos
     if (o && +o.dataset.n !== at) mark(+o.dataset.n, false);
   });
   box.addEventListener("click", (e) => {
-    if (e.target === box || e.target.closest("[data-x]")) return box.close();
+    if (e.target === box || e.target.closest("[data-x]")) {
+      box.close();
+      return e.target === box && passOn(e);
+    }
     const b = e.target.closest("[data-scope]");
     if (!b) return;
     scope = SCOPES.find(([k]) => k === b.dataset.scope)[2];
