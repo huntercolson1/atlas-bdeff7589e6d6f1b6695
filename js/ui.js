@@ -64,6 +64,9 @@ function place({ box, anchor, align }) {
   box.style.setProperty("--from", up ? "bottom" : "top");
 }
 // anchor: the button, or { x, y } for a menu at the pointer.
+// A press with Enter or the space bar arrives as a click that no pointer made. Firefox goes on calling the focus invisible after a mouse.
+let byKey = false;
+addEventListener("click", (e) => (byKey = e.detail === 0), true);
 export function popover(anchor, content, { align = "start", className = "", done, label } = {}) {
   const same = open?.anchor === anchor;
   closePopover();
@@ -87,7 +90,7 @@ export function popover(anchor, content, { align = "start", className = "", done
     closePopover(true);
   });
   // Opened with the keyboard, it goes on inside.
-  if (label && anchor.matches?.(":focus-visible")) ($("button:not(:disabled), input, a[href]", box) || box).focus({ preventScroll: true });
+  if (label && (byKey || anchor.matches?.(":focus-visible"))) ($("button:not(:disabled), input, a[href]", box) || box).focus({ preventScroll: true });
   return box;
 }
 

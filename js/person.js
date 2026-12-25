@@ -121,7 +121,7 @@ export function life(p) {
       date: e.date,
       type: e.type || near?.types[0] || "",
       place: placeText(e.place) || near?.place || "",
-      text: [first, second && adds(second, first) && second].filter(Boolean),
+      text: [first, second && adds(second, [first, e.place, near.full].join(" ")) && second].filter(Boolean),
       label: near?.label || "",
       sources: words([...e.sources, ...(near?.sources || [])]),
     };
@@ -225,12 +225,20 @@ const yearLabel = (e, p) => {
   const loose = own && new RegExp(`(?:c\\.|about) ?${e.year}\\b`).test(p.years) ? "c. " : "";
   return (SHORT.find(([test]) => test.test(date))?.[1] || loose) + e.year;
 };
+// "Born about 1755 in Maryland or Delaware." under that very heading says nothing new.
+const SMALL = new Set("a an the in on at of to by near and or was were is he she they his her their him about around before after married born died buried year".split(" "));
+const saidIn = (heading) => {
+  const said = new Set(plain(heading).split(/[^a-z0-9]+/));
+  return (text) => plain(text).split(/[^a-z0-9]+/).every((w) => !w || SMALL.has(w) || said.has(w));
+};
 function entry(e, p, extra = {}) {
-  const { head, used, text = e.text } = headline(e, p);
+  const { head, used, text: lines = e.text } = headline(e, p);
   const doubtful = unsure(e, p);
   const year = yearLabel(e, p);
   const date = e.date && plain(e.date) !== plain(year) && plain(e.date) !== String(e.year) ? curl(e.date) : "";
   const when = [date, !used && e.place && curl(e.place)].filter(Boolean).join(", ");
+  const known = saidIn([p.name, p.short, head, e.type, year, when].join(" "));
+  const text = head ? lines.filter((t) => !known(t)) : lines;
   return html`<li class="entry"><time>${year ? year + (doubtful ? "?" : "") : "No date"}</time><div>${extra.scrap && picture(extra.scrap.id, { className: "scrap" })}${head && html`<h3 class="what">${head}${doubtful && html` <span class="tag">${doubtful}</span>`}</h3>`}${when && html`<p class="when">${cap(when)}</p>`}${text.map((t) => html`<p>${named(t, p.person)}</p>`)}${!head && doubtful && html`<p><span class="tag">${doubtful}</span></p>`}${extra.strip}${sourceFold(e.sources)}</div></li>`;
 }
 // The moments that the drawing names. Birth and death are kept when there is no room for all.

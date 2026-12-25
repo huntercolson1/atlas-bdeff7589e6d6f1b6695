@@ -48,6 +48,11 @@ export const go = (hash) => {
   else visit(hash);
 };
 export const here = () => location.href;
+// Another page in the place of this one. Safari would hand the state of the old entry to the new one, and with it "a sheet is open".
+export const swap = (hash) => {
+  history.replaceState(null, "");
+  location.replace(hash);
+};
 
 // ---------- Back closes what lies on top
 /* Whatever opens over a page (a sheet, a menu, the search) is a step in the history with the address of that page: { ...state, sheet: 1 }.
@@ -64,7 +69,7 @@ let quiet = false;
 export const noted = () => (address = location.hash);
 function visit(hash) {
   if (returning) after = () => visit(hash);
-  else if (level()) location.replace(hash);
+  else if (level()) swap(hash);
   else location.hash = hash;
 }
 function look() {

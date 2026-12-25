@@ -54,6 +54,14 @@ export const personEntry = (p) => {
     ],
   };
 };
+const eventEntry = (s) => ({
+  type: "events",
+  id: s.n,
+  label: `${s.types[0] === "Other" ? s.label || "Event" : s.types[0]}, ${P[s.person].name}`,
+  sub: brief([s.year, s.place].filter(Boolean).join(", ") + (s.text ? `. ${s.text}` : "")),
+  url: `#places?person=${P[s.person].person.id}`,
+  fields: [field([s.types, P[s.person].name], 4), field([s.year, s.place], 4), field([s.label, s.text], 1)],
+});
 let index = [];
 let indexed = "";
 function build() {
@@ -81,14 +89,7 @@ function build() {
         lift: 0.5,
         fields: [field(s.title, 8, true), field([s.when, s.people.map((id) => P[id]?.name)], 3)],
       })),
-      ...happened().map((s) => ({
-        type: "events",
-        id: s.n,
-        label: `${s.types[0] === "Other" ? s.label || "Event" : s.types[0]}, ${P[s.person].name}`,
-        sub: brief([s.year, s.place].filter(Boolean).join(", ") + (s.text ? `. ${s.text}` : "")),
-        url: `#places?person=${P[s.person].person.id}`,
-        fields: [field([s.types, P[s.person].name], 4), field([s.year, s.place], 4), field([s.label, s.text], 1)],
-      })),
+      ...happened().map(eventEntry),
     ];
   }
   index.push(...pageEntries().filter((p) => !index.some((e) => e.type === "pages" && e.url === p.url)));
@@ -96,6 +97,7 @@ function build() {
   if (texts.ready && !indexed.includes("texts"))
     for (const e of index) {
       if (e.type === "stories") e.fields.push(field(e.story.text, 1));
+      if (e.type === "events") Object.assign(e, eventEntry(stops[e.id]));
       if (e.type === "people" && !e.person.living) e.fields.push(field([e.person.story, e.person.notes, e.person.events.map((x) => x.text)], 1, false, true));
     }
   if (research.ready && !indexed.includes("research")) index.push(...researchEntries());

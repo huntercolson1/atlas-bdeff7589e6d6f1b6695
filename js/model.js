@@ -125,6 +125,11 @@ export function loadTexts() {
       const full = new Map(whole.people.map((p) => [p.id, p]));
       for (const person of family.people) for (const key of ["story", "notes", "earlier", "conflicts", "questions", "events", "sources", "facts"]) person[key] = full.get(person.id)[key];
       whole.links.forEach((link, i) => Object.assign(family.links[i], link));
+      // The events came with the first file, before their plain wording was here.
+      whole.stops.forEach((row, n) => {
+        const { text, search } = readStop(row, n);
+        Object.assign(stops[n], { text, search });
+      });
       whole.relatives.forEach(({ notes }, i) => (relatives[i].notes = notes));
       const told = toldHere(raw, whole);
       for (const story of stories) Object.assign(story, retelling(told.find((s) => s.n === story.n), raw.more));

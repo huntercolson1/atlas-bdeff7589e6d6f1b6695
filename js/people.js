@@ -12,7 +12,7 @@ import { cap, curl, placeName, plain, plural, words } from "./names.js";
 import { quietArt } from "./art.js";
 import { createGlance } from "./glance.js";
 import { filterButton, filterChips, isFiltered, matcher, nothingLeft, onFilter } from "./filter.js";
-import { params, setParams } from "./router.js";
+import { params, setParams, swap } from "./router.js";
 import { SITE } from "./site.js";
 import { empty, familyClass, personLink, searchField, select, sourceFold } from "./ui.js";
 import { imageUrl } from "./viewer.js";
@@ -591,8 +591,8 @@ export default {
   layout: "page",
   title: ([sub]) => (["kin", "relative"].includes(sub) ? "Relatives" : sub === "names" ? "Surnames" : sub === "saved" ? "Saved people" : sub === "glance" ? "At a glance" : "People"),
   open(root, [sub, n], memo) {
-    if (sub === "tree") return location.replace("#family");
-    if (sub === "candidates") return location.replace(P[OLD_LEADS[n - 1]] ? `#person/${OLD_LEADS[n - 1]}` : "#records/questions");
+    if (sub === "tree") return swap("#family");
+    if (sub === "candidates") return swap(P[OLD_LEADS[n - 1]] ? `#person/${OLD_LEADS[n - 1]}` : "#records/questions");
     if (sub === "names") return surnames(root);
     if (sub === "saved") return keepsakes(root);
     if (sub === "glance") return overview(root, memo);

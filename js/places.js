@@ -9,7 +9,7 @@
 // years=1750-1810, at=1790 (one year), map=latitude,longitude,zoom.
 import { quietArt } from "./art.js";
 import { $, $$, el, html, icon, memory, narrow, say } from "./dom.js";
-import { EVENT_TYPES, GENERATIONS, P, PRECISION, datesOf, everyone, genOf, isStrong, levelText, loadResearch, research, stops, thumbOf, smallOf, sizeOf, weakLink } from "./model.js";
+import { EVENT_TYPES, GENERATIONS, P, PRECISION, datesOf, everyone, genOf, isStrong, levelText, loadResearch, research, stops, thumbOf, smallOf, sizeOf, weakLink, loadTexts, texts } from "./model.js";
 import { bare, curl, placeName, plural } from "./names.js";
 import { activeParts, clearFilter, matcher, onFilter, openFilter, readFilter } from "./filter.js";
 import { createSheet } from "./sheet.js";
@@ -1148,6 +1148,14 @@ function build(root, args, saved) {
   document.addEventListener("keydown", keys);
   const stopFilter = onFilter((changed) => (node.isConnected ? refresh([], { changed }) : stopFilter()));
   const redraw = () => paintPanel();
+  // The map doesn't wait for the plain wording of the events. What is open by then gets it in place, so nothing moves or closes.
+  if (!texts.ready)
+    loadTexts().then(() => {
+      for (const li of $$(".placeevent[data-n]", node)) {
+        const line = $(".placetext > p", li);
+        if (line) line.textContent = curl(stops[li.dataset.n].text);
+      }
+    }, console.warn);
   addEventListener("you", redraw);
   let small = narrow.matches;
   const resized = () => {

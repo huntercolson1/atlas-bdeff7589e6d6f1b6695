@@ -51,7 +51,9 @@ export function paperTree(ctx, { open, whole, title, sub, key }) {
       chart.update({ animate: false });
       const b = chart.box();
       const right = base === 1 ? b.right : Math.max(...within.map((id) => { const n = chart.place(id); return n.x + n.w + (parentsOf(id).length && !within.includes(parentsOf(id)[0]) ? 64 : 4); }));
-      const box = [-2, b.top, right, b.bottom];
+      // A long name breaks onto a second line and then stands higher than the chart allows for.
+      const high = (id) => { const n = chart.place(id); return n.y - 6 - 18 * Math.ceil((wide(curl(P[id].short)) * 15) / 14 / n.w); };
+      const box = [-2, Math.min(b.top, ...within.map(high)), right, b.bottom];
       const k = Math.min(SCALE, (width * SCALE) / (box[2] - box[0]), (height * SCALE) / (box[3] - box[1]));
       best = { base, chart, box, within, k };
       const complete = !within.some((id) => goesOn(id) && !within.includes(parentsOf(id)[0]));

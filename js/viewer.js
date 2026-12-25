@@ -6,7 +6,7 @@ import { createCamera, settle } from "./camera.js";
 import { pageLink } from "./links.js";
 import { P, branchLabel, cutNote, everyone, loadResearch, research, sizeOf, stories, thumbOf, smallOf } from "./model.js";
 import { cap, curl, sentence } from "./names.js";
-import { noted, parse, replace } from "./router.js";
+import { noted, parse, replace, swap } from "./router.js";
 import { createSheet } from "./sheet.js";
 import { personRow, printPage, segmented } from "./ui.js";
 
@@ -158,9 +158,9 @@ function clicked(e) {
   box.refocus = false;
   const steps = box.paired ? 1 : 0;
   close();
-  if (!steps) return location.replace(to);
+  if (!steps) return swap(to);
   // Two pictures are two steps. Go back over the second, then take the place of the first.
-  addEventListener("popstate", () => location.replace(to), { once: true });
+  addEventListener("popstate", () => swap(to), { once: true });
   passing = true;
   history.back();
 }
