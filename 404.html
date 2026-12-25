@@ -54,16 +54,19 @@ function apart(a, b) {
   }
   return row[b.length];
 }
+// A name gets longer or better known: "john-colson" is "john-johnny-colson" now, "unknown-miller" is "nancy-s-mother".
+// Stories need no such test, because their numbers never move.
+const related = (a, b) => a.startsWith("unknown") || a.split("-").some((word) => word.length > 2 && b.split("-").includes(word));
 function choose() {
   const asked = plain(rest.join("-"));
   const number = +(asked.match(/(?:^|-)(\d+)$/)?.[1] || 0);
   const name = asked.replace(/-?\d+$/, "");
   const to = (n) => (kind === "p" ? "#person/" : "#stories/") + n;
-  const list = known[kind].map(([key, n, title]) => ({ n, title, far: apart(name, key) / Math.max(name.length, key.length), start: name.length > 5 && key.startsWith(name) }));
+  const list = known[kind].map(([key, n, title]) => ({ key, n, title, far: apart(name, key) / Math.max(name.length, key.length), start: name.length > 5 && key.startsWith(name) }));
   // The name counts for more than the number, because the research may move someone to another place in the tree.
   const same = list.filter((x) => !x.far);
   const begun = list.filter((x) => x.start);
-  const sure = same.find((x) => x.n === number) || (same.length === 1 && same[0]) || (begun.length === 1 && begun[0]) || list.find((x) => x.n === number && (!name || x.far < 0.35));
+  const sure = same.find((x) => x.n === number) || (same.length === 1 && same[0]) || (begun.length === 1 && begun[0]) || list.find((x) => x.n === number && (!name || kind === "s" || x.far < 0.35 || related(name, x.key)));
   if (sure) return open(to(sure.n));
   // A story called after someone living is on the site, but not in the list.
   if (!list.length || (kind === "s" && number && number <= Math.max(...list.map((x) => x.n)) && !list.some((x) => x.n === number))) return open(number ? to(number) : "");

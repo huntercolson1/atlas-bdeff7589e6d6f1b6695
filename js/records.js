@@ -23,7 +23,7 @@ import { kinship } from "./you.js";
 // ---------- The pages, in the order of their tabs
 const PAGES = {
   gallery: { label: () => "Gallery", has: () => wallCode !== false && enough(), draw: drawGallery, filter: true },
-  pictures: { label: () => (both() ? "Pictures and documents" : named("images") || named("documents") || "Pictures"), has: () => looks().length, draw: drawPictures, filter: true },
+  pictures: { label: () => (both() ? "All pictures" : named("images") || named("documents") || "Pictures"), has: () => looks().length, draw: drawPictures, filter: true },
   sources: { label: () => named("sources") || "Sources", has: () => research.sources.length, draw: drawSources, filter: true },
   questions: { label: () => named("questions") || "Questions", has: () => research.questions.length + leads().length, draw: drawQuestions, filter: true },
   log: { label: () => named("log") || "Research log", has: () => research.log.length, draw: drawLog, filter: true },
