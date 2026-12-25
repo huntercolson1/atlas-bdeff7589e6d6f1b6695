@@ -53,6 +53,10 @@ html:has(.viewer[open]) { background: #141413; } /* the space kept for the scrol
 .vw-event { display: block; }
 .vw-event > * { display: block; }
 .vw-cite { margin: var(--space-1) 0; }
+.vw-facts { margin: var(--space-1) 0 var(--space-2); }
+.vw-facts > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-3); padding: 2px 0; }
+.vw-facts dt { color: var(--ink-soft); }
+.vw-facts dd { margin: 0; }
 .vw-words .item { margin: 0 calc(-1 * var(--space-2)); width: calc(100% + 2 * var(--space-2)); padding: 6px var(--space-2); }
 .vw-words .item[aria-pressed="true"] { background: var(--fill); }
 .vw-mini { flex: none; width: 48px; height: 40px; border-radius: var(--radius-s); object-fit: cover; object-position: 50% 0; background: var(--fill); }

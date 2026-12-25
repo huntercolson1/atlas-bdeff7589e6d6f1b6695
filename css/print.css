@@ -1,12 +1,12 @@
 /* Paper: letter or A4, set like a page in a book. Controls, bars and panels stay behind. */
-.printhead, .printfoot, .printsheet { display: none; }
+.printhead, .printfoot, .printsheet, .printpage { display: none; }
 @media print {
   @page { margin: 0.6in 0.65in; }
   :root { --gutter: 0px; --tabbar: 0px; --t: 10pt; --t-lh: 14pt; --ts: 8.5pt; --ts-lh: 12pt; --n: 10.5pt; --n-lh: 14pt; --row-h: 0; --page: #fff; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; animation: none !important; transition: none !important; }
-  html, body { background: #fff; min-height: 0; }
+  html, body { background: #fff !important; min-height: 0; } /* an open picture makes the page behind it dark */
   /* The classes of other files are named under body: here they are only set for paper, never defined. */
-  body .topbar, body .nav, body .tools, body .chips, body .tabs, body .skip, body .noprint, body .btn, body .seg, body .field, body .backlink, body .zoom, body .greet, #layer, #tip, dialog { display: none !important; }
+  body .topbar, body .path, body .nav, body .tools, body .chips, body .tabs, body .skip, body .noprint, body .btn, body .seg, body .field, body .backlink, body .zoom, body .greet, #layer, #tip, dialog { display: none !important; }
   summary > .i, .printing-listed details[data-sources] { display: none !important; }
   /* Not where the tree or the map is: they follow the size of their frame, and would have moved after printing. */
   body:not([data-layout="app"]) .view { display: block; height: auto; max-width: 668px; margin: 0 auto; overflow: visible; padding: 0 !important; }
@@ -51,7 +51,9 @@
   .storiespage .art { aspect-ratio: 2; }
   .storiespage + .printfoot { margin-top: 12pt; }
   .storiespage .tile .name { font-size: 9.5pt; line-height: 12pt; }
-  .storypage aside { columns: 2; column-gap: 24pt; }
+  /* Each list in two columns of its own, so that a long one fills the page and goes on over the next. */
+  .storypage aside .section { columns: 2; column-gap: 24pt; break-inside: auto; }
+  .storypage aside .section h2 { column-span: all; }
   .storypage aside .sources { columns: auto; }
   .storypage aside .plain li { padding: 1.5pt 0; }
   .storypage .body > .art { height: 2.1in; }
@@ -70,6 +72,14 @@
   .recpage .rec-grid, .recpage .rec-grid.small { grid-template-columns: repeat(4, 1fr); gap: 12pt 10pt; }
   .recpage .rec-grid .name { font-size: 9.5pt; line-height: 12pt; }
   .recpage .rec-grid .picture { border-radius: 6pt; }
+
+  /* A picture that was open: as large as the page allows, then what it says */
+  .printing-page > :not(.printpage) { display: none !important; }
+  .printpage { display: block; max-width: 668px; margin: 0 auto; }
+  .printpage figure { margin: 0 0 12pt; text-align: center; }
+  .printpage figure img { display: block; max-width: 100%; max-height: 7.4in; width: auto; height: auto; margin: 0 auto; }
+  .printpage .vw-words { padding: 0; }
+  .printpage .vw-words .section { margin-top: 12pt; }
 
   /* Sheets with drawings, sideways. js/tree-print.js counts on these heights: head 30, title row 32, drawings 612, foot 70. */
   .printing-sheets > :not(.printsheet) { display: none !important; }

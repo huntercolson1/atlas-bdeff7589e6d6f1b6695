@@ -1,7 +1,10 @@
 /* Records: a grid of pictures, plain lists, and the page of one record. Everything here starts with .recpage. */
 .recpage { padding-bottom: var(--space-7); }
+.recpage .rec-top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
+.recpage .rec-top a { flex: none; font-size: 14px; }
 .recpage .rec-head { display: flex; align-items: center; gap: var(--space-5); margin-top: var(--space-3); }
-.recpage .rec-head .tabs { flex: 1; min-width: 0; }
+.recpage .rec-head .tabs { flex: 1; min-width: 0; overflow: hidden; } /* what doesn’t fit is under More */
+.recpage .rec-head .tabs.short > [aria-current] { flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .recpage .rec-acts { display: flex; flex: none; align-items: center; gap: 2px; }
 .recpage .rec-body { margin-top: var(--space-4); }
 .recpage .rec-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); }
@@ -11,7 +14,7 @@
 .recpage .rec-count { flex: none; font-variant-numeric: tabular-nums; }
 .recpage .chips { padding: var(--space-2) 0 0; }
 .recpage .chips [role="status"] { display: none; } /* the count beside the search field says it */
-.recpage .rec-note { max-width: 72ch; margin-top: var(--space-4); text-wrap: pretty; }
+.recpage .rec-note { max-width: 72ch; margin-top: var(--space-4); text-wrap: pretty; overflow-wrap: anywhere; }
 
 /* The gallery takes the whole window under the tabs. */
 .recpage.rec-gallery { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: none; min-height: 0; padding-inline: 0; padding-bottom: 0; }
@@ -53,6 +56,7 @@
 .recpage .rec-rows .name a:focus-visible { outline: 0; }
 .recpage .rec-rows .name a:focus-visible::after { outline: 2px solid var(--ink); outline-offset: -2px; }
 .recpage .rec-rows > li:has(.name a):hover::before { content: ""; position: absolute; inset: 0 calc(-1 * var(--space-2)); z-index: -1; background: var(--quiet); border-radius: var(--r); }
+.recpage .rec-rows p { min-width: 0; overflow-wrap: anywhere; }
 .recpage .rec-rows .name + p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-width: 84ch; margin-top: 2px; overflow: hidden; }
 .recpage .rec-beside { flex: 0 0 168px; padding-top: 1px; }
 .recpage .rec-whom { flex: 0 0 232px; padding-top: 1px; }
@@ -106,11 +110,11 @@
 /* Working notes: long, with their contents beside them */
 .recpage .rec-entries > li { display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: var(--space-1) var(--space-5); padding: var(--space-4) 0; border-top: 1px solid var(--line); }
 .recpage .rec-entries .name { line-height: 26px; overflow-wrap: anywhere; }
-.recpage .rec-book .rec-part { margin-top: var(--space-7); scroll-margin-top: calc(var(--bar) + var(--space-4)); }
-.recpage .rec-book .heading { margin-bottom: var(--space-3); scroll-margin-top: calc(var(--bar) + var(--space-4)); }
+.recpage .rec-book .rec-part { margin-top: var(--space-7); scroll-margin-top: calc(var(--head) + var(--space-4)); }
+.recpage .rec-book .heading { margin-bottom: var(--space-3); scroll-margin-top: calc(var(--head) + var(--space-4)); }
 .recpage .rec-contents .pair { width: calc(100% + 2 * var(--space-2)); text-align: left; color: var(--ink-soft); }
 .recpage .rec-contents [aria-current] { color: var(--ink); font-weight: 500; }
-@media (min-width: 900px) { .recpage .rec-book .rec-aside { position: sticky; top: calc(var(--bar) + var(--space-4)); align-self: start; } }
+@media (min-width: 900px) { .recpage .rec-book .rec-aside { position: sticky; top: calc(var(--head) + var(--space-4)); align-self: start; } }
 .recpage .rec-dated { margin-top: var(--space-3); }
 .recpage .rec-dated li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: var(--space-4); padding: var(--space-2) 0; }
 
@@ -138,6 +142,8 @@
 
 @media (pointer: coarse), (max-width: 760px) {
   .recpage .rec-acts { gap: 8px; }
+  .recpage .rec-top a { position: relative; }
+  .recpage .rec-top a::after { content: ""; position: absolute; inset: -12px -8px; } /* 44 px to press */
   /* 44 px to press, and one line under the tab that is open */
   .recpage .rec-head .tabs > * { height: 44px; line-height: 44px; box-shadow: none; }
   .recpage .field { height: 44px; }
@@ -149,8 +155,8 @@
   .recpage .rec-family { min-height: 44px; }
 }
 @media (max-width: 760px) {
+  .recpage { padding-bottom: 0; } /* the page already keeps clear of the menu */
   .recpage .rec-head { gap: var(--space-2); margin-top: var(--space-1); }
-  .recpage .rec-head .tabs { padding-right: 24px; -webkit-mask: linear-gradient(270deg, transparent, #000 24px); mask: linear-gradient(270deg, transparent, #000 24px); }
   .recpage .filterbtn > span:not(.count) { display: none; }
   .recpage .filterbtn { width: var(--h); padding: 0; }
   .recpage .filterbtn .count { position: absolute; right: 2px; top: 2px; }
@@ -186,10 +192,10 @@
 }
 @media (max-height: 480px) and (max-width: 960px) {
   .recpage.rec-gallery { padding-top: 0; }
-  .recpage.rec-gallery .title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .recpage.rec-gallery .rec-top { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .recpage.rec-gallery .rec-head, .recpage.rec-gallery .rec-body { margin-top: 0; }
 }
 @media print {
-  .recpage .rec-head, .recpage .rec-bar, .recpage .buttons, .recpage .backlink, .recpage .rec-contents, .recpage .rec-turn, .recpage [data-copy] { display: none; }
+  .recpage .rec-top a, .recpage .rec-head, .recpage .rec-bar, .recpage .buttons, .recpage .backlink, .recpage .rec-contents, .recpage .rec-turn, .recpage [data-copy] { display: none; }
   .recpage .rec-rows > li, .recpage .rec-grid > li { break-inside: avoid; }
 }

@@ -7,7 +7,7 @@
    #people/tree       older links to the tree
    #people/candidates older links to possible ancestors: one of them, or the open questions under Records */
 import { $, $$, calm, el, html, icon, say } from "./dom.js";
-import { P, datesOf, everyone, familyOf, genOf, isMale, levelText, levels, loadResearch, relatives, research, thumbOf, smallOf } from "./model.js";
+import { P, datesOf, everyone, familyOf, genOf, isMale, isStrong, levelText, levels, loadResearch, relatives, research, thumbOf, smallOf } from "./model.js";
 import { cap, curl, placeName, plain, plural, words } from "./names.js";
 import { quietArt } from "./art.js";
 import { createGlance } from "./glance.js";
@@ -21,14 +21,31 @@ import { recent, saved, toggleSaved, isSaved } from "./you.js";
 // ---------- Text that mentions people by their number in the tree
 const RECORD =
   /(?:grave|certificate|cert\.?|index|fg|kydc|household|sheet|book|bk|roll|instrument|entry|permit|dwelling|page|p\.|no\.?|lot|survey|memorial|\d)\s*$/i;
-const NAME_AFTER = /^ ((?:\p{Lu}[\p{L}.'’-]*)(?: (?:\p{Lu}[\p{L}.'’-]*|["“][^"”]+["”]))*)/u;
+// The name written out behind the number. It ends with its sentence: "#32 William Perry Colson. Needs …".
+const WORD = "(?:\\p{Lu}\\.|\\p{Lu}[\\p{L}'’-]+(?!\\p{L}))";
+const NAME_AFTER = new RegExp(`^ ((?:(?:Rev|Col|Capt|Maj|Dr|Gov|Hon|Cpl|Pvt|Lt|Rt)\\. )*(?:${WORD})(?: (?!(?:Sr|Jr)\\.)(?:${WORD}|["“][^"”]+["”]))*(?: (?:Sr|Jr)\\b\\.?)?)`, "u");
+// "(#87/#89)" is one person in two places. Behind the name it says nothing; elsewhere the name says it once.
+const PLACES = /\s*\((#\d+(?:(?:,| and|, and|\s*[/&=])?\s*#\d+)*)\)/g;
+const once = (source) =>
+  source.replace(PLACES, (all, list, at) => {
+    const ids = list.match(/\d+/g);
+    if (!ids.every((id) => P[id]) || new Set(ids.map((id) => P[id].person)).size > 1) return all;
+    const p = P[ids[0]];
+    const front = source.slice(Math.max(0, at - 60), at);
+    return front.includes(p.first) || (p.surname && front.includes(p.surname)) ? "" : ` (#${ids[0]})`;
+  })
+    // "Parents (#92–#93) remain open", "his mother #75": places in the tree where nobody is yet.
+    .replace(/(\b(?:parents?|mother|father|wife|husband)(?: of [^;()]{3,40})?) \(?#(\d{1,5})(?:[/–&, -]+#(\d{1,5}))*(?:\)|(?!\))\b)/gi, (all, who, a, b) => (P[a] || P[b] ? all : who))
+    // "the real #274 John Chipman": not one of ours, so his name is enough.
+    .replace(/#(\d{2,5}) (?=\p{Lu}[\p{L}.]+ \p{Lu})/gu, (all, n, at, whole) => (P[n] || RECORD.test(whole.slice(0, at)) ? all : ""))
+    .replace(/\b([JS]r)\.\.(?!\.)/g, "$1.");
 // "#4 Johnny Colson (son of #8 & #9)" reads "Johnny Colson (son of William Perry Colson and Annabell Dean)".
 // Every name becomes a link, except the person the page is about. `met` collects the people linked.
 export const named = (text, me, met) => html`${pieces(text, me, met)}`;
 function pieces(text, me, met = new Set(), link = (person, words) => html`<a class="link" href="#person/${person.id}">${words}</a>`) {
   const out = [];
   let at = 0;
-  const source = curl(text);
+  const source = once(curl(text)).replace(/(#\d+) (?:->|→) (?=#\d)/g, "$1 to ");
   for (const m of source.matchAll(/#(\d+)((?:\s*[/&]\s*#\d+)*)/g)) {
     const all = [m[1], ...[...m[2].matchAll(/#(\d+)/g)].map((x) => x[1])];
     if (RECORD.test(source.slice(0, m.index)) || !all.every((id) => P[id])) continue;
@@ -83,7 +100,7 @@ export function linker(near, me) {
   };
 }
 const NICK = /\s*["“‘(]([^"”’)]+)["”’)]\s*/;
-const RANK = /^(?:(?:Col|Capt|Captain|Rev|Dr|Gov|Judge|Lt|Maj|Major|Gen|Sgt|Cpl|Pvt|Deacon|Elder|Hon|Sir)\.? )+/;
+const RANK = /^(?:(?:Col|Colonel|Capt|Captain|Rev|Dr|Gov|Governor|Judge|Lt|Lieutenant|Maj|Major|Gen|Sgt|Cpl|Pvt|Deacon|Elder|Hon|Sir)\.? )+/;
 const TAIL = /,? (?:Sr|Jr|II|III|IV)\.?$/;
 // "Robert E. “Sam” Linton Sr." is also Robert E. Linton Sr., Robert Linton and Sam Linton.
 function spellings(p) {
@@ -158,7 +175,8 @@ export function mayLive(r) {
     const near = ties(r).list.flatMap((t) =>
       t.kind === "child" ? t.of.ids.filter((id) => id > 1).map((id) => P[id >> 1].living) : [t.of.living],
     );
-    privacy.set(r, /\d{4}/.test(life) ? "" : /\bliving\b/i.test(life + r.relation) ? "living" : !life && near.some(Boolean) ? "undated" : "");
+    // The data says it for each of them, where it does. Otherwise the dates have to.
+    privacy.set(r, r.living === true ? "living" : r.living === false || /\d{4}/.test(life) ? "" : /\bliving\b/i.test(life + r.relation) ? "living" : !life && near.some(Boolean) ? "undated" : "");
   }
   return privacy.get(r);
 }
@@ -166,7 +184,8 @@ export const relativeLife = (r) => (mayLive(r) === "living" ? "living" : lifeOf(
 export const relativeYears = (r) =>
   relativeLife(r).replace(/(?:\b\d{1,2} )?\b(?:Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)[a-z]*\.? (?=\d{4})/g, "").replace(/\b(?:ca\.|abt\.?|about) (?=\d)/g, "c. ");
 /* Who stands where around one person: { siblings, children, partners, sideways, others }
-   sideways: brothers and sisters of a child in the tree whose own parents the entry does not name */
+   Brothers and sisters of a child in the tree are children too, unless something is in doubt: a half-brother, a relation that isn't
+   settled, or a parent who may be the wrong one. Those are "sideways", and the page says whose brothers and sisters they are. */
 export function relativesOf(person) {
   const out = { siblings: [], children: [], partners: [], sideways: [], others: [] };
   const mine = person.ids.filter((id) => id > 1).map((id) => P[id >> 1].person);
@@ -178,7 +197,12 @@ export function relativesOf(person) {
     if (here.length) {
       const { kind } = here[0];
       out[{ sibling: "siblings", child: "children", partner: "partners" }[kind]].push(row);
-    } else if (list.some((t) => t.kind === "sibling" && mine.includes(t.of)) && !list.some((t) => t.kind === "child")) out.sideways.push({ ...row, of: list.find((t) => mine.includes(t.of)).of });
+    } else if (list.some((t) => t.kind === "sibling" && mine.includes(t.of)) && !list.some((t) => t.kind === "child")) {
+      const tie = list.find((t) => mine.includes(t.of));
+      const sure = !doubt && !/^half-/.test(tie.word) && isStrong(P[person.ids.find((id) => id > 1 && P[id >> 1].person === tie.of)]);
+      if (sure) out.children.push(row);
+      else out.sideways.push({ ...row, doubt: [/^half-/.test(tie.word) && tie.word, doubt].filter(Boolean).join(", "), of: tie.of });
+    }
     else if (people.some((p) => p.person === person)) out.others.push(row);
   }
   return out;
@@ -423,7 +447,7 @@ const kinFamily = (r) => {
 };
 const kinText = new Map();
 const kinSearch = (r) => {
-  if (!kinText.has(r)) kinText.set(r, plain([r.name, r.relation, r.life, mayLive(r) ? "" : r.notes, ...ties(r).people.map((p) => p.name)].join(" ")));
+  if (!kinText.has(r)) kinText.set(r, plain([relativeName(r), r.relation, relativeLife(r), mayLive(r) ? "" : r.notes, ...ties(r).people.map((p) => p.name)].join(" ")));
   return kinText.get(r);
 };
 const kinFound = () => {

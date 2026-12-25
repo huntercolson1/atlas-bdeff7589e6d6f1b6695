@@ -9,7 +9,7 @@
    A piece grows into the open viewer when the viewer marks its picture with [data-picture] (or .vw-turn, as today). */
 import { $, calm, clamp, el, html, icon, narrow, say, touch } from "./dom.js";
 import { P, branchLabel, cutNote, familyOf, everyone, research, sizeOf, smallOf, stops, thumbOf } from "./model.js";
-import { curl } from "./names.js";
+import { cap, curl } from "./names.js";
 import { createCamera, settle, speed } from "./camera.js";
 import { SITE } from "./site.js";
 import { select } from "./ui.js";
@@ -92,7 +92,7 @@ function familyIn(people, texts) {
   let at = [...count].sort((a, b) => b[1] - a[1])[0]?.[0] || 0;
   for (const text of texts) {
     if (at || !text) continue;
-    const found = new Set(everyone.filter((p) => p.person.surname && familyOf(p.id) && new RegExp(`(?<![\\p{L}])${p.person.surname}(?![\\p{L}])`, "u").test(text)).map((p) => familyOf(p.id)));
+    const found = new Set(everyone.filter((p) => p.person.surname && familyOf(p.id) && new RegExp(`(?<![\\p{L}])${p.person.surname.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}])`, "u").test(text)).map((p) => familyOf(p.id)));
     if (found.size === 1) [at] = found;
   }
   return at ? branchLabel(SITE.branches[at - 1][1]) : "";
@@ -200,12 +200,11 @@ function grouped(items, by) {
 }
 
 // ---------- Where each piece lies. One unit is one pixel at 100 percent.
-const COL = 216; // a column with the air beside it
-const AIR = 48;
-const UNDER = 70; // room under a row for two lines and a year
-const BAND = 38; // room above a row that starts a group
-const AREA = 148 * 148; // every piece covers about the same surface, so a wide map isn’t larger than a tall page
-const TALL = 196;
+const COL = 204; // a column with the air beside it
+const AIR = 26;
+const BAND = 38; // room above a row in which a group starts
+const AREA = 164 * 164; // every piece covers about the same surface, so a wide map isn’t larger than a tall page
+const TALL = 204;
 function chance(id) {
   let h = 2166136261;
   for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619);
@@ -220,39 +219,55 @@ function measure(item, cols) {
   return { w, h: w / r, span };
 }
 let ruler = null;
-const widthOf = (text) => {
+const widthOf = (text, font = '500 16px "STIX Two Text", Georgia, serif') => {
   ruler ??= document.createElement("canvas").getContext("2d");
-  ruler.font = '500 16px "STIX Two Text", Georgia, serif';
+  if (ruler.font !== font) ruler.font = font;
   return ruler.measureText(text).width;
 };
-function arrange(groups, cols, near) {
+// What takes a place in a row: one piece, or a few lines cut from pages, which are low and wide, one above the other.
+function blocksOf(group, cols, { under, mix }) {
+  const blocks = [];
+  for (const item of group.items) {
+    const box = { item, ...measure(item, cols) };
+    const last = box.span > 1 && (mix ? blocks : blocks.slice(-1)).find((b) => b.span === box.span && b.h + under + box.h < TALL * 1.15);
+    if (last) (last.parts.push(box), (last.h += under + box.h));
+    else blocks.push({ span: box.span, h: box.h, parts: [box] });
+  }
+  return blocks;
+}
+/* near    how large the wall is seen at first
+   under   room under a piece for its name
+   mix     pieces of one group may change places */
+function arrange(groups, cols, { near, under, mix }) {
   const spots = new Map();
   const rows = [];
   const labels = [];
   const order = [];
   let row = null;
   let col = 0;
-  const line = () => ((col = 0), rows.push((row = { cells: [], band: 0, h: 90 })), row);
+  const line = () => ((col = 0), rows.push((row = { cells: [], band: 0, h: 0 })), row);
+  // One group follows the other like words in a text, so no row is left half empty.
   groups.forEach((group, g) => {
-    const boxes = group.items.map((item) => measure(item, cols));
-    const words = Math.ceil((widthOf(`${group.name} ${group.items.length}`) + 24) / near / COL);
-    const needs = Math.max(words, boxes.reduce((n, b) => n + b.span, 0));
-    if (!row || col + needs > cols) line();
+    const blocks = blocksOf(group, cols, { under, mix });
+    const words = Math.min(cols, Math.ceil((widthOf(`${group.name} ${group.items.length}`) + 16) / near / COL));
+    if (!row || col + Math.max(words, blocks[0].span) > cols) line();
     row.band = BAND;
     const start = col;
     labels.push({ name: group.name, n: group.items.length, x: col * COL, row });
-    group.items.forEach((item, i) => {
-      const box = boxes[i];
-      if (col + box.span > cols) line();
-      const c = chance(item.id);
-      const quiet = box.span > 1 ? 0.35 : 1;
-      const spot = { item, g, row, at: order.length, w: box.w, h: box.h, x: col * COL + (box.span * COL - AIR) / 2 + c(1) * 7, dy: c(2) * 6 * quiet, tilt: c(3) * 1.4 * quiet, room: box.span * COL - 20 };
-      row.h = Math.max(row.h, box.h);
-      row.cells.push(spot);
-      spots.set(item.id, spot);
-      order.push(spot);
-      col += box.span;
-    });
+    for (const block of blocks) {
+      if (col + block.span > cols) line();
+      let up = block.h; // the names under a row stand on one line
+      for (const { item, w, h, span } of block.parts) {
+        const c = chance(item.id);
+        const spot = { item, g, row, at: order.length, w, h, x: col * COL + (span * COL - AIR) / 2 + (span > 1 ? 0 : c(1) * 4), up: up - h / 2, tilt: c(3) * (span > 1 ? 0.2 : 1), room: span * COL - 16 };
+        up -= h + under;
+        row.cells.push(spot);
+        spots.set(item.id, spot);
+        order.push(spot);
+      }
+      row.h = Math.max(row.h, block.h);
+      col += block.span;
+    }
     // The next name on this line starts after this one ends.
     if (labels.at(-1).row === row) col = Math.max(col, start + words);
   });
@@ -260,16 +275,16 @@ function arrange(groups, cols, near) {
   rows.forEach((r, i) => {
     r.i = i;
     r.top = y;
-    r.mid = y + r.band + r.h / 2;
-    y += r.band + r.h + UNDER;
+    y += r.band + r.h;
+    for (const s of r.cells) s.y = y - s.up;
+    y += under;
     r.end = y;
-    for (const s of r.cells) s.y = r.mid + s.dy;
   });
   labels.forEach((l, i) => {
     l.y = l.row.top + l.row.band - 12;
     l.room = labels[i + 1]?.row === l.row ? labels[i + 1].x - l.x : cols * COL - l.x;
   });
-  return { spots, rows, labels, order, cols, w: Math.max(1, cols * COL - AIR), h: Math.max(1, y - UNDER) };
+  return { spots, rows, labels, order, cols, under, w: Math.max(1, cols * COL - AIR), h: Math.max(1, y - 12) };
 }
 
 // A title of at most two lines
@@ -284,6 +299,37 @@ function brief(text) {
 }
 const counted = (item) => (item.pages > 1 ? `${item.pages} pages` : "");
 const under = (item) => [item.when, counted(item)].filter(Boolean).join(", ");
+// The name under a piece. Its year follows, so the title needn’t say it too.
+const bare = ({ title, when, year }) => {
+  if (!when) return title;
+  const said = new RegExp(`^(?:c\\. )?${year}(?: census)?$`);
+  const parts = title.split(", ").filter((part) => !said.test(part));
+  return cap(parts.join(", ").replace(new RegExp(`^${year} census[.,]? |(?: in|,)? \\(?(?:c\\. )?${year}\\)?$`, "g"), "")) || title;
+};
+// As much of it as goes on two lines together with the year
+function caption(item, room, font) {
+  const after = under(item) && `, ${under(item)}`;
+  const fits = (text) => {
+    let lines = 1;
+    let line = "";
+    for (const word of (text + after).split(" ")) {
+      if (widthOf(word, font) > room) return false;
+      const longer = line ? `${line} ${word}` : word;
+      if (widthOf(longer, font) <= room) line = longer;
+      else (lines++, (line = word));
+    }
+    return lines <= 2;
+  };
+  let text = bare(item);
+  if (fits(text)) return text;
+  const parts = text.split(/(?=, | \()/);
+  while (parts.length > 1) {
+    parts.pop();
+    if (fits(parts.join("")) && parts.join("").length > 12) return parts.join("");
+  }
+  while (text.includes(" ") && !fits(text + "…")) text = text.slice(0, text.lastIndexOf(" ")).replace(/[,:;(]+$/, "");
+  return text + "…";
+}
 const spoken = (item, title = item.title) => [title, item.when || "undated", counted(item)].filter(Boolean).join(", ");
 
 // ---------- The wall
@@ -334,16 +380,20 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
     const least = w < 620 ? 3 : 4;
     return clamp(Math.round(Math.sqrt(n * 1.25 * (w / Math.max(200, h - 56)))), Math.min(least, n), 80);
   };
+  // Under every piece there is room for two lines from the first look on.
+  const LINE = () => (narrow.matches || touch.matches ? 20 : 18);
+  const lines = () => 4 + 2 * LINE();
   // As many columns as show the whole wall largest on this screen
   const compose = () => {
+    const near = natural();
+    const how = { near, under: Math.ceil(8 + lines() / near + 14), mix: way !== "time" };
     const groups = grouped(items.filter((i) => !passes || passes(i)), way);
     const spans = groups.flatMap((g) => g.items).map((i) => measure(i, 3).span);
     const least = Math.max(1, ...new Set(spans));
     const about = columns(spans.reduce((a, b) => a + b, 0));
     let best = null;
     for (const cols of new Set([1, 0.8, 0.9, 1.12, 1.25, 1.4].map((f) => Math.max(least, Math.round(about * f))))) {
-      // Room for the names of the groups even when the whole wall is on the screen
-      const next = arrange(groups, cols, Math.max(0.12, Math.min(natural(), whole(arrange(groups, cols, natural())) * 0.85)));
+      const next = arrange(groups, cols, how);
       const k = whole(next);
       if (!best || k > best.k * 1.03) best = { k, next };
     }
@@ -359,8 +409,7 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
     const { item } = spot;
     let n = nodes.get(item.id);
     if (!n) {
-      const small = under(item);
-      const a = el(html`<a class="wall-piece" draggable="false" tabindex="-1" href="${imageUrl(item.image)}" data-id="${item.id}" aria-label="${spoken(item, brief(item.title))}"><span class="wall-paper"></span><span class="wall-words"><span class="wall-title">${brief(item.title)}</span> ${small && html`<span class="soft">${small}</span>`}</span></a>`);
+      const a = el(html`<a class="wall-piece" draggable="false" tabindex="-1" href="${imageUrl(item.image)}" data-id="${item.id}" aria-label="${spoken(item, brief(item.title))}"><span class="wall-paper"></span><span class="wall-words"><span class="wall-title"></span><span class="soft">${under(item) && `, ${under(item)}`}</span></span></a>`);
       if (item.pages > 1) a.classList.add("many");
       n = { a, paper: $(".wall-paper", a), level: -1, want: 0 };
       nodes.set(item.id, n);
@@ -370,6 +419,7 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
     n.a.style.cssText = `left:${(spot.x - spot.w / 2).toFixed(1)}px;top:${(spot.y - spot.h / 2).toFixed(1)}px;width:${spot.w.toFixed(1)}px;height:${spot.h.toFixed(1)}px;--tilt:${spot.tilt.toFixed(2)}deg;--room:${spot.room}px;--high:${spot.h.toFixed(1)}px`;
     n.a.tabIndex = item.id === current ? 0 : -1;
     n.a.classList.toggle("away", item.id === away);
+    entitle(n);
     tip(n);
     return n;
   }
@@ -378,7 +428,18 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
     nodes.delete(id);
     waiting.delete(id);
   }
-  const tip = (n) => (words === "none" ? (n.a.dataset.tip = [n.spot.item.title, under(n.spot.item)].filter(Boolean).join(", ")) : delete n.a.dataset.tip);
+  let font = "";
+  function entitle(n) {
+    font ||= `400 ${getComputedStyle(node).getPropertyValue("--ts").trim() || "13px"} "Hanken Grotesk", sans-serif`;
+    const text = caption(n.spot.item, n.spot.room * (back || natural()) - 2, font);
+    if (n.text === text) return;
+    $(".wall-title", n.a).textContent = n.text = text;
+    // What is written under it comes first in what is read out, so it can also be asked for by voice.
+    const seen = [text, under(n.spot.item)].filter(Boolean).join(", ");
+    const { item } = n.spot;
+    n.a.setAttribute("aria-label", [seen, text !== bare(item) && item.title, !item.when && "undated", counted(item)].filter(Boolean).join(", "));
+  }
+  const tip = (n) => (words === "none" || n.text !== bare(n.spot.item) ? (n.a.dataset.tip = [n.spot.item.title, under(n.spot.item)].filter(Boolean).join(", ")) : delete n.a.dataset.tip);
 
   // ---------- Pictures: from far away to close up a tiny copy, the small picture, the preview, the scan itself.
   // What counts on a phone is the memory of the unpacked pictures: about 0.1, 0.3 and 2.7 MB each, and a scan can take 100.
@@ -577,21 +638,20 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
   function scale(k) {
     back = k;
     node.style.setProperty("--back", (1 / k).toFixed(4));
-    const line = narrow.matches || touch.matches ? 20 : 18;
-    const next = k >= (size().w < 620 ? 1.05 : 1.35) ? "all" : (UNDER - 8) * k >= line * 3 ? "one" : "none";
+    const next = lay && (lay.under - 8) * k >= lines() ? "all" : "none";
     if (next !== words) {
       node.dataset.words = words = next;
       for (const n of nodes.values()) tip(n);
     }
     // A name that would run into the next one, or into the row above, waits until there is room.
-    const gap = (UNDER + BAND - 12) * k;
+    const gap = ((lay?.under || 0) + BAND - 12) * k;
     node.classList.toggle("far", gap < 20);
     lay?.labels.forEach((l, i) => (marks[i].hidden = l.wide > l.room * k || gap < 13));
   }
   function where() {
     const c = cam.get();
     const y = -c.y / c.k;
-    const first = lay.rows[rowAt(y + UNDER + 20 / c.k)]?.cells.find((s) => (s.x + s.w / 2) * c.k + c.x > 40);
+    const first = lay.rows[rowAt(y + lay.under + 20 / c.k)]?.cells.find((s) => (s.x + s.w / 2) * c.k + c.x > 40);
     const l = first && lay.labels[first.g];
     const out = l && lay.labels.length > 1 && (l.y * c.k + c.y < 14 || l.x * c.k + c.x < -8);
     here.hidden = !out;
@@ -600,6 +660,7 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
 
   // ---------- Camera
   let quiet = 0;
+  let named = 0; // the zoom the names were fitted for
   const hands = new Set(); // fingers on the wall, or the mouse
   let several = false;
   let trail = []; // where the hand was, by the clock of its events: Safari can deliver several at once
@@ -637,6 +698,9 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
   function rested() {
     if (over || !cam || !lay) return;
     if (cam.get().k !== back) scale(cam.get().k);
+    // Closer up there is room for more of a long name.
+    if (words === "all" && named !== back) for (const n of nodes.values()) (entitle(n), tip(n));
+    named = back;
     if (empty()) return bring(middle());
     sweep(true);
     feed(true);
@@ -670,15 +734,12 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
     return Math.min((w - 48) / of.w, (h - inset().bottom - 48) / of.h);
   };
   const fit = (options) => cam.show([0, 0, lay.w, lay.h], { pad: 24, most: 1.25, ...options });
-  let margin = 0;
   function opening(options = { animate: false }) {
     roamed = false;
     const k = natural();
     if (whole() >= k * 0.8) return fit(options);
     const wide = lay.w * k;
-    // The first column stands under the title of the page.
-    const title = node.closest(".page")?.querySelector("h1")?.getBoundingClientRect();
-    const left = (margin = size().w < 620 ? 16 : Math.max(24, title?.width > 1 ? title.left - stage.getBoundingClientRect().left : 0));
+    const left = size().w < 620 ? 16 : 24;
     cam.moveTo({ k, x: wide < size().w - 2 * left ? (size().w - wide) / 2 : left, y: 12 }, options);
   }
   // Move only as far as needed to see a whole piece with its words.
@@ -868,7 +929,7 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
   }
 
   // ---------- Hands
-  const bounds = () => (lay ? [-Math.max(64, margin), -40, lay.w + 64, lay.h + 40] : [0, 0, 1, 1]);
+  const bounds = () => (lay ? [-40, -40, lay.w + 40, lay.h + 40] : [0, 0, 1, 1]);
   cam = createCamera(stage, {
     bounds,
     limits: () => (lay ? [Math.min(natural() * 0.8, whole()), CLOSEST] : [0.01, CLOSEST]),
@@ -1014,22 +1075,13 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
       img ? cell.firstChild.append(img) : cell.classList.add("none");
     }
   };
-  // Printing cannot wait once it has begun. Whoever is about to print asks first; the keys for it are answered here.
+  // Printing cannot wait once it has begun. Whoever is about to print asks first, see printPage in js/ui.js.
   const beforePrint = (e) => node.isConnected && lay && e.detail.wait.push(readyForPaper());
   const printed = () => (ready.clear(), (cells = []));
-  const printKeys = async (e) => {
-    if (e.key.toLowerCase() !== "p" || !(e.metaKey || e.ctrlKey) || e.shiftKey || e.altKey || !node.isConnected || !lay || document.querySelector("dialog[open]")) return;
-    e.preventDefault();
-    if (e.repeat) return;
-    say("Getting the pictures ready to print");
-    await readyForPaper();
-    if (!over) print();
-  };
   document.addEventListener("printout", onPrint);
   document.addEventListener("printsoon", beforePrint);
   addEventListener("beforeprint", hang);
   addEventListener("afterprint", printed);
-  addEventListener("keydown", printKeys);
 
   // ---------- Size
   let wide = 0;
@@ -1112,7 +1164,6 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
       document.removeEventListener("printsoon", beforePrint);
       removeEventListener("beforeprint", hang);
       removeEventListener("afterprint", printed);
-      removeEventListener("keydown", printKeys);
       removeEventListener("keydown", byKey, true);
       removeEventListener("pointerup", letGo);
       removeEventListener("pointercancel", letGo);

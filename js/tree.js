@@ -1,7 +1,7 @@
 // The first page: the family as a tree, a fan or a timeline. The person, the family and the filter carry over between them.
 import { $, $$, calm, clamp, el, html, icon, memory, say, touch } from "./dom.js";
 import { P, everyone, genOf, isAbove, levels, lineStyle, lineTo, maxGen, parentsOf } from "./model.js";
-import { cap, curl } from "./names.js";
+import { cap, curl, plural } from "./names.js";
 import { createCamera } from "./camera.js";
 import { createSheet } from "./sheet.js";
 import { createChart } from "./tree-chart.js";
@@ -10,10 +10,11 @@ import { createFan } from "./tree-fan.js";
 import { createLives } from "./tree-lives.js";
 import { personPanel } from "./panel.js";
 import { clearFilter, filterButton, filterChips, filtered, isFiltered, matcher, onFilter } from "./filter.js";
-import { closePopover, copyLink, menu, popover, segmented, select, sideways, toast, toggleRow, upright } from "./ui.js";
+import { closePopover, copyLink, menu, popover, printPage, segmented, select, sideways, toast, toggleRow, upright } from "./ui.js";
 import { go, params, replace, setParams } from "./router.js";
 import { SITE } from "./site.js";
-import { looked, toggleSaved, isSaved } from "./you.js";
+import { looked, toggleSaved, isSaved, you } from "./you.js";
+import { OVER } from "./reset.js";
 
 const FOOT = 60; // on a phone held upright, the tools that float under the thumb
 const shape = () => (upright.matches ? "upright" : sideways.matches ? "sideways" : "wide");
@@ -86,7 +87,7 @@ function build(root, args, saved, name) {
     <div class="zoom on-map noprint" role="group" aria-label="Zoom">
       <button type="button" class="btn plain only" data-zoom="out" aria-label="Zoom out" data-tip="Zoom out">${icon("minus")}</button>
       <button type="button" class="btn plain only" data-zoom="in" aria-label="Zoom in" data-tip="Zoom in">${icon("plus")}</button>
-      <button type="button" class="btn plain only" data-zoom="fit" aria-label="Show everyone" data-tip="Show everyone">${icon("maximize")}</button>
+      <button type="button" class="btn plain only" data-zoom="fit" aria-label="Fit to window" data-tip="Fit to window">${icon("maximize")}</button>
     </div>
     <aside class="side" aria-label="Chosen person" hidden><button type="button" class="grip" aria-label="Make the sheet taller"></button><button type="button" class="btn plain only close" data-shut aria-label="Close">${icon("x")}</button><div class="panel"></div></aside>
   </div>`);
@@ -131,6 +132,7 @@ function build(root, args, saved, name) {
     color: () => state.colour.by,
     tint: (p) => state.colour.of(p),
     passes: (p) => pass(p),
+    filtered: isFiltered,
     size: () => ({ w: stage.clientWidth - beside(), h: stage.clientHeight - foot() }),
     room: () => ({ w: stage.clientWidth - laid, h: stage.clientHeight - foot() }),
     clear,
@@ -143,13 +145,20 @@ function build(root, args, saved, name) {
     },
     startAt: (id) => go(address(id, 0) + (params.size ? "?" + params.toString() : "")),
     reveal: (id) => reveal(id),
+    drawn() {
+      paintNobody();
+      paintFit();
+    },
+    step: (id) => step(id),
+    // The branch opened last folds by going back, so that Back never leads to something already closed.
+    fold: (id) => steps > 0 && trail[steps - 1]?.id === id && (history.back(), true),
     opened(id, { shown, all }) {
-      requestAnimationFrame(() => showAround(id));
+      requestAnimationFrame(() => (shown > 0 ? showAround(id) : refit(id)));
       greeting?.done();
-      if (shown <= 0 || shown >= all || memory.get("opened")) return;
+      if (shown <= 0 || shown >= all || isFiltered() || memory.get("opened")) return;
       // Said once: the number counts everyone further back, a press opens the next generations.
       memory.set("opened", 1);
-      toast(`${shown} of ${all} earlier ancestors shown`);
+      tell(`${shown} of ${all} earlier ancestors shown`);
     },
     // Keep someone where they are on the screen while everything around them moves.
     hold(before, after) {
@@ -179,6 +188,13 @@ function build(root, args, saved, name) {
   const least = () => (kind() !== "fan" ? 0.87 : shape() === "wide" ? 0.93 : 1);
   const margin = () => (shape() === "wide" ? 12 : 6);
   const begin = () => (kind() === "fan" ? margin() : shape() === "wide" ? 24 : edge());
+  // What a message says holds until the next touch, or until the branch is folded again.
+  let said = null;
+  const tell = (text) => {
+    toast(text);
+    said = $(".toast");
+    setTimeout(() => addEventListener("pointerdown", () => said.remove(), { capture: true, once: true }));
+  };
   // How large the drawing can be with all of it in sight
   const largest = () => {
     const b = view.box();
@@ -205,6 +221,7 @@ function build(root, args, saved, name) {
     }
     const fits = () => {
       fewer = 0;
+      if (turned) return view.plan(), largest() >= least();
       for (view.plan(); largest() < least() && !params.get("gen") && depth() > 1; view.plan()) fewer++;
       return largest() >= least();
     };
@@ -297,6 +314,56 @@ function build(root, args, saved, name) {
     if (dx || dy) cam.moveTo({ ...c, x: c.x + dx, y: c.y + dy });
     else cam.rest();
   }
+  // A branch was folded: what is left goes back to the beginning of its lines, so that no name stays cut off.
+  function refit(id) {
+    if (!cam) return;
+    const b = view.box();
+    const c = cam.get();
+    const { w } = ctx.size();
+    if ((b.right - b.left) * c.k > w + 2) return showAround(id);
+    atStart = false;
+    cam.moveTo({ ...c, x: (upright.matches ? 0 : begin()) - b.left * c.k });
+  }
+
+  // ---------- Every branch that is opened is a step, so Back folds it again
+  const taken = () => history.state?.taken || 0;
+  let trail = (history.state?.taken != null && saved?.trail) || []; // [{ id, before, after }]
+  let steps = trail.length ? saved.steps : 0; // how many of them are taken now
+  let entry = history.state?.key;
+  function step(id) {
+    if (!cam) return;
+    trail.length = Math.min(trail.length, steps);
+    trail[steps++] = { id, before: standing() };
+    if (deep) deep++;
+    history.pushState({ ...history.state, deep, taken: steps }, "");
+  }
+  function popped() {
+    const n = taken();
+    if (history.state?.key !== entry || n === steps) return;
+    deep = history.state.deep || 0;
+    // The filter and the choice stay as they are now.
+    replace(address(state.base, state.selected));
+    if (n < steps && trail[steps - 1]) trail[steps - 1].after = standing();
+    const memo = n < steps ? trail[n]?.before : trail[n - 1]?.after;
+    const back = n < steps;
+    said?.remove();
+    steps = n;
+    if (cam && memo) resume(memo);
+    else if (cam && back) home();
+  }
+  addEventListener("popstate", popped);
+  function resume(memo, anchor = state.selected || state.base) {
+    if (memo.start && cam && !upright.matches) {
+      if (kind() === "fan") view.restore(memo.open);
+      return settle({ animate: true });
+    }
+    fewer = memo.fewer || 0;
+    if (memo.open) view.restore?.(memo.open);
+    view.update({ anchor });
+    if (!cam) stage.scrollTo({ top: memo.scroll || 0, behavior: calm.matches ? "instant" : "smooth" });
+    else if (memo.start && !state.selected) opening({ animate: true });
+    else stand(memo);
+  }
 
   // Where the drawing stands: someone near the middle, and where on the screen they are.
   function standing() {
@@ -322,7 +389,9 @@ function build(root, args, saved, name) {
   // ---------- Drawing one of the three
   const spots = new Map(); // view and first person -> where the reader left it
   const spot = () => stage.dataset.kind + state.base;
-  function draw(memo) {
+  let turned = false; // the phone was turned: as many generations as before
+  function draw(memo, { turn = false } = {}) {
+    turned = turn;
     view?.end();
     cam?.end();
     cam = null;
@@ -343,7 +412,7 @@ function build(root, args, saved, name) {
     fewer = (!memo?.start && memo?.fewer) || 0;
     laid = 0;
     view = kind() === "fan" ? createFan(ctx) : createChart(ctx);
-    if (memo?.open && view.restore) view.restore(memo.open);
+    if (memo?.open && view.restore && !(turn && memo.start)) view.restore(memo.open, turn);
     world.append(view.node);
     cam = createCamera(stage, {
       bounds: () => {
@@ -374,7 +443,12 @@ function build(root, args, saved, name) {
         if (!e.target?.closest?.("button, a, [data-id]") && state.selected && !touch.matches) choose(0);
       },
     });
-    if (memo?.cam && !memo.start) {
+    if (memo?.cam && !memo.start && turn) {
+      fewer = 0;
+      view.update({ animate: false });
+      opening();
+      reveal(memo.cam.id, { animate: false });
+    } else if (memo?.cam && !memo.start) {
       view.update({ animate: false });
       stand(memo, { animate: false });
     } else settle();
@@ -482,7 +556,7 @@ function build(root, args, saved, name) {
       anchor,
       [
         { label: "Open page", href: `#person/${p.id}` },
-        p.person.stops.some((s) => s.mapped) && { label: "Show places", href: `#places?person=${p.person.id}` },
+        p.person.stops.some((s) => s.shown) && { label: "Show places", href: `#places?person=${p.person.id}` },
         kind() !== "time" ? { label: "Show in the timeline", act: () => (setParams({ view: "time" }), sync()) } : { label: "Show in the tree", act: () => (setParams({ view: "" }), sync()) },
         !isBase && parentsOf(p.id).length && { label: "Start the tree here", act: () => go(address(p.id, 0)) },
         { label: "How are they related to…", act: () => relate(p) },
@@ -565,6 +639,7 @@ function build(root, args, saved, name) {
 
   function openView(anchor) {
     const body = el(html`<div class="viewmenu"></div>`);
+    const sections = [];
     const options = Array.from({ length: maxGen() - genOf(state.base) }, (_, i) => ({ value: String(i + 1), label: i + 1 === maxGen() - genOf(state.base) ? `All ${i + 2}` : String(i + 2) }));
     const generations = el(html`<div class="item still"><span class="grow">Generations</span></div>`);
     generations.append(
@@ -572,16 +647,16 @@ function build(root, args, saved, name) {
     );
     if (upright.matches) {
       // What a laptop has beside this button
-      const more = el(html`<div>${kind() !== "time" && html`<button type="button" class="item" data-everyone>${icon("maximize")}<span class="grow">Show everyone</span></button>`}<button type="button" class="item" data-share>${icon("share")}<span class="grow">Share</span></button><hr></div>`);
+      const more = el(html`<div>${kind() !== "time" && html`<button type="button" class="item" data-everyone>${icon("maximize")}<span class="grow">${fitName()}</span></button>`}<button type="button" class="item" data-share>${icon("share")}<span class="grow">Share</span></button></div>`);
       more.onclick = (e) => {
         if (!e.target.closest("button")) return;
         closePopover();
         e.target.closest("[data-share]") ? shareButton.click() : fit();
       };
-      body.append(more);
+      sections.push(more);
     }
-    if (kind() !== "time" && options.length) body.append(generations);
-    const colour = el(html`<div role="radiogroup" aria-label="Color by"><hr><p class="label">Color by</p>${[["family", "Family"], ["sure", "How sure we are"], ["born", "Where they were born"]].map(([v, l]) => html`<button type="button" class="item" role="radio" data-color="${v}" aria-checked="${String(state.colour.by === v)}"><span class="grow">${l}</span>${icon("check")}</button>`)}</div>`);
+    if (kind() !== "time" && options.length) sections.push(generations);
+    const colour = el(html`<div role="radiogroup" aria-label="Color by"><p class="label">Color by</p>${[["family", "Family"], ["sure", "How sure we are"], ["born", "Where they were born"]].map(([v, l]) => html`<button type="button" class="item" role="radio" data-color="${v}" aria-checked="${String(state.colour.by === v)}"><span class="grow">${l}</span>${icon("check")}</button>`)}</div>`);
     colour.onclick = (e) => {
       const b = e.target.closest("[data-color]");
       if (!b) return;
@@ -594,25 +669,91 @@ function build(root, args, saved, name) {
       memory.set("show", state.show);
       sync();
     };
-    const shows = el(html`<div><hr><p class="label">Show</p></div>`);
+    const shows = el(html`<div><p class="label">Show</p></div>`);
     shows.append(
       toggleRow({ label: "Dates", on: state.show.dates, onChange: (v) => save("dates", v) }),
       toggleRow({ label: "Birthplaces", on: state.show.places, onChange: (v) => save("places", v) }),
     );
-    body.append(colour, shows);
-    const last = el(html`<div><hr><button type="button" class="item" data-print>${icon("printer")}<span class="grow">Print this view</span></button>${kind() === "tree" && html`<button type="button" class="item" data-print-all>${icon("printer")}<span class="grow">Print every generation</span></button>`}<button type="button" class="item" data-copy>${icon("link")}<span class="grow">Copy a link to this view</span></button></div>`);
-    $("[data-print]", last).onclick = () => print();
+    const last = el(html`<div><button type="button" class="item" data-print>${icon("printer")}<span class="grow">Print this view</span></button>${kind() === "tree" && html`<button type="button" class="item" data-print-all>${icon("printer")}<span class="grow">Print every generation</span></button>`}<button type="button" class="item" data-copy>${icon("link")}<span class="grow">Copy a link to this view</span></button></div>`);
+    const over = el(html`<button type="button" class="item" data-over>${icon("rotate-cw")}<span class="grow">${OVER}</span></button>`);
+    $("[data-print]", last).onclick = printPage;
     const every = $("[data-print-all]", last);
     if (every) every.onclick = printAll;
     $("[data-copy]", last).onclick = () => copyLink();
-    body.append(last);
+    // A line between two sections, and none above the first
+    sections.push(colour, shows, last, over);
+    body.append(...sections.flatMap((s, i) => (i ? [el(html`<hr>`), s] : [s])));
     popover(anchor, body, { label: "View", align: "end" });
   }
-  // A filter that fits nobody says so, with the way back beside it.
-  const nobody = el(html`<div class="nobody" role="status" hidden><span>No one matches this filter</span><button type="button" class="btn">Clear filter</button></div>`);
-  $("button", nobody).onclick = clearFilter;
+  // A filter that fits nobody says so, with the way back beside it. When those it fits are further back, it leads to them.
+  const nobody = el(html`<div class="nobody" role="status" hidden><span></span><button type="button" class="btn"></button></div>`);
+  let wayOut = clearFilter;
+  $("button", nobody).onclick = () => wayOut();
   $(".stage", node).after(nobody);
-  const paintNobody = () => (nobody.hidden = !isFiltered() || filtered().length > 0);
+  const within = (p) => p.ids.filter((id) => isAbove(id, state.base));
+  function paintNobody() {
+    const all = isFiltered() ? filtered() : [];
+    const here = all.filter((p) => within(p).length);
+    let [text, label] = ["", ""];
+    if (isFiltered() && !all.length) [text, label, wayOut] = ["No one matches this filter", "Clear filter", clearFilter];
+    else if (isFiltered() && !here.length) [text, label, wayOut] = ["No one here matches this filter", "See everyone", () => go(address(1, 0) + "?" + params.toString().replaceAll("%2C", ","))];
+    else if (here.length && !view?.drawn().some((id) => pass(P[id]))) [text, label, wayOut] = [`${plural(here.length, "person matches", "people match")}, further back`, "Show them", showMatches];
+    nobody.hidden = !text;
+    if ($("span", nobody).textContent === text) return;
+    $("span", nobody).textContent = text;
+    $("button", nobody).textContent = label;
+  }
+  // Open the branches that lead to them, the closest first, and only as many as can still be read together.
+  function showMatches() {
+    const ids = filtered().map((p) => within(p).find((id) => pass(P[id])) || within(p)[0]).filter(Boolean).sort((a, b) => a - b);
+    greeting?.done();
+    if (!cam) {
+      view.lead(ids);
+      view.update();
+      view.focus(ids[0]);
+      return $(`[data-id="${ids[0]}"]`, world)?.focus({ preventScroll: true });
+    }
+    const fan = kind() === "fan";
+    const { left, right, bottom } = clear();
+    const [pad, enough] = shape() === "wide" ? [24, 0.7] : [8, 0.85];
+    const around = (list) => {
+      const spots = list.map(view.place).filter(Boolean);
+      const [l, t, r, b] = fan ? [90, 70, 90, 70] : [16, 32, 84, 30];
+      return [Math.min(...spots.map((n) => n.x)) - l, Math.min(...spots.map((n) => n.y)) - t, Math.max(...spots.map((n) => n.x + n.w)) + r, Math.max(...spots.map((n) => n.y)) + b];
+    };
+    const reads = ([x0, y0, x1, y1]) => Math.min((right - left - 2 * pad) / (x1 - x0), (bottom - 2 * pad) / (y1 - y0)) >= enough;
+    const some = (n) => {
+      if (!fan) view.lead(ids.slice(0, n));
+      return reads(around(ids.slice(0, n)));
+    };
+    step(0);
+    if (fan) {
+      view.lead(ids);
+      view.update();
+      ids.splice(0, ids.length, ...ids.filter(view.place));
+    }
+    let [n, most] = [1, ids.length + 1];
+    while (most - n > 1) some((n + most) >> 1) ? (n = (n + most) >> 1) : (most = (n + most) >> 1);
+    some(n);
+    if (!fan) view.update();
+    moved = !(atStart = false);
+    const b = view.box();
+    const whole = [b.left, b.top, b.right, b.bottom];
+    cam.show(reads(whole) ? whole : around(ids.slice(0, n)), { pad, most: 1 });
+    const total = filtered().filter((p) => within(p).length).length;
+    const seen = new Set(view.drawn().filter((id) => pass(P[id])).map((id) => P[id].person)).size;
+    if (seen < total) tell(`The closest ${seen} of ${total}. The numbers show where the rest are.`);
+    $(`[data-id="${ids[0]}"]`, world)?.focus({ preventScroll: true });
+  }
+  // The button fits what is open to the window. Only when nobody is left out does it show everyone.
+  const fitName = () => (new Set(view.drawn().map((id) => P[id].person)).size === everyone.filter((p) => within(p).length).length ? "Show everyone" : "Fit to window");
+  const fitButton = $('[data-zoom="fit"]', zoom);
+  function paintFit() {
+    if (kind() !== "time") {
+      fitButton.dataset.tip = fitName();
+      fitButton.setAttribute("aria-label", fitName());
+    }
+  }
   // Tabs that go on beyond the edge fade out there.
   const fade = () => tabs.toggleAttribute("data-more", tabs.scrollLeft + tabs.clientWidth < tabs.scrollWidth - 2);
   tabs.addEventListener("scroll", fade, { passive: true });
@@ -653,8 +794,8 @@ function build(root, args, saved, name) {
     if (!node.isConnected) return stopFilter();
     if (!keys.some((k) => ["family", "sure", "born", "place", "how", "story", "picture"].includes(k))) return;
     pass = matcher();
+    if (!cam) view?.lead([]);
     view?.update({ animate: false });
-    paintNobody();
   });
 
   zoom.onclick = (e) => {
@@ -691,7 +832,10 @@ function build(root, args, saved, name) {
   document.addEventListener("keydown", keys);
   const redraw = () => state.selected && paintPanel();
   addEventListener("you", redraw);
+  const answered = () => greeting?.done();
+  addEventListener("you", answered);
   let size = [innerWidth, innerHeight, shape()];
+  let later = 0;
   const resized = () => {
     const next = [innerWidth, innerHeight, shape()];
     const [w, , form] = size;
@@ -702,9 +846,14 @@ function build(root, args, saved, name) {
       const at = { stop: +(side.dataset.stop || 1) || 1, y: panel.scrollTop, animate: false };
       putAway();
       paintPanel(at);
-      return draw(memo);
+      return draw(memo, { turn: shape() !== "wide" && form !== "wide" });
     }
-    if (next[0] !== w && !fitsItself()) view?.update({ animate: false });
+    if (next[0] !== w && !fitsItself()) {
+      view?.update({ animate: false });
+      // Whoever is chosen may be behind the panel now. The drawing has its new size only after this event.
+      clearTimeout(later);
+      if (state.selected) later = setTimeout(() => state.selected && view && (kind() === "time" ? view.focus(state.selected) : reveal(state.selected)), 120);
+    }
     if (sheet) measurePeek();
   };
   addEventListener("resize", resized);
@@ -718,7 +867,7 @@ function build(root, args, saved, name) {
     const chosen = P[state.selected];
     const sub = chosen ? `The line of ${curl(chosen.name)} is drawn heavier.` : "";
     const key = $(".key", node);
-    const about = { title, sub, whole, open: view.open, wide: view.wide, key: key.hidden ? null : key };
+    const about = { title, sub, whole, open: view.open, wide: view.wide, led: view.led, key: key.hidden ? null : key };
     whole = false; // here and not in printAll: some phones ask for the paper after print() has returned
     const sheets = kind() === "fan" ? paperFan(ctx, about) : kind() === "time" ? paperLives(ctx, about) : paperTree(ctx, about);
     if (about.key) for (const s of sheets) s.key = key;
@@ -732,11 +881,11 @@ function build(root, args, saved, name) {
 
   paintTabs();
   paintKey();
-  paintNobody();
   paintPanel({ stop: saved?.stop, y: saved?.y, animate: false });
   greeting = greet(node);
   draw(saved && { ...saved, exact: true });
   paintKey();
+  if (trail.length) popped();
 
   return {
     node,
@@ -749,12 +898,15 @@ function build(root, args, saved, name) {
       shutting = false;
       const together = both;
       both = false;
+      if (memo && !stay && history.state?.taken != null && memo.trail) [trail, steps] = [memo.trail, memo.steps];
+      else if (memo) steps = taken();
       // How many steps back the choosing began; kept with the history entry.
       if (memo) deep = history.state?.deep || 0;
       else {
         deep = to.selected ? (was ? deep + 1 : 1) : 0;
-        history.replaceState({ ...history.state, deep }, "");
+        history.replaceState({ ...history.state, deep, taken: steps }, "");
       }
+      entry = history.state?.key;
       Object.assign(state, to);
       state.colour = colouring();
       pass = matcher();
@@ -762,19 +914,16 @@ function build(root, args, saved, name) {
       paintKey();
       paintPanel({ stop: memo?.stop, y: memo?.y });
       paintTabs();
-      if (other || stage.dataset.kind !== kind()) return draw(memo && { ...memo, exact: true });
+      if (other || stage.dataset.kind !== kind()) {
+        draw(memo && { ...memo, exact: true });
+        return memo && !stay && popped();
+      }
       const anchor = state.selected && view.place?.(state.selected) ? state.selected : was;
       if (memo && !stay) {
         // Back or Forward within the same drawing: glide to where it stood.
         before = null;
-        if (memo.start && cam && !upright.matches) return settle({ animate: true });
-        fewer = memo.fewer || 0;
-        if (memo.open) view.restore?.(memo.open);
-        view.update({ anchor });
-        if (!cam) stage.scrollTo({ top: memo.scroll || 0, behavior: calm.matches ? "instant" : "smooth" });
-        else if (memo.start && !state.selected) opening({ animate: true });
-        else stand(memo);
-        return;
+        resume(memo, anchor);
+        return popped();
       }
       if (fitsItself() && !upright.matches && !together) {
         before = null;
@@ -786,7 +935,7 @@ function build(root, args, saved, name) {
       if (together) return requestAnimationFrame(showBoth);
       requestAnimationFrame(() => state.selected === id && (kind() === "time" ? view.focus(id) : reveal(id)));
     },
-    leave: () => ({ ...standing(), stop: +side.dataset.stop || undefined, y: panel.scrollTop }),
+    leave: () => ({ ...standing(), trail, steps, stop: +side.dataset.stop || undefined, y: panel.scrollTop }),
     again() {
       if (state.base === 1 && !state.selected) home();
       go("#family");
@@ -798,6 +947,9 @@ function build(root, args, saved, name) {
       sheet?.end();
       document.removeEventListener("keydown", keys);
       removeEventListener("you", redraw);
+      removeEventListener("you", answered);
+      removeEventListener("popstate", popped);
+      clearTimeout(later);
       removeEventListener("resize", resized);
       document.removeEventListener("printout", onPrint);
       page = null;
@@ -807,7 +959,7 @@ function build(root, args, saved, name) {
 
 // One line for someone who has never been here. It goes away for good when it is closed or followed.
 function greet(node) {
-  if (memory.get("greeted") || page) return null;
+  if (memory.get("greeted") || you || page) return null;
   const story = "#stories";
   const box = el(html`<div class="greet noprint" role="note"><p>Start with a grandparent, <a class="link" href="${story}">read a story</a>, or <button type="button" class="link" data-you>say who you are</button>.</p><button type="button" class="btn plain only" aria-label="Close">${icon("x")}</button></div>`);
   const done = () => {

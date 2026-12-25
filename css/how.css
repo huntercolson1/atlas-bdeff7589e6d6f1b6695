@@ -1,0 +1,44 @@
+/* How we did this: one text to read, with its parts listed beside it. */
+.howpage { display: grid; grid-template-columns: minmax(0, 720px) minmax(0, 240px); grid-template-rows: auto 1fr; justify-content: space-between; column-gap: var(--space-7); padding-bottom: var(--space-7); }
+.howpage .head { grid-area: 1 / 1; }
+.howpage .title { margin-top: var(--space-2); }
+.howpage .lead { margin-top: var(--space-2); font: 400 17px/26px var(--font-sans); color: var(--ink-soft); }
+.howpage .acts { grid-area: 1 / 2; align-self: start; margin-top: calc(var(--h) + var(--space-2) + 6px); }
+.howpage .body { grid-area: 2 / 1; margin-top: var(--space-5); }
+.howpage .body section { scroll-margin-top: calc(var(--head) + var(--space-4)); }
+.howpage .body section + section { margin-top: var(--space-6); }
+.howpage .body .heading { margin-bottom: var(--space-3); }
+.howpage .body .heading:focus { outline: 0; }
+.howpage .body ul:not(.sources) { margin: var(--space-3) 0; padding-left: 20px; list-style: disc; }
+.howpage .body li + li { margin-top: var(--space-2); }
+.howpage .body b { font-weight: 600; }
+.howpage aside { grid-area: 2 / 2; position: sticky; top: calc(var(--head) + var(--space-5)); align-self: start; margin-top: var(--space-5); font: 400 var(--t)/20px var(--font-sans); }
+.howpage aside .label { margin-bottom: var(--space-1); font: 400 var(--t)/20px var(--font-sans); color: var(--ink-soft); }
+.howpage aside section { margin-top: var(--space-5); }
+.howpage aside a { display: block; padding: 5px 0; color: var(--ink); }
+.howpage aside a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.how-levels { width: 100%; margin: var(--space-4) 0; border-collapse: collapse; font: 400 var(--t)/20px var(--font-sans); }
+.how-levels th, .how-levels td { padding: var(--space-2) var(--space-4) var(--space-2) 0; border-top: 1px solid var(--line); font-weight: 400; text-align: left; vertical-align: baseline; }
+.how-levels thead th { border-top: 0; font-size: var(--ts); color: var(--ink-soft); }
+.how-levels tbody th { white-space: nowrap; }
+.how-levels .rec-line { display: block; width: 36px; margin: 6px 0 2px; border-top: 2px solid var(--ink); }
+.how-levels .rec-line.thin { border-top: 1.5px solid var(--branch-probable); }
+.how-levels .rec-line.dashed { border-top: 1.5px dashed var(--ink-soft); }
+.how-levels .n { padding-right: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.how-example + .how-example { margin-top: var(--space-5); }
+.how-example .subheading { margin-bottom: var(--space-2); }
+@media (max-width: 1000px) and (min-width: 761px) { .howpage { grid-template-columns: minmax(0, 1fr) 200px; column-gap: var(--space-6); } }
+@media (max-width: 760px) {
+  .howpage { display: block; }
+  .howpage .acts { margin-top: var(--space-4); }
+  .howpage aside { position: static; margin-top: var(--space-6); }
+  .howpage aside nav { display: none; } /* a phone reads from top to bottom */
+  .howpage aside a { padding: 12px 0; }
+  .how-levels th, .how-levels td { padding-right: var(--space-3); }
+  .how-levels tbody th { white-space: normal; }
+}
+@media print {
+  .howpage { display: block; padding: 0; }
+  .howpage .heading, .howpage .subheading { break-after: avoid; }
+  .how-levels tr, .how-example { break-inside: avoid; }
+}

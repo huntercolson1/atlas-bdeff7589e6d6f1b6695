@@ -4,13 +4,14 @@
 import { quietArt } from "./art.js";
 import { $, el, html, icon, narrow } from "./dom.js";
 import { P, childOf, datesOf, doubt, evidence, isMale, isStrong, levelText, lineTo, loadResearch, parentsOf, research, loadTexts, texts } from "./model.js";
-import { bare, cap, curl, placeText, plain, plural, words } from "./names.js";
+import { bare, cap, curl, own, placeText, plain, plural, words } from "./names.js";
 import { sameWork, tradesOf } from "./filter.js";
 import { doubtRank, linker, named, relativeName, relativeYears, relativesOf } from "./people.js";
 import { lifeChart, moment } from "./lifelines.js";
+import { SITE } from "./site.js";
 import { artBox, datedWork, essay, isCrop, linesNaming, serviceOf, strip, workOf } from "./stories.js";
 import { backLink, params, setParams } from "./router.js";
-import { empty, menu, sourceFold, sourceList, awaiting, lost } from "./ui.js";
+import { empty, menu, printButton, printPage, sourceFold, sourceList, awaiting, lost } from "./ui.js";
 import { docKey, findImage, isRibbon, picture } from "./viewer.js";
 import { isSaved, kinship, looked, toggleSaved } from "./you.js";
 
@@ -33,11 +34,78 @@ const adds = (text, to) => {
   return mine.filter((w) => !terms(to).has(w)).length >= Math.max(2, mine.length * 0.35);
 };
 const KINDS = { Birth: /\b(born|birth|baptiz)/i, Death: /\b(died|death|dead)\b/i, Marriage: /\bmarri/i };
+/* What an entry without a kind is about, told by its words. First come the ones that name another person's birth or wedding. */
+const TOLD = [
+  ["Family", /^(?:[^:]*: )?(?:Birth|Death|Marriage|Baptism) of |\b(?:daughter|son|child|children|twins?)\b[^.]*\b(?:born|baptized|died|married)\b/i],
+  ["Burial", /^(?:[^:]*: )?(?:Buried|Burial|Interred)\b/i],
+  ["Baptism", /\bbapti[sz]/i],
+  ["Marriage", /^(?:[^:]*: )?(?:Married|Marriage|Marries|Weds)\b/i],
+  ["Military", /\b(?:enlist|muster|discharg|infantry|regiment|cavalry|draft|army|militia|company [A-K]\b|co\. [A-K]\b)/i],
+  ["Migration", /\b(?:sail|arriv|emigrat|immigrat|manifest|passenger|crossed)/i],
+  ["Citizenship", /\b(?:naturali[sz]|citizen)/i],
+  ["Social Security", /\bSocial Security\b/],
+  ["Estate", /\b(?:will|probate|estate|administrat\w+)\b/i],
+  ["Property", /\b(?:deed|acres?|land|patent|homestead|bought|sold)\b/i],
+  ["Pension", /\bpension/i],
+  ["In the newspaper", /\b(?:obituary|newspaper|advertis\w+)\b/i],
+];
+const COUNTED = /\b(?:census|enumerat\w+|listed|household|dwelling|dw|age \d|with (?:wife|husband|parents|children)|under 5|farmer|laborer)\b/i;
+function kindOf(e, p) {
+  const text = e.text.join(" ");
+  // A place someone "lived in" because the census found them there is the census.
+  if (e.type === "Residence" && e.year % 10 === 0 && /\b(?:census|enumerated|listed)\b/i.test(text)) return "Census";
+  if (e.type && e.type !== "Other") return e.type;
+  if (e.type === "Other" && e.label && e.label !== "Lead") return "";
+  if (e.year === p.birth.year && KINDS.Birth.test(text) && !TOLD[0][1].test(text)) return "Birth";
+  if (e.year === p.death.year && KINDS.Death.test(text) && !/^(?:[^:]*: )?(?:Buried|Burial)/i.test(text)) return "Death";
+  if (e.year % 10 === 0 && e.year >= 1790 && e.year <= 1950 && COUNTED.test(text) && !/\b(?:Birth|Marriage|Married|Naturaliz)/.test(text)) return "Census";
+  return TOLD.find(([, test]) => test.test(text))?.[0] || "";
+}
+// "Sprigg Township, Adams County, Ohio: Age 11 in the household": the place in front is the place of the entry.
+const AT = /^((?:[\p{L}.'’&/ -]|, |\([^)]*\)|\d)+?(?:County|Ohio|Kentucky|Virginia|Tennessee|Illinois|Indiana|Iowa|Kansas|Missouri|Colorado|California|Arkansas|Oklahoma|Nevada|Georgia|Pennsylvania|Maryland|New York|Bavaria|Germany|D\.C\.|USA)(?: \([^)]*\))?): (?=\S)/u;
+const every = (text) => new Set(plain(text).match(/[a-z0-9]{2,}/g) || []);
+const said = (text, by) => [...every(text)].every((w) => by.has(w));
+const exact = (e) => (e.date && !/^\D{0,8}\d{4}$/.test(e.date) ? e.date : "");
+/* Several records often tell of one thing: a census in two files, an enlistment and the discharge. One entry then holds what each of
+   them says, with its own day and place in front where they differ. */
+function together(list) {
+  const out = [];
+  for (const e of list) {
+    const e2 = out.find((x) => e.kind && x.kind === e.kind && x.year === e.year && e.year && (e.kind !== "Marriage" || !x.partner || !e.partner || x.partner === e.partner));
+    if (e2) e2.parts.push(e);
+    else out.push({ ...e, parts: [e] });
+  }
+  return out.map(({ parts, ...e }) => {
+    if (parts.length < 2) return e;
+    const days = words(parts.map(exact));
+    const place = parts.map((x) => x.place).filter(Boolean).sort((a, b) => b.split(", ").length - a.split(", ").length || b.length - a.length)[0] || "";
+    const labels = words(parts.map((x) => x.label || "-"));
+    const known = every(place);
+    const text = [];
+    for (const x of parts) {
+      // Once the day, the place or the doubt is not the same for all, each says its own.
+      const lead = [days.length > 1 && exact(x), x.place && !said(x.place, known) && x.place, labels.length > 1 && !SETTLED.includes(x.label) && x.label !== "Lead" && x.label.toLowerCase()].filter(Boolean).join(", ");
+      const lines = x.text.filter((t) => !said(t, every(`${text.join(" ")} ${lead}`)));
+      if (lines.length) text.push(...(lead ? [`${cap(lead)}: ${lines[0]}`, ...lines.slice(1)] : lines));
+      else if (lead && !said(lead, every(text.join(" ")))) text.push(cap(lead));
+    }
+    return { ...e, type: e.kind, date: days.length === 1 ? days[0] : days.length ? String(e.year) : parts.find((x) => !/^\d{4}$/.test(x.date))?.date || e.date, place, text, label: labels.length > 1 ? "" : e.label, partner: parts.find((x) => x.partner)?.partner, sources: words(parts.flatMap((x) => x.sources)) };
+  });
+}
+// Two places that can't both be right: "Virginia" and "Bourbon County, Kentucky". Kentucky and a county in it can.
+const spots = (place) => plain(place).replace(/\([^)]*\)/g, "").split(/, | or /).map((x) => x.replace(/^(?:province|colony|parish|near|probably|possibly) (?:of )?/, "").trim()).filter(Boolean);
+export const clash = (a, b) => {
+  if (!a || !b) return false;
+  const [x, y] = [spots(a), spots(b)];
+  if (!x.some((s) => plain(b).includes(s)) && !y.some((s) => plain(a).includes(s))) return true;
+  const county = (s) => plain(s).match(/[a-z.' ]+ county/g)?.map((c) => c.trim()) || [];
+  return county(a).length > 0 && county(b).length > 0 && !county(a).some((c) => county(b).includes(c));
+};
 const yearOf = (date) => +(String(date).match(/\b(?:1\d{3}|20\d\d)\b/) || [0])[0];
 export function life(p) {
   if (p.living) return [];
   const open = [...p.person.stops];
-  const list = p.events.map((e) => {
+  let list = p.events.map((e) => {
     const near = open
       .filter((s) => e.year && s.year === e.year)
       // Nobody is born or dies twice: two entries about it in one year are one.
@@ -59,17 +127,36 @@ export function life(p) {
     };
   });
   for (const s of open) list.push({ year: s.year, date: String(s.year), type: s.types[0], place: s.full, text: [s.text], label: s.label || "", sources: s.sources });
+  list = list.map((e) => {
+    const place = !e.place && e.text[0]?.match(AT)?.[1];
+    const x = place ? { ...e, place: placeText(place), text: [cap(e.text[0].slice(place.length + 2)), ...e.text.slice(1)] } : { ...e };
+    if (/^research lead$/i.test(x.type)) x.type = ""; // says nothing about what happened
+    return { ...x, kind: kindOf(x, p) };
+  });
   const told = (kind, year) => list.find((e) => e.year === year && (e.type === kind || (!e.type && KINDS[kind].test(e.text[0]))));
   for (const [kind, value] of Object.entries({ Birth: p.birth, Death: p.death })) {
     if (!value.year) continue;
+    // Another year, or another place, for the same birth: one entry, and the page says that the records differ.
+    const others = list.filter((e) => e.type === kind && e.year && e.year !== value.year);
+    list = list.filter((e) => !others.includes(e));
     const entry = told(kind, value.year);
-    if (!entry) list.push({ year: value.year, date: value.date, type: kind, place: placeText(value.place), text: [], label: "", sources: [] });
+    const own = entry || { year: value.year, date: value.date, type: kind, kind, place: placeText(value.place), text: [], label: "", sources: [] };
+    if (!entry) list.push(own);
     else {
       entry.type ||= kind;
       entry.place ||= placeText(value.place);
       if (/^\d{4}$/.test(entry.date) && value.date.includes(entry.date)) entry.date = value.date;
       // The profile knows that a date is only about right. The entry keeps that.
       if (/^(about|before|after|between)\b/.test(value.date) && !/^(about|before|after|between)\b/i.test(entry.date || "")) entry.date = value.date;
+      entry.kind = kind;
+      if (clash(placeText(value.place), entry.place)) {
+        entry.text.unshift(`The records differ. Another one says ${entry.place}.`);
+        entry.place = placeText(value.place);
+      }
+    }
+    for (const e of others) {
+      own.text.push(`The records differ. Another one says ${[e.date, e.place].filter(Boolean).join(", ")}: ${e.text.join(" ")}`);
+      own.sources = words([...own.sources, ...e.sources]);
     }
   }
   for (const u of p.person.unions) {
@@ -80,21 +167,22 @@ export function life(p) {
     if (entry) {
       if (u.note && adds(u.note, entry.text.join(" "))) entry.text.push(u.note);
       entry.partner = u;
+      entry.kind = "Marriage";
       entry.type ||= "Marriage";
       entry.place ||= placeText(u.place);
       entry.label = label || entry.label;
       entry.sources = words([...entry.sources, ...u.sources]);
     } else if (year || u.note || u.sources.length)
-      list.push({ year, date: u.date, type: "Marriage", place: placeText(u.place), partner: u, text: [u.note].filter(Boolean), label, sources: u.sources });
+      list.push({ year, date: u.date, type: "Marriage", kind: "Marriage", place: placeText(u.place), partner: u, text: [u.note].filter(Boolean), label, sources: u.sources });
   }
   const order = { Birth: 0, Death: 8, Burial: 9 };
-  return list
+  return together(list)
     .map((e, i) => ({ ...e, type: cap(String(e.type).replaceAll("_", " ")), i }))
     .sort((a, b) => (a.year || 9999) - (b.year || 9999) || (order[a.type] ?? 5) - (order[b.type] ?? 5) || a.i - b.i);
 }
 // On an unproven line every event is a lead, and the page says so once. On a proven one, only the odd event is.
 const unsure = (e, p) => (SETTLED.includes(e.label) || e.label === "Highly probable" || (e.label === "Lead" && !p.proven) ? "" : e.label);
-const HEADS = { Property: "Land or property", Estate: "Will or estate", Civic: "Civic record", Military: "Military service", Family: "Family record", Migration: "Moved", Other: "" };
+const HEADS = { Community: "In the community", Property: "Land or property", Estate: "Will or estate", Civic: "Civic record", Military: "Military service", Family: "Family record", Migration: "Moved", Other: "" };
 const inside = (place) => (/^(?:near|at|aboard|on|in|probably|possibly|between|of)\b/i.test(place) ? place[0].toLowerCase() + place.slice(1) : `in ${place}`);
 function headline(e, p) {
   const place = e.place && curl(e.place);
@@ -113,16 +201,17 @@ function headline(e, p) {
     const who = html`<a href="#person/${other.id}">${curl(other.short)}</a>`;
     return { head: u.label === "Marriage" || !u.label ? html`Married ${who}` : html`${u.label}, with ${who}` };
   }
-  if (e.type === "Census" && e.year % 10 === 0) return { head: `In the ${e.year} census` };
+  if (e.type === "Census" && e.year % 10 === 0) return { head: `${e.label === "Possible match" || /^Possible\b/.test(e.text[0] || "") ? "Perhaps in" : "In"} the ${e.year} census` };
   if (e.type === "Census") return { head: "Census record" };
   if (e.type === "Migration" && !place) return { head: "Migration" };
   if (e.type in HEADS && HEADS[e.type]) return { head: HEADS[e.type] };
   if (e.type && e.type !== "Other") return { head: curl(e.type) };
-  // No type in the data: a short first sentence is its own heading.
+  // No type in the data: a short first sentence is its own heading. Otherwise what it is about, or where it happened.
   const [first, ...rest] = e.text;
   const short = first?.match(/^(.{3,110}?[^.\s]{3})\.(?=\s+[A-Z“"]|$)/);
   if (short && !/\b(?:Mr|Mrs|Dr|St|Jr|Sr|Co|No|Rev|Capt)$/.test(short[1]) && !/#\d/.test(short[1])) return { head: curl(short[1]), text: [first.slice(short[0].length).trim(), ...rest].filter(Boolean) };
-  return { head: "" };
+  if (e.kind) return headline({ ...e, type: e.kind }, p);
+  return place ? { ...at("Recorded"), head: at("Recorded").head } : { head: "Also on record" };
 }
 const SHORT = [[/^(?:about|abt\.?|circa|ca?\.|c\.|around|estimated|between|early|mid|late)[\s-]/i, "c. "], [/^(?:before|bef\.?|by)\s/i, "bef. "], [/^(?:after|aft\.?)\s/i, "aft. "]];
 const yearLabel = (e, p) => {
@@ -160,6 +249,11 @@ const moments = (events, p) => {
 };
 
 // ---------- The line down from this person
+// Where the line from one place in the tree leaves the line from another: the first person who is only on the one.
+function parting(k, me) {
+  const [mine, its] = [lineTo(me), lineTo(k)];
+  return its.find((id, i) => P[id].person !== P[mine[i]]?.person) ?? childOf(k);
+}
 export function weakest(id) {
   const steps = lineTo(id).slice(0, -1);
   return steps.reduceRight((worst, k) => (worst == null || doubtRank(P[k]) > doubtRank(P[worst]) ? k : worst), null);
@@ -183,13 +277,16 @@ function verdict(p) {
   const others = open.length - 1;
   return html`We can’t be sure ${p.first} belongs in this tree. The least certain link is ${step}${last} ${why}${others > 0 && ` ${others === 1 ? "One other link is" : `${others} other links are`} also uncertain.`}`;
 }
+// How sure we are, in one sentence. Where nobody has a name for a parent there is nothing to be sure of.
+const nobody = (p) => `We don’t know who ${own(curl(P[childOf(p.id)].first))} ${parentWord(p.id)} was.${SITE.display.evidenceNote?.[p.id] ? " " + curl(SITE.display.evidenceNote[p.id]) : ""}`;
+const sure = (p, text) => (p.unknown ? nobody(p) : html`<b>${evidence(p).label}</b> as the ${parentWord(p.id)} of ${curl(P[childOf(p.id)].first)}. ${text}`);
 // What the evidence says about one step alone, without the rest of its line
-const stepNote = (p) => evidence(Object.assign(Object.create(p), { id: p.id, proven: true })).text.replace(/ This line also runs through .*$/, "");
+const stepNote = (p) => evidence(Object.assign(Object.create(p), { id: p.id, proven: true })).text.replace(/ The link through .*$/, "");
 function step(k, worst, me) {
   const p = P[k];
   const link = p.link || { sources: [] };
   const weak = k === worst && !SETTLED.includes(p.status);
-  const why = [link.reasoning || stepNote(p), link.conflicts && `Against it: ${link.conflicts}`, link.caution, weak && k !== me.id && p.questions && `Still open: ${p.questions}`].filter(Boolean);
+  const why = [link.reasoning || (p.unknown ? nobody(p) : stepNote(p)), link.conflicts && `Against it: ${link.conflicts}`, link.caution, weak && k !== me.id && p.questions && `Still open: ${p.questions}`].filter(Boolean);
   return html`<li><details ${weak || k === me.id ? html`open` : ""}><summary>${icon("chevron-right")}<span class="name">${curl(p.short)}</span><span class="soft">${parentWord(k)} of ${curl(P[childOf(k)].first)}</span><span class="tag">${p.status}</span></summary><div>${why.map((t) => html`<p>${named(t, me.person)}</p>`)}${k !== me.id && html`<p><a class="link" href="#person/${k}">Open ${curl(p.first)}’s page</a></p>`}${sourceFold(link.sources)}</div></details></li>`;
 }
 const chain = (p) => html`<ol class="chain">${lineTo(p.id).slice(0, -1).map((k) => step(k, weakest(p.id), p))}</ol>`;
@@ -318,7 +415,7 @@ function papers(p) {
 function questions(p) {
   const list = research.questions.filter((q) => mentions(p, q.people));
   const notes = research.notebooks.filter((b) => p.notebooks.includes(b.id));
-  return html`${list.length > 0 && html`<h3>Open questions</h3><ul class="plain">${list.map((q) => html`<li><a class="link" href="${q.url}">${curl(q.title.replace(/^[A-Z /]+: /, "").replace(/ \(#\d+\)/g, ""))}</a>${q.status && q.status !== "Open" && html` <span class="soft">${q.status}</span>`}</li>`)}</ul>`}${notes.length > 0 && html`<h3>Research notes</h3><ul class="plain">${notes.map((b) => html`<li><a class="link" href="#records/notes/${b.id}">${curl(b.title)}</a></li>`)}</ul>`}`;
+  return html`${list.length > 0 && html`<h3>${list.some((q) => /^(?:Answered|Resolved|Disproven)/.test(q.status)) ? "Questions" : "Open questions"}</h3><ul class="plain">${list.map((q) => html`<li><a class="link" href="${q.url}">${curl(q.title.replace(/^[A-Z /]+: /, "").replace(/ \(#\d+\)/g, ""))}</a>${q.status && q.status !== "Open" && html` <span class="soft">${q.status}</span>`}</li>`)}</ul>`}${notes.length > 0 && html`<h3>Research notes</h3><ul class="plain">${notes.map((b) => html`<li><a class="link" href="#records/notes/${b.id}">${curl(b.title)}</a></li>`)}</ul>`}`;
 }
 function sources(p) {
   const cited = words([...p.sources, ...p.events.flatMap((e) => e.sources), ...p.person.stops.flatMap((s) => s.sources), ...(p.link?.sources || [])]).filter((k) => research.byId[k]);
@@ -380,13 +477,14 @@ function show(root, [id, at], saved) {
     <header class="head">
       ${backLink("People", "#people")}
       <h1 class="title" tabindex="-1">${curl(p.name)}</h1>
-      <div class="soft vitals">${hidden ? html`<p>Living</p>` : dates.length ? dates : html`<p>${cap(p.years) || "Dates not known"}</p>`}${!hidden && workOf(p) && html`<p>${linkedWork(p)}</p>`}${!hidden && serviceOf(p) && html`<p>${serviceOf(p)}</p>`}${p.id > 1 && html`<p>${kinship(p)}</p>`}${p.id > 1 && !hidden && doubt(p) && html`<p>${doubt(p)} as the ${parentWord(p.id)} of ${curl(P[childOf(p.id)].first)}</p>`}</div>
+      <div class="soft vitals">${hidden ? html`<p>Living</p>` : dates.length ? dates : html`<p>${cap(p.years) || "Dates not known"}</p>`}${!hidden && workOf(p) && html`<p>${linkedWork(p)}</p>`}${!hidden && serviceOf(p) && html`<p>${serviceOf(p)}</p>`}${p.id > 1 && html`<p>${kinship(p)}</p>`}${p.id > 1 && !hidden && doubt(p) && html`<p>${p.unknown ? `We don’t know who ${own(curl(P[childOf(p.id)].first))} ${parentWord(p.id)} was` : `${doubt(p)} as the ${parentWord(p.id)} of ${curl(P[childOf(p.id)].first)}`}</p>`}</div>
     </header>
     <div class="acts buttons noprint">
       <a class="btn primary" href="#family/${p.id}">Show in the tree</a>
-      ${!hidden && p.person.stops.some((s) => s.mapped) && html`<a class="btn" href="#places?person=${p.person.id}">Places</a>`}
+      ${!hidden && p.person.stops.some((s) => s.shown) && html`<a class="btn" href="#places?person=${p.person.id}">Places</a>`}
       <span class="saver">${save(p)}</span>
       <button type="button" class="btn only" data-share aria-label="Share" data-tip="Share">${icon("share")}</button>
+      ${printButton("Print this page", "only")}
       <button type="button" class="btn only" data-more aria-label="More" aria-haspopup="menu" data-tip="More">${icon("ellipsis")}</button>
     </div>
     <div class="lead-in">
@@ -396,7 +494,7 @@ function show(root, [id, at], saved) {
     <div class="beside">
       <div class="kin">${family(p)}</div>
       <div class="extra">
-        ${!hidden && p.id > 1 && part("How sure we are", html`<p class="sure"><b>${e.label}</b> as the ${parentWord(p.id)} of ${curl(P[childOf(p.id)].first)}. ${e.text}</p><p><button type="button" class="link" data-why>See the evidence</button></p>`, "short noprint")}
+        ${!hidden && p.id > 1 && part("How sure we are", html`<p class="sure">${sure(p, e.text)}</p><p><button type="button" class="link" data-why>See the evidence</button></p>`, "short noprint")}
         ${stories.length > 0 && part(stories.length > 1 ? "Stories" : "Story", html`<a class="tile" href="${stories[0].url}">${artBox(stories[0])}<span class="name">${curl(stories[0].title)}</span></a>${stories.slice(1).map((s) => html`<a class="pair" href="${s.url}"><span class="name">${curl(s.title)}</span></a>`)}`, "told")}
         ${details.length > 0 && part("Facts", html`<dl class="details">${details}</dl>`)}
         ${!hidden && p.family && part("More about the family", html`<p>${named(p.family, p.person)}</p>`)}
@@ -410,14 +508,15 @@ function show(root, [id, at], saved) {
       <div class="pictures"></div>
       <div class="papers"></div>
       ${p.notes && html`<section class="block"><h2 class="subheading">Notes</h2><div class="text">${prose(p.notes, p.person)}</div></section>`}
+      ${p.earlier && html`<section class="block"><details class="fold"><summary>${icon("chevron-right")}Earlier notes</summary><div class="text"><p class="soft">Written before the last rounds of research. Where the two differ, go by the page above.</p>${prose(p.earlier, p.person)}</div></details></section>`}
       ${html`<section class="block evidence" id="evidence"><h2 class="subheading" tabindex="-1">${p.id > 1 ? "How sure we are" : "Sources"}</h2><div class="text">
-        ${p.id > 1 && html`<p><b>${e.label}</b> as the ${parentWord(p.id)} of ${curl(P[childOf(p.id)].first)}. ${stepNote(p)}</p>${(!SETTLED.includes(P[weakest(p.id)].status) || !p.proven) && html`<p>${verdict(p)}</p>`}`}
-        ${others.map((k) => html`<p>${p.first} holds two places in the tree. The other line runs through ${curl(P[childOf(k)].short)}${stop(P[childOf(k)].short)} <a class="link" href="#person/${k}">See that line</a></p>`)}
+        ${p.id > 1 && html`<p>${sure(p, stepNote(p))}</p>${!p.unknown && (!SETTLED.includes(P[weakest(p.id)].status) || !p.proven) && html`<p>${verdict(p)}</p>`}`}
+        ${others.length > 0 && html`<p>${curl(p.first)} is in the tree ${["", "twice", "three times", "four times"][others.length] || `${others.length + 1} times`}. ${others.length > 1 ? "The other lines" : "The other line"}</p><ul class="plain">${others.map((k) => html`<li><a class="link" href="#person/${k}">Through ${curl(P[parting(k, p.id)].short)}</a></li>`)}</ul>`}
         ${p.id > 1 && html`<h3>Step by step</h3>${chain(p)}`}
         ${p.conflicts && html`<h3>Where the records disagree</h3>${prose(p.conflicts, p.person)}`}
         ${p.questions && html`<h3>What we’re still looking for</h3>${prose(p.questions, p.person)}`}
         ${p.alternatives.length > 0 && html`<h3>Other possible parents</h3>${p.alternatives.map((a) => html`<p>${curl(`${a.name}. ${a.text}`)}</p>${sourceFold(a.sources)}`)}`}
-        <div class="asked"></div><div class="cited"></div>
+        <div class="asked"></div><div class="cited"></div><p class="noprint about"><a class="link" href="#records/sources?who=${p.person.id}">Records about ${p.first}</a></p>
       </div></section>`}
     </div>`}
   </article>`);
@@ -443,7 +542,8 @@ function show(root, [id, at], saved) {
     if (hit("[data-share]")) (await import("./share.js")).share({ person: p });
     if (hit("[data-why]")) toEvidence(!matchMedia("(prefers-reduced-motion: reduce)").matches);
     if (hit("[data-more]"))
-      menu(hit("[data-more]"), [parentsOf(p.id).length > 0 && { label: "Start the tree here", icon: "git-branch", href: `#branch/${p.id}` }, { label: "Print this page", icon: "printer", act: () => print() }].filter(Boolean), { label: "More", align: "end" });
+      menu(hit("[data-more]"), [parentsOf(p.id).length > 0 && { label: "Start the tree here", icon: "git-branch", href: `#branch/${p.id}` }, { label: "Print this page", icon: "printer", act: printPage }].filter(Boolean), { label: "More", align: "end" });
+    if (hit("[data-print]")) printPage();
   };
   addEventListener("saved", again);
   root.append(main);
@@ -484,7 +584,7 @@ let leaving;
 export default {
   section: "people",
   layout: "page",
-  title: ([id]) => (P[id] ? bare(P[id].name) : "Not found"),
+  title: ([id]) => (P[id] ? curl(bare(P[id].name)) : "Not found"),
   open,
   update: () => false,
   leave: () => {

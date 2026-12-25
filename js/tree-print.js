@@ -20,7 +20,7 @@ const HALF = (SHEET.w - GAP) / 2;
 
 const pen = document.createElement("canvas").getContext("2d");
 const wide = (text) => ((pen.font = '500 14px "STIX Two Text"'), pen.measureText(text).width);
-const paper = (ctx, more) => ({ ...ctx, paper: true, hold() {}, opened() {}, pick() {}, ...more });
+const paper = (ctx, more) => ({ ...ctx, paper: true, drawn: null, hold() {}, opened() {}, pick() {}, ...more });
 const titled = (sheet, key) => (sheet.title || key ? TITLE : 0);
 
 /* whole: every generation; otherwise what is open on the screen */
@@ -147,15 +147,16 @@ export function paperFan(ctx, { title, sub }) {
 
 // The timeline. Heights in pixels, the same as in css/print.css; --press sets the rows closer when that saves a sheet.
 const [ROW, HEAD, RULER, LIVING, BETWEEN] = [17, 24, 22, 20, 8];
-export function paperLives(ctx, { wide: opened, title, sub }) {
+export function paperLives(ctx, { wide: opened, led, title, sub }) {
   const lives = createLives(paper(ctx, { size: () => ({ w: SHEET.w, h: 0 }) }));
   for (const f of opened) lives.wide.add(f);
+  lives.lead(led);
   lives.update();
-  const groups = $$(".group", lives.node).map((group) => {
+  const groups = $$(".group:not([hidden])", lives.node).map((group) => {
     const rows = $$(".life", group);
     let line = Infinity;
     const lines = group.classList.contains("now-living") && rows.reduce((n, r) => ((line += $(".label", r).textContent.length * 6.2 + 24) > SHEET.w - 24 ? ((line = 0), n + 1) : n), 0);
-    return { group, rows, living: lines * LIVING, name: $("h2", group)?.textContent || "" };
+    return { group, rows, living: lines * LIVING, name: (!lines && $("h2", group)?.textContent) || "" };
   });
   // Fill pages up to a height. A family stays whole unless it is taller than a page.
   const share = (room, press) => {
@@ -192,7 +193,13 @@ export function paperLives(ctx, { wide: opened, title, sub }) {
     const node = lives.node.cloneNode(false);
     const holder = el(html`<div class="groups"></div>`);
     holder.style.cssText = $(".groups", lives.node).style.cssText;
+    let first = "";
     for (const { g, at, n } of parts) {
+      // The living stand above the years, as on the screen.
+      if (g.living) {
+        first = g.group.cloneNode(true);
+        continue;
+      }
       const part = g.group.cloneNode(false);
       if (g.name) part.append(el(html`<header><h2 class="name">${g.name}${at > 0 && html`<small>, continued</small>`}</h2></header>`));
       const list = el(html`<ul></ul>`);
@@ -200,7 +207,7 @@ export function paperLives(ctx, { wide: opened, title, sub }) {
       part.append(list);
       holder.append(part);
     }
-    node.append($(".ruler", lives.node).cloneNode(true), holder);
+    node.append(first, $(".ruler", lives.node).cloneNode(true), holder);
     node.style.setProperty("--press", press);
     return { title, sub, note, figures: [{ figure: node, box: [0, 0], k: 1, x: 0, y: 0, w: SHEET.w, h, pad: 0 }] };
   });

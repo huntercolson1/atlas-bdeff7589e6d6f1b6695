@@ -16,8 +16,8 @@ import { cap, curl, otherFields, plain, plural, sentence } from "./names.js";
 import { filterButton, filterChips, filtered, isFiltered, nothingLeft, onFilter } from "./filter.js";
 import { backLink, params, parse, replace, setParams } from "./router.js";
 import { SITE } from "./site.js";
-import { empty, familyClass, menu, personLink, personRow, searchField, segmented, select, sourceFold, toast, lost } from "./ui.js";
-import { closeTo, docKey, documentsWith, findImage, imageIn, imageUrl, listIn, mend, openImage, picture, readingOf } from "./viewer.js";
+import { empty, familyClass, menu, personLink, personRow, printPage, searchField, segmented, select, sourceFold, toast, lost } from "./ui.js";
+import { closeTo, docKey, documentsWith, findImage, imageIn, imageUrl, listIn, mend, openImage, picture, indexed, readingOf } from "./viewer.js";
 import { kinship } from "./you.js";
 
 // ---------- The pages, in the order of their tabs
@@ -78,6 +78,7 @@ const enough = () => looks().length >= 30;
 const onWall = (args) => wallCode !== false && (!research.ready || enough()) && (!args.length || (args.length === 1 && args[0] === "gallery"));
 let body = null; // the part under the tabs
 let list = null; // the list on screen, if there is one
+let counting = null; // what the page lists, so that the filter counts that and not people
 let title = "";
 const LIST = ["q", "sort", "type", "status", "result", "collection", "source", "format"]; // what a list keeps in the address
 export default {
@@ -96,7 +97,7 @@ export default {
     // The router read the address before it waited for this file. It may have changed since, and the page is drawn only once.
     const [at, ...now] = parse();
     if (at === name) args = now;
-    list = null;
+    list = counting = null;
     const gallery = onWall(args);
     if (!research.ready || (gallery && !wallCode)) {
       const wait = el(html`<div class="page recpage" aria-busy="true"><h1 class="title" tabindex="-1">Records</h1><p class="vh" role="status">Loading the records</p><div class="rec-waiting ${isDetail(args) ? "" : "rec-grid"}">${Array.from({ length: 8 }, () => html`<span class="wait"></span>`)}</div></div>`);
@@ -123,7 +124,6 @@ export default {
       if (args[0] === "archive" && args[1]) setParams({ source: args.slice(1).join("/") });
       page.append(head(key), (body = el(html`<div class="rec-body"></div>`)));
       PAGES[PARTS[key] || key].draw(body, key, key === "gallery" ? saved?.wall : saved?.list);
-      revealTab(page);
     }
     // Opened passages stay open on the way back.
     const folds = $$("details", page);
@@ -155,33 +155,43 @@ const shareButton = (what) => {
   b.onclick = async () => (await import("./share.js")).share({ title: what() });
   return b;
 };
-const MOST = 7;
+const HOW = "How we did this";
 function head(key) {
   const at = PARTS[key] || key;
-  const all = tabs();
-  // One tab too many is no reason for a menu; two are.
-  const shown = all.length > MOST ? all.slice(0, MOST - 1) : all;
-  if (!shown.includes(at)) shown.splice(-1, 1, at);
-  const rest = all.filter((k) => !shown.includes(k));
   const node = el(
-    html`<header><h1 class="title" tabindex="-1">Records</h1><div class="rec-head"><nav class="tabs" aria-label="Records">${shown.map((k) => html`<a href="${urlOf(k)}" ${k === at ? raw('aria-current="page"') : ""}>${labelOf(k)}</a>`)}${rest.length > 0 && html`<button type="button" aria-haspopup="menu">More</button>`}</nav><div class="rec-acts"></div></div></header>`,
+    html`<header><div class="rec-top"><h1 class="title" tabindex="-1">Records</h1><a class="link" href="#how" hidden>${HOW}</a></div><div class="rec-head"><nav class="tabs" aria-label="Records">${tabs().map((k) => html`<a href="${urlOf(k)}" ${k === at ? raw('aria-current="page"') : ""}>${labelOf(k)}</a>`)}<a href="#how">${HOW}</a><button type="button" aria-haspopup="menu" hidden>More</button></nav><div class="rec-acts"></div></div></header>`,
   );
-  const more = $("nav button", node);
-  if (more) more.onclick = () => menu(more, rest.map((k) => ({ label: labelOf(k), href: urlOf(k) })), { label: "More records" });
-  if (PAGES[at].filter) $(".rec-acts", node).append(filterButton());
+  // The tabs that fit, the open one always among them. The others are under More.
+  const strip = $("nav", node);
+  const links = $$("a", strip);
+  const more = $("button", strip);
+  more.onclick = () => menu(more, links.filter((a) => a.hidden).map((a) => ({ label: a.textContent, href: a.getAttribute("href") })), { label: "More records" });
+  const tight = () => strip.scrollWidth > strip.clientWidth;
+  new ResizeObserver(() => {
+    strip.classList.remove("short");
+    for (const a of links) a.hidden = false;
+    more.hidden = true;
+    if (tight()) links.at(-1).hidden = true; // this one also has a place beside the title
+    if (tight()) {
+      more.hidden = false;
+      const others = links.filter((a) => !a.hasAttribute("aria-current"));
+      for (const a of [...others].reverse()) if (tight()) a.hidden = true;
+      // Behind a long name there may be a short one that still fits.
+      for (const a of others) if (a.hidden) ((a.hidden = false), (a.hidden = tight()));
+    }
+    strip.classList.toggle("short", tight()); // the narrowest phones: the long name of the page itself
+    // Where it is under More, a plain link beside the title says it.
+    $(".rec-top a", node).hidden = !links.at(-1).hidden;
+  }).observe(strip);
+  if (PAGES[at].filter) $(".rec-acts", node).append(filterButton(() => counting));
   $(".rec-acts", node).append(shareButton(() => labelOf(at)));
   return node;
-}
-function revealTab(page) {
-  const strip = $(".rec-head .tabs", page);
-  const on = $("[aria-current]", strip);
-  if (on) strip.scrollLeft = on.offsetLeft - strip.offsetLeft - 48;
 }
 // From one part of a page to another, without a step in the history.
 function part(key) {
   clean();
   replace("#records/" + key);
-  list = null;
+  list = counting = null;
   body.replaceChildren();
   PAGES[PARTS[key] || key].draw(body, key);
   $('.seg [aria-checked="true"]', body)?.focus({ preventScroll: true });
@@ -203,7 +213,7 @@ const clear = (s) =>
       .replace(/ · /g, ", ")
       .replace(/ +,/g, ","),
   );
-const RANK = ["Open", "Reopened", "Speculative", "Probable", "Resolved", "Disproven"];
+const RANK = ["Open", "Reopened", "Speculative", "Probable", "Answered", "Resolved", "Disproven"];
 const rank = (s) => (RANK.indexOf(s) + 100) % 100;
 // The status stands beside the title, so the title doesn't need to open with it as well.
 const withoutStatus = (text, status) => {
@@ -224,7 +234,7 @@ function brief(text) {
   const cut = text.split(/, | \(|: /)[0];
   return cut.length > 12 && cut.length <= 44 ? cut : text.slice(0, text.lastIndexOf(" ", 40)).replace(/[,:;]$/, "") + "…";
 }
-const joined = (parts, by = ", ") => parts.filter(Boolean).join(by);
+const joined = (parts, by = ", ") => parts.filter(Boolean).join(by).replace(/(?<!\.)\.\. /g, ". ");
 const number = (n) => n.toLocaleString("en-US");
 const yearOf = (text) => +(String(text || "").match(/\b1[0-9]\d\d\b|\b20\d\d\b/) || [0])[0];
 const early = (get) => (a, b) => (yearOf(get(a)) || 9999) - (yearOf(get(b)) || 9999);
@@ -253,18 +263,27 @@ const logPeople = (l) => {
   return (l.people = once(found.length ? found : ofSources(l.sources)));
 };
 
+// “12 of 257 records with 15 pictures”: the pictures are named when a record can have several or none, because the viewer counts pictures.
+const tally = (n, all, noun, pictures = n) => (n === all ? plural(all, ...noun) : `${number(n)} of ${plural(all, ...noun)}`) + (pictures === n ? "" : ` with ${plural(pictures, "picture")}`);
+
 // ---------- One list with search, filter, choices and order
 /* items, noun, words(item): text to search, people(item): whom the shared filter looks at
    choices  [{ key, label, all, of(item) -> value or [values], name(value), order(a, b) }]
    sorts    [{ value, label, by(a, b), group(item) -> heading }]; the first is the default
    block(items, sort) -> what a run of items looks like. before: controls ahead of the search field */
-function listing(root, { items, noun, words, people, choices = [], sorts = [], block, before, note, find, foot }, saved) {
+function listing(root, { items, noun, words, people, choices = [], sorts = [], block, before, note, find, foot, images }, saved) {
   const state = (list = saved || Object.fromEntries(LIST.filter((k) => params.has(k)).map((k) => [k, params.get(k)])));
   const text = new Map(items.map((item) => [item, plain(words(item))]));
   const valuesOf = (c, item) => [c.of(item)].flat().filter((v) => v != null && v !== "").map(String);
   let kin = null; // the people the shared filter leaves, or null when it is off
+  const about = new Map(); // item -> whom it is about
+  const concerns = (item, some) => {
+    if (!about.has(item)) about.set(item, people(item).map((id) => P[id]?.person));
+    return about.get(item).some((person) => some.has(person));
+  };
+  counting = { noun, all: items.length, of: (some) => ((kin = some), items.filter((item) => passes(item)).length) };
   const passes = (item, except) =>
-    (!kin || people(item).some((id) => kin.has(P[id]?.person))) &&
+    (!kin || concerns(item, kin)) &&
     plain(state.q || "").split(/\s+/).every((w) => text.get(item).includes(w)) &&
     choices.every((c) => c === except || !state[c.key] || valuesOf(c, item).includes(state[c.key]));
   const optionsOf = (c) => {
@@ -293,7 +312,7 @@ function listing(root, { items, noun, words, people, choices = [], sorts = [], b
   $(".rec-picks", bar).append(...[before, field, ...picks, order].filter(Boolean));
   const out = el(html`<div class="rec-results" data-gallery></div>`);
   let found = [];
-  const counted = () => (found.length === items.length ? plural(items.length, ...noun) : `${number(found.length)} of ${plural(items.length, ...noun)}`);
+  const counted = () => tally(found.length, items.length, noun, images && new Set(found.flatMap(images)).size);
   const chips = filterChips({ count: counted });
   root.append(bar, chips, ...(note ? [el(html`<p class="soft rec-note">${note}</p>`)] : []), out, ...(foot ? [el(foot)] : []));
 
@@ -347,10 +366,9 @@ const row = (href, name, under, beside, people) =>
 function drawGallery(root, key, saved) {
   const items = wallCode.wallItems();
   const text = new Map(items.map((i) => [i, plain(i.words)]));
-  const noun = both() ? ["record", "records"] : ["picture", "pictures"];
+  const noun = items.some((i) => i.images.length > 1) ? ["record", "records"] : ["picture", "pictures"];
   let q = params.get("q") || "";
-  let count = items.length;
-  const counted = () => (count === items.length ? plural(count, ...noun) : `${number(count)} of ${plural(items.length, ...noun)}`);
+  const counted = () => ((some) => tally(some.length, items.length, noun, new Set(some.flatMap((i) => i.images)).size))(wall?.shown || items); // the filter is drawn before the wall
   const field = searchField({ label: "Search", value: q, onInput: (v) => (setQuery(v), show()) });
   const bar = el(html`<div class="rec-bar"><div class="rec-picks"></div><p class="soft small rec-count" role="status"></p></div>`);
   $(".rec-picks", bar).append(field);
@@ -377,11 +395,13 @@ function drawGallery(root, key, saved) {
     clearTimeout(later);
     later = setTimeout(() => wall === mine && setParams({ q }), 350);
   }
-  function show() {
-    const kin = isFiltered() ? new Set(filtered().map((p) => p.person)) : null;
+  const fits = (kin) => {
     const words = plain(q).split(/\s+/).filter(Boolean);
-    const all = !kin && !words.length;
-    count = wall.filter(all ? null : (i) => (!kin || i.people.some((id) => kin.has(P[id]?.person))) && words.every((w) => text.get(i).includes(w)));
+    return !kin && !words.length ? null : (i) => (!kin || i.people.some((id) => kin.has(P[id]?.person))) && words.every((w) => text.get(i).includes(w));
+  };
+  counting = { noun, all: items.length, of: (kin) => items.filter(fits(kin) || Boolean).length };
+  function show() {
+    wall.filter(fits(isFiltered() ? new Set(filtered().map((p) => p.person)) : null));
     $(".rec-count", bar).textContent = counted();
     const status = $('[role="status"]', chips);
     if (status) status.textContent = counted();
@@ -408,7 +428,7 @@ function looks() {
     title: clear(i.title),
     kind: i.kind || "",
     // Only a date the data gives: a year in a title may be the photographer’s, or someone’s birth.
-    year: i.sources.map((id) => research.byId[id]?.year).find(Boolean) || "",
+    year: i.year || i.sources.map((id) => research.byId[id]?.year).find(Boolean) || "",
     family: i.group || "",
     images: [i.id],
     people: i.people,
@@ -461,6 +481,7 @@ function drawPictures(root, key, saved) {
       find: "Search",
       words: (x) => x.words,
       people: (x) => x.people,
+      images: (x) => x.images,
       before: split && segmented({ label: "Show", options: [["pictures", "All"], ["images", "Photographs"], ["documents", "Documents"]].map(([value, label]) => ({ value, label })), value: key, onChange: part }),
       choices: [
         { key: "type", label: "Type", all: "All types", of: (x) => x.kind },
@@ -496,6 +517,7 @@ function drawArchive(root, key, saved) {
       note: "Everything collected during the research, including supporting pages and records checked to rule out a match.",
       words: (a) => [a.title, a.branch, branchLabel(a.branch), a.filename, a.rights, ...a.sources, sourceWords(a.sources), nameWords(archivePeople(a))].join(" "),
       people: archivePeople,
+      images: (a) => a.pages.map((p) => p.image).filter(Boolean),
       choices: [
         { key: "collection", label: "Collection", all: "All collections", of: (a) => a.branch, name: (x) => clear(branchLabel(x)) },
         { key: "source", label: "Source", all: "All sources", of: (a) => a.sources, name: (id) => clear(research.byId[id]?.title || id) },
@@ -554,7 +576,9 @@ function record(page, { back, name, under, status, buttons = [], main, side }) {
   const node = el(html`<article>${backLink(...back)}
     <header class="rec-title"><h1 class="title ${name.length > 72 ? "long" : ""}" tabindex="-1">${name}</h1>${under && html`<p class="soft">${under}</p>`}${status}<div class="buttons">${buttons}</div></header>
     <div class="rec-cols"><div class="rec-main">${main}</div>${side ? html`<aside class="rec-aside">${side}</aside>` : ""}</div></article>`);
-  $(".rec-title .buttons", node).append(shareButton(() => name));
+  const paper = el(html`<button type="button" class="btn plain only" aria-label="Print" data-tip="Print">${icon("printer")}</button>`);
+  paper.onclick = printPage;
+  $(".rec-title .buttons", node).append(shareButton(() => name), paper);
   if (!$(".rec-main", node).children.length) $(".rec-main", node).remove();
   page.append(node);
   return node;
@@ -714,7 +738,7 @@ function drawSource(page, rest) {
     main: html`${shots(picturesOf(s).slice(0, 12))}
       ${s.summary && section("What it shows", html`<div class="rec-text">${paras(s.summary)}</div>`)}
       ${s.significance && section("Research note", html`<div class="rec-text">${paras(s.significance)}</div>`)}
-      ${s.transcription && section("Transcription", html`<div class="rec-text rec-script">${paras(s.transcription)}</div>`)}
+      ${s.transcription && (indexed(s) ? section("What the index says", html`<dl class="rec-facts">${indexed(s).map(([k, v]) => html`<div><dt>${k}</dt><dd>${curl(v)}</dd></div>`)}</dl>`) : section("Transcription", html`<div class="rec-text rec-script">${paras(s.transcription)}</div>`))}
       ${used.length > 0 &&
       section(
         "Where it is used",
@@ -741,6 +765,7 @@ const MEANING = {
   Reopened: "We thought this was answered, but it’s being looked at again.",
   Speculative: "A lead to follow, not a finding.",
   Probable: "Likely, but still being checked.",
+  Answered: "Answered by the records we found.",
   Resolved: "Answered by the records we have so far.",
   Disproven: "The records we’ve found point the other way.",
 };
@@ -808,7 +833,7 @@ function drawQuestion(page, [n]) {
     back: backTo("questions"),
     name: questionTitle(q),
     status: html`<p class="sure"><b>${q.status}.</b> ${MEANING[q.status] || ""}</p>`,
-    main: html`${q.text && section(q.result || q.next || q.sources.length ? "What is proposed" : "What we know", html`<div class="rec-text">${paras(q.text)}</div>`)}
+    main: html`${q.text && section(q.status !== "Answered" && (q.result || q.next || q.sources.length) ? "What is proposed" : "What we know", html`<div class="rec-text">${paras(q.text)}</div>`)}
       ${q.result && section("Where it stands", html`<div class="rec-text"><p>${withoutStatus(q.result, q.status)}</p></div>`)}
       ${support.length > 0 && section(against.length ? "Sources for it" : "Sources", cited(support))}
       ${against.length > 0 && section("Sources against it", cited(against))}
@@ -871,13 +896,13 @@ const noteLists = () =>
     ...research.lists.map(([name, items]) => ({ id: slug(name), title: name, items })),
   ].filter((n) => n.items?.length);
 const rounds = () => [...new Set(research.notebooks.map((b) => b.round))].sort((a, b) => b - a);
-const roundName = (r, all) => (all.length < 2 ? "Studies" : r === all[0] ? "Latest studies" : r === all.at(-1) ? "Earliest studies" : all.length > 3 ? `Study ${r}` : "Follow-up studies");
+const roundName = (r, all) => (all.length < 2 ? "Studies" : r === all[0] ? "Latest studies" : r === all.at(-1) ? "Earliest studies" : "Follow-up studies");
 function drawNotes(root) {
   const all = rounds();
   const group = (name, items) => items.length > 0 && html`<section class="rec-group"><h2>${name}</h2>${rows(items.map(([id, name, note]) => html`<li><div><h3 class="name"><a href="#records/${id}">${clear(name)}</a></h3>${note && html`<p class="soft">${clear(note)}</p>`}</div></li>`))}</section>`;
   root.append(
     el(html`<div class="rec-results"><p class="soft rec-note">Working notes, kept as they were written. Later records answered some of these questions. Each person’s page has the latest view.</p>
-    ${all.map((r) => group(roundName(r, all), research.notebooks.filter((b) => b.round === r).map((b) => ["notes/" + b.id, b.title, b.note])))}
+    ${[...new Set(all.map((r) => roundName(r, all)))].map((name) => group(name, all.filter((r) => roundName(r, all) === name).flatMap((r) => research.notebooks.filter((b) => b.round === r)).map((b) => ["notes/" + b.id, b.title, b.note])))}
     ${group("Military and regional histories", research.essays.map((e) => ["notes/" + e.id, e.title, ""]))}
     ${group("Lists", noteLists().map((n) => ["notes/" + n.id, n.title, plural(n.items.length, "entry", "entries")]))}</div>`),
   );
@@ -928,8 +953,8 @@ const CHAPTERS = [
       P[a.id] && `#person/${a.id}`,
     ],
   ],
-  ["links", "Parents and children", (l) => [`${l.parent} and ${l.child}`, html`${quiet(l.role, l.confidence)}${paras(l.reasoning)}`]],
-  ["spouses", "Couples", (l) => [`${l.a} and ${l.b}`, html`${quiet(l.date, l.place)}${paras(l.note)}`]],
+  ["links", "Parents and children", (l) => !l.parent || !l.child ? [l.note || l.reasoning, ""] : [`${l.parent} and ${l.child}`, html`${quiet(l.role, l.confidence)}${paras(l.reasoning)}`]],
+  ["spouses", "Couples", (l) => !l.a || !l.b ? [l.note, ""] : [`${l.a} and ${l.b}`, html`${quiet(l.date, l.place)}${paras(l.note)}`]],
   ["collateral", "Relatives and associates", (c) => [c.name, html`${quiet(cap(c.relation))}${paras(c.why_it_matters)}`]],
   ["candidates", "Other possibilities", (c) => [c.name, html`${paras(c.proposal)}${quiet(c.confidence)}${paras(c.test)}`]],
   ["logs", "Searches", (l) => [l.target, html`${quiet(l.query)}${paras(l.result)}<p class="soft small">${l.date}${/^https?:\/\/\S+$/.test(l.url) && html` <a class="link" target="_blank" rel="noopener noreferrer" href="${l.url}">Open the reference</a>`}</p>`]],
@@ -1019,7 +1044,8 @@ function drawCoverage(root) {
   root.append(
     el(html`<div class="rec-coverage"><div class="rec-text"><h2 class="heading">How much of the tree is confirmed</h2>
     <p>${before && before + " "}Of ${number(c.all)} ancestors and candidates, ${number(c.solid)} have confirmed links all the way down the tree. ${number(c.likely)} more have a path that is at least highly probable. ${number(c.leads)} are still leads.</p>
-    <p class="soft">The ratings are from the family research as of ${SITE.asOf}.${after && " " + after}</p></div>
+    <p class="soft">The ratings are from the family research as of ${SITE.asOf}.${after && " " + after}</p>
+    <p><a class="link" href="#how/ratings">${HOW}</a></p></div>
     ${section(
       "Generations",
       html`${table(

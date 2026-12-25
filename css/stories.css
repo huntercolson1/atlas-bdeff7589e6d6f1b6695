@@ -21,6 +21,9 @@
 .storypage .body section > .subheading { margin-bottom: var(--space-3); }
 .storypage figure a { display: block; border-radius: var(--radius-l); overflow: hidden; background: var(--quiet); }
 .storypage figure:not(.handline) img { width: 100%; height: auto; aspect-ratio: var(--w) / var(--h); }
+/* A tall page shows its top, and opens whole when pressed. */
+.storypage .told figure:not(.handline) a { max-width: min(480px, 100%); max-height: 480px; }
+.storypage figure.wide a { max-width: none !important; }
 .storypage figure + figure { margin-top: var(--space-5); }
 .storypage .pictures figure:not(.wide) { max-width: 480px; }
 .storypage .told + .told { margin-top: var(--space-6); }
@@ -64,7 +67,8 @@
 @media print {
   .storypage { display: block; }
   .storypage .body > .art { width: max-content; height: 2.6in; }
-  .storypage figure img { max-height: 4.5in; width: auto; max-width: 100%; }
+  .storypage .body figure:not(.handline) img { width: auto; height: auto; max-width: 100%; max-height: 4.2in; aspect-ratio: auto; }
+  .storypage .told figure:not(.handline) a { max-width: none; max-height: none; border-radius: 0; }
   .storypage figure a { background: none; }
   .storypage aside { margin-top: 18pt; }
 }

@@ -99,10 +99,18 @@ export const countyOf = (s) => {
   return now ? `${now} County` : part.replace(/ Co\.$/, " County").replace(/ County Court$/, " County");
 };
 export const isIn = (s, part) =>
-  s.mapped &&
+  s.shown &&
   (part.endsWith(ONLY)
-    ? s.precision === "state" && s.state + ONLY === part
-    : s.state === part || s.country === part || s.place === part || `${countyOf(s)}, ${s.state}` === part);
+    ? s.areas.some((a) => a.name + ONLY === part)
+    : ((s.state === part || s.country === part) && !possibly(s, part)) || s.place === part || `${countyOf(s)}, ${s.state}` === part);
+export const keysOf = (area) => area.shapes.map(([name, country]) => `${name}|${country}`);
+export const shapesOf = (s) => s.areas.flatMap(keysOf); // what is shaded for it
+// "Virginia or Kentucky" is known to be in neither. "Grant or Owen County, Kentucky" is in Kentucky all the same.
+const EITHER = / or |\s*\/\s*/;
+export const torn = (s) => s.areas.length > 0 && EITHER.test(s.place) && (s.areas.length > 1 || !s.place.replace(/\s*\([^)]*\)/g, "").split(EITHER).at(-1).includes(", "));
+// Is this state, region or country only one of the possible places? "Yorkshire or Lincolnshire, England" is in England for certain.
+export const possibly = (s, name) => torn(s) && (s.areas.length < 2 || (s.state !== name && s.country !== name));
+export const eitherOf = (s) => (s.areas.length > 1 ? s.areas.map((a) => a.name).join(" or ") : s.place);
 export const isSpot = (s) => s.mapped && s.precision !== "state"; // has a point of its own
 export const peopleIn = (list) => new Set(list.map((s) => P[s.person].person.id));
 
@@ -134,7 +142,7 @@ const COUNTY_BELOW = 260; // pixels per degree
 export const levelOf = (k) => Math.round(Math.log(k) / STEP);
 export const radius = (people) => (people < 2 ? 7 : clamp(7.4 + Math.sqrt(people) * 2.1, 10, 23));
 export function gather(list, level) {
-  const k = Math.exp(level * STEP) * 0.92;
+  const k = Math.exp((level - 0.5) * STEP); // the farthest out this step reaches
   const units = new Map();
   for (const s of list) {
     if (!isSpot(s)) continue;
@@ -155,16 +163,27 @@ export function gather(list, level) {
     u.spots = u.points.size;
   }
   const groups = [];
+  // Every marker keeps the 24 px it is pressed on for itself.
+  const reach = (g) => Math.max(g.r, 12) + 0.5;
+  const touch = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) * k < reach(a) + reach(b);
+  const join = (g, u) => {
+    g.stops.push(...u.stops);
+    for (const part of u.parts) g.parts.add(part);
+    g.spots += u.spots;
+    g.r = radius(peopleIn(g.stops).size);
+  };
   for (const u of [...units.values()].sort((a, b) => b.stops.length - a.stops.length || (a.key < b.key ? -1 : 1))) {
-    const near = groups.find((g) => Math.hypot((g.x - u.x) * k, (g.y - u.y) * k) < g.r + u.r + 1);
-    if (!near) {
-      groups.push({ ...u, stops: [...u.stops] });
-      continue;
-    }
-    near.stops.push(...u.stops);
-    for (const part of u.parts) near.parts.add(part);
-    near.spots += u.spots;
-    near.r = radius(peopleIn(near.stops).size);
+    const near = groups.find((g) => touch(g, u));
+    if (near) join(near, u);
+    else groups.push({ ...u, stops: [...u.stops] });
+  }
+  // A group that took others in has grown, perhaps over its neighbour. Then those two are one as well, the smaller in the larger.
+  for (let i = 0; i < groups.length; i++) {
+    const j = groups.findIndex((g, n) => n > i && touch(groups[i], g));
+    if (j < 0) continue;
+    join(groups[i], groups[j]);
+    groups.splice(j, 1);
+    i = -1;
   }
   return groups;
 }
@@ -209,7 +228,7 @@ export function routeOf(list) {
   let missed = 0;
   for (const s of sorted) {
     if (!s.mapped) {
-      if (last) missed++;
+      if (last && !s.shown) missed++; // one with several possible places is shaded, not missed
       continue;
     }
     const here = { x: s.lon, y: Y(s.lat), stop: s };
@@ -242,8 +261,8 @@ function wide(text, size) {
 /* still     a picture: no moving, no buttons
    inset     () => what floating surfaces cover, as in camera.js
    avoid     () => elements the names have to keep clear of
-   onMark, onNote, onTap, onRest   what the reader did */
-export function createMap(root, { still = false, label = "Map", inset = () => ({}), avoid = () => [], onMark, onNote, onTap, onRest } = {}) {
+   onMark, onNote, onRest   what the reader did. A press on a shaded area is a press on its note. */
+export function createMap(root, { still = false, label = "Map", inset: covered = () => ({}), avoid = () => [], onMark, onNote, onRest } = {}) {
   const node = el(
     html`<div class="geomap map ${still ? "still" : ""}"><canvas aria-hidden="true"></canvas><div class="mapworld"><svg class="mapways" aria-hidden="true"></svg><div class="mapnames" aria-hidden="true"></div><div class="mapnotes"></div><div class="mappins"></div></div></div>`,
   );
@@ -268,7 +287,7 @@ export function createMap(root, { still = false, label = "Map", inset = () => ({
   let origin = { x: 0, y: 0, k: 0 }; // what the markers were last placed against
   let level = null;
   const regions = new Map(); // detail files that have arrived
-  let view = { marks: () => [], legs: () => [], notes: [], ours: new Set(), shaded: new Set(), chosen: "" };
+  let view = { marks: () => [], legs: () => [], notes: [], ours: new Set(), tint: new Map(), hatch: new Set(), chosen: new Set() };
   let marks = []; // the ones with someone in them now
   let spots = []; // every place a marker may appear, so that names stay clear of all of them
   let legs = [];
@@ -277,6 +296,10 @@ export function createMap(root, { still = false, label = "Map", inset = () => ({
   let ended = false;
   let moving = false; // while the map moves the land is drawn lightly, and sharply as soon as it rests
   let rough = false;
+  let over = null; // the key of the area under the mouse
+  let painted = ""; // what the land was last coloured for
+  let paper = false; // drawing for a sheet: nothing lies over it
+  const inset = () => (paper ? {} : covered());
   const buttons = new Map();
   const written = new Map(); // names on the map now: id -> { node, x, y, dx, dy }
   const least = () => Math.max(1.2, Math.min(W / 330, H / 170));
@@ -320,8 +343,91 @@ export function createMap(root, { still = false, label = "Map", inset = () => ({
   // ---------- Land
   const inside = (box, v) => box[0] <= v[2] && box[2] >= v[0] && box[1] <= v[3] && box[3] >= v[1];
   const token = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  const [LAND, OURS, CHOSEN, COAST, EDGE] = ["--land", "--land-ours", "--fill-strong", "--grey-2", "--ink-quiet"].map(token);
-  const fillOf = (s, country) => (view.chosen === `${s.name}|${country}` ? CHOSEN : view.shaded.has(`${s.name}|${country}`) ? OURS : LAND);
+  const [LAND, FEW, SOME, MANY, CHOSEN, COAST, EDGE, STRIPE] = ["--land", "--area-1", "--area-2", "--area-3", "--area-on", "--grey-2", "--ink-quiet", "--grey-3"].map(token);
+  const SHADES = [LAND, FEW, SOME, MANY, CHOSEN];
+  const shadeOf = (key) => (view.chosen.has(key) ? 4 : view.tint.get(key) || 0);
+  const fillOf = (s, country) => SHADES[shadeOf(`${s.name}|${country}`)];
+  // England, Scotland and the like have an outline of their own in the file of their counties. So has every shire.
+  const WHOLE = new Set(["England", "Scotland", "Wales", "Northern Ireland"]);
+  const fileOf = (country) => {
+    const code = base?.countries.find((c) => c.name === country)?.code;
+    return code && `regions/${code}`;
+  };
+  // One outline by its key, "Kent|United Kingdom", once its file is here
+  function shapeOf(key) {
+    const [name, country] = key.split("|");
+    if (country === "United States") return base?.states.find((s) => s.name === name);
+    if (name === country) return base?.countries.find((c) => c.name === name);
+    return regions.get(fileOf(country))?.find((r) => r.name === name);
+  }
+  // An area is one outline or several: Yorkshire is fifteen of today's. Its middle is a point inside it.
+  const outlines = new Map();
+  function outlineOf(keys) {
+    const id = keys.join();
+    if (outlines.has(id)) return outlines.get(id);
+    const pieces = keys.map(shapeOf);
+    if (!pieces.every(Boolean)) return null;
+    const size = pieces.reduce((n, p) => n + p.size, 0);
+    const has = (x, y) => pieces.some((p) => x >= p.box[0] && x <= p.box[2] && y >= p.box[1] && y <= p.box[3] && testing.isPointInPath(p.path, x, y, "evenodd"));
+    let [x, y] = ["x", "y"].map((d) => pieces.reduce((n, p) => n + p[d] * p.size, 0) / size);
+    if (!has(x, y)) ({ x, y } = pieces.reduce((a, b) => (b.size > a.size ? b : a)));
+    // Islands far away belong to the country, but not to the picture of it.
+    const far = Math.sqrt(size) * 2.2;
+    const [x0, y0] = [0, 1].map((i) => Math.max(Math.min(...pieces.map((p) => p.box[i])), [x, y][i] - far));
+    const [x1, y1] = [2, 3].map((i) => Math.min(Math.max(...pieces.map((p) => p.box[i])), [x, y][i - 2] + far));
+    const outline = { size, has, x, y, box: [x0, y0, x1, y1] };
+    outlines.set(id, outline);
+    return outline;
+  }
+  // The smallest area under a point of the view: Kent, not England
+  function areaAt(p) {
+    const [x, y] = [(p.x - cam.x) / cam.k, (p.y - cam.y) / cam.k];
+    let best = null;
+    for (const n of view.notes)
+      for (const part of n.all ? n.parts : []) {
+        const o = outlineOf(part);
+        if (o && (!best || o.size < best.size) && o.has(x, y)) best = { size: o.size, note: n };
+      }
+    return best?.note;
+  }
+  // Regions abroad have no outline on the plain map. One inside another is never paler than what is around it.
+  function abroad(v) {
+    const list = [];
+    for (const key of new Set([...view.tint.keys(), ...view.chosen, ...view.hatch])) {
+      const [name, country] = key.split("|");
+      if (name === country || country === "United States") continue;
+      const file = fileOf(country);
+      if (file && !regions.has(file)) fetchDetail(file);
+      const shape = shapeOf(key);
+      if (shape) list.push({ key, shape, shade: Math.max(shadeOf(key), shadeOf(`${country}|${country}`)) });
+    }
+    list.sort((a, b) => b.shape.size - a.shape.size);
+    list.forEach((a, i) => {
+      for (const b of list.slice(0, i)) if (b.shade > a.shade && inside(b.shape.box, a.shape.box) && testing.isPointInPath(b.shape.path, a.shape.x, a.shape.y, "evenodd")) a.shade = b.shade;
+    });
+    return list.filter((a) => inside(a.shape.box, v));
+  }
+  // Stripes for what is only possible. They keep their width at every zoom.
+  const stripes = new Map();
+  function striped(colour, dpr) {
+    const id = colour + dpr;
+    if (!stripes.has(id)) {
+      const size = Math.round(7 * dpr);
+      const tile = Object.assign(document.createElement("canvas"), { width: size, height: size });
+      const t = tile.getContext("2d");
+      t.strokeStyle = colour;
+      t.lineWidth = 1.3 * dpr;
+      for (const d of [-size, 0, size]) {
+        t.moveTo(d - 1, size + 1);
+        t.lineTo(d + size + 1, -1);
+      }
+      t.stroke();
+      stripes.set(id, ctx.createPattern(tile, "repeat"));
+    }
+    const pattern = stripes.get(id);
+    pattern.setTransform(new DOMMatrix().scale(1 / (cam.k * dpr)));
+    return pattern;
+  }
   function land() {
     frame = 0;
     if (ended || !W || !node.isConnected) return;
@@ -364,7 +470,29 @@ export function createMap(root, { still = false, label = "Map", inset = () => ({
       const county = d.file[0] === "c";
       const country = county ? "United States" : base.countries.find((c) => c.code === d.code)?.name;
       const state = county && base.states.find((s) => s.code === d.code);
-      put(regions.get(d.file), country, "#fff", county ? 1 : 1.4, state ? fillOf(state, country) : "");
+      const whole = state || (shadeOf(`${country}|${country}`) ? { name: country } : null);
+      put(county ? regions.get(d.file) : regions.get(d.file).filter((r) => !WHOLE.has(r.name)), country, "#fff", county ? 1 : 1.4, whole ? fillOf(whole, country) : "");
+    }
+    const more = abroad(v);
+    for (const { shape, shade } of more) {
+      ctx.fillStyle = SHADES[shade];
+      ctx.fill(shape.path, "evenodd");
+    }
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 1 / k;
+    if (more.length) for (const d of fine) if (d.file[0] === "r") for (const s of regions.get(d.file)) if (!WHOLE.has(s.name) && inside(s.box, v)) ctx.stroke(s.path);
+    for (const key of view.hatch) {
+      const shape = shapeOf(key);
+      if (!shape || !inside(shape.box, v)) continue;
+      ctx.fillStyle = striped((more.find((a) => a.key === key)?.shade ?? shadeOf(key)) > 1 ? EDGE : STRIPE, dpr);
+      ctx.fill(shape.path, "evenodd");
+    }
+    const under = over && view.notes.find((n) => n.key === over);
+    if (under) {
+      ctx.globalAlpha = 0.09;
+      ctx.fillStyle = "#141413";
+      for (const key of new Set(under.parts.flat())) if (shapeOf(key)) ctx.fill(shapeOf(key).path, "evenodd");
+      ctx.globalAlpha = 1;
     }
     // Only the borders that matter are drawn to be read: the states and countries where something is recorded.
     ctx.strokeStyle = EDGE;
@@ -390,11 +518,6 @@ export function createMap(root, { still = false, label = "Map", inset = () => ({
       })
       .catch(() => regions.delete(file));
   }
-  const shapeOf = (state, country) =>
-    (country === "United States" && base?.states.find((s) => s.name === state)) ||
-    [...regions.values()].flatMap((l) => l || []).find((r) => r.name === state) ||
-    base?.countries.find((c) => c.name === state || c.name === country);
-
   // ---------- Markers are real buttons, so they work with a keyboard and a screen reader
   function sort() {
     level = levelOf(cam.k);
@@ -452,14 +575,18 @@ export function createMap(root, { still = false, label = "Map", inset = () => ({
       .join("");
   }
 
-  // The words of a note, for the years that are on
+  // The words of a note, for the years that are on. It is one button whatever its form, so the keyboard doesn't lose it.
   function retell(own, n) {
-    const text = own.long ? n.long : n.short;
-    if (own.lastChild.textContent !== text) own.lastChild.textContent = text;
-    own.setAttribute("aria-label", n.title);
-    own.dataset.tip = n.title;
-    own.classList.toggle("on", !!n.on);
-    own.style.visibility = n.n ? "" : "hidden";
+    const { form } = own;
+    const text = form === "long" ? n.long : n.short;
+    const look = `mapnote ${form}${n.stop ? " stop" : ""}${n.on ? " on" : ""}`;
+    if (own.node.className !== look) own.node.className = look;
+    if (own.node.firstChild.textContent !== n.state) own.node.firstChild.textContent = n.state;
+    if (own.node.lastChild.textContent !== text) own.node.lastChild.textContent = text;
+    // What a screen reader says begins with the words that are shown.
+    own.node.setAttribute("aria-label", `${n.state} ${text}${n.about ? `, ${n.about}` : ""}`);
+    own.node.dataset.tip = n.title;
+    own.node.style.visibility = n.all ? "" : "hidden";
   }
 
   // ---------- Names. The most useful first; each finds a free spot or stays away.
@@ -473,7 +600,7 @@ export function createMap(root, { still = false, label = "Map", inset = () => ({
       const [x, y, r] = [m.x * k + cam.x, m.y * k + cam.y, m.r + 3];
       return [x - r, y - r, x + r, y + r];
     });
-    if (!still) {
+    if (!still && !paper) {
       const at = node.getBoundingClientRect();
       for (const n of avoid()) {
         const a = n.getBoundingClientRect();
@@ -483,7 +610,7 @@ export function createMap(root, { still = false, label = "Map", inset = () => ({
     const free = (b) => b[0] >= open[0] && b[1] >= open[1] && b[2] <= open[2] && b[3] <= open[3] && taken.every((t) => b[2] < t[0] || b[0] > t[2] || b[3] < t[1] || b[1] > t[3]);
     const seen = new Set();
     const set = (id, make, x, y, dx, dy, w, h) => {
-      taken.push([x * k + cam.x + dx - 3, y * k + cam.y + dy - 1, x * k + cam.x + dx + w + 3, y * k + cam.y + dy + h + 1]);
+      if (w) taken.push([x * k + cam.x + dx - 3, y * k + cam.y + dy - 1, x * k + cam.x + dx + w + 3, y * k + cam.y + dy + h + 1]);
       seen.add(id);
       let own = written.get(id);
       if (!own) {
@@ -494,21 +621,19 @@ export function createMap(root, { still = false, label = "Map", inset = () => ({
       Object.assign(own, { x, y, dx, dy });
       own.node.style.transform = `translate(${(+px(x) + dx).toFixed(1)}px, ${(+py(y) + dy).toFixed(1)}px)`;
     };
-    // Inside its own outline, as near to the middle as the markers allow. A name that still fits where it was stays there.
-    const within = (id, shape, w, h, strict = true) => {
+    // Inside its own outline with every corner, as near to the middle as the markers allow. A name that still fits where it was stays there.
+    const within = (was, o, w, h) => {
+      const [x0, y0, x1, y1] = [Math.max(o.box[0] * k + cam.x, open[0]), Math.max(o.box[1] * k + cam.y, open[1]), Math.min(o.box[2] * k + cam.x, open[2]), Math.min(o.box[3] * k + cam.y, open[3])];
+      if (x1 - x0 < w || y1 - y0 < h - 5) return null;
       const fits = (sx, sy) => {
         if (!free([sx - w / 2 - 4, sy - h / 2 - 2, sx + w / 2 + 4, sy + h / 2 + 2])) return false;
-        const [x, y, half] = [(sx - cam.x) / k, (sy - cam.y) / k, w / 2 / k];
-        const ends = strict ? [-half, 0, half] : [0];
-        return ends.every((d) => testing.isPointInPath(shape.path, x + d, y, "evenodd"));
+        const [x, y, half, high] = [(sx - cam.x) / k, (sy - cam.y) / k, w / 2 / k, (h - 5) / 2 / k];
+        return [-half, half, 0].every((dx) => [-high, high].every((dy) => o.has(x + dx, y + dy)));
       };
-      const was = written.get(id);
       if (was && fits(was.x * k + cam.x, was.y * k + cam.y)) return was;
-      const [x0, y0, x1, y1] = [Math.max(shape.box[0] * k + cam.x, open[0]), Math.max(shape.box[1] * k + cam.y, open[1]), Math.min(shape.box[2] * k + cam.x, open[2]), Math.min(shape.box[3] * k + cam.y, open[3])];
-      if (x1 <= x0 || y1 <= y0) return null;
-      const [mx, my] = [clamp(shape.x * k + cam.x, x0, x1), clamp(shape.y * k + cam.y, y0, y1)];
+      const [mx, my] = [clamp(o.x * k + cam.x, x0, x1), clamp(o.y * k + cam.y, y0, y1)];
       const spots = [[mx, my, 0]];
-      const [nx, ny] = [8, 6];
+      const [nx, ny] = [10, 8];
       for (let a = 0; a <= nx; a++)
         for (let b = 0; b <= ny; b++) {
           const [sx, sy] = [x0 + ((x1 - x0) * a) / nx, y0 + ((y1 - y0) * b) / ny];
@@ -537,33 +662,49 @@ export function createMap(root, { still = false, label = "Map", inset = () => ({
       const spot = open4.find(([dx, dy]) => clear([x + dx, y + dy, x + dx + w, y + dy + h])) || open4[0];
       if (spot) set("m:" + m.key + m.label, () => el(html`<span data-kind="mark">${m.label}</span>`), m.x, m.y, spot[0], spot[1], w, h);
     }
-    if (base)
-      for (const n of view.notes) {
-        const shape = shapeOf(n.state, n.country);
-        const h = size + 7;
-        const full = Math.max(wide(n.state, size), wide(n.long, size) + 14);
-        const short = wide(n.state, size) + wide(n.short, size) + 20;
-        const make = (long) => () => {
-          const b = el(html`<button type="button" class="mapnote${long ? " long" : ""}${n.at ? " stop" : ""}" data-note="${n.key}"><span>${n.state}</span><b>${long ? n.long : n.short}</b></button>`);
-          return b;
-        };
-        // A stop on someone’s route: beside the middle of the state, clear of the markers.
-        const beside = (w, high) => {
-          const [x, y] = [n.at.x * k + cam.x, n.at.y * k + cam.y];
-          const hit = [[0, 0], [0, high], [0, -high], [w / 2 + 12, 0], [-w / 2 - 12, 0], [0, high * 2], [0, -high * 2]].find(([dx, dy]) => free([x + dx - w / 2, y + dy - high / 2, x + dx + w / 2, y + dy + high / 2]));
-          return hit && { x: (x + hit[0] - cam.x) / k, y: (y + hit[1] - cam.y) / k };
-        };
-        const tries = n.at
-          ? [["long", full, h * 2, beside(full, h * 2)], ["", short, h, beside(short, h)], ["", short, h, n.at]]
-          : [["long", full, h * 2 + 4, shape && within(n.key + "long", shape, full, h * 2 + 4)], ["", short, h, shape && within(n.key, shape, short, h)]];
-        const hit = tries.find((t) => t[3]);
-        if (!hit) continue;
-        const id = n.key + hit[0];
-        set(id, make(hit[0]), hit[3].x, hit[3].y, -hit[1] / 2, -hit[2] / 2, hit[1], hit[2]);
-        const own = written.get(id).node;
-        own.long = !!hit[0];
+    // Areas: the words stand inside, or beside a dot that lies in it: on a route, and for the one that is chosen.
+    const named = new Set();
+    const beside = (q, w, h, must) => {
+      const [x, y] = [q.x * k + cam.x, q.y * k + cam.y];
+      const g = 9;
+      const box = ([dx, dy]) => [x + dx, y + dy, x + dx + w, y + dy + h];
+      const all = [[g, -h / 2], [-g - w, -h / 2], [-w / 2, g], [-w / 2, -g - h], [g, g], [g, -g - h], [-g - w, g], [-g - w, -g - h]];
+      const open8 = all.filter((d) => free(box(d)));
+      const seen = ([a, b, c, d]) => a >= open[0] && b >= open[1] && c <= open[2] && d <= open[3];
+      return open8.find((d) => clear(box(d))) || open8[0] || (must && (all.find((d) => seen(box(d))) || [clamp(-w / 2, open[0] - x, open[2] - w - x), g]));
+    };
+    const order = base ? view.notes.filter((n) => outlineOf(n.parts[0])).sort((a, b) => !!b.on - !!a.on || b.n - a.n || b.all - a.all) : [];
+    for (const n of order) {
+      const middles = n.parts.map((part, i) => (!i && n.at) || outlineOf(part)).filter(Boolean);
+      const was = written.get(n.key);
+      const h = size + 7;
+      const long = Math.max(wide(n.state, size), wide(n.long, size)) + 14;
+      const short = wide(n.state, size) + wide(n.short, size) + 20;
+      const make = () => el(html`<button type="button" class="mapnote" data-note="${n.key}"><span></span><b></b></button>`);
+      const put = (form, q, dx, dy, w, h) => {
+        set(n.key, make, q.x, q.y, dx, dy, w, h);
+        const own = written.get(n.key);
+        own.form = form;
         retell(own, n);
+        if (w && form !== "tiny") named.add(n.state);
+      };
+      const inner = (form, w, h) => {
+        const q = within(was?.form === form && was, outlineOf(n.parts[0]), w, h);
+        if (q) put(form, q, -w / 2, -h / 2, w, h);
+        return !!q;
+      };
+      if (n.all && !n.stop) {
+        if (inner("long", long, h * 2 + 4) || inner("short", short, h)) continue;
+        // A small state has room for the number of many people, if not for its name.
+        if (!n.on && n.n > 4 && inner("tiny", wide(n.short, size) + 6, h)) continue;
       }
+      const seen = n.all && (n.stop || n.on) ? middles.filter((q) => q.x * k + cam.x > open[0] && q.x * k + cam.x < open[2] && q.y * k + cam.y > open[1] && q.y * k + cam.y < open[3]) : [];
+      for (const [i, q] of seen.entries()) set(`dot:${n.key}:${i}`, () => el(html`<span data-kind="${n.maybe ? "maybe" : "dot"}"></span>`), q.x, q.y, -4.5, -4.5, 9, 9);
+      const w = short + 2;
+      const hit = seen.length && beside(seen[0], w, h, true);
+      if (hit) put("beside", seen[0], hit[0], hit[1], w, h);
+      else put("away", middles[0], 0, 0, 0, 0); // no room: the keyboard still finds it, and so does a press on the area
+    }
     for (const l of [...legs].sort((a, b) => !!b.sail - !!a.sail)) {
       const [x1, y1, x2, y2] = [l.from.x, l.from.y, l.to.x, l.to.y];
       const length = Math.hypot(x2 - x1, y2 - y1) * k;
@@ -590,14 +731,14 @@ export function createMap(root, { still = false, label = "Map", inset = () => ({
       if (free([x - w / 2 - 2, y + m.r + 4, x + w / 2 + 2, y + m.r + 4 + h])) set("n:" + m.key + m.name, () => el(html`<span data-kind="place">${m.name}</span>`), m.x, m.y, -w / 2, m.r + 4, w, h);
     }
     if (base) {
-      const noted = new Set([...view.notes].map((n) => n.state));
+      const plainly = (s) => ({ box: s.box, x: s.x, y: s.y, has: (x, y) => testing.isPointInPath(s.path, x, y, "evenodd") });
       const area = (list, cls, room) => {
         for (const s of list) {
-          if (noted.has(s.name) || !inside(s.box, [(open[0] - cam.x) / k, (open[1] - cam.y) / k, (open[2] - cam.x) / k, (open[3] - cam.y) / k])) continue;
+          if (named.has(s.name) || !inside(s.box, [(open[0] - cam.x) / k, (open[1] - cam.y) / k, (open[2] - cam.x) / k, (open[3] - cam.y) / k])) continue;
           const w = wide(s.name, size);
           if (Math.sqrt(s.size) * k < room(w)) continue;
           const id = cls + ":" + s.name;
-          const spot = within(id, s, w, size + 3);
+          const spot = within(written.get(id), plainly(s), w, size + 3);
           if (spot) set(id, () => el(html`<span data-kind="${cls}">${s.name}</span>`), spot.x, spot.y, -w / 2, -(size + 5) / 2, w, size + 5);
         }
       };
@@ -639,7 +780,9 @@ export function createMap(root, { still = false, label = "Map", inset = () => ({
 
   // ---------- Moving
   let camera = null;
+  let waiting = 0;
   if (!still) {
+    for (const type of ["pointerdown", "wheel"]) node.addEventListener(type, () => clearTimeout(waiting), { capture: true, passive: true });
     camera = createCamera(node, {
       bounds: () => [-179, Y(79), 179, Y(-57)],
       limits: () => [least(), MOST],
@@ -653,8 +796,10 @@ export function createMap(root, { still = false, label = "Map", inset = () => ({
           .map((m) => [Math.hypot(m.x * cam.k + cam.x - p.x, m.y * cam.k + cam.y - p.y) - m.r, m])
           .filter(([d]) => d < reach - 7)
           .sort((a, b) => a[0] - b[0])[0];
-        if (near) onMark?.(near[1]);
-        else onTap?.();
+        if (near) return onMark?.(near[1]);
+        // The second press of a double one zooms, so an area waits for it a moment.
+        const area = areaAt(p);
+        if (area) waiting = setTimeout(() => !ended && onNote?.(area.key), e.pointerType === "mouse" ? 230 : 300);
       },
       onRest: (c) => {
         clearTimeout(later);
@@ -675,6 +820,29 @@ export function createMap(root, { still = false, label = "Map", inset = () => ({
       e.preventDefault();
       camera.panBy(...pan);
     });
+    // The area under the mouse is darker, whether the mouse is on the land or on its words.
+    let looking = 0;
+    const warm = (n) => {
+      if ((n?.key || null) === over) return;
+      over = n?.key || null;
+      node.classList.toggle("over", !!n);
+      redraw();
+    };
+    node.addEventListener("pointermove", (e) => {
+      cancelAnimationFrame(looking);
+      if (e.pointerType !== "mouse" || e.buttons || moving) return;
+      looking = requestAnimationFrame(() => {
+        const at = node.getBoundingClientRect();
+        const key = e.target.closest("[data-note]")?.dataset.note;
+        if (!ended) warm(key ? view.notes.find((n) => n.key === key) : e.target.closest("button") ? null : areaAt({ x: e.clientX - at.left, y: e.clientY - at.top }));
+      });
+    });
+    node.addEventListener("pointerleave", () => (cancelAnimationFrame(looking), warm(null)));
+    notes.addEventListener("focusin", (e) => {
+      const own = written.get(e.target.dataset.note);
+      node.scrollTop = node.scrollLeft = 0;
+      if (own && e.target.matches(":focus-visible")) camera.reveal(own.x, own.y, { margin: 60 });
+    });
     // A marker reached with Tab has to be in view.
     holder.addEventListener("focusin", (e) => {
       const m = e.target.mark;
@@ -688,10 +856,24 @@ export function createMap(root, { still = false, label = "Map", inset = () => ({
     return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
   };
   let held = null; // what a still map shows, kept through a change of size
-  function show(points, { pad = 48, most = 260, animate = true } = {}) {
+  function show(points, { pad = 48, most = 260, animate = true, whole = false } = {}) {
     if (!points.length) return;
     const box = boxOf(points);
-    if (camera) return camera.show(box, { pad, most, animate });
+    if (camera) {
+      // A marker that the edge would cut in half is taken in as well.
+      for (let i = 0; whole && i < 8; i++) {
+        const c = camera.frame(box, { pad, most });
+        const { left = 0, right = 0, bottom = 0 } = inset();
+        const cut = view.marks(levelOf(c.k)).filter((m) => m.n).find((m) => {
+          const [x, y, r] = [m.x * c.k + c.x, m.y * c.k + c.y, m.r + 3];
+          const [near, all] = [x > left - r && x < W - right + r && y > -r && y < H - bottom + r, x >= left + r && x <= W - right - r && y >= r && y <= H - bottom - r];
+          return near && !all && (m.x < box[0] || m.x > box[2] || m.y < box[1] || m.y > box[3]);
+        });
+        if (!cut) break;
+        [box[0], box[1], box[2], box[3]] = [Math.min(box[0], cut.x), Math.min(box[1], cut.y), Math.max(box[2], cut.x), Math.max(box[3], cut.y)];
+      }
+      return camera.show(box, { pad, most, animate });
+    }
     held = { points, pad, most };
     if (!W) return;
     const k = clamp(Math.min((W - pad * 2) / (box[2] - box[0] || 1e-6), (H - pad * 2) / (box[3] - box[1] || 1e-6)), least(), most);
@@ -720,18 +902,21 @@ export function createMap(root, { still = false, label = "Map", inset = () => ({
 
   /* marks   (level) => [{ key, x, y, r, n, families, open, area, old, on, hot, dim, label, title }]
      legs    (level, marks) => [{ key, from, to, sail, label }]
-     notes   [{ key, state, country, n, short, long, title, on, at }] for what is only known by state
-     ours, shaded   sets of "state|country"; chosen: one of them
-     keep    only the markers changed, so the names and the land can stay */
+     notes   [{ key, state, parts, n, all, short, long, title, on, stop, maybe, at }] for what is only known by state:
+             parts are lists of outlines, n the people recorded there, all with those who may have been; stop: on a route
+     ours, chosen, hatch   sets of outlines, "state|country": with a border, chosen, only possible; tint: a map of them to 1, 2 or 3
+     keep    only the markers changed, so the names can stay, and the land unless it has other colours now */
   function update(next, { keep = false } = {}) {
     Object.assign(view, next);
     if (!W) return;
     sort();
     pins.style.transform = `translate3d(${(origin.x * cam.k + cam.x).toFixed(2)}px, ${(origin.y * cam.k + cam.y).toFixed(2)}px, 0)`;
+    const colours = JSON.stringify([[...view.tint], [...view.hatch], [...view.chosen]]);
+    const same = colours === painted;
+    painted = colours;
     if (keep) {
-      for (const n of view.notes)
-        for (const id of [n.key, n.key + "long"]) if (written.has(id)) retell(written.get(id).node, n);
-      return;
+      for (const n of view.notes) if (written.get(n.key)?.form) retell(written.get(n.key), n);
+      return same ? undefined : void redraw();
     }
     redraw();
     write();
@@ -755,21 +940,50 @@ export function createMap(root, { still = false, label = "Map", inset = () => ({
         return x > (i.left || 0) + margin && x < W - (i.right || 0) - margin && y > (i.top || 0) + margin && y < H - (i.bottom || 0) - margin;
       });
     },
-    middleOf(state, country) {
-      const s = shapeOf(state, country);
-      return s && { x: s.x, y: s.y };
-    },
-    whenReady: loadBase,
-    // What is on screen, as a figure that can be printed
-    figure() {
+    // The middles and the frames of an event that has no point, from the outlines that are here
+    middlesOf: (s) => s.areas.map((a) => outlineOf(keysOf(a))).filter(Boolean).map(({ x, y }) => ({ x, y })),
+    framesOf: (s) => s.areas.map((a) => outlineOf(keysOf(a))).filter(Boolean).flatMap(({ box: [x0, y0, x1, y1] }) => [{ x: x0, y: y0 }, { x: x1, y: y1 }]),
+    // Resolves once the outlines of these are here
+    ready: (keys = []) =>
+      loadBase().then(() =>
+        Promise.all(
+          [...new Set(keys.map((key) => key.split("|")).filter(([name, country]) => name !== country && country !== "United States").map(([, country]) => fileOf(country)))].filter(Boolean).map((file) => {
+            if (!regions.has(file)) fetchDetail(file);
+            return load(file);
+          }),
+        ),
+      ),
+    // A figure to print, w × h: all of these points, or what is on screen now. Printing doesn't wait, so the map is drawn for
+    // the sheet and put back at once.
+    figure(points, w, h) {
+      const was = { cam, W, H };
+      const draw = (c) => {
+        moving = false;
+        drawn = null;
+        follow(c);
+        cancelAnimationFrame(frame);
+        land();
+        write();
+      };
+      const { left = 0, right = 0, bottom = 0 } = inset();
+      const [x0, y0, x1, y1] = points ? boxOf(points) : [(left - cam.x) / cam.k, -cam.y / cam.k, (W - right - cam.x) / cam.k, (H - bottom - cam.y) / cam.k];
+      const [pad, most] = points ? [90, 90] : [0, Infinity];
+      paper = true;
+      [W, H] = [w, h];
+      const k = clamp(Math.min((W - pad) / (x1 - x0 || 1e-6), (H - pad) / (y1 - y0 || 1e-6)), least(), most);
+      draw({ k, x: W / 2 - ((x0 + x1) / 2) * k, y: H / 2 - ((y0 + y1) / 2) * k });
       const copy = node.cloneNode(true);
       copy.style.cssText = `width:${W}px;height:${H}px`;
       copy.querySelector("canvas").getContext("2d").drawImage(canvas, 0, 0);
-      return { copy, box: [0, 0, W, H] };
+      paper = false;
+      [W, H] = [was.W, was.H];
+      draw(was.cam);
+      return { copy, box: [0, 0, w, h] };
     },
     end() {
       ended = true;
       clearTimeout(later);
+      clearTimeout(waiting);
       cancelAnimationFrame(frame);
       watch.disconnect();
       camera?.end();
@@ -782,7 +996,7 @@ export function createMap(root, { still = false, label = "Map", inset = () => ({
 // miniMap(root, stops, { route = true, label, href }) draws these events in root, which needs a height of its own.
 // It returns { select(stop | null), destroy() }, or null when none of them has a point on the map.
 export function miniMap(root, stops, { route = true, label = "", href } = {}) {
-  const shown = stops.filter((s) => s.mapped);
+  const shown = stops.filter((s) => s.shown);
   if (!shown.length) return null;
   const places = [...new Set(shown.map((s) => s.place))];
   const frame = el(
@@ -794,7 +1008,7 @@ export function miniMap(root, stops, { route = true, label = "", href } = {}) {
   const map = createMap(frame, { still: true });
   let chosen = null;
   const spots = shown.filter(isSpot);
-  const vague = [...new Map(shown.filter((s) => !isSpot(s)).map((s) => [`${s.state}|${s.country}`, s])).keys()];
+  const vague = shown.filter((s) => s.areas.length);
   const draw = () =>
     map.update({
       marks: (level) =>
@@ -810,16 +1024,17 @@ export function miniMap(root, stops, { route = true, label = "", href } = {}) {
         })),
       legs: (level, marks) => (route ? legsBetween(routeOf(stops), marks) : []),
       ours: new Set(shown.map((s) => `${s.state}|${s.country}`)),
-      shaded: new Set(vague),
-      chosen: chosen && !isSpot(chosen) ? `${chosen.state}|${chosen.country}` : "",
+      tint: new Map(vague.filter((s) => !torn(s)).flatMap(shapesOf).map((key) => [key, 2])),
+      hatch: new Set(vague.filter(torn).flatMap(shapesOf)),
+      chosen: new Set(chosen ? shapesOf(chosen) : []),
     });
   draw();
-  const see = () => map.show([...(spots.length ? spots : shown), ...(route ? routeOf(stops).ports : [])], { most: spots.length ? 95 : 26, pad: 40 });
+  const see = () => map.show([...(spots.length ? spots : vague.flatMap(map.middlesOf)), ...(route ? routeOf(stops).ports : [])], { most: spots.length ? 95 : 26, pad: 40 });
   see();
-  map.whenReady().then(see, () => {});
+  map.ready(vague.flatMap(shapesOf)).then(see, () => {});
   return {
     select(stop) {
-      chosen = stop && stop.mapped ? stop : null;
+      chosen = stop && stop.shown ? stop : null;
       draw();
     },
     destroy() {

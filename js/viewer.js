@@ -3,11 +3,12 @@
 // Drag, flick, pinch, wheel and double tap come from camera.js. On a phone the words beside the picture are a sheet.
 import { $, $$, clamp, el, html, icon, memory, narrow, raw, say } from "./dom.js";
 import { createCamera, settle } from "./camera.js";
+import { pageLink } from "./links.js";
 import { P, branchLabel, cutNote, everyone, loadResearch, research, sizeOf, stories, thumbOf, smallOf } from "./model.js";
 import { cap, curl, sentence } from "./names.js";
-import { parse, replace } from "./router.js";
+import { noted, parse, replace } from "./router.js";
 import { createSheet } from "./sheet.js";
-import { personRow, segmented } from "./ui.js";
+import { personRow, printPage, segmented } from "./ui.js";
 
 export const imageUrl = (id) => "#records/image/" + String(id).split("/").map(encodeURIComponent).join("/");
 export const imageIn = (hash) => {
@@ -87,7 +88,8 @@ export async function openImage(file, list, { direct = false, opener = document.
   if (box) return show(file);
   const under = history.state?.key;
   const other = direct ? pairIn(location.hash) : "";
-  if (!direct) history.pushState({ over: true }, "", imageUrl(file));
+  // Opened from the search, it takes the place of the search in the history.
+  if (!direct) history[history.state?.sheet ? "replaceState" : "pushState"]({ over: true }, "", imageUrl(file));
   // After a refresh, or a link followed before this file had loaded, the page the reader came from is still one step back.
   const cameFrom = direct && !!(history.state?.over || history.state?.from);
   open(list?.length ? [...new Set(list)] : [file], opener, under, direct, cameFrom);
@@ -176,6 +178,7 @@ const ACTIONS = {
     if (narrow.matches) (box.words ? $(".vw-words", box.node) : $('[data-do="words"]', box.node)).focus({ preventScroll: true });
   },
   share: async () => (await import("./share.js")).share({ title: box.image ? tidy(box.image.title) : "" }),
+  print: printPage,
   close: () => leave(),
   prev: () => step(-1),
   next: () => step(1),
@@ -322,12 +325,13 @@ function pane(room, second = false) {
     return { 0: [X, Y, W, H], 90: [b - Y - H, X, H, W], 180: [a - X - W, b - Y - H, W, H], 270: [Y, a - X - W, H, W] }[me.turn];
   };
   // Outline a line of the text, and bring it into view without swinging the picture about.
-  me.mark = (at, { closer = false } = {}) => {
+  me.mark = ({ box: at, tilt = 0 } = {}, { closer = false } = {}) => {
     const line = $(".vw-line", node);
     line.hidden = !at;
     if (!at) return;
-    line.style.cssText = `left:${at[0] * 100}%;top:${at[1] * 100}%;width:${at[2] * 100}%;height:${at[3] * 100}%`;
-    const [x, y, w, h] = place(at);
+    const lean = Math.atan((tilt * me.size[1]) / (at[2] * me.size[0]));
+    line.style.cssText = `left:${at[0] * 100}%;top:${at[1] * 100}%;width:${at[2] * 100}%;height:${at[3] * 100}%${tilt ? `;transform:skewY(${lean.toFixed(5)}rad)` : ""}`;
+    const [x, y, w, h] = place([at[0], at[1] - Math.abs(tilt) / 2, at[2], at[3] + Math.abs(tilt)]);
     const s = view();
     const c = me.cam.get();
     const inView = c.x + x * c.k >= 0 && c.y + y * c.k >= 0 && c.x + (x + w) * c.k <= s.w && c.y + (y + h) * c.k <= s.h;
@@ -356,7 +360,7 @@ function pane(room, second = false) {
     stage.setAttribute("aria-label", name);
     $(".vw-title .name", node).textContent = name;
     $(".vw-title .soft", node).textContent = under(image);
-    me.mark(null);
+    me.mark();
     message(me, "");
     full.removeAttribute("src");
     full.classList.remove("ready");
@@ -531,6 +535,7 @@ function record() {
     if (box?.image !== image || location.hash !== was) return;
     const now = address(image.id, box.second?.image.id);
     if (now !== was) history.replaceState(history.state, "", now);
+    noted();
   }, 120);
 }
 
@@ -595,7 +600,7 @@ function related(image) {
 
 // ---------- What the picture is, what it says, and whom it is about: only what the records hold
 const citedBy = (image) => [...new Set([...(image.sources || []), ...documentsWith(image.id).flatMap((d) => d.sources.slice(0, 1))])].map((id) => research.byId[id]).filter(Boolean);
-const dateOf = (image) => String(documentsWith(image.id).map((d) => d.year).find(Boolean) || citedBy(image).map((s) => s.year).find(Boolean) || "");
+const dateOf = (image) => String(image.year || documentsWith(image.id).map((d) => d.year).find(Boolean) || citedBy(image).map((s) => s.year).find(Boolean) || "");
 // Date and repository, under the picture. A long account of where it is kept stays in the panel.
 const under = (image) => {
   const where = tidy(citedBy(image).map((s) => s.where).find(Boolean) || "");
@@ -609,12 +614,12 @@ function about(image) {
   const kept = (research.archive || []).filter((a) => a.pages.some((p) => p.image === image.id));
   const told = stories.filter((s) => s.images.includes(image.id));
   const cites = citedBy(image);
-  const read = cites.filter((s) => s.transcription);
+  const read = cites.map((s) => [s, beyond(s, image)]).filter(([, text]) => text.length);
   const people = [...new Set([...(image.people || []), ...docs.flatMap((d) => d.people || [])].filter((id) => P[id]).map((id) => P[id].person.id))];
   // What the family record says happened, where it cites this source. Nothing is said about the living.
   const events = everyone.flatMap(({ person }) => (person.living ? [] : person.events.filter((e) => cites.some((s) => e.sources?.includes(s.id))).map((e) => [person, e])));
   const near = related(image);
-  const part = (title, content, extra = "") => html`<section class="section"><div class="vw-head"><h3>${title}</h3>${extra}</div>${content}</section>`;
+  const part = (title, content, extra = "", kind = "") => html`<section class="section ${kind}"><div class="vw-head"><h3>${title}</h3>${extra}</div>${content}</section>`;
   const row = (href, name, note) => html`<a class="pair" href="${href}"><span class="name">${tidy(name)}</span>${note && html`<span>${tidy(note)}</span>`}</a>`;
   const kind = [image.kind, dateOf(image), image.group && sentence(image.group) !== sentence(image.kind) ? tidy(branchLabel(image.group)) + (/family|branch|line/i.test(image.group) ? "" : " family") : ""].filter(Boolean).join(", ");
   const says = [...new Set([image.caption, ...docs.map((d) => d.text)].filter(Boolean).map(tidy))];
@@ -623,17 +628,45 @@ function about(image) {
     ${cutNote(image.file) && html`<p>${cutNote(image.file)}</p>`}
     ${image.unlisted && html`<p class="soft">No title, date or credit is recorded for this picture. Its name comes from the file.</p>`}
     ${says.map((t) => html`<p>${t}</p>`)}
-    ${read.map((s, i) => part("Transcription", html`<div class="vw-script" data-script="${i}">${String(s.transcription).split(/\n+/).map((t) => html`<p>${curl(t)}</p>`)}</div>${s.images.length > 1 && html`<p class="soft small">This covers all ${s.images.length} pictures of the source.</p>`}`, copyButton(`[data-script="${i}"]`)))}
+    ${read.map(([s, text], i) => part("Transcription", html`<div class="vw-script" data-script="${i}">${text.map((t) => html`<p>${curl(t)}</p>`)}</div>${s.images.length > 1 && html`<p class="soft small">This covers all ${s.images.length} pictures of the source.</p>`}`, copyButton(`[data-script="${i}"]`)))}
     <div data-reading></div>
-    <div class="buttons">${/^https?:/.test(image.url || "") && html`<a class="btn" href="${image.url}" target="_blank" rel="noopener noreferrer">Open the original${icon("external-link")}</a>`}<a class="btn" href="${image.file}" download>${icon("download")}Download</a><button type="button" class="btn" data-do="share">${icon("share")}Share</button></div>
-    ${near.length > 0 && part("Compare with", some(near, ({ other, why }) => html`<button type="button" class="item two" data-do="with" data-id="${other.id}" aria-pressed="false"><img class="vw-mini" src="${smallOf(other.file)}" alt="" loading="lazy" decoding="async"><span class="grow"><span class="name">${tidy(other.title)}</span><small>${why}</small></span></button>`))}
+    <div class="buttons noprint">${/^https?:/.test(image.url || "") && html`<a class="btn" href="${image.url}" target="_blank" rel="noopener noreferrer">Open the original${icon("external-link")}</a>`}<a class="btn" href="${image.file}" download>${icon("download")}Download</a><button type="button" class="btn" data-do="share">${icon("share")}Share</button><button type="button" class="btn" data-do="print">${icon("printer")}Print</button></div>
+    ${near.length > 0 && part("Compare with", some(near, ({ other, why }) => html`<button type="button" class="item two" data-do="with" data-id="${other.id}" aria-pressed="false"><img class="vw-mini" src="${smallOf(other.file)}" alt="" loading="lazy" decoding="async"><span class="grow"><span class="name">${tidy(other.title)}</span><small>${why}</small></span></button>`), "", "noprint")}
     ${people.length > 0 && part("People", people.map((id) => personRow(P[id])))}
-    ${events.length > 0 && part("Used for", some(events, ([p, e]) => html`<a class="pair vw-event" href="#person/${p.id}"><span class="name">${curl(P[p.id].short)}</span><span>${tidy([cap(e.type || ""), e.date, e.place].filter(Boolean).join(", "))}</span></a>`))}
-    ${cites.map((s, i) => part(cites.length > 1 ? `Source ${i + 1} of ${cites.length}` : "Source", html`<a class="pair vw-event" href="#records/source/${encodeURIComponent(s.id)}"><span class="name">${ofResearch(s.title)}</span><span>${tidy(s.where)}</span></a>${s.citation && html`<p class="vw-cite" data-cite="${i}">${ofResearch(s.citation)}</p>`}${(s.significance || (!says.length && s.summary)) && html`<p class="soft">${ofResearch(s.significance || s.summary)}</p>`}`, s.citation && copyButton(`[data-cite="${i}"]`)))}
+    ${events.length > 0 && part("Used for", some(events, ([p, e]) => html`<a class="pair vw-event" href="#person/${p.id}"><span class="name">${curl(P[p.id].short)}</span><span>${tidy([cap(e.type || ""), e.date, e.place].filter(Boolean).join(", "))}</span></a>`), "", "noprint")}
+    ${cites.map((s, i) => part(cites.length > 1 ? `Source ${i + 1} of ${cites.length}` : "Source", html`<a class="pair vw-event" href="#records/source/${encodeURIComponent(s.id)}"><span class="name">${ofResearch(s.title)}</span><span>${tidy(s.where)}</span></a>${indexed(s) && html`<dl class="vw-facts">${indexed(s).map(([k, v]) => html`<div><dt>${k}</dt><dd>${curl(v)}</dd></div>`)}</dl>`}${s.citation && html`<p class="vw-cite" data-cite="${i}">${ofResearch(s.citation)}</p>`}${(s.significance || (!says.length && s.summary)) && html`<p class="soft">${ofResearch(s.significance || s.summary)}</p>`}`, s.citation && copyButton(`[data-cite="${i}"]`)))}
     ${rights.length > 0 && part("Rights", rights.map((r) => html`<p>${tidy(r)}</p>`))}
-    ${docs.length + kept.length > 0 && part("Record", html`${docs.map((d) => row(`#records/document/${docKey(d)}`, d.title, String(d.year)))}${kept.map((a) => row(`#records/item/${a.id}`, a.title))}`)}
-    ${told.length > 0 && part(told.length > 1 ? "In these stories" : "In this story", told.map((s) => row(s.url, s.title)))}
+    ${docs.length + kept.length > 0 && part("Record", html`${docs.map((d) => row(`#records/document/${docKey(d)}`, d.title, String(d.year)))}${kept.map((a) => row(`#records/item/${a.id}`, a.title))}`, "", "noprint")}
+    ${told.length > 0 && part(told.length > 1 ? "In these stories" : "In this story", told.map((s) => row(s.url, s.title)), "", "noprint")}
     ${(image.facts || []).map(([k, v]) => part(k, html`<p>${tidy([v].flat().join(", "))}</p>`))}`;
+}
+
+// ---------- A transcription in the research
+/* An index gives facts: "Patent #717.0 | Grantee: Marksbury, John | Grant Book & Pg: B 238". They make a list: [[name, value]].
+   null for anything that is written out as text. */
+export function indexed({ transcription }) {
+  const parts = String(transcription || "").split(/\s*\|\s*/).filter(Boolean);
+  const pairs = parts.map((t) => t.match(/^(Patent) #\s*(.+)$/) || t.match(/^(\p{L}[^:|]{1,30}):\s+(.+)$/su)).filter(Boolean);
+  if (parts.length < 3 || pairs.length < parts.length) return null;
+  return pairs.map(([, name, value]) => [sentence(name.replace(/ & Pg\b/, " and page")), value.replace(/^(\d+)\.0$/, "$1")]);
+}
+const wordsOf = (text) => String(text).toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+// Where the lines on the picture can be pressed they are the transcription. What it has beyond them stays: one paragraph for each run of it.
+function beyond(source, image) {
+  if (!source.transcription || indexed(source)) return [];
+  const whole = String(source.transcription).split(/\n+/);
+  const lines = shownLines(research.readings?.[image.file]).lines;
+  if (!lines.length) return whole;
+  const known = new Set(lines.flatMap((l) => wordsOf(`${l.text} ${l.english || ""}`)));
+  const out = [];
+  let run = null;
+  for (const piece of whole.flatMap((t) => t.split(/(?<=[.;:]["”’']?) +|(?<= [|/]) +/))) {
+    const words = wordsOf(piece).filter((w) => w.length > 2);
+    if (!words.length || words.filter((w) => known.has(w)).length >= words.length * 0.6) run = null;
+    else if (run === null) run = out.push(piece) - 1;
+    else out[run] += " " + piece;
+  }
+  return out;
 }
 
 // ---------- What it says: read by a computer, line by line, and never mixed with the research
@@ -665,17 +698,32 @@ function tables(lines) {
   }
   return heads;
 }
+// The number of a column or a question belongs to the form: "7 Name", "17. Informant: …"
+const MONTH = "(?:Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)";
+const unnumbered = (name) => name.replace(new RegExp(`^(?:\\d{1,2}[a-z]?\\.?|[a-z]\\.) (?=\\p{Lu})(?!${MONTH}\\b)`, "u"), "");
+const spokenCell = (c) => (labelled(c) ? unnumbered(c) : c);
+// A line whose words were all left out has nothing to show: "15 | [not transcribed]", "The cause of death: [not transcribed]".
+const LEFT_OUT = /\[not transcribed\]/gi;
+const silent = (text) => text.search(LEFT_OUT) >= 0 && cellsOf(text).every((c) => /^(?:\d{0,3}|[^:]*:)$/.test(c.replace(LEFT_OUT, "").trim()));
+function shownLines(found) {
+  const all = found?.lines || [];
+  const heads = tables(all);
+  const said = new Set(heads.values());
+  const lines = all.filter((l) => !said.has(l) && !silent(l.text));
+  return { heads, lines, titles: new Set(lines.map((l) => heads.get(l)).filter(Boolean)) };
+}
+// What the reading says of itself, without the sentence on lines that are not shown
+const noteOf = (found) => curl(String(found.about || "").replace(/[^.]*\[not transcribed\][^.]*\.\s*/gi, "").trim());
 // The lines as they are shown. The row of headings is said again beside every value, so it is left out itself.
 function linesOf(found, version, wrap) {
   const of = (l) => (version === "english" ? l.english || l.text : l.text);
-  const heads = tables(found.lines);
-  const said = new Set(heads.values());
-  return found.lines
-    .map((l, i) => {
-      if (said.has(l)) return "";
-      const cells = cellsOf(of(l));
-      const names = heads.has(l) ? cellsOf(of(heads.get(l))) : [];
-      const what = names.length === cells.length ? html`<span class="vw-cells">${cells.map((c, n) => (c ? html`<span><span class="soft small">${names[n]}</span> <span>${doubtful(c)}</span></span>` : ""))}</span>` : cells.length > 1 ? html`<span class="vw-row">${cells.map((c) => html`<span>${doubtful(c)}</span> `)}</span>` : doubtful(cells[0]);
+  const { heads, lines } = shownLines(found);
+  return lines
+    .map((l) => {
+      const i = found.lines.indexOf(l);
+      const cells = cellsOf(of(l)).map(spokenCell);
+      const names = heads.has(l) ? cellsOf(of(heads.get(l))).map(unnumbered) : [];
+      const what = names.length === cells.length ? html`<span class="vw-cells">${cells.map((c, n) => (c && !silent(c) ? html`<span><span class="soft small">${names[n]}</span> <span>${doubtful(c)}</span></span>` : ""))}</span>` : cells.length > 1 ? html`<span class="vw-row">${cells.map((c) => html`<span>${doubtful(c)}</span> `)}</span>` : doubtful(cells[0]);
       return html`<li>${wrap(what, i)}</li>`;
     })
     .join("");
@@ -685,10 +733,10 @@ const languages = (language, value, onChange) => segmented({ label: "Language", 
 // A PDF can’t be drawn on here, so its reading stands on the record’s own page, without outlines.
 export function readingOf(file, name = "What it says") {
   const found = research.readings?.[file];
-  if (!found?.lines?.length) return null;
+  if (!shownLines(found).lines.length) return null;
   const foreign = inEnglish(found);
   let version = foreign && memory.get("viewer-english", false) ? "english" : "text";
-  const part = el(html`<section class="vw-said"><h2 class="subheading">${name}</h2>${found.about && html`<p class="soft">${curl(found.about)}</p>`}<ol class="vw-reading"></ol><p class="soft small">Read by computer. Check it against the document.</p></section>`);
+  const part = el(html`<section class="vw-said"><h2 class="subheading">${name}</h2>${noteOf(found) && html`<p class="soft">${noteOf(found)}</p>`}<ol class="vw-reading"></ol><p class="soft small">Read by computer. Check it against the document.</p></section>`);
   const draw = () => {
     $("ol", part).lang = version === "english" ? "en" : found.language || "en";
     $("ol", part).innerHTML = linesOf(found, version, (what) => html`<div>${what}</div>`);
@@ -700,12 +748,13 @@ export function readingOf(file, name = "What it says") {
 function reading(image, slot) {
   const found = research.readings?.[image.file];
   box.main.onTap = null;
-  if (!found?.lines?.length || !slot) return null;
+  const { lines: seen, titles } = shownLines(found);
+  if (!seen.length || !slot) return null;
   const { lines, language = "en" } = found;
   const foreign = inEnglish(found);
   let version = foreign && memory.get("viewer-english", false) ? "english" : "text";
   let chosen = -1;
-  const part = el(html`<section class="section"><div class="vw-head"><h3>What it says</h3>${copyButton(".vw-reading")}</div>${found.about && html`<p class="soft">${curl(found.about)}</p>`}<ol class="vw-reading"></ol><p class="soft small">Read by computer. Check it against the image.</p></section>`);
+  const part = el(html`<section class="section"><div class="vw-head"><h3>What it says</h3>${copyButton(".vw-reading")}</div>${noteOf(found) && html`<p class="soft">${noteOf(found)}</p>`}<ol class="vw-reading"></ol><p class="soft small">Read by computer. Check it against the image.</p></section>`);
   const list = $("ol", part);
   const of = (l) => (version === "english" ? l.english || l.text : l.text);
   const draw = () => {
@@ -715,7 +764,7 @@ function reading(image, slot) {
   const pick = (i, opts) => {
     chosen = i;
     for (const b of $$("[data-line]", list)) b.setAttribute("aria-pressed", String(+b.dataset.line === i));
-    box.main.mark(i < 0 ? null : lines[i].box, opts);
+    box.main.mark(lines[i], opts);
   };
   if (foreign) {
     const seg = languages(language, version, (next) => ((version = next), draw()));
@@ -730,19 +779,25 @@ function reading(image, slot) {
   // Pointing at a line shows where it is; pressing goes there.
   list.addEventListener("pointerover", (e) => {
     const b = e.pointerType === "mouse" && e.target.closest("[data-line]");
-    if (b) box.main.mark(lines[+b.dataset.line].box);
+    if (b) box.main.mark(lines[+b.dataset.line]);
   });
-  list.addEventListener("pointerleave", () => box?.main.mark(chosen < 0 ? null : lines[chosen].box));
+  list.addEventListener("pointerleave", () => box?.main.mark(lines[chosen]));
   box.main.onTap = ([x, y]) => {
     // The smallest box under the finger, where boxes lie over each other
-    const hit = lines.map((l, i) => [l.box, i]).filter(([b]) => b && x >= b[0] && y >= b[1] && x <= b[0] + b[2] && y <= b[1] + b[3]).sort((a, b) => a[0][2] * a[0][3] - b[0][2] * b[0][3])[0];
+    const within = ({ box: b, tilt = 0 }) => {
+      const down = y - (tilt * (x - b[0] - b[2] / 2)) / b[2]; // where the line leans
+      return x >= b[0] && down >= b[1] && x <= b[0] + b[2] && down <= b[1] + b[3];
+    };
+    const hit = seen.filter((l) => l.box && within(l)).map((l) => [l.box, lines.indexOf(l)]).sort((a, b) => a[0][2] * a[0][3] - b[0][2] * b[0][3])[0];
     if (!hit) return pick(-1);
     pick(hit[1]);
     if (!box.words) return;
     $(`[data-line="${hit[1]}"]`, list)?.scrollIntoView({ block: "center", behavior: "smooth" });
   };
   slot.replaceWith(part);
-  return { text: () => lines.map(of).join("\n") };
+  // On paper there is no switch, so a foreign text is there in both languages.
+  const copied = (l) => cellsOf(of(l)).map(titles.has(l) ? unnumbered : spokenCell).join(" | ");
+  return { text: () => lines.filter((l) => seen.includes(l) || titles.has(l)).map(copied).join("\n"), both: foreign && seen.map((l) => [l.text, l.english]) };
 }
 
 function keys(e) {
@@ -805,6 +860,29 @@ function leave() {
 export const closeTo = (hash) => {
   if (box) box.back = hash;
 };
+
+// ---------- On paper: the picture as large as the page allows, and under it what it says and where it is from
+document.addEventListener("printsoon", (e) => {
+  if (!box?.image) return;
+  box.paper = [box.image, box.second?.image].filter(Boolean).map((i) => Object.assign(new Image(), { src: i.file, alt: "" }));
+  e.detail.wait.push(...box.paper.map((x) => x.decode().catch(() => {})));
+});
+document.addEventListener("printout", (e) => {
+  if (!box?.image) return;
+  const words = $(".vw-words > div", box.node).cloneNode(true);
+  for (const x of $$("[hidden]", words)) x.hidden = false;
+  // An empty cell of a form is worth no ink.
+  for (const x of $$(".vw-cells > span, .vw-row > span", words)) if (/^\W*blank\W*$/i.test((x.children[1] || x).textContent)) x.hidden = true;
+  if (box.reading?.both) $(".vw-reading", words)?.replaceChildren(...box.reading.both.map(([text, english]) => el(html`<li><div>${text}${english && html`<br><i>${english}</i>`}</div></li>`)));
+  const node = el(html`<div class="vw-words"></div>`);
+  const figure = (picture) => {
+    const f = document.createElement("figure");
+    f.append(picture);
+    return f;
+  };
+  node.append(...(box.paper || [Object.assign(new Image(), { src: box.image.file, alt: "" })]).map(figure), words);
+  e.detail.paper = { node, url: pageLink(imageUrl(box.image.id)) };
+});
 
 document.addEventListener("click", (e) => {
   const link = e.target.closest?.('a[href^="#records/image/"]');

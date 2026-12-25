@@ -143,6 +143,17 @@ export function createCamera(
     moveTo(inBounds(zoomed(cam, clamp(cam.k * factor, min, max), px, py)), { animate, time: 220 });
   };
 
+  function stand([x0, y0, x1, y1], { pad = 32, most = Infinity } = {}) {
+    const { w, h, inset: i } = box();
+    const left = (i.left || 0) + pad;
+    const top = (i.top || 0) + pad;
+    const wide = Math.max(40, w - left - (i.right || 0) - pad);
+    const high = Math.max(40, h - top - (i.bottom || 0) - pad);
+    const [min, max] = limits();
+    const k = clamp(Math.min(wide / (x1 - x0 || 1), high / (y1 - y0 || 1), most), min, max);
+    return inBounds({ k, x: left + (wide - (x1 - x0) * k) / 2 - x0 * k, y: top + (high - (y1 - y0) * k) / 2 - y0 * k });
+  }
+
   // Fingers and mouse
   const fingers = new Map();
   let track = [];
@@ -340,20 +351,9 @@ export function createCamera(
     moveTo: (next, options) => moveTo(inBounds(next), options),
     zoomBy,
     panBy: (dx, dy) => moveTo(inBounds({ ...cam, x: cam.x + dx, y: cam.y + dy }), { time: 180 }),
-    // Show a part of the world: [x0, y0, x1, y1].
-    show([x0, y0, x1, y1], { pad = 32, most = Infinity, ...options } = {}) {
-      const { w, h, inset: i } = box();
-      const left = (i.left || 0) + pad;
-      const top = (i.top || 0) + pad;
-      const wide = Math.max(40, w - left - (i.right || 0) - pad);
-      const high = Math.max(40, h - top - (i.bottom || 0) - pad);
-      const [min, max] = limits();
-      const k = clamp(Math.min(wide / (x1 - x0 || 1), high / (y1 - y0 || 1), most), min, max);
-      moveTo(
-        inBounds({ k, x: left + (wide - (x1 - x0) * k) / 2 - x0 * k, y: top + (high - (y1 - y0) * k) / 2 - y0 * k }),
-        options,
-      );
-    },
+    // Show a part of the world, or only say where the camera would stand for it: [x0, y0, x1, y1].
+    show: (part, options) => moveTo(stand(part, options), options),
+    frame: stand,
     // Bring a point into the open part of the view only if it's hidden or near an edge.
     reveal(x, y, { margin = 60, ...options } = {}) {
       const { w, h, inset: i } = box();

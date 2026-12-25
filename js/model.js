@@ -1,6 +1,6 @@
 // The shared model. site.js turns each family's data file into plain records; everything here is the same for both.
 import { SITE, readFamily, readResearch } from "./site.js";
-import { bare, cap, firstName, own, placeName, numbered, placeText, plain, surname, speak } from "./names.js";
+import { bare, cap, firstName, own, placeName, numbered, placeText, plain, plainly, reword, surname, speak, tagged, untagged, was } from "./names.js";
 
 // ---------- Positions
 // People are numbered so that n's father is 2n and mother is 2n + 1. The starting person is 1.
@@ -25,25 +25,33 @@ export const sideOf = (id) => (id < 2 ? "" : id.toString(2)[1] === "0" ? "p" : "
 export const isMale = (id) => (id === 1 ? SITE.rootSex === "M" : id % 2 === 0);
 export const maxGen = () => everyone.reduce((most, p) => Math.max(most, ...p.ids.map(genOf)), 0);
 
-const load = async (name) => {
+const read = async (name) => {
   const response = await fetch(`data/${name}.json?v=${VERSION}`);
   if (!response.ok) throw new Error(`Could not load ${name} (${response.status})`);
   const raw = await response.json();
   if (name === "family") for (const [id, p] of Object.entries((raw.family || raw).people || {})) if (p?.name) numbered.set(+(p.id ?? id), p.name);
-  return speak(raw);
+  // Texts the site says in plainer words than the research, from _data/plain.json
+  for (const [key, text] of Object.entries(raw.plain || {})) plainly.set(key, text);
+  return raw;
 };
+const load = async (name) => speak(await read(name));
 const VERSION = new URL(document.querySelector('script[type="module"]')?.src || location.href).searchParams.get("v") || "";
 
 let family;
 let first; // the first data file, until the long texts have joined it
 export async function loadFamily() {
   const raw = (first = await load("family"));
+  // Births and deaths that only the profiles name, from _data/vitals.json (tools/vitals.mjs)
+  raw.stops = [...raw.stops, ...(raw.vitals || [])];
   family = readFamily(raw);
   aside.push(...(family.aside || []));
   SITE.display = family.display;
   for (const person of family.people) {
     person.surname = surname(person);
+    if (!/\p{L}/u.test(person.surname || "")) person.surname = ""; // "Margaret [?]" has none that anyone knows
     person.first = firstName(person.name);
+    // "Unknown Father of Anna S. Brooks": a place in the tree that nobody has a name for
+    person.unknown = /^Unknown\b/.test(person.name);
     person.unions = [];
     person.stories = [];
     person.stops = [];
@@ -58,6 +66,13 @@ export async function loadFamily() {
     everyone.push(P[person.id]);
   }
   everyone.sort((a, b) => a.id - b.id);
+  // Two women with one name: she who only has her husband's is "Mrs. Bridget Winder", the other was born a Winder.
+  const twins = new Map();
+  for (const p of everyone) twins.set(p.short, (twins.get(p.short) || 0) + 1);
+  for (const p of everyone) if (twins.get(p.short) > 1 && !p.maiden && /\((?:—|Unknown)\)/.test(p.name)) p.person.short = `Mrs. ${p.short}`;
+  for (const p of everyone) if (p.unknown && P[childOf(p.id)]) p.person.first = `${own(P[childOf(p.id)].first)} ${isMale(p.id) ? "father" : "mother"}`;
+  for (const p of everyone) if (/^Unknown (?:Father|Mother)/.test(p.name)) p.person.short = p.first;
+  if (!numbered.size) for (const id in P) tagged.set(+id, P[id].person);
   // The four grandparents name the branches.
   SITE.branches = [4, 5, 6, 7].filter((id) => P[id]).map((id) => [id, P[id].maiden || P[id].surname]);
   for (const p of everyone) p.person.branch ||= branchOf(p.id)?.[1] || "Family";
@@ -104,11 +119,12 @@ let reading;
 export function loadTexts() {
   return (reading ??= load("texts")
     .then((more) => {
-      const raw = join(first, more);
+      const raw = join(reword(first), more);
       const whole = readFamily(raw);
       const full = new Map(whole.people.map((p) => [p.id, p]));
-      for (const person of family.people) for (const key of ["story", "notes", "conflicts", "questions", "events", "sources"]) person[key] = full.get(person.id)[key];
+      for (const person of family.people) for (const key of ["story", "notes", "earlier", "conflicts", "questions", "events", "sources", "facts"]) person[key] = full.get(person.id)[key];
       whole.links.forEach((link, i) => Object.assign(family.links[i], link));
+      whole.relatives.forEach(({ notes }, i) => (relatives[i].notes = notes));
       const told = toldHere(raw, whole);
       for (const story of stories) Object.assign(story, retelling(told.find((s) => s.n === story.n), raw.more));
       if (research.ready) citePeople();
@@ -136,13 +152,37 @@ function join(into, more) {
 
 // ---------- Research: sources, scans and notes
 export const research = { ready: false };
+// "Public domain (PD-old-100)": the code is Wikimedia’s own, and the words before it say the same.
+const LICENCE = / \(PD-[\w-]+\)| \/ PD-[\w-]+(?=\))/g;
 let pending;
+// "#57" becomes a name in the records. Whom a search was about is noted first, because the log finds its people by their numbers.
+function nameNumbers({ sources, questions, log }) {
+  const keep = /transcription|citation|^(?:id|url|sources|against|people|n)$/;
+  for (const l of log) {
+    const people = [...`${was(l.title)} ${was(l.text)}`.matchAll(/#(\d+)/g)].map((m) => +m[1]).filter((n) => P[n]);
+    if (people.length) l.people = [...new Set(people.map((n) => P[n].person.id))].sort((a, b) => a - b);
+  }
+  const walk = (node) => {
+    for (const key in node)
+      if (typeof node[key] === "string") node[key] = keep.test(key) ? node[key] : untagged(node[key]);
+      else if (node[key] && typeof node[key] === "object" && !keep.test(key)) walk(node[key]);
+  };
+  [sources, questions, log].forEach(walk);
+}
 export function loadResearch() {
   // Who cites a source is partly said by the long texts. Without them the records still open.
-  return (pending ??= Promise.all([load("research"), loadTexts().catch(() => null)])
+  return (pending ??= Promise.all([read("research"), loadTexts().catch(() => null)])
     .then(([raw]) => {
+      speak(raw); // after the long texts, which bring the plain wording
       Object.assign(research, readResearch(raw, family));
+      if (tagged.size) nameNumbers(research);
       for (const book of research.notebooks || []) book.title = branchLabel(book.title);
+      // Titles that are only the name of a file, and the words for the downloads, are given in _data/display.json.
+      for (const x of [...research.archive, ...research.images]) {
+        x.title = SITE.display.titles?.[was(x.title)] || x.title;
+        for (const key of ["rights", "caption"]) if (x[key]) x[key] = String(x[key]).replace(LICENCE, "");
+      }
+      for (const x of research.files) Object.assign(x, SITE.display.downloads?.[x.file]);
       research.readings = raw.readings || {}; // the text of documents, read by a computer, by image file
       research.byId = Object.fromEntries(research.sources.map((s) => [s.id, s]));
       research.image = Object.fromEntries(research.images.map((i) => [i.id, i]));
@@ -249,7 +289,7 @@ export function evidence(p) {
   const label = SITE.display.statusNote?.[p.id] || p.status;
   let text = SITE.display.evidenceNote?.[p.id] || levelText(p.status);
   const weak = weakLink(p.id);
-  if (weak) text += ` This line also runs through ${bare(P[weak].short)}, whose own link is ${P[weak].status.toLowerCase()}.`;
+  if (weak) text += ` The link through ${bare(P[weak].short)} is ${{ Probable: "only probable", Conditional: "not confirmed yet", Speculative: "only possible" }[P[weak].status] || "still open"}.`;
   return { label, line: lineStyle(p), proven: p.proven, weak, text };
 }
 // The word that always travels with the dates. Silent when the records settle it.
@@ -274,6 +314,7 @@ export const EVENT_TYPES = [
   ["Estate", "Wills and probate"],
   ["Civic", "Civic and court"],
   ["Family", "Family records"],
+  ["Community", "Community life"],
   ["Other", "Other events"],
 ];
 // Places end with a US state, a known region of another country, or that country's own name.
@@ -284,34 +325,102 @@ const GERMAN =
 const COUNTRIES = { Lorraine: "France", Alsace: "France", England: "United Kingdom", Scotland: "United Kingdom", Wales: "United Kingdom", "Northern Ireland": "United Kingdom", Ontario: "Canada", Quebec: "Canada" };
 const countryOf = (state) => (US_STATES.includes(state) ? "United States" : GERMAN.includes(state) ? "Germany" : COUNTRIES[state] || state);
 const STATE_ALIASES = { DC: "District of Columbia", OH: "Ohio", KY: "Kentucky" };
+// What is shaded when the records name a region and not a place in it: today's outlines that together make up the old region.
+const uk = (...names) => names.map((n) => [n, "United Kingdom"]);
+const SHIRES = {
+  Yorkshire: uk("North Yorkshire", "East Riding of Yorkshire", "York", "Leeds", "Bradford", "Kirklees", "Calderdale", "Wakefield", "Sheffield", "Rotherham", "Doncaster", "Barnsley", "Kingston upon Hull", "Middlesbrough", "Redcar and Cleveland"),
+  Lancashire: uk("Lancashire", "Blackpool", "Blackburn with Darwen", "Bolton", "Bury", "Manchester", "Oldham", "Rochdale", "Salford", "Wigan", "Liverpool", "Knowsley", "Sefton"),
+  Lincolnshire: uk("Lincolnshire", "North Lincolnshire", "North East Lincolnshire"),
+  Essex: uk("Essex", "Southend-on-Sea", "Thurrock"),
+  Hertfordshire: uk("Hertfordshire"),
+  Norfolk: uk("Norfolk"),
+  Kent: uk("Kent", "Medway"),
+  Durham: uk("Durham"),
+};
+const WIDE = {
+  Ireland: [["Ireland", "Ireland"], ...uk("Northern Ireland")],
+  Ulster: [...uk("Northern Ireland"), ["Donegal", "Ireland"], ["Cavan", "Ireland"], ["Monaghan", "Ireland"]],
+  "County Down": uk("Down"),
+  "Low Countries": [["Netherlands", "Netherlands"], ["Belgium", "Belgium"]],
+  Hanover: [["Lower Saxony", "Germany"]],
+  "New England": ["Massachusetts", "Connecticut", "Rhode Island", "New Hampshire", "Maine", "Vermont"].map((n) => [n, "United States"]),
+};
+const NATIONS = ["Germany", "France", "Switzerland", "Netherlands", "Belgium", "Austria", "Canada"];
+// "Yorkshire, England" is one area, "Virginia or Kentucky" two. "Grant or Owen County, Kentucky" is somewhere in Kentucky.
+// Empty when any of the names is no region we have an outline for.
+export function areasOf(place) {
+  const bits = place.replace(/\s*\([^)]*\)/g, "").split(/ or |\s*\/\s*/);
+  const found = [];
+  for (const [i, bit] of bits.entries()) {
+    const parts = bit.split(", ").map((x) => x.trim());
+    const last = STATE_ALIASES[parts.at(-1)] || parts.at(-1);
+    const shire = parts.find((x) => SHIRES[x]);
+    const wide = parts.find((x) => WIDE[x]);
+    const area =
+      shire && (parts.length === 1 ? bits.at(-1).endsWith(", England") : last === "England")
+        ? { name: shire, state: "England", country: "United Kingdom", kind: "region", shapes: SHIRES[shire] }
+        : wide
+          ? { name: wide, state: wide === "Hanover" ? "Lower Saxony" : wide === "County Down" ? "Northern Ireland" : wide, country: WIDE[wide].some(([, c]) => c !== WIDE[wide][0][1]) && wide !== "Ireland" ? "" : wide === "Ireland" ? "Ireland" : WIDE[wide][0][1], kind: wide === "Ireland" ? "country" : "region", shapes: WIDE[wide] }
+          : US_STATES.includes(last) || GERMAN.includes(last) || COUNTRIES[last] || NATIONS.includes(last)
+            ? { name: last, state: last, country: countryOf(last), kind: NATIONS.includes(last) || ["England", "Scotland", "Wales"].includes(last) ? "country" : US_STATES.includes(last) ? "state" : "region", shapes: [[last, countryOf(last)]] }
+            : null;
+    if (!area) {
+      if (/^(?:Colonial )?America$/.test(bit) && bits.length > 1) continue;
+      if (i < bits.length - 1 && parts.length === 1) continue; // "Grant" of "Grant or Owen County, Kentucky"
+      return [];
+    }
+    if (!found.some((f) => f.name === area.name)) found.push(area);
+  }
+  // Two shires of one country, or a shire and its country, stay as they are; both are shaded.
+  return found;
+}
 function readStop([year, place, lon, lat, person, text, sources, , label, types], n) {
   const name = placeName(place);
   const last = name.split(", ").at(-1).replace(/ \(.*\)$/, "");
   const mapped = lon != null;
-  const state = !mapped ? "" : last === "Plymouth Colony" ? "Massachusetts" : last === "Lower Bavaria" ? "Bavaria" : last === "West Germany" ? "Germany" : STATE_ALIASES[last] || last;
-  const country = countryOf(state);
-  const precision = !mapped
-    ? "none"
-    : /state only/.test(place)
+  const areas = !mapped || /state only/.test(place) ? areasOf(name) : [];
+  const [area] = areas;
+  const one = areas.length === 1 || (areas.length > 1 && areas.every((a) => a.state === area.state));
+  const state = areas.length
+    ? one
+      ? area.state
+      : ""
+    : !mapped
+      ? ""
+      : last === "Plymouth Colony"
+        ? "Massachusetts"
+        : last === "Lower Bavaria"
+          ? "Bavaria"
+          : last === "West Germany"
+            ? "Germany"
+            : STATE_ALIASES[last] || last;
+  const country = areas.length ? (areas.every((a) => a.country === area.country) ? area.country : "") : countryOf(state);
+  const precision =
+    areas.length || /state only/.test(place)
       ? "state"
-      : /^(?:[\w.'’ /]+(?:\([^)]*\) )?(?:County|Parish)|[^,]*(?:area|counties|villages|Campaign|District))\b[^,]*,/.test(name) &&
-          name.split(", ").length < 3
-        ? "area"
-        : "place";
+      : !mapped
+        ? "none"
+        : /^(?:[\w.'’ /]+(?:\([^)]*\) )?(?:County|Parish)|[^,]*(?:area|counties|villages|Campaign|District|Neck))\b[^,]*,/.test(name) &&
+            name.split(", ").length < 3
+          ? "area"
+          : "place";
   const p = P[person];
   return {
     n,
     year,
     place: name,
-    full: placeText(place),
+    full: placeText(place).replace(/ \(state only\)/g, ""),
     lon,
     lat,
-    mapped,
+    mapped, // has a point
+    shown: mapped || areas.length > 0, // has a point or an area
+    areas,
+    only: !areas.length ? "" : / or |\//.test(name) ? "More than one place is possible" : `Only the ${area.kind} is known`,
     precision,
     country,
     state,
     person,
-    text,
+    text: text.replace(/ \(state only\)/g, ""),
     sources: sources.split(" ").filter(Boolean),
     label,
     types: types.split("|"),

@@ -1,7 +1,7 @@
 // Interface parts shared by every page. Each function returns an element that looks after itself.
 // Their look is in css/ui.css, which is also the design system’s stylesheet.
 import { $, $$, calm, clamp, el, html, icon, narrow, raw, say } from "./dom.js";
-import { P, datesOf, familyOf, research, loadTexts, texts } from "./model.js";
+import { P, datesOf, familyOf, research, loadResearch, loadTexts, texts } from "./model.js";
 import { curl, plain, plural } from "./names.js";
 
 // The shape of the screen, as in css/shell.css: upright is a phone in the hand, sideways a phone turned.
@@ -427,19 +427,31 @@ export async function copyLink(url = location.href) {
     prompt("Copy this link", url);
   }
 }
-// Pictures that are only drawn when they come into view get the chance to load first.
-async function printPage() {
-  const wait = [];
+// Printing cannot wait once it has begun, so everything the page will need is there before it does: the pictures that load
+// only when they come into view, the sources, and what a page announces it still has to fetch.
+const seconds = (n) => new Promise((done) => setTimeout(done, n * 1000));
+let readying = false;
+export async function printPage() {
+  if (readying) return;
+  readying = true;
+  const slow = setTimeout(() => toast("Getting everything ready to print"), 400);
+  const wait = [loadResearch().catch(() => {})];
   document.dispatchEvent(new CustomEvent("printsoon", { detail: { wait } }));
-  await Promise.all(wait);
+  await Promise.race([Promise.all(wait), seconds(10)]);
+  const pictures = [...document.querySelectorAll("#view img")].filter((x) => !x.complete || x.loading === "lazy");
+  for (const x of pictures) x.loading = "eager";
+  await Promise.race([Promise.all(pictures.map((x) => x.decode().catch(() => {}))), seconds(8)]);
+  clearTimeout(slow);
+  readying = false;
   print();
 }
-export const shareItems = (more = []) => [
-  { label: "Copy link", icon: "link", act: () => copyLink() },
-  navigator.share && narrow.matches && { label: "Send to someone", icon: "share", act: () => navigator.share({ title: document.title, url: location.href }).catch(() => {}) },
-  { label: "Print or save as PDF", icon: "printer", act: printPage },
-  ...more,
-].filter(Boolean);
+// The keys for printing do the same as the button.
+addEventListener("keydown", (e) => {
+  if (e.key.toLowerCase() !== "p" || !(e.metaKey || e.ctrlKey) || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  if (!e.repeat) printPage();
+});
+export const printButton = (what = "Print", kind = "") => html`<button type="button" class="btn ${kind}" data-print aria-label="${what}" data-tip="${what}">${icon("printer")}</button>`;
 
 // ---------- People and sources
 // The two lines every person has everywhere: the name, then the dates with the word for how sure we are.

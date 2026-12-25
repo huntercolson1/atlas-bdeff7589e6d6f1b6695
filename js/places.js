@@ -9,12 +9,12 @@
 // years=1750-1810, at=1790 (one year), map=latitude,longitude,zoom.
 import { quietArt } from "./art.js";
 import { $, $$, el, html, icon, memory, narrow, say } from "./dom.js";
-import { EVENT_TYPES, GENERATIONS, P, PRECISION, datesOf, doubt, evidence, everyone, genOf, loadResearch, research, stops, thumbOf, smallOf, sizeOf } from "./model.js";
-import { curl, own, placeName, plain, plural } from "./names.js";
+import { EVENT_TYPES, GENERATIONS, P, PRECISION, datesOf, everyone, genOf, isStrong, levelText, loadResearch, research, stops, thumbOf, smallOf, sizeOf, weakLink } from "./model.js";
+import { bare, curl, placeName, plural } from "./names.js";
 import { activeParts, clearFilter, matcher, onFilter, openFilter, readFilter } from "./filter.js";
 import { createSheet } from "./sheet.js";
 import { createTimeline, decade } from "./places-timeline.js";
-import { ONLY, Y, countyOf, createMap, familiesIn, gapText, gather, isIn, isSpot, latOf, legsBetween, nameOf, peopleIn, portOf, radius, routeOf } from "./geo.js";
+import { ONLY, Y, countyOf, createMap, eitherOf, familiesIn, gapText, gather, isIn, isSpot, keysOf, latOf, legsBetween, nameOf, peopleIn, portOf, possibly, radius, routeOf, shapesOf, torn } from "./geo.js";
 import { go, params, parse, replace, setParams } from "./router.js";
 import { SITE } from "./site.js";
 import { popover, segmented, select, sourceFold, toggleRow } from "./ui.js";
@@ -30,7 +30,7 @@ let page = null;
 const events = () => (events.list ??= stops.filter((s) => !P[s.person].person.living));
 const idOf = (s) => P[s.person].person.id;
 const wordly = Object.fromEntries(EVENT_TYPES);
-const WHAT = { Birth: "Born", Baptism: "Baptized", Marriage: "Married", Death: "Died", Burial: "Buried", Census: "In a census", Residence: "Lived here", Migration: "Moved", Military: "Military service", Property: "Land or property", Estate: "Will or estate", Civic: "Civic record", Family: "Family record", Other: "Recorded" };
+const WHAT = { Community: "In the community", Birth: "Born", Baptism: "Baptized", Marriage: "Married", Death: "Died", Burial: "Buried", Census: "In a census", Residence: "Lived here", Migration: "Moved", Military: "Military service", Property: "Land or property", Estate: "Will or estate", Civic: "Civic record", Family: "Family record", Other: "Recorded" };
 const unsettled = (s) => ["Lead", "Probable", "Speculative"].includes(s.label) && P[s.person].proven;
 const what = (s) => s.types.map((t) => WHAT[t] || t).map((t, i) => (i ? t.toLowerCase() : t)).join(" and ") + (unsettled(s) ? "?" : "");
 const yearsOf = (list) => {
@@ -55,6 +55,22 @@ const keyed = () => {
   return keyed;
 };
 const regionOf = (s) => `${s.state}|${s.country}`;
+// Three shades for how many people were recorded somewhere in an area. The key says the same.
+const shadeFor = (n) => (n > 14 ? 3 : n > 4 ? 2 : 1);
+const grouped = (list, key) => {
+  const m = new Map();
+  for (const s of list) m.set(key(s), [...(m.get(key(s)) || []), s]);
+  return m;
+};
+// Which side of the ocean, for the way over to the other one
+const sideOf = (s) => (s.lon < -30 ? "America" : s.lon < 45 && s.lat > 34 ? "Europe" : s.country);
+// The filter by place also finds events that only may have happened there. They are always marked as such.
+const mayBeIn = (s, name) => s.state === name || s.country === name || (torn(s) && s.areas.some((a) => a.state === name || a.country === name));
+// A town the records name and we have no point for yet. A county or an old name of the area itself is no such town.
+const townOf = (s) => {
+  const [first, ...rest] = s.precision === "state" && !/ or |\//.test(s.place) ? s.place.split(", ") : [];
+  return rest.length && first !== s.areas[0]?.name ? first.replace(/ \(.*$/, "") : "";
+};
 const HER = (p) => (p.sex === "F" ? "her" : p.sex === "M" ? "his" : "their");
 
 // ---------- Photographs of a place, or of the ship a record names. Display data only: { image, places, ship?, note? }
@@ -83,6 +99,7 @@ function read(args) {
   return {
     pick,
     person: id && !P[id].living ? id : 0,
+    hidden: !!id && P[id].living, // asked for someone living, whose places stay private
     list: params.get("view") === "list",
     byTime: params.get("by") === "time",
     types: (params.get("types") || "").split(",").filter(Boolean),
@@ -114,6 +131,7 @@ function build(root, args, saved) {
           <button type="button" class="btn plain only" data-zoom="fit" aria-label="Show everything" data-tip="Show everything">${icon("maximize")}</button>
         </div>
         <div class="placescorner"><span class="placesborders">Today’s borders</span><button type="button" class="btn on-map" data-unmapped></button><button type="button" class="btn on-map" data-key aria-haspopup="dialog" aria-expanded="false">Key</button></div>
+        <button type="button" class="btn on-map placesway" hidden><span></span></button>
         <div class="placesnone" hidden></div>
       </div>
       <div class="placeslist" tabindex="-1" hidden></div>
@@ -130,6 +148,7 @@ function build(root, args, saved) {
 
   // ---------- One filtered list
   const passes = (skip) => {
+    if (S.hidden) return () => false;
     if (S.person) return (s) => idOf(s) === S.person;
     const match = matcher();
     const fits = new Map();
@@ -137,7 +156,7 @@ function build(root, args, saved) {
     return (s) =>
       fits.get(idOf(s)) &&
       (!S.name || P[s.person].person.surname === S.name) &&
-      (skip === "where" || !S.where || s.state === S.where || s.country === S.where) &&
+      (skip === "where" || !S.where || mayBeIn(s, S.where)) &&
       (!S.gen || P[s.person].person.ids.some((id) => genOf(id) === +S.gen)) &&
       (!S.settled || !s.lead);
   };
@@ -145,7 +164,7 @@ function build(root, args, saved) {
   const ranged = (s) => !S.range || (s.year >= S.range[0] && s.year <= S.range[1]);
   let sign = "";
   function work() {
-    const now = JSON.stringify([S.person, S.types, S.name, S.where, S.gen, S.settled, ["family", "sure", "born", "place", "how", "story", "picture"].map((k) => params.get(k)), research.ready]);
+    const now = JSON.stringify([S.person, S.hidden, S.types, S.name, S.where, S.gen, S.settled, ["family", "sure", "born", "place", "how", "story", "picture"].map((k) => params.get(k)), research.ready]);
     if (now !== sign) {
       sign = now;
       const all = events().filter(passes());
@@ -185,7 +204,7 @@ function build(root, args, saved) {
   function chosen() {
     const { pick } = S;
     if (!pick) return null;
-    if (pick.unmapped) return { stops: made.base.filter((s) => !s.mapped) };
+    if (pick.unmapped) return { stops: made.base.filter((s) => !s.shown) };
     if (pick.event) return { stops: [pick.event] };
     if (pick.level != null) {
       const g = groupsAt(pick.level).find((g) => g.parts.has(pick.in[0]));
@@ -199,7 +218,7 @@ function build(root, args, saved) {
   const tabs = $(".tabs", node);
   function paintTabs() {
     const { family } = readFilter();
-    const on = S.person ? -1 : family.length === 1 ? family[0] : family.length ? -1 : 0;
+    const on = S.person || S.hidden ? -1 : family.length === 1 ? family[0] : family.length ? -1 : 0;
     if (tabs.children.length !== SITE.branches.length + 1)
       tabs.innerHTML = String(html`<button type="button" data-family="0">Everyone</button>${SITE.branches.map(([, name], i) => html`<button type="button" data-family="${i + 1}">${name}</button>`)}`);
     for (const b of tabs.children) +b.dataset.family === on ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current");
@@ -208,12 +227,12 @@ function build(root, args, saved) {
     const b = e.target.closest("[data-family]");
     if (!b) return;
     const family = b.dataset.family === "0" ? "" : b.dataset.family;
-    if (S.person) return visit(null, { person: "", map: "", family });
+    if (S.person || S.hidden) return visit(null, { person: "", map: "", family });
     setParams({ family });
   };
   const filterButton = el(html`<button type="button" class="btn plain filterbtn" aria-haspopup="dialog" aria-expanded="false">${icon("list-filter")}<span>Filter</span><span class="count" hidden></span></button>`);
   filterButton.onclick = () => openMore();
-  const typesButton = el(html`<button type="button" class="btn plain" aria-haspopup="dialog" aria-expanded="false" aria-label="Event types">${icon("calendar")}<span>Event types</span><span class="count" hidden></span></button>`);
+  const typesButton = el(html`<button type="button" class="btn plain" aria-haspopup="dialog" aria-expanded="false" aria-label="Event types"><span class="wider">Event types</span><span class="tight">Types</span><span class="count" hidden></span>${icon("chevron-down")}</button>`);
   typesButton.onclick = () => openTypes();
   const shareButton = el(html`<button type="button" class="btn plain only" aria-label="Share" data-tip="Share">${icon("share")}</button>`);
   shareButton.onclick = async () => {
@@ -221,9 +240,7 @@ function build(root, args, saved) {
     (await import("./share.js")).share({ title: S.person ? `Places of ${P[S.person].short}` : "Places" });
   };
   const views = segmented({ label: "Show as", options: [{ value: "map", label: "Map" }, { value: "list", label: "List" }], value: S.list ? "list" : "map", onChange: (v) => setParams({ view: v === "list" ? "list" : "" }) });
-  const flip = el(html`<button type="button" class="btn plain only placesflip"></button>`);
-  flip.onclick = () => setParams({ view: S.list ? "" : "list" });
-  $(".acts", node).append(filterButton, typesButton, shareButton, views, flip);
+  $(".acts", node).append(filterButton, typesButton, shareButton, views);
   const mark = (button, n) => {
     $(".count", button).textContent = n;
     $(".count", button).hidden = !n;
@@ -236,6 +253,7 @@ function build(root, args, saved) {
       S.range && [`${S.range[0]} to ${S.range[1]}`, { years: "" }],
     ];
     if (S.person) return [[curl(P[S.person].short), "everyone"], ...own].filter(Boolean);
+    if (S.hidden) return [];
     return [
       ...activeParts(),
       S.name && [`Name ${S.name}`, { name: "" }],
@@ -254,9 +272,10 @@ function build(root, args, saved) {
   function paintChips() {
     const list = parts();
     chips.hidden = !list.length;
+    const maybe = S.where ? made.shown.filter((s) => possibly(s, S.where)).length : 0;
     const text = S.person
       ? plural(made.shown.filter(typed).length, "event")
-      : `${peopleIn(made.shown).size} of ${people(everyone.length)}, ${plural(made.shown.length, "event")}`;
+      : `${peopleIn(made.shown).size} of ${people(everyone.length)}, ${plural(made.shown.length, "event")}${maybe ? `, ${maybe} of them only possibly there` : ""}`;
     const now = JSON.stringify([list.map((x) => x[0]), text]);
     if (chips.now === now) return;
     chips.now = now;
@@ -328,8 +347,16 @@ function build(root, args, saved) {
         },
       }),
     );
-    const countries = by((s) => s.country).sort((a, b) => b.count - a.count);
-    const states = by((s) => s.state !== s.country && s.state).sort((a, b) => a.value.localeCompare(b.value));
+    // Someone who only may have been there is counted and said to be so.
+    const where = (states) => {
+      const sure = new Map(by((s) => [states ? s.state !== s.country && s.state : s.country].filter((k) => k && !possibly(s, k))).map((o) => [o.value, o.set]));
+      return by((s) => [...new Set([s, ...(torn(s) ? s.areas : [])].map((x) => (states ? x.state !== x.country && x.state : x.country)))]).map((o) => {
+        const more = o.count - (sure.get(o.value)?.size || 0);
+        return { value: o.value, label: o.value, count: o.count, note: more ? `${more === o.count ? (more > 1 ? "all" : "") : more} only possible`.trim() : "" };
+      });
+    };
+    const countries = where(false).sort((a, b) => b.count - a.count);
+    const states = where(true).sort((a, b) => a.value.localeCompare(b.value));
     row(
       "Happened in",
       select({
@@ -337,8 +364,8 @@ function build(root, args, saved) {
         showLabel: false,
         options: [
           { value: "", label: "Any place" },
-          ...countries.map((o) => ({ value: o.value, label: o.value, count: o.count, group: "Countries" })),
-          ...states.map((o) => ({ value: o.value, label: o.value, count: o.count, group: "States and regions" })),
+          ...countries.map((o) => ({ ...o, group: "Countries" })),
+          ...states.map((o) => ({ ...o, group: "States and regions" })),
         ],
         value: S.where,
         initial: "",
@@ -433,15 +460,16 @@ function build(root, args, saved) {
     replace("#places");
     refresh([]);
   }
-  const showEverything = () => {
+  const showEverything = (every = true) => {
     auto = true;
     params.delete("map");
     replace("#" + pathOf(S.pick));
-    fit();
+    fit({ every });
   };
 
   // ---------- The map
-  const covered = () => (side.hidden ? {} : narrow.matches ? { bottom: Math.max(0, Math.min(sheet?.height() || 0, innerHeight * 0.6) - below()) } : { right: PANEL });
+  // On a phone the buttons in the corner take the whole last row, so no marker is put there.
+  const covered = () => (side.hidden ? (narrow.matches ? { bottom: 56 } : {}) : narrow.matches ? { bottom: Math.max(0, Math.min(sheet?.height() || 0, innerHeight * 0.6) - below()) } : { right: PANEL });
   // How much of the page lies under the map: the years and the tab bar
   const below = () => Math.max(0, innerHeight - mapBox.getBoundingClientRect().bottom);
   function openMap() {
@@ -449,22 +477,29 @@ function build(root, args, saved) {
     map = createMap(mapBox, {
       label: "Map. Arrow keys move it, plus and minus zoom.",
       inset: covered,
-      avoid: () => [$(".zoom", node), $(".placescorner", node)],
+      avoid: () => [$(".zoom", node), $(".placescorner", node), way],
       onMark(m) {
         // A second press on the chosen marker lets go of it.
         if (m.on && S.pick) return shut();
         if (S.person) return visit({ in: [m.key], level: map.level });
         visit(m.stops.length === 1 ? { event: m.stops[0] } : { in: [m.key], level: m.parts.size > 1 ? map.level : null });
       },
-      onNote: (key) => visit({ in: [key] }),
-      onRest: () => keepCamera(),
+      onNote(key) {
+        const n = notesNow().find((n) => n.key === key);
+        if (n?.on && S.pick) return shut();
+        visit(n?.event ? { event: n.event } : { in: [key] });
+      },
+      onRest() {
+        keepCamera();
+        paintWay();
+      },
     });
     mapBox.prepend(map.node);
-    // A voyage starts in a port that only the map files know, so a route is drawn again once they are here.
-    map.whenReady().then(() => {
-      if (!map || !S.person) return;
+    // A voyage starts in a port, and an area has a frame, that only the map files know: then the map is drawn and placed again.
+    map.ready([...events().flatMap(shapesOf)]).then(() => {
+      if (!map || S.list) return;
       drawMap();
-      if (auto) fit({ animate: false, pick: !!S.pick && !S.pick.unmapped });
+      if (auto && (S.person || S.pick)) fit({ animate: false, pick: !!S.pick && !S.pick.unmapped });
     }, () => {});
     for (const type of ["pointerdown", "wheel", "keydown"])
       map.node.addEventListener(type, () => (auto = false), { passive: true, capture: true });
@@ -507,76 +542,178 @@ function build(root, args, saved) {
       };
     });
   }
+  // Places known only by state, region or country: how many were recorded there, and how many more may have been
+  const countIn = (list, name) => {
+    const sure = peopleIn(list.filter((s) => !possibly(s, name)));
+    const all = peopleIn(list);
+    return { n: sure.size, all: all.size, more: all.size - sure.size };
+  };
+  const countText = ({ n, more }) => (n ? `${people(n)}${more ? `, ${more} more possible` : ""}` : `${people(more)}, possibly`);
+  // The event the reader has stepped to or opened
+  const told = () => step || S.pick?.event;
   function notesNow() {
+    if (S.person) return stopsNow();
+    const one = told();
     const by = new Map();
-    for (const s of made.base) if (s.precision === "state") by.set(s.state + ONLY, [...(by.get(s.state + ONLY) || []), s]);
+    for (const s of one && !made.base.includes(one) ? [...made.base, one] : made.base)
+      for (const a of s.areas) (by.get(a.name + ONLY) || by.set(a.name + ONLY, { area: a, list: [] }).get(a.name + ONLY)).list.push(s);
+    return [...by].map(([key, { area, list }]) => {
+      const now = countIn(list.filter((s) => made.now.has(s.n)), area.name);
+      const here = one && list.includes(one);
+      const words = here ? `${one.year} ${what(one)}${possibly(one, area.name) ? ", possibly" : ""}` : "";
+      return {
+        ...now,
+        all: Math.max(now.all, +!!here),
+        key,
+        state: area.name,
+        kind: area.kind,
+        parts: [keysOf(area)],
+        short: words || (now.n ? `+${now.n}` : `${now.more} possible`),
+        long: words || countText(now),
+        about: "exact place not known",
+        title: `${area.name}, exact place not known: ${words || countText(now)}`,
+        on: here || !!S.pick?.in?.includes(key),
+        maybe: here && possibly(one, area.name),
+      };
+    });
+  }
+  // On one person’s way: a dot in each area, and one for each place it may have been
+  function stopsNow() {
+    const by = new Map();
+    for (const s of made.base) {
+      const key = !s.areas.length ? "" : torn(s) ? `event ${s.n}` : s.areas[0].name + ONLY;
+      if (key) by.set(key, [...(by.get(key) || []), s]);
+    }
     return [...by].map(([key, list]) => {
-      const now = S.person ? list : list.filter((s) => made.now.has(s.n));
-      const n = peopleIn(now).size;
-      const { state, country } = list[0];
+      const [s] = list;
+      const maybe = torn(s);
+      const did = what(s).replace("?", "").replace("Lived here", "Lived");
+      const state = maybe ? `${did}${s.types.includes("Migration") ? " to" : " in"} ${eitherOf(s)},` : s.areas[0].name;
+      const point = list.find((s) => s.mapped);
       return {
         key,
         state,
-        country,
-        n,
-        short: S.person ? yearsOf(list) : `+${n}`,
-        long: S.person ? `${yearsOf(list)}, place not known` : `Place not known: ${people(n)}`,
-        title: S.person ? `${state}, place not known, ${yearsOf(list)}` : `${state}, place not known: ${people(n)}`,
-        on: S.pick?.in?.includes(key),
-        at: S.person ? { x: list[0].lon, y: Y(list[0].lat) } : null,
+        kind: s.areas[0].kind,
+        event: maybe ? s : null,
+        parts: maybe ? s.areas.map(keysOf) : [shapesOf(s)],
+        n: 1,
+        all: 1,
+        short: yearsOf(list),
+        long: yearsOf(list),
+        about: maybe ? "more than one place is possible" : "place not known",
+        title: maybe ? `${state} ${s.year}. More than one place is possible` : `${state}, place not known, ${yearsOf(list)}`,
+        on: maybe ? S.pick?.event === s : !!S.pick?.in?.includes(key) || list.includes(S.pick?.event),
+        stop: true,
+        maybe,
+        at: point ? { x: point.lon, y: Y(point.lat) } : null,
       };
     });
+  }
+  // What the land says about the years and the filter that are on
+  function shadesNow() {
+    const now = [...made.now.values()];
+    const by = new Map();
+    for (const s of now) if (!torn(s)) for (const key of shapesOf(s)) by.set(key, (by.get(key) || new Set()).add(idOf(s)));
+    // Two shires of one country: the country is certain, the shire isn't, so nothing is shaded for it but the stripes.
+    return {
+      tint: new Map([...by].map(([key, set]) => [key, S.person ? 2 : shadeFor(set.size)])),
+      hatch: new Set([...now.filter(torn).flatMap(shapesOf).filter((key) => !by.has(key)), ...[told()].filter((s) => s && torn(s)).flatMap(shapesOf)]),
+      ours: new Set(now.filter((s) => s.shown && !torn(s)).flatMap((s) => (s.areas.length ? shapesOf(s) : [regionOf(s)]))),
+    };
   }
   function drawMap(keep) {
     if (!map || S.list) return;
     const route = S.person ? routeOf(made.base) : null;
-    const states = new Set(made.base.filter((s) => s.mapped).map(regionOf));
     const only = S.pick?.in && made.chosen.stops[0];
-    const asked = only && (S.pick.in[0] === only.state + ONLY || S.pick.in[0] === only.state) ? regionOf(only) : S.pick?.event?.precision === "state" ? regionOf(S.pick.event) : "";
+    const area = only && only.areas.find((a) => S.pick.in[0] === a.name + ONLY);
+    const asked = area ? area.shapes.map((x) => x.join("|")) : only && S.pick.in[0] === only.state ? [regionOf(only)] : [];
     map.update(
       {
         marks: marksAt,
         legs: (level, marks) => (route ? legsBetween(route, marks, gapText).map((l) => ({ ...l, dim: S.year != null && (l.sail ?? l.to.stops?.[0]?.year ?? 0) > S.year })) : []),
         notes: notesNow(),
-        ours: states,
-        shaded: new Set(made.base.filter((s) => s.precision === "state").map(regionOf)),
-        chosen: asked,
+        ...shadesNow(),
+        chosen: new Set(told() ? shapesOf(told()) : asked),
       },
       { keep },
     );
-    const lost = made.base.filter((s) => !s.mapped && ranged(s)).length;
+    paintWay();
+    const lost = made.base.filter((s) => !s.shown && ranged(s)).length;
     const button = $("[data-unmapped]", node);
     button.hidden = !lost;
     button.textContent = `${plural(lost, "event")} not on the map`;
     button.setAttribute("aria-pressed", String(!!S.pick?.unmapped));
     const none = $(".placesnone", node);
+    const why = S.hidden ? "hidden" : chips.now;
     none.hidden = !!made.shown.length;
-    if (!made.shown.length && none.now !== chips.now) (none.now = chips.now), none.replaceChildren(nothing());
+    if (!made.shown.length && none.now !== why) (none.now = why), none.replaceChildren(nothing());
   }
-  function fit({ animate = true, pick = false } = {}) {
+  // An event known only by an area is looked for in the middle of it, or in all of it.
+  const pointsOf = (list) => list.flatMap((s) => (s.mapped ? [s] : map.middlesOf(s)));
+  function fit({ animate = true, pick = false, every = false } = {}) {
     if (!map) return;
-    let points = (pick && made.chosen ? made.chosen.stops : made.shown).filter((s) => s.mapped);
-    if (!points.length) points = (S.person ? made.base : events()).filter((s) => s.mapped);
-    const known = points.filter(isSpot);
-    let list = known.length ? known : points;
-    // One record far away should not shrink the whole map.
-    if (!S.person && !pick) {
+    const some = pick && made.chosen?.stops.length ? made.chosen.stops : S.person || made.shown.length ? made.shown : [];
+    const asked = some.length ? some : S.person ? made.base : events();
+    const known = asked.filter(isSpot);
+    let list = known;
+    if (S.person && !pick) list = [...asked.flatMap((s) => (s.mapped ? [s] : map.framesOf(s))), ...asked.map(portOf).filter(Boolean)];
+    else if (!known.length) {
+      // An area that was opened is shown by itself, not with the other places its events may belong to.
+      const names = pick && S.pick?.in ? S.pick.in.filter((k) => k.endsWith(ONLY)).map((k) => k.replace(ONLY, "")) : [];
+      list = asked.flatMap((s) => map.framesOf(names.length ? { areas: s.areas.filter((a) => names.includes(a.name)) } : s));
+      if (!list.length) list = asked.filter((s) => s.mapped);
+      if (!list.length) list = events().filter(isSpot);
+    } else if (!pick && !every) {
+      // The page opens where most of the family was, on one side of the ocean, and one record far away doesn't shrink the whole map.
+      const sides = [...grouped(list, sideOf).values()].sort((a, b) => b.length - a.length);
+      if (sides[0].length / list.length > 0.6) list = sides[0];
       const n = new Map();
-      for (const s of list) n.set(s.state, (n.get(s.state) || 0) + 1);
-      const main = list.filter((s) => n.get(s.state) / list.length >= 0.02);
+      for (const s of list) for (const key of new Set([s.state, `in ${s.country}`])) n.set(key, (n.get(key) || 0) + 1);
+      const main = list.filter((s) => n.get(s.state) / list.length >= 0.02 || (s.country !== "United States" && n.get(`in ${s.country}`) > 2));
       if (main.length) list = main;
     }
-    const all = S.person ? [...points, ...points.map(portOf).filter(Boolean)] : list;
-    map.show(all, { pad: narrow.matches ? (S.person ? 58 : 34) : S.person ? 90 : 56, most: known.length ? (pick ? 160 : 90) : 34, animate });
+    map.show(list, { pad: narrow.matches ? (S.person ? 58 : 34) : S.person ? 90 : 56, most: known.length ? (pick ? 160 : 90) : 60, animate, whole: !S.person && !pick });
   }
-  const spotOf = (s) => ({ x: s.lon, y: Y(s.lat) });
   function reveal(list) {
-    const points = list.filter((s) => s.mapped);
-    if (!map || !points.length || map.sees(points, 24)) return;
-    const { x, y } = spotOf(points[0]);
-    map.camera.reveal(x, y, { margin: narrow.matches ? 48 : 90 });
+    const points = map ? pointsOf(list) : [];
+    if (!points.length || map.sees(points, 24)) return;
+    const [p] = points;
+    // Just past the edge the map moves a little; from the other side of the ocean the event comes to the middle.
+    const { w, h } = map.camera.size();
+    map.camera.reveal(p.x ?? p.lon, p.y ?? Y(p.lat), { margin: map.sees([p], -160) ? (narrow.matches ? 48 : 90) : Math.min(w, h) * 0.4 });
   }
+  // The other side of the ocean, when nothing of it is in view: a way over at the edge of the map
+  const way = $(".placesway", node);
+  function paintWay() {
+    if (!map || S.list) return;
+    const list = [...made.now.values()].filter((s) => s.mapped);
+    const { w } = map.camera.size();
+    const c = map.camera.get();
+    const away = [...grouped(list, sideOf)].filter(([, all]) => !map.sees(all, 0)).sort((a, b) => b[1].length - a[1].length)[0];
+    way.hidden = !away || !w || S.hidden;
+    if (way.hidden) return;
+    const [name, all] = away;
+    const right = all[0].lon * c.k + c.x > w / 2;
+    const n = peopleIn(all).size;
+    const now = `${name}|${n}|${right}`;
+    way.go = all;
+    if (way.now === now) return;
+    way.now = now;
+    way.classList.toggle("left", !right);
+    way.innerHTML = String(html`${!right && icon("arrow-left")}<span>${name} <span class="soft">${n}</span></span>${right && icon("arrow-right")}`);
+    way.setAttribute("aria-label", `Go to ${name}, ${people(n)}`);
+  }
+  way.onclick = () => {
+    const spots = way.go.filter(isSpot);
+    map.show(spots.length ? spots : way.go, { pad: narrow.matches ? 44 : 72, most: 40, whole: true });
+    map.node.focus({ preventScroll: true });
+  };
   function nothing() {
+    if (S.hidden) {
+      const box = el(html`<div class="empty">${quietArt("places")}<h2 class="subheading">Places of living people aren’t shown</h2><p class="soft">We keep them private.</p><div class="buttons"><button type="button" class="btn">Show everyone else</button></div></div>`);
+      $("button", box).onclick = () => visit(null, { person: "", map: "" });
+      return box;
+    }
     const list = parts();
     const box = el(html`<div class="empty">${quietArt("places")}<h2 class="subheading">Nothing recorded here</h2><p class="soft">${list.length ? `The filter is set to ${list.map(([l]) => l).join(", ")}.` : "No event has a place yet."}</p><div class="buttons"></div></div>`);
     const last = list.at(-1);
@@ -600,7 +737,9 @@ function build(root, args, saved) {
         <li>${pin("one")}<span>The town or place is known</span></li>
         <li>${pin("one area")}<span>Approximate: only the county or area is known</span></li>
         <li>${pin("one open")}<span>Uncertain: we’re not sure about the person or the event yet</span></li>
-        <li><span class="keyshade" aria-hidden="true"></span><span>Some records name only the state</span></li>
+        <li><span class="keyshade" aria-hidden="true"><i></i><i></i><i></i></span><span>Colored area: we only know the state, region or country. Darker is more people: 1 to 4, 5 to 14, 15 or more</span></li>
+        <li><span class="keyshade maybe" aria-hidden="true"></span><span>Striped area: one of two or more possible places</span></li>
+        <li><b aria-hidden="true">+19</b><span>19 more people, exact place not known</span></li>
         <li><span class="keyline" aria-hidden="true"></span><span>From one recorded place to the next. The route is not recorded</span></li>
       </ul><ul class="keyfamilies">${SITE.branches.map(([, name], i) => html`<li><span class="swatch f${(i % 4) + 1}"></span><span>${name}</span></li>`)}<li><span class="swatch keyboth"></span><span>Several families</span></li></ul>
       <p class="soft small">A number counts people. Borders are today’s, from <a class="link" href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a> and the US Census Bureau.</p></div>`),
@@ -609,15 +748,33 @@ function build(root, args, saved) {
   }
 
   // ---------- One event, in the panel and in the list
+  const kindIn = (list, key) => list.flatMap((s) => s.areas).find((a) => a.name + ONLY === key)?.kind || "state";
   const inPlace = (s, short) => {
-    if (!s.mapped) return S.pick?.unmapped ? curl(s.place) : html`${curl(s.place)} <span class="soft">(not on the map)</span>`;
-    if (s.precision === "state") return `${s.state}, place not known`;
-    return curl(short ? s.place.replace(`, ${s.state}`, "") : s.place);
+    if (!s.shown) return S.pick?.unmapped ? curl(s.place) : html`${curl(s.place)} <span class="soft">(not on the map)</span>`;
+    if (s.precision === "state") return / or |\//.test(s.place) || s.areas[0]?.name !== s.place.split(", ")[0] ? curl(s.place) : `${curl(s.place)}, place not known`;
+    return curl(short && s.state ? s.place.replace(`, ${s.state}`, "") : s.place);
   };
+  // How well the place is known, in one line
+  const howWell = (s) => {
+    const town = townOf(s);
+    if (town) return `We haven’t put ${curl(town)} on the map yet`;
+    return s.precision === "area" ? "Only the county or area is known, so the marker is approximate" : s.only || PRECISION[s.precision];
+  };
+  const LOOSE = { Probable: "only probable", Conditional: "not confirmed yet", Speculative: "only possible", Unresolved: "still open" };
+  function whyUnsure(p) {
+    if (p.proven) return "We’re not sure about this event yet.";
+    const weak = weakLink(p.id);
+    // A father and a son of one name are told apart by the year.
+    const same = weak && bare(P[weak].short) === bare(p.short);
+    const through = weak ? `the link through ${curl(bare(P[weak].short))}${same ? ` (${datesOf(P[weak]).split(", ")[0]})` : ""} is ${LOOSE[P[weak].status] || "still open"}` : "";
+    const self = p.sex === "F" ? "herself" : p.sex === "M" ? "himself" : "";
+    if (isStrong(p) && weak) return `We’re ${p.status === "Confirmed" ? "sure" : "fairly sure"} about ${curl(p.first)}${self && ` ${self}`}, but ${through}.`;
+    return `We’re not sure yet that ${curl(p.first)} belongs in this tree. ${curl(SITE.display.evidenceNote?.[p.id] || levelText(p.status))}${through && ` And ${through}${P[weak].status === p.status ? " too" : ""}.`}`;
+  }
   const details = (s) => {
     const p = P[s.person];
     const place = s.mapped && s.full !== s.place && !/state only/.test(s.full) && s.full;
-    return html`<div class="placetext"><p>${curl(s.text)}</p>${s.precision !== "place" && html`<p class="soft small">${s.precision === "area" ? "Only the county or area is known, so the marker is approximate" : PRECISION[s.precision]}.</p>`}${place && html`<p class="soft small">Recorded as ${curl(place)}</p>`}${s.lead && html`<p class="soft small">${p.proven ? "We’re not sure about this event yet." : `We’re not sure yet that ${curl(p.first)} belongs in this tree. ${evidence(p).text}`}</p>`}${sourceFold(s.sources)}</div>`;
+    return html`<div class="placetext"><p>${curl(s.text)}</p>${s.precision !== "place" && html`<p class="soft small">${howWell(s)}.</p>`}${place && html`<p class="soft small">Recorded as ${curl(place)}</p>`}${s.lead && html`<p class="soft small">${whyUnsure(p)}</p>`}${sourceFold(s.sources)}</div>`;
   };
   function entry(s, { who = true, where = true, open = false } = {}) {
     const p = P[s.person];
@@ -647,18 +804,18 @@ function build(root, args, saved) {
     }
     if (pick?.unmapped) {
       const list = made.chosen.stops.filter(ranged);
-      const vague = notesNow().filter((n) => n.n);
+      const vague = notesNow().filter((n) => n.all).sort((a, b) => b.n - a.n || b.all - a.all || a.state.localeCompare(b.state));
       return {
         name: "Not on the map",
         shut: "Close",
         images: [],
-        head: html`<h2 class="heading" tabindex="-1">${list.length ? `${plural(list.length, "event")} not on the map` : "Not on the map"}</h2>${list.length > 0 && html`<p class="soft">The records name more than one possible place, or none exact enough to point to.</p>`}`,
-        body: html`${vague.length ? part("Only the state is known", html`<ul>${vague.map((n) => html`<li><button type="button" class="pair" data-in="${n.key}"><span class="name">${n.state}</span><span>${people(n.n)}</span></button></li>`)}</ul>`) : ""}${list.length ? part("Not on the map", entries(list, { who: !S.person })) : ""}`,
+        head: html`<h2 class="heading" tabindex="-1">${list.length ? `${plural(list.length, "event")} not on the map` : "Not on the map"}</h2>${list.length > 0 && html`<p class="soft">The records don’t name a place we could point to.</p>`}`,
+        body: html`${list.length ? html`<section class="section">${entries(list, { who: !S.person })}</section>` : ""}${vague.length ? part("On the map as a colored area", html`<p class="soft">We only know the state, region or country.</p><ul>${vague.map((n) => html`<li><button type="button" class="pair" data-in="${n.key}"><span class="name">${n.state}</span><span>${countText(n)}</span></button></li>`)}</ul>`) : ""}`,
       };
     }
     if (pick) {
       const all = made.chosen.stops;
-      const title = pick.in.length === 1 && pick.level == null ? pick.in[0].replace(ONLY, "") : all.length ? nameOf(all) : pick.in[0];
+      const title = pick.in.length === 1 && pick.level == null ? pick.in[0].replace(ONLY, "") : all.length && all.every(torn) ? eitherOf(all[0]) : all.length ? nameOf(all) : pick.in[0];
       const [short, ...rest] = title.split(", ");
       const list = all.filter((s) => made.now.has(s.n));
       const live = list.filter((s) => made.liveSet.has(s.n));
@@ -667,23 +824,29 @@ function build(root, args, saved) {
       const states = [...new Set(all.map((s) => s.state))];
       const only = pick.in[0].endsWith(ONLY);
       const area = !only && all.length && all.every((s) => s.precision === "area");
-      const count = S.year != null ? `${people(peopleIn(list).size)} in ${S.year}${old.length ? ", from the last recorded place" : ""}` : list.length ? `${people(peopleIn(list).size)}, ${plural(list.length, "event")}, ${yearsOf(list)}` : "";
+      // Of an area, first what was recorded there, then what only may have been
+      const here = only ? pick.in[0].replace(ONLY, "") : "";
+      const maybe = here ? live.filter((s) => possibly(s, here)) : [];
+      const sure = live.filter((s) => !maybe.includes(s));
+      const tally = countIn(list, here);
+      const count = S.year == null && maybe.length ? `${tally.n ? `${people(tally.n)}, ${plural(sure.length, "event")}, ${yearsOf(sure)}` : ""}` : S.year != null ? `${people(peopleIn(list).size)} in ${S.year}${old.length ? ", from the last recorded place" : ""}` : list.length ? `${people(peopleIn(list).size)}, ${plural(list.length, "event")}, ${yearsOf(list)}` : "";
       const near = rest.join(", ") || (states.length === 1 && states[0] !== short ? states[0] : "");
       const names = new Set([...all.map((s) => s.place), ...(pick.level == null ? [pick.in[0]] : [])]);
       return {
         name: title,
         shut: "Close",
         images: photosIn(names),
-        head: html`<h2 class="heading" tabindex="-1">${curl(short)}</h2>${near && html`<p class="soft">${curl(near)}</p>`}${only && html`<p class="soft">Only the state is known, not the place in it</p>`}${area && html`<p class="soft">Only the county or area is known</p>`}<p class="soft">${count}</p>`,
+        head: html`<h2 class="heading" tabindex="-1">${curl(short)}</h2>${near && html`<p class="soft">${curl(near)}</p>`}${only && (sure.length || !maybe.length) && html`<p class="soft">Only the ${kindIn(all, pick.in[0])} is known, not the place in it</p>`}${area && html`<p class="soft">Only the county or area is known</p>`}${count && html`<p class="soft">${count}</p>`}${maybe.length > 0 && tally.more > 0 && html`<p class="soft">${tally.n ? `${tally.more} more ${tally.more > 1 ? "people" : "person"}` : people(tally.more)} may have been here</p>`}`,
         body: html`${!S.list && made.chosen.spots > 1 ? html`<div class="buttons"><button type="button" class="btn" data-closer>${icon("plus")}Zoom in on these ${made.chosen.spots} places</button></div>` : ""}
-          ${live.length ? part(S.year != null ? `In ${S.year}` : "In date order", entries(live, { who: !S.person, where: !one && !only && (states.length === 1 ? "short" : true) })) : ""}
+          ${maybe.length ? [[sure, "Recorded in"], [maybe, "Possibly"]].map(([some, word]) => some.length > 0 && part(html`${word} ${curl(here)} <span class="soft">(${some.length})</span>`, entries(some, { where: true }))) : ""}
+          ${live.length && !maybe.length ? part(S.year != null ? `In ${S.year}` : "In date order", entries(live, { who: !S.person, where: !one && !only && (states.length === 1 ? "short" : true) })) : ""}
           ${old.length ? part("Earlier", html`<ul>${old.sort((a, b) => b.year - a.year).map(lastly)}</ul>`) : ""}
           ${!list.length ? html`<section class="section"><p class="soft">${all.length ? "Nothing here in these years." : "Nothing here with this filter."}</p></section>` : ""}`,
       };
     }
     if (p) {
       const { sorted } = routeOf(made.base);
-      const lost = sorted.filter((s) => !s.mapped).length;
+      const lost = sorted.filter((s) => !s.shown).length;
       return {
         name: p.name,
         shut: "Show everyone again",
@@ -749,7 +912,7 @@ function build(root, args, saved) {
     if (!b) return;
     if ("shut" in b.dataset) shut();
     if (b.dataset.person) visit(null, { person: b.dataset.person, map: "", view: "" });
-    if (b.dataset.in) visit({ in: [b.dataset.in] });
+    if (b.dataset.in) visit({ in: b.dataset.in.split("+") });
     if ("closer" in b.dataset) {
       auto = false;
       map.show(made.chosen.stops.filter(isSpot), { pad: narrow.matches ? 40 : 90, most: 1200 });
@@ -763,23 +926,27 @@ function build(root, args, saved) {
 
   // ---------- The list
   function groupsOf(list) {
-    const by = (items, key) => {
-      const m = new Map();
-      for (const s of items) m.set(key(s), [...(m.get(key(s)) || []), s]);
-      return [...m];
-    };
+    const by = (items, key) => [...grouped(items, key)];
     if (S.byTime) return by([...list].sort(inOrder), (s) => decade(s.year)).map(([d, items]) => ({ title: `${d}s`, items: [{ items }] }));
     const most = (a, b) => b[1].length - a[1].length || String(a[0]).localeCompare(String(b[0]));
-    const states = by(list.filter((s) => s.mapped), (s) => s.state).sort(most);
-    const off = list.filter((s) => !s.mapped);
+    // Two states, or a state and "Europe". Two counties of one state stay in their state.
+    const split = (s) => torn(s) && !(s.areas.length > 1 && s.state);
+    const states = by(list.filter((s) => s.shown && !split(s)), (s) => s.state || s.place).sort(most);
+    const several = by(list.filter(split), (s) => (s.areas.length > 1 ? s.areas.map((a) => a.name).sort().join(" or ") : s.place)).sort(most);
+    const off = list.filter((s) => !s.shown);
     return [
-      ...states.map(([state, items]) => ({
-        title: state === items[0].country || items[0].country === "United States" ? state : `${state}, ${items[0].country}`,
-        part: state,
-        items: by(items, (s) => (s.precision === "state" ? "" : countyOf(s) || s.place.replace(`, ${s.state}`, "")))
-          .sort((a, b) => !a[0] - !b[0] || most(a, b))
-          .map(([name, inside]) => ({ title: name || "Place not known", part: name ? (countyOf(inside[0]) ? `${name}, ${state}` : inside[0].place) : state + ONLY, items: inside.sort(inOrder) })),
-      })),
+      ...states.map(([state, items]) => {
+        const { country } = items[0];
+        const groups = by(items, (s) => (s.precision === "state" ? (!s.state || s.areas[0]?.name === s.place.split(", ")[0] && s.areas[0].name === state ? "" : s.place.replace(`, ${state}`, "")) : countyOf(s) || s.place.replace(`, ${s.state}`, "")));
+        return {
+          title: !country || !items[0].state || state === country || country === "United States" ? state : `${state}, ${country}`,
+          part: state,
+          items: groups
+            .sort((a, b) => !a[0] - !b[0] || most(a, b))
+            .map(([name, inside]) => ({ title: name || (groups.length > 1 ? "Place not known" : ""), part: name ? (countyOf(inside[0]) ? `${name}, ${state}` : inside[0].place) : items[0].state ? state + ONLY : state, items: inside.sort(inOrder) })),
+        };
+      }),
+      several.length && { title: "More than one possible place", items: several.map(([title, items]) => ({ title, part: [...new Set(items.map((s) => s.place))].join("+"), items: items.sort(inOrder) })) },
       off.length && { title: "Not on the map", items: [{ items: off.sort(inOrder) }] },
     ].filter(Boolean);
   }
@@ -793,18 +960,20 @@ function build(root, args, saved) {
   let listNow = "";
   function drawList() {
     const list = [...made.now.values()];
-    const head = el(html`<header class="placeshead"><h2 class="subheading">${S.year != null ? `${people(peopleIn(list).size)} in ${S.year}` : `${plural(list.length, "event")}, ${people(peopleIn(list).size)}`}</h2></header>`);
-    const place = (s) => (S.byTime || !s.mapped ? inPlace(s) : inPlace(s, true));
+    const on = [S.person && `Places of ${curl(P[S.person].short)}`, ...(S.person ? parts().slice(1) : parts()).map(([l]) => l)].filter(Boolean).join(", ");
+    const head = el(html`<header class="placeshead">${on && html`<p class="onpaper">${on}</p>`}<h2 class="subheading">${S.year != null ? `${people(peopleIn(list).size)} in ${S.year}` : `${plural(list.length, "event")}, ${people(peopleIn(list).size)}`}</h2></header>`);
+    const place = (s) => (S.byTime || !s.shown ? inPlace(s) : inPlace(s, true));
     const row = (s, single) =>
       html`<li><button type="button" data-event="${s.n}"><span class="year">${s.year}</span><span class="name">${curl(P[s.person].short)}</span><span class="did">${S.year != null && !made.liveSet.has(s.n) ? `Last recorded here in ${s.year}` : what(s)}${!single && html`<span class="soft">, ${place(s)}</span>`}</span></button></li>`;
     const text = String(
       html`${groupsOf(list).map((g) => html`<section><h3 class="subheading">${g.part ? html`<button type="button" data-in="${g.part}">${g.title}</button>` : g.title}<span class="soft">${g.items.reduce((n, x) => n + x.items.length, 0)}</span></h3>${g.items.map((x) => {
-        const single = new Set(x.items.map((s) => s.place)).size === 1 && !S.byTime && x.items[0].mapped;
+        const single = new Set(x.items.map((s) => s.place)).size === 1 && !S.byTime && x.items[0].shown && !!x.title;
         return html`${x.title && html`<h4>${thumb(x.items, x.part)}<button type="button" data-in="${x.part}">${curl(single && x.items[0].precision !== "state" ? x.items[0].place.replace(`, ${x.items[0].state}`, "") : x.title)}</button><span class="soft">${x.items.length}</span></h4>`}<ul>${x.items.map((s) => row(s, single))}</ul>`;
       })}</section>`)}`,
     );
     if (text === listNow) return;
     listNow = text;
+    if (S.hidden) return listBox.replaceChildren(nothing());
     const order = segmented({ label: "Group by", options: [{ value: "place", label: "By place" }, { value: "time", label: "By decade" }], value: S.byTime ? "time" : "place", onChange: (v) => setParams({ by: v === "time" ? "time" : "" }) });
     const focused = listBox.contains(document.activeElement) && document.activeElement.closest(".seg");
     head.append(order);
@@ -817,7 +986,7 @@ function build(root, args, saved) {
   listBox.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (b?.dataset.event) visit({ event: stops[b.dataset.event] });
-    if (b?.dataset.in) visit({ in: [b.dataset.in] });
+    if (b?.dataset.in) visit({ in: b.dataset.in.split("+") });
   });
 
   // ---------- The years
@@ -891,7 +1060,7 @@ function build(root, args, saved) {
       year: S.year,
       title: S.year != null ? String(S.year) : S.range ? S.range.join("–") : all.length ? [...new Set([Math.min(...all), Math.max(...all)])].join("–") : "",
       says: step
-        ? html`<button type="button" data-event="${step.n}">${what(step)}, <span class="name">${curl(P[step.person].short)}</span>${!step.mapped && html`, not on the map`}</button>`
+        ? html`<button type="button" data-event="${step.n}">${what(step)}, <span class="name">${curl(P[step.person].short)}</span>${!step.shown && html`, not on the map`}</button>`
         : S.year != null
           ? html`<span>${S.person ? plural(now, "event") : `${people(peopleIn(list).size)}, ${plural(now, "event")}`}</span>`
           : html`<span>${plural(count, "event")}</span>`,
@@ -919,9 +1088,6 @@ function build(root, args, saved) {
     mark(typesButton, S.types.length);
     filterButton.setAttribute("aria-label", "Filter");
     views.value = S.list ? "list" : "map";
-    flip.innerHTML = String(icon(S.list ? "map" : "list"));
-    flip.setAttribute("aria-label", S.list ? "Show the map" : "Show the list");
-    flip.dataset.tip = S.list ? "Map" : "List";
     node.classList.toggle("as-list", S.list);
     paintTime();
     const opened = mapBox.hidden && !S.list;
@@ -947,11 +1113,11 @@ function build(root, args, saved) {
       auto = false;
       const { k } = S.map;
       map.camera.moveTo({ k, x: w / 2 - S.map.lon * k, y: h / 2 - Y(S.map.lat) * k }, { animate: !first });
-    } else if (!S.map && (first || S.person !== before.person || (!S.pick && before.pick) || S.pick?.in?.join() !== before.pick?.in?.join())) {
+    } else if (!S.map && (first || S.person !== before.person || S.hidden !== before.hidden || (!S.pick && before.pick) || S.pick?.in?.join() !== before.pick?.in?.join())) {
       if (!map.camera.size().w) return void requestAnimationFrame(() => map && place({ before, first, reason }));
       auto = true;
       fit({ animate: !first, pick: !!S.pick && !S.pick.unmapped });
-    } else if (made.shown.some((s) => s.mapped) && !map.sees(made.shown.filter((s) => s.mapped))) fit();
+    } else if (made.shown.some((s) => s.mapped) && !map.sees(made.shown.filter((s) => s.mapped))) fit({ every: true });
     if (S.pick && made.chosen && pathOf(S.pick) !== pathOf(before.pick)) {
       const list = made.chosen.stops;
       requestAnimationFrame(() => map && !first && reveal(list));
@@ -997,10 +1163,19 @@ function build(root, args, saved) {
   addEventListener("resize", resized);
   const leaving = () => keepCamera(true);
   addEventListener("pagehide", leaving);
+  const SHEET = [968, 580]; // the room on a sheet, as in js/print.js
   const onPrint = (e) => {
     if (S.list || !map) return;
-    const { copy, box } = map.figure();
-    e.detail.sheets.push({ title: S.person ? `Places of ${curl(P[S.person].short)}` : "Places", sub: [...parts().map(([l]) => l), S.year].filter(Boolean).join(", "), figure: copy, box });
+    const title = S.person ? `Places of ${curl(P[S.person].short)}` : "Places";
+    const about = [...parts().slice(S.person ? 1 : 0).map(([l]) => l), S.year];
+    const sheet = ({ copy, box }, side) => e.detail.sheets.push({ title, sub: [...about, side].filter(Boolean).join(", "), figure: copy, box });
+    // Paper gets every place. What the screen shows comes first if the reader chose it, then a sheet for each side of the ocean.
+    const all = [...made.now.values()].flatMap((s) => (s.mapped ? [s] : (S.person ? map.framesOf(s) : map.middlesOf(s)).map(({ x, y }) => ({ lon: x, lat: latOf(y), country: s.country }))));
+    const whole = all.every((s) => map.sees([s], 0));
+    if ((whole && !narrow.matches) || S.pick || !auto) sheet(map.figure(null, ...SHEET));
+    if (whole && !narrow.matches) return;
+    const sides = S.person ? [["", all]] : [...grouped(all, sideOf)].sort((a, b) => b[1].length - a[1].length);
+    for (const [side, list] of sides) sheet(map.figure(list, ...SHEET), sides.length > 1 ? side : "");
   };
   document.addEventListener("printout", onPrint);
 
@@ -1017,7 +1192,7 @@ function build(root, args, saved) {
     leave: () => ({ scroll: listBox.scrollTop, panel: panel.scrollTop }),
     again() {
       visit(null, { person: "", map: "", view: "", at: "", years: "" });
-      showEverything();
+      showEverything(false);
     },
     close() {
       stopFilter();

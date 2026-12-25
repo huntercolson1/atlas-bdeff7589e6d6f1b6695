@@ -171,6 +171,7 @@
   .glance .beads .row.head .n { display: none; }
   .glance .bead { min-width: 9px; }
   .glance .bead.many { min-width: 18px; }
+  .glance .wash { font-size: 12px; letter-spacing: -0.3px; }
   .glance .washes { --label: 100px; }
   .glance .work { --label: 144px; --end: 44px; }
   .glance .work .row { padding-top: 4px; padding-bottom: 4px; }

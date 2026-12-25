@@ -11,7 +11,7 @@ import { Y, countyOf, createMap, gather, hue, isSpot, loadBase, nameOf, portOf }
 import { brush } from "./brush.js";
 import { named } from "./people.js";
 import { params, parse, setParams } from "./router.js";
-import { empty, menu, segmented, lost } from "./ui.js";
+import { empty, menu, printPage, segmented, lost } from "./ui.js";
 import { docKey, picture } from "./viewer.js";
 import { kinship } from "./you.js";
 
@@ -83,7 +83,7 @@ function weddings(p, id) {
     .slice(0, 2)
     .map((w) => ({ word: "Married", type: "Marriage", ...w }));
 }
-const WEIGHT = { Migration: 0, Military: 1, Civic: 2, Property: 3, Residence: 4, Estate: 4, Other: 5, Census: 6, Family: 7 };
+const WEIGHT = { Community: 5, Migration: 0, Military: 1, Civic: 2, Property: 3, Residence: 4, Estate: 4, Other: 5, Census: 6, Family: 7 };
 // "Crescentia Obermeier’s papers name her father Johann" is about her, so it is no place in his life.
 const aboutOther = (p, text) => {
   const who = p.surname && new RegExp(`^(?:[\\p{L}-]+ )?(\\p{Lu}[\\p{L}.]+) ${p.surname}\\b`, "u").exec(text)?.[1];
@@ -457,12 +457,14 @@ function build(root, id, saved) {
     const near = clamp(W / 9, 40, 96);
     const shapes = (s) => s.states.map((r) => outlines.get(`${r.name}|${r.country}`)?.box).filter(Boolean);
     const own = (s) => [...s.spots.map(place), ...s.ports.map(dot), ...shapes(s)];
-    const all = steps.flatMap(own);
+    // At the opening the map shows one dot for each person, so it frames those. At the end the voyages are drawn too.
+    const all = located.map((s) => place(s.anchor));
     const whole = viewOf(all.length ? all : stops.filter(isSpot).map((s) => dot({ x: s.lon, y: Y(s.lat) })), near);
     views = [whole];
     // Someone without a place keeps the map where it was.
     for (const s of steps) views.push(own(s).length ? viewOf(own(s), near) : views.at(-1));
-    views.push(whole);
+    const quays = steps.flatMap((s) => s.ports.map(dot));
+    views.push(quays.length ? viewOf([...all, ...quays], near) : whole);
     paths = views.slice(1).map((v, i) => (v === views[i] ? () => v : flight(views[i], v)));
   }
   const cameraAt = (at) => {
@@ -620,30 +622,40 @@ function build(root, id, saved) {
   }
 
   // ---------- Where the reader is
-  let tops = []; // [top, bottom] of every stop, down the page
-  let reading = 0; // the height on the screen that counts as "here"
-  let lead = 0; // how far under the edge a person is placed when jumped to
+  let tops = []; // where every stop begins, and until where it is read, down the page
+  let zone = 0; // the height of the window that is left for the words
+  let longest = 0; // how far the page can be scrolled
+  let held = null; // the person asked for, as long as the page stays where that put it
   let edgeTop = 0;
+  // The height in the window that counts as "here". Near both ends it moves to the edge of the window,
+  // so the first and the last have their turn too, and nobody needs empty space around them for it.
+  function reading(y) {
+    const rise = Math.min(zone * 0.27, longest / 2);
+    const fall = Math.min(zone * 0.63, longest / 2);
+    if (y < rise) return edgeTop + zone * (0.05 + (0.27 * y) / rise);
+    if (y > longest - fall) return edgeTop + zone * (0.32 + (0.63 * (y - longest + fall)) / fall);
+    return edgeTop + zone * 0.32;
+  }
   function measure() {
     [W, H] = [sight.clientWidth, sight.clientHeight];
     edgeTop = narrow.matches ? scene.getBoundingClientRect().height + parseFloat(getComputedStyle(scene).top) : parseFloat(getComputedStyle(scene).top);
     const bar = narrow.matches ? $(".nav")?.offsetHeight || 0 : 0;
-    const zone = innerHeight - edgeTop - bar;
-    reading = edgeTop + zone * 0.55;
-    lead = narrow.matches ? 16 : Math.min(120, zone * 0.13);
+    zone = innerHeight - edgeTop - bar;
+    longest = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    // The map sets off while the last lines about someone are read, and arrives with the next one.
     const box = (n) => {
       const r = n.getBoundingClientRect();
-      return [r.top + scrollY, r.bottom + scrollY];
+      return [r.top + scrollY, r.top + scrollY + r.height * 0.7];
     };
     const list = people.map(box);
-    const start = list[0][0];
-    tops = [[0, Math.max(start * 0.5, start - zone * 0.24)], ...list, box(ending)];
+    tops = [[0, list[0][0] * 0.6], ...list, box(ending)];
     if (W && H) aim();
     lay();
     inked = -1;
   }
   function wanted() {
-    const y = scrollY + reading;
+    if (held && Math.abs(scrollY - held.y) < 3) return held.i;
+    const y = scrollY + reading(clamp(scrollY, 0, longest));
     let i = tops.length - 1;
     while (i > 0 && y < tops[i][0]) i--;
     if (i === tops.length - 1) return i;
@@ -728,9 +740,11 @@ function build(root, id, saved) {
   // i: 0 for the first person on the page
   function visit(i, { focus = true, smooth = true } = {}) {
     const to = clamp(i, 0, count - 1);
-    const y = Math.max(0, tops[to + 1][0] - edgeTop - lead);
+    const y = clamp(Math.round(tops[to + 1][0] - edgeTop - (narrow.matches ? 16 : zone * 0.2)), 0, longest);
     const near = Math.abs(to + 1 - wanted()) < 1.6;
+    held = { i: to + 1, y };
     scrollTo({ top: y, behavior: smooth && near && !calm.matches ? "smooth" : "instant" });
+    scrolled(); // a page that fits the window has nothing to scroll
     if (focus) {
       $("h2", people[to]).focus({ preventScroll: true });
       say(`Generation ${steps[to].n} of ${count}, ${steps[to].p.name}`);
@@ -753,7 +767,7 @@ function build(root, id, saved) {
     menu(jump, steps.map((s, i) => ({ label: curl(bare(s.p.short)), note: s.p.living ? "Living" : yearLabel(s), checked: i === now, act: () => visit(i) })), { label: "Generations" });
   };
   node.addEventListener("click", async (e) => {
-    if (e.target.closest("[data-print]")) print();
+    if (e.target.closest("[data-print]")) printPage();
     if (e.target.closest("[data-share]")) (await import("./share.js")).share({ title: `The line to ${curl(bare(end.short))}` });
   });
   const keys = (e) => {
@@ -774,9 +788,11 @@ function build(root, id, saved) {
     const i = tops.length ? Math.floor(wanted()) : 0;
     const into = tops.length ? scrollY - tops[i][0] : 0;
     const turned = width && width !== node.clientWidth;
+    const asked = held && Math.abs(scrollY - held.y) < 3 && held.i;
     width = node.clientWidth;
     measure();
-    if (turned && i) scrollTo({ top: tops[i][0] + Math.min(into, 0), behavior: "instant" });
+    if (asked) visit(asked - 1, { focus: false, smooth: false });
+    else if (turned && i) scrollTo({ top: tops[i][0] + Math.min(into, 0), behavior: "instant" });
     kick();
   });
   for (const n of [node, sight]) watch.observe(n);
@@ -830,6 +846,7 @@ async function open(root, [id], saved) {
 
 export default {
   section: "family",
+  passing: true, // “Tree” in the menu opens the tree, not the line that was read last
   layout: "page",
   title: ([id]) => (P[id] ? `The line to ${curl(bare(P[id].short))}` : "Not found"),
   open,

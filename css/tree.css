@@ -38,9 +38,11 @@
 .node.dim .name { font-weight: 400; }
 .node.tinted .who::before { content: ""; position: absolute; z-index: -1; inset: 0 -8px -23px; border-radius: 6px; background: var(--key, transparent); }
 .node.tinted { mix-blend-mode: multiply; }
-.more { position: absolute; left: calc(100% + 6px); top: -12px; min-width: 30px; height: 24px; padding: 0 6px; border-radius: 6px; background: var(--page); box-shadow: 0 0 0 1px rgb(20 20 19 / 0.14); font: 500 13px/24px var(--font-sans); color: #4a4945; text-align: center; font-variant-numeric: tabular-nums; transition: background var(--quick), color var(--quick); }
+.more { position: absolute; left: calc(100% + 6px); top: -12px; min-width: 30px; height: 24px; padding: 0 6px; border-radius: 6px; background: var(--page); box-shadow: 0 0 0 1px rgb(20 20 19 / 0.14); font: 500 13px/24px var(--font-sans); color: #4a4945; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; transition: background var(--quick), color var(--quick); }
 .more::after { content: ""; position: absolute; inset: -6px; }
 @media (hover: hover) { .more:hover { background: var(--ink); color: var(--on-ink); } }
+.more.hits { background: var(--ink); box-shadow: none; color: var(--on-ink); }
+.more.none { color: var(--ink-soft); }
 .more.less { min-width: 24px; opacity: 0; }
 .less:focus-visible { opacity: 1; }
 @media (hover: hover) { .node:hover .less { opacity: 1; } }
@@ -122,6 +124,8 @@ button.pair { width: calc(100% + 2 * var(--space-2)); text-align: left; }
 .beyond .reach { opacity: 0; }
 .beyond circle { fill: var(--page); stroke: rgb(20 20 19 / 0.14); }
 @media (hover: hover) { .beyond:hover circle { fill: var(--fill); } }
+.beyond.hits circle { fill: var(--ink); stroke: none; } .beyond.hits text { fill: var(--on-ink); }
+.beyond.none text { fill: var(--ink-soft); }
 
 /* The timeline scrolls like a page */
 .stage[data-kind="time"] { overflow: auto; touch-action: pan-y; cursor: default; }
@@ -138,11 +142,13 @@ button.pair { width: calc(100% + 2 * var(--space-2)); text-align: left; }
 .group > header { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 4px 20px; }
 .group > header h2 { font-size: 16px; }
 .group > header .btn { font-weight: 400; }
-.now-living { padding: 0; }
-.now-living::before { display: none; }
-.now-living ul { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 var(--space-5); padding: 0 20px; }
+/* The living stand above the years, in a row with a name of its own. */
+.now-living { display: flex; align-items: baseline; gap: var(--space-4); padding: 0 20px; }
+.now-living[hidden], .now-living::before { display: none; }
+.now-living h2 { flex: none; font: 400 var(--ts)/28px var(--font-sans); color: var(--ink-soft); }
+.now-living ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
 .now-living .life { margin: 0; }
-.now-living .life button, .now-living .life .label { position: static; }
+.now-living .life button, .now-living .life .label { position: static; max-width: none; }
 .life { position: relative; margin: 0 calc(-1 * var(--space-5)); height: 28px; }
 .life button { position: absolute; inset: 0; width: 100%; }
 .life i { position: absolute; top: 13px; height: 3px; border-radius: 2px; background: var(--ink); }
@@ -151,6 +157,7 @@ button.pair { width: calc(100% + 2 * var(--space-2)); text-align: left; }
 .life i.till { -webkit-mask: linear-gradient(90deg, #000 40%, transparent); mask: linear-gradient(90deg, #000 40%, transparent); }
 .life i.from { -webkit-mask: linear-gradient(270deg, #000 40%, transparent); mask: linear-gradient(270deg, #000 40%, transparent); }
 .life .label { position: absolute; top: 4px; display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.life .label.over { padding: 0 4px; border-radius: var(--radius-s); background: var(--tint, var(--page)); }
 .life .dates { font: 400 13px/20px var(--font-sans); color: #4a4945; }
 @media (hover: hover) { .life button:hover { background: rgb(20 20 19 / 0.04); } }
 .life button:focus-visible { outline-offset: -2px; }
@@ -161,7 +168,8 @@ button.pair { width: calc(100% + 2 * var(--space-2)); text-align: left; }
 .life.dim .name { font-weight: 400; }
 
 .tabs[data-more] { -webkit-mask: linear-gradient(90deg, #000 calc(100% - var(--space-6)), transparent); mask: linear-gradient(90deg, #000 calc(100% - var(--space-6)), transparent); }
-.nobody { position: absolute; z-index: 9; left: 50%; bottom: var(--space-5); transform: translateX(-50%); display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); border-radius: var(--radius-l); background: var(--page); box-shadow: var(--float-small); white-space: nowrap; }
+.nobody { position: absolute; z-index: 9; left: 50%; bottom: var(--space-5); transform: translateX(-50%); display: flex; align-items: center; gap: var(--space-3); width: max-content; max-width: calc(100% - 2 * var(--gutter)); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); border-radius: var(--radius-l); background: var(--page); box-shadow: var(--float-small); }
+@media (min-width: 761px) { .has-panel .nobody { left: calc((100% - var(--panel)) / 2); max-width: calc(100% - var(--panel) - 2 * var(--gutter)); } }
 /* A phone in the hand. The families stay at the top, everything one changes floats under the thumb. */
 @media (max-width: 560px), (max-width: 760px) and (min-height: 481px) {
   .treepage.has-panel .tools, .treepage.has-panel .chips { padding-right: var(--gutter); }
@@ -174,6 +182,7 @@ button.pair { width: calc(100% + 2 * var(--space-2)); text-align: left; }
   .treepage .acts .btn.share { display: none; }
   .treepage .acts .filterbtn .count { position: absolute; right: -4px; top: -4px; }
   .nobody { bottom: calc(var(--space-7) + var(--space-4)); }
+  body:has(.treepage) .toast { bottom: calc(var(--tabbar) + var(--space-3) + var(--control-touch) + var(--space-3)); } /* above the tools */
   .key, .has-panel .key { justify-content: flex-start; padding: 0 var(--gutter) 8px; }
   .has-panel .stage[data-kind="time"] { margin-right: 0; }
   .node .name { font-size: 15px; line-height: 17px; text-wrap: balance; }
@@ -190,9 +199,10 @@ button.pair { width: calc(100% + 2 * var(--space-2)); text-align: left; }
   .group::before { inset: 0 -8px; }
   .lives { padding-bottom: calc(var(--space-7) + var(--space-5)); }
   .has-panel .lives { padding-bottom: 60dvh; }
-  .now-living ul { display: block; }
+  .now-living { padding: 0 12px; }
+  .now-living h2 { line-height: 44px; }
   .life { height: 44px; margin: 0 -8px; }
-  .now-living .life { display: flex; align-items: center; justify-content: flex-end; }
+  .life:not(.now-living *) .label { max-width: calc(100% - 24px); } .life .name, .life .dates { overflow: hidden; text-overflow: ellipsis; } .life .name { flex: none; max-width: 100%; }
   .life i { top: 30px; } .life.on i { top: 29px; }
   .life .label { top: 6px; }
 }
@@ -214,6 +224,12 @@ button.pair { width: calc(100% + 2 * var(--space-2)); text-align: left; }
   .treepage .acts .viewbtn { width: auto; padding: 0 var(--px); }
   .treepage .acts .viewbtn span { display: inline; }
 }
+/* An upright tablet: beside the panel the tools are pictures only, which leaves the families their names. */
+@media (min-width: 761px) and (max-width: 960px) {
+  .treepage.has-panel .acts > .btn { position: relative; width: var(--h); padding: 0; }
+  .treepage.has-panel .acts > .btn span:not(.count) { display: none; }
+  .treepage.has-panel .acts .filterbtn .count { position: absolute; right: 0; top: 0; }
+}
 /* A phone turned sideways: low, so one row of tools and a narrow panel at the right. */
 @media (min-width: 561px) and (max-width: 960px) and (max-height: 480px) {
   .treepage { --panel: calc(320px + var(--safe-side)); }
@@ -230,6 +246,7 @@ button.pair { width: calc(100% + 2 * var(--space-2)); text-align: left; }
 }
 @media (pointer: coarse) and (min-width: 561px) { .life { height: 44px; } .life i { top: 21px; } .life.on i { top: 20px; } .life .label { top: 12px; } }
 @media (pointer: coarse) {
+  .now-living h2 { line-height: 44px; }
   .now-living .life button { width: auto; min-width: 44px; height: 44px; }
   .zoom .btn { width: 44px; }
   .zoom .btn::after { inset: -4px 0; }

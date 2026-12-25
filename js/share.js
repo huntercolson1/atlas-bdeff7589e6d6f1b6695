@@ -8,7 +8,7 @@ import { brush, level } from "./brush.js";
 import { qrPath } from "./qr.js";
 import { params, parse } from "./router.js";
 import { SITE } from "./site.js";
-import { copyLink, dialog, menu, segmented, toast, upright } from "./ui.js";
+import { copyLink, dialog, menu, printPage, segmented, toast, upright } from "./ui.js";
 
 // ---------- What can be sent: what the reader is looking at first, the whole site last
 const RECORDS = { source: "This source", document: "This document", question: "This question", item: "This record", log: "This entry", notes: "This note" };
@@ -40,7 +40,8 @@ function choices({ person, title } = {}) {
     const place = part === "in" ? some(rest[0].split("+")) : P[of] ? `${curl(P[of].short)}, ${sentence(what).toLowerCase()} ${year}` : named;
     list.push({ value: "place", label: part === "in" ? "This place" : "This event", title: curl(place), url: pageLink(`#places/${part}/${rest.map(encodeURIComponent).join("/").replaceAll("%2B", "+")}`) }, view);
   } else if (!["saved"].includes(part) && !(["", "family", "home"].includes(page) && !params.size)) list.push(view);
-  return [...list, site];
+  const PAPER = { person: page === "person" && "This whole page", story: "The whole story", picture: "The picture and what it says", record: "This whole page", place: "This page", view: "This page" };
+  return [...list.map((x) => ({ ...x, paper: PAPER[x.value] })), site];
 }
 
 // A very long filter does not fit a code that a phone can still read; the link itself always works.
@@ -97,7 +98,7 @@ export function share(what) {
     box.classList.toggle("scanning", scanning);
     pick.hidden = scanning;
     card.innerHTML = String(html`${code && (!phone || scanning) && picture(code, now.title)}<div class="sharetext"><p class="name">${now.title}</p>${(scanning || now.sub) && html`<p class="soft">${scanning ? "Scan this with the other phone" : now.sub}</p>`}${!phone && html`<p class="soft small address">${raw(String(html`${shown(now.url)}`).replaceAll("/", "/<wbr>"))}</p>`}</div>`);
-    const paper = code && html`${button("print", "printer", "Print")}${button("save", "download", "Save picture")}`;
+    const paper = code && html`${button("print", "printer", "Print")}${button("save", "download", "Save QR code")}`;
     foot.innerHTML = String(
       scanning
         ? html`${button("back", "chevron-left", "Back")}${paper}`
@@ -127,9 +128,11 @@ export function share(what) {
     if (act === "save") save(now);
     if (act === "print")
       menu(b, [
-        { label: "One large card", act: () => printCards(now, 1) },
-        { label: "Sheet of eight cards", act: () => printCards(now, 8) },
-      ], { label: "Print" });
+        // What is on the page comes first. A card with nothing but the code is for a frame or a reunion table.
+        now.paper && { label: now.paper, icon: "printer", act: () => (box.close(), printPage()) },
+        { label: "One large card with the QR code", icon: "scan", act: () => printCards(now, 1) },
+        { label: "Eight small cards to cut out", icon: "scan", act: () => printCards(now, 8) },
+      ].filter(Boolean), { label: "Print" });
   };
 }
 
@@ -193,11 +196,15 @@ async function save({ title, sub, url }) {
   // A phone keeps pictures among its photographs, and only its own menu can put one there.
   const files = [new File([blob], name, { type: "image/png" })];
   if (touch.matches && navigator.canShare?.({ files })) return navigator.share({ files }).catch(() => {});
-  const a = el(html`<a download="${name}"></a>`);
-  a.href = URL.createObjectURL(blob);
+  // A link saves only when it is in the page, and beside an open sheet nothing can be pressed or heard. So both go into the sheet.
+  const place = $("dialog.sharebox[open]") || document.body;
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: name, hidden: true });
+  place.append(a);
   a.click();
+  a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   toast("QR code saved");
+  place.append($(".toast"));
 }
 
 // ---------- Paper: one card for a frame or an album, or eight to cut apart for a reunion table. Letter and A4.

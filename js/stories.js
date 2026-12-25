@@ -8,7 +8,7 @@ import { bare, cap, curl, placeName, plain, plural, words } from "./names.js";
 import { linker } from "./people.js";
 import { backLink, onParams, params, setParams } from "./router.js";
 import { SITE } from "./site.js";
-import { empty, sourceFold, sourceList, awaiting, lost } from "./ui.js";
+import { empty, printPage, sourceFold, sourceList, awaiting, lost } from "./ui.js";
 import { findImage, imageUrl, isRibbon } from "./viewer.js";
 
 export const cast = (s) => [...new Map(s.people.filter((id) => P[id]).map((id) => [P[id].person, P[id]])).values()];
@@ -155,9 +155,10 @@ function wordsOf(lines, i) {
 function cutOf(lines, i) {
   const [x, y, wide, tall] = lines[i].box;
   const close = [lines[i - 1], lines[i + 1]].some((l) => l && NOT_SHOWN.test(l.text));
+  const lean = close ? 0 : Math.abs(lines[i].tilt || 0) / 2; // a slanted line reaches higher at one end and lower at the other
   const left = Math.max(0, x);
-  const top = Math.max(0, y + tall * (close ? 0.06 : -0.08));
-  return { close, left, top, wide: Math.min(1, x + wide) - left, tall: Math.min(1, y + tall * (close ? 0.96 : 1.22)) - top };
+  const top = Math.max(0, y + tall * (close ? 0.06 : -0.08) - lean);
+  return { close, lean, left, top, wide: Math.min(1, x + wide) - left, tall: Math.min(1, y + tall * (close ? 0.96 : 1.22) + lean) - top };
 }
 // Where the small picture is missing, the window looks at the whole scan instead.
 document.addEventListener(
@@ -182,8 +183,8 @@ export function strip(image, i, { caption = "" } = {}) {
   // The box reaches a little into the lines above and below. A whole line on a tilted page needs more, unless someone living may stand beside it.
   const cut = cutOf(lines, i);
   const roomy = !form && !cut.close;
-  const top = y + height * (roomy ? -0.08 : 0.06);
-  const tall = height * (roomy ? 1.3 : 0.9);
+  const top = y + height * (roomy ? -0.08 : 0.06) - cut.lean;
+  const tall = height * (roomy ? 1.3 : 0.9) + 2 * cut.lean;
   const pieces = (form ? (work ? [form.name, form.work] : [form.long]) : [[0, 1]]).map(([from, to]) => {
     const [left, wide] = [x + from * width, (to - from) * width];
     // The window, seen from a picture that shows this part of the page
@@ -265,7 +266,11 @@ function read(root, s) {
     if (!where.has(name)) where.set(name, new Set());
     where.get(name).add(P[e.person].person);
   }
-  const mapped = people.filter((p) => p.person.stops.some((x) => x.mapped) && !p.living);
+  // In the order the story gets to them, then the rest
+  const told = plain([...s.text, ...s.parts.flatMap((x) => [x.title, ...[x.text].flat()])].filter((t) => typeof t === "string").join(" "));
+  const turn = (name) => ((i) => (i < 0 ? Infinity : i))(told.indexOf(plain(name.split(/,| County/)[0])));
+  const places = [...where.keys()].sort((a, b) => (turn(a) === turn(b) ? 0 : turn(a) - turn(b))).map((name) => html`<li>${name}</li>`);
+  const mapped = people.filter((p) => p.person.stops.some((x) => x.shown) && !p.living);
   const tell = linker(people);
   const { parts, used } = retold(s, tell);
   const images = s.images.map((id) => findImage(id)).filter((i) => i && !used.has(i.file));
@@ -273,7 +278,7 @@ function read(root, s) {
   const paragraphs = s.text.filter(Boolean).flatMap((t) => t.split(/\n+/));
   const main = el(html`<article class="page storypage">
     <header class="head">${backLink("Stories", "#stories")}<h1 class="title" tabindex="-1">${curl(s.title)}</h1><p class="when soft">${whenOf(s)}</p></header>
-    <div class="acts buttons noprint"><button type="button" class="btn" data-share>${icon("share")}Share</button></div>
+    <div class="acts buttons noprint"><button type="button" class="btn" data-share>${icon("share")}Share</button><button type="button" class="btn" data-print>${icon("printer")}Print</button></div>
     <div class="body" data-gallery>
       ${artBox(s, { told: true })}
       ${lost("This story")}
@@ -284,13 +289,14 @@ function read(root, s) {
     </div>
     <aside>
       ${people.length > 0 && html`<section class="section"><h2>People in this story</h2>${people.slice(0, FEW).map(row)}${people.length > FEW && html`<details class="fold"><summary>${icon("chevron-right")}${people.length - FEW} more</summary>${people.slice(FEW).map(row)}</details>`}${people.some((p) => !isStrong(p)) && html`<p class="soft small">The word beside the dates says how sure we are of the link from that person to their child.</p>`}</section>`}
-      ${where.size > 0 && html`<section class="section"><h2>Places in the records</h2><ul class="plain">${[...where.keys()].map((name) => html`<li>${name}</li>`)}</ul></section>`}
+      ${where.size > 0 && html`<section class="section"><h2>Places in the records</h2><ul class="plain">${places.slice(0, FEW)}</ul>${places.length > FEW && html`<details class="fold noprint"><summary>${icon("chevron-right")}${places.length - FEW} more</summary><ul class="plain">${places.slice(FEW)}</ul></details>`}</section>`}
       ${mapped.length > 0 && html`<section class="section noprint"><h2>On the map</h2>${mapped.slice(0, 4).map((p) => html`<a class="pair" href="#places?person=${p.person.id}"><span>Where ${curl(p.short)} lived</span></a>`)}</section>`}
-      ${s.sources.length > 0 && html`<section class="section"><h2>Sources</h2>${research.ready ? sourceList(s.sources) : sourceFold(s.sources)}</section>`}
+      ${s.sources.length > 0 && html`<section class="section"><h2>Sources</h2>${research.ready && s.sources.length <= FEW ? sourceList(s.sources) : sourceFold(s.sources)}</section>`}
     </aside>
     ${(before || next) && html`<nav class="turns noprint" aria-label="More stories">${before ? html`<a href="${before.url}"><span class="soft small">Previous story</span><span class="name">${curl(before.title)}</span></a>` : html`<span></span>`}${next && html`<a class="next" href="${next.url}"><span class="soft small">Next story</span><span class="name">${curl(next.title)}</span></a>`}</nav>`}
   </article>`);
   $("[data-share]", main).onclick = async () => (await import("./share.js")).share({ title: s.title });
+  $("[data-print]", main).onclick = printPage;
   root.append(main);
   drawIn($(".body > .art .scene", main), s);
 }

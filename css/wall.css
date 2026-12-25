@@ -25,12 +25,9 @@
   .wall-piece:hover .wall-paper { transform: rotate(0deg); box-shadow: 0 0 0 0.5px rgb(20 20 19 / 0.14), 0 2px 4px rgb(20 20 19 / 0.1), 0 10px 22px -6px rgb(20 20 19 / 0.22); }
 }
 
-/* Its title and year, under it */
-.wall-words { position: absolute; left: 50%; top: calc(100% + 8px + 3px * var(--back)); width: var(--room); margin-left: calc(var(--room) / -2); font: 400 calc(var(--ts) * var(--back))/calc(var(--ts-lh) * var(--back)) var(--font-sans); text-align: center; opacity: 0; pointer-events: none; transition: opacity var(--quick); }
-.wall-words > * { display: block; }
-.wall-title { text-wrap: balance; overflow: hidden; display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.wall[data-words="all"] .wall-words, .wall[data-words="one"] .wall-piece:focus-visible .wall-words { opacity: 1; }
-@media (hover: hover) { .wall[data-words="one"] .wall-piece:hover .wall-words { opacity: 1; } }
+/* Its name and year, under it: two lines at most, cut to fit by wall.js */
+.wall-words { position: absolute; left: 50%; top: calc(100% + 8px + 3px * var(--back)); width: var(--room); margin-left: calc(var(--room) / -2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font: 400 calc(var(--ts) * var(--back))/calc(var(--ts-lh) * var(--back)) var(--font-sans); text-align: center; text-wrap: balance; opacity: 0; pointer-events: none; transition: opacity var(--quick); }
+.wall[data-words="all"] .wall-words { opacity: 1; }
 
 /* The names of the groups */
 .wall-label { position: absolute; transform: translateY(-100%); font: 500 calc(16px * var(--back))/calc(20px * var(--back)) var(--font-serif); white-space: nowrap; pointer-events: none; }

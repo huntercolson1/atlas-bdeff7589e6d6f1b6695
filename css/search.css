@@ -1,15 +1,15 @@
 /* Search, and choosing a person from the same field. */
-.palette { width: min(592px, calc(100vw - 32px)); height: min(560px, calc(100dvh - 96px)); max-height: none; margin: 64px auto auto; padding: 0; border: 0; border-radius: var(--radius-xl); background: var(--page); color: var(--ink); box-shadow: var(--float); overflow: hidden; }
+.palette { width: min(592px, calc(100vw - 32px)); height: auto; max-height: min(560px, calc(100dvh - 96px)); margin: 64px auto auto; padding: 0; border: 0; border-radius: var(--radius-xl); background: var(--page); color: var(--ink); box-shadow: var(--float); overflow: hidden; }
 .palette[open] { display: flex; flex-direction: column; animation: rise 140ms var(--ease); }
 .palette::backdrop { background: rgb(20 20 19 / 0.16); }
-.askfield { display: flex; align-items: center; gap: var(--space-3); height: 52px; padding: 0 var(--space-3) 0 var(--space-4); }
+.askfield { flex: none; display: flex; align-items: center; gap: var(--space-3); height: 52px; padding: 0 var(--space-3) 0 var(--space-4); }
 .askfield input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; font: 400 16px/24px var(--font-sans); }
 .askfield input::placeholder { color: var(--ink-soft); opacity: 1; }
 .askfield > .i { color: var(--ink-soft); }
-.palette .scopes { display: flex; gap: 2px; padding: 0 var(--space-3) var(--space-2); overflow-x: auto; scrollbar-width: none; box-shadow: 0 1px 0 var(--line); }
+.palette .scopes { flex: none; display: flex; gap: 2px; padding: 0 var(--space-3) var(--space-2); overflow-x: auto; scrollbar-width: none; box-shadow: 0 1px 0 var(--line); }
 .palette .scopes .btn { font-weight: 400; color: var(--ink-soft); }
 .palette .scopes [aria-pressed="true"] { background: var(--fill); color: var(--ink); font-weight: 500; }
-.found { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: var(--space-2); scroll-padding: 36px 0 8px; outline: 0; }
+.found { flex: 0 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: var(--space-2); scroll-padding: 36px 0 8px; outline: 0; }
 .found .label { padding: 8px 8px 4px; font: 400 var(--ts)/20px var(--font-sans); color: var(--ink-soft); }
 .found [role="group"] + [role="group"] { margin-top: var(--space-2); padding-top: var(--space-1); border-top: 1px solid var(--line); }
 .hit { display: flex; align-items: center; gap: var(--space-3); min-height: 40px; padding: 5px 8px; border-radius: var(--r); cursor: pointer; }
@@ -25,7 +25,7 @@
 .nothing { display: grid; gap: 4px; padding: var(--space-5) var(--space-4); }
 
 @media (max-width: 760px) {
-  .palette { width: 100%; max-width: none; height: var(--seen, 100dvh); margin: var(--above, 0) 0 0; border-radius: 0; }
+  .palette { width: 100%; max-width: none; height: var(--seen, 100dvh); max-height: none; margin: var(--above, 0) 0 0; border-radius: 0; }
   .palette .scopes { gap: 0; padding: 0 8px 8px; } .palette .scopes .btn { padding: 0 8px; font-size: 14px; }
   .askfield { box-sizing: content-box; height: 56px; padding-top: env(safe-area-inset-top); }
   .askfield input { font-size: 17px; }

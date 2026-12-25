@@ -16,9 +16,9 @@ main:focus-visible, h1:focus-visible, h2:focus-visible { outline: none; }
 .skip:focus { transform: none; }
 
 /* Top bar */
-.topbar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: var(--space-5); height: var(--head); padding: var(--safe-top) var(--gutter) 0; background: var(--page); }
+.topbar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: var(--space-5); height: calc(var(--bar) + var(--safe-top)); padding: var(--safe-top) var(--gutter) 0; background: var(--page); }
 [data-layout="page"] .topbar { box-shadow: 0 1px 0 transparent; }
-.brand { display: flex; align-items: center; gap: var(--space-2); font: 500 18px/28px var(--font-serif); white-space: nowrap; }
+.brand { display: flex; align-items: center; gap: var(--space-2); font: 500 18px/28px var(--font-serif); white-space: nowrap; border-radius: var(--r); }
 .brand .mark { width: 20px; height: 20px; fill: currentColor; stroke: none; }
 .nav { display: flex; gap: 2px; }
 .nav a { display: flex; align-items: center; height: var(--h); padding: 0 var(--px); border-radius: var(--r); font: 400 14px/20px var(--font-sans); transition: background var(--quick); }
@@ -35,9 +35,39 @@ main:focus-visible, h1:focus-visible, h2:focus-visible { outline: none; }
 [data-layout="app"] .view { position: relative; height: calc(100dvh - var(--head) - var(--tabbar)); display: flex; flex-direction: column; overflow: hidden; }
 [data-layout="page"] .view { padding-bottom: calc(var(--tabbar) + var(--space-8)); }
 .page { max-width: calc(var(--measure) + 2 * var(--gutter)); margin: 0 auto; padding: var(--space-6) var(--gutter) 0; }
-.backlink { display: inline-flex; align-items: center; gap: 4px; height: var(--h); margin-left: -4px; padding-right: 8px; max-width: 100%; color: var(--ink-soft); }
-.backlink span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (hover: hover) { .backlink:hover { color: var(--ink); } }
+
+/* Where you are: "‹ Back", then the way down to this page. Everything that sticks to the top measures from --head, which grows with it. */
+:root { --path: 36px; }
+body[data-path="bar"] { --head: calc(var(--bar) + var(--safe-top) + var(--path)); }
+html:has(body[data-path="bar"]) { scroll-padding-top: calc(var(--bar) + var(--safe-top) + var(--path) + var(--space-2)); }
+.path { position: sticky; top: calc(var(--bar) + var(--safe-top)); z-index: 29; display: flex; align-items: center; height: var(--path); padding: 0 var(--gutter); background: var(--page); box-shadow: 0 1px 0 var(--line); font: 400 var(--ts)/20px var(--font-sans); color: var(--ink-soft); }
+.path[hidden] { display: none; }
+.path ol { display: flex; align-items: center; min-width: 0; flex: 1; overflow: hidden; }
+.path li { display: flex; align-items: center; flex: none; height: var(--path); white-space: nowrap; }
+.path li[hidden] { display: none; }
+.path li:last-child { flex: 0 1 auto; min-width: 0; }
+.path .whole li:last-child { flex: none; }
+.path li + li::before { content: ""; flex: none; width: 5px; height: 5px; margin: 0 7px 0 5px; border: solid var(--ink-faint, var(--ink-soft)); border-width: 1.25px 1.25px 0 0; transform: rotate(45deg); }
+.path li > * { display: flex; align-items: center; height: 24px; border-radius: 4px; }
+.path [aria-current] { display: block; overflow: hidden; text-overflow: ellipsis; line-height: 24px; color: var(--ink); font-weight: 500; }
+.path a { min-width: 24px; justify-content: center; }
+.path button { justify-content: center; width: 24px; }
+.backlink { display: flex; align-items: center; flex: none; gap: 4px; height: 24px; margin-left: -4px; padding-right: var(--space-3); margin-right: var(--space-3); color: var(--ink); box-shadow: 1px 0 0 var(--line-strong, var(--line)); }
+.path .i { width: 16px; height: 16px; }
+@media (hover: hover) { .path a:hover, .path button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; } }
+/* In the tree and on the map it takes the place of the family tabs while someone or somewhere is picked. */
+.path { container-type: inline-size; }
+@container (max-width: 320px) { .path .backlink span { display: none; } .path .backlink { padding-right: 4px; margin-right: 6px; } }
+.tools > .path { position: static; flex: 1; min-width: 0; padding: 0; background: none; box-shadow: none; }
+.tools:has(> .path:not([hidden])) > .tabs { display: none; }
+@media (max-width: 599px) { .placespage .tools > .path { flex: 1 0 100%; } } /* where the map’s tools take two rows */
+@media screen { .personpage .lineage h2, .personpage .lineage ol { display: none; } } /* the bar says it */
+/* The whole way, a step further in for each step down */
+.wayup { --in: 12px; }
+.wayup .item { flex-wrap: wrap; gap: 0 var(--space-4); padding-top: 4px; padding-bottom: 4px; padding-left: calc(8px + var(--deep) * var(--in)); }
+.wayup .item .soft { margin-left: auto; white-space: nowrap; }
+.wayup [aria-current] { background: var(--fill); font-weight: 500; }
+.waybox { max-width: min(440px, calc(100vw - 16px)); }
 
 /* The tools under the bar: tabs at the left, filter, view and share at the right */
 .tools { display: flex; align-items: center; gap: var(--space-5); min-height: 44px; padding: 0 var(--gutter); }
@@ -90,6 +120,7 @@ main:focus-visible, h1:focus-visible, h2:focus-visible { outline: none; }
 .range input:focus-visible::-moz-range-thumb { outline: 2px solid var(--ink); outline-offset: 2px; }
 .placerow { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: 0 8px 4px; }
 .placerow .select { min-width: 0; flex: 0 1 auto; }
+.whose .select { max-width: calc(100% - 16px); margin: 0 8px 4px; }
 .menufoot { display: flex; align-items: center; justify-content: space-between; padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); border-top: 1px solid var(--line); }
 
 /* Dialogs */
@@ -138,6 +169,14 @@ main:focus-visible, h1:focus-visible, h2:focus-visible { outline: none; }
   .find span, .find kbd { display: none; }
   .tools { gap: var(--space-2); }
   .page { padding-top: var(--space-4); }
+  :root { --path: 44px; }
+  .path li > *, .backlink { height: 44px; }
+  .path [aria-current] { line-height: 44px; }
+  .path button { width: 32px; }
+  .wayup { --in: 6px; }
+  .backlink span { display: none; }
+  .backlink { width: 36px; padding: 0; margin: 0 var(--space-1) 0 calc(-1 * var(--space-2)); justify-content: center; box-shadow: none; }
+  .backlink .i { width: 20px; height: 20px; }
 }
 @media (max-width: 560px), (max-width: 760px) and (min-height: 481px) {
   :root { --tabbar: calc(50px + var(--safe-bottom)); }
@@ -159,7 +198,8 @@ main:focus-visible, h1:focus-visible, h2:focus-visible { outline: none; }
   .dialoghead { padding: 20px var(--space-3) var(--space-2) var(--space-4); }
   .dialogbody { padding: var(--space-2) var(--space-4) var(--space-4); }
 }
-.filtersheet .filterbody .label, .filtersheet .placerow { padding-left: 0; padding-right: 0; }
+.filtersheet .whose .select { max-width: 100%; margin-left: 0; margin-right: 0; }
+  .filtersheet .filterbody .label, .filtersheet .placerow { padding-left: 0; padding-right: 0; }
 .filtersheet .filterbody .item { margin: 0; width: 100%; padding: 0; border-radius: 0; }
 .filtersheet .range { margin: 0 -8px; }
 .filtersheet .bars { margin: 0 4px; }

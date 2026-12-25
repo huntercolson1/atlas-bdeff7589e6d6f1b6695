@@ -1,7 +1,7 @@
 /* Following one line: the words scroll, the map and the ink line stay. */
-.journeypage { --zone: calc(100svh - var(--head)); display: grid; grid-template-columns: minmax(320px, 432px) 88px minmax(0, 1fr); grid-template-rows: auto auto auto; margin-bottom: calc(-1 * var(--space-8)); }
+.journeypage { --zone: calc(100svh - var(--head)); display: grid; grid-template-columns: minmax(320px, 432px) 88px minmax(0, 1fr); grid-template-rows: auto auto 1fr; margin-bottom: calc(-1 * var(--space-8)); }
 .journeypage .opening, .journeypage .tale, .journeypage .ending { grid-column: 1; padding: 0 var(--space-5) 0 var(--gutter); }
-.journeypage .opening { min-height: calc(var(--zone) * 0.8); padding-top: var(--space-6); }
+.journeypage .opening { padding-top: var(--space-6); padding-bottom: var(--space-7); }
 .journeypage .opening .title { margin-bottom: var(--space-2); }
 .journeypage .ways { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-4); }
 
@@ -37,7 +37,6 @@
 .journeypage .joint.current { font-weight: 500; }
 
 /* One person */
-.journeypage .someone { min-height: calc(var(--zone) * 0.46); }
 .journeypage .someone > p { margin-top: 4px; }
 .journeypage .heading a:hover { text-decoration: underline; text-decoration-color: var(--line-strong); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .journeypage .someone > .turn { margin-top: var(--space-3); }
@@ -57,10 +56,12 @@
 .journeypage .someone > .told { margin-top: var(--space-3); }
 
 /* The words between two people: the map travels while they pass */
-.journeypage .passage { display: grid; align-content: center; min-height: calc(var(--zone) * 0.42); }
+.journeypage .passage { padding: var(--space-6) 0; }
+.journeypage .passage:empty { padding: var(--space-5) 0; }
+.journeypage .passage > * { display: block; }
 .journeypage .passage b { font: 500 var(--n)/var(--n-lh) var(--font-serif); }
 .journeypage .passage span { color: var(--ink-soft); }
-.journeypage .ending { min-height: calc(var(--zone) * 0.62); padding-bottom: var(--space-6); }
+.journeypage .ending { padding-top: var(--space-6); padding-bottom: var(--space-7); }
 .journeypage .ending p { margin-top: var(--space-2); }
 .journeypage .ending h3 { margin-top: var(--space-4); font: 400 var(--ts)/20px var(--font-sans); color: var(--ink-soft); }
 .journeypage .ending .pair { width: calc(100% + 2 * var(--space-2)); }
@@ -74,7 +75,7 @@
 @media (max-width: 760px) {
   .journeypage { --zone: calc(60svh - var(--head) - var(--tabbar)); display: flex; flex-direction: column; }
   .journeypage .opening, .journeypage .tale, .journeypage .ending { padding: 0 var(--gutter); }
-  .journeypage .opening { min-height: calc(var(--zone) * 0.7); padding-top: var(--space-4); padding-bottom: var(--space-5); }
+  .journeypage .opening { padding-top: var(--space-4); padding-bottom: var(--space-6); }
   /* What the keyboard reaches stops below the map, not under it. */
   .journeypage .opening :is(a, button), .journeypage .tale :is(a, button), .journeypage .ending a { scroll-margin-top: calc(40svh + var(--head)); }
   .journeypage .beside { order: -1; z-index: 5; grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) 24px; align-self: stretch; height: 40svh; background: var(--page); box-shadow: 0 1px 0 var(--line); }
@@ -89,7 +90,6 @@
 @media print {
   .journeypage { display: block; margin: 0; }
   .journeypage .opening, .journeypage .tale, .journeypage .ending { padding: 0; }
-  .journeypage .opening, .journeypage .someone, .journeypage .passage, .journeypage .ending { min-height: 0; }
   .journeypage .opening { padding-bottom: 12pt; }
   .journeypage .beside, .journeypage .paper .picture, .journeypage .turn a { display: none; }
   .journeypage .paper { display: block; }

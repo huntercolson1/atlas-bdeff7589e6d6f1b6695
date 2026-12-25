@@ -1,7 +1,8 @@
 // Start here. Loads the family, draws the page for the current address, then fetches the research in the background.
 import { $, el, html, narrow } from "./dom.js";
 import { loadFamily } from "./model.js";
-import { again, onFail, openSection, register, start } from "./router.js";
+import { arrive, reset } from "./reset.js";
+import { again, goHome, onFail, openSection, parse, register, start } from "./router.js";
 import { empty } from "./ui.js";
 import "./print.js";
 
@@ -15,6 +16,7 @@ register("people", "people", () => import("./people.js"));
 register("person", "people", () => import("./person.js"));
 register("stories", "stories", () => import("./stories.js"));
 register("records", "records", () => import("./records.js"));
+register("how", "records", () => import("./how.js"));
 
 // Search is fetched the first time it is wanted. What someone types until it opens goes into its field.
 let search;
@@ -44,13 +46,18 @@ async function ask() {
 
 document.addEventListener("click", async (e) => {
   if (e.target.closest("[data-search]")) ask();
+  if (e.target.closest("[data-over]")) return reset();
   if (e.target.closest("[data-you]")) (await import("./you.js")).chooseYou();
   if (e.target.closest("[data-skip]")) {
     e.preventDefault();
     $("#view").focus();
   }
+  if (e.target.closest(".brand") && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+    e.preventDefault();
+    return goHome();
+  }
   // The section already open: go back to its beginning.
-  const link = e.target.closest(".nav a, .brand");
+  const link = e.target.closest(".nav a");
   if (link && document.body.dataset.section === link.dataset.section && link.getAttribute("aria-current") !== "true") {
     e.preventDefault();
     if (document.body.dataset.layout === "page") scrollTo({ top: 0, behavior: narrow.matches ? "smooth" : "instant" });
@@ -86,11 +93,20 @@ const fail = (error) => {
   $("[data-retry]").onclick = () => location.reload();
 };
 onFail(fail);
-try {
+// #reset can be sent to someone who is stuck. It comes before everything else, so it works even when the page wouldn’t open.
+const over = () => parse()[0] === "reset";
+addEventListener("hashchange", (e) => {
+  if (!over()) return;
+  e.stopImmediatePropagation();
+  reset({ from: new URL(e.oldURL).hash });
+});
+if (over()) reset({ from: null });
+else try {
   await loadFamily();
   await Promise.all(['500 16px "STIX Two Text"', '500 14px "Hanken Grotesk"'].map((f) => document.fonts.load(f)));
   await start();
   (await import("./you.js")).paintYou();
+  arrive();
   import("./viewer.js").catch(console.warn);
 } catch (error) {
   fail(error);

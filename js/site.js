@@ -1,6 +1,6 @@
 // Everything that is particular to Audrey's family: names, wording, and how this data file becomes the shared model.
 // The rest of js/ is identical in both family sites.
-import { cap, dateText, otherFields, shorten, words } from "./names.js";
+import { cap, dateText, otherFields, shorten, was, words } from "./names.js";
 
 export const SITE = {
   name: "Audrey",
@@ -30,7 +30,7 @@ export const SITE = {
 const PERSON_FIELDS =
   "id name years place rel status story issue refs extra image edge events gen side supported kin sex relation_full maiden alt_names birth_date birth_place death_date death_place burial occupation religion military immigration living path_fully_confirmed father_id mother_id child_id spouse_id short family recordScans".split(" ");
 
-const SOURCE_FIELDS = "repository type locator says".split(" ");
+const SOURCE_FIELDS = "repository type locator says round branch".split(" ");
 
 const list = (x) => (Array.isArray(x) ? x : x ? [x] : []);
 const keys = (text) => String(text || "").split(" ").filter(Boolean);
@@ -186,7 +186,7 @@ function wholeResearch(raw, names) {
   const rowsIn = rowsOf(raw.archive).map((a, i) => {
     const pages = ids(a.pages?.length ? a.pages : a.path).map(text);
     const filename = text(a.filename) || (pages[0] || "").split("/").pop();
-    return { ...a, id: a.id ?? `row${i + 1}`, title: nameOf(a, filename, pages) || text(a.title) || "Untitled", working: a.working === true || (pages.length > 0 && untitled(a, filename) && WORKING.test(filename)), branch: text(a.branch) || "Other", filename, rights: text(a.rights), reason: text(a.reason), keys: refs(a.keys), pages };
+    return { ...a, id: a.id ?? `row${i + 1}`, title: text(a.name) || nameOf(a, filename, pages) || text(a.title) || "Untitled", working: a.working === true || (pages.length > 0 && untitled(a, filename) && WORKING.test(filename)), branch: text(a.branch) || "Other", filename, rights: text(a.rights), reason: text(a.reason), note: text(a.note), keys: refs(a.keys), people: numbers(a.people), pages };
   });
   // Working images are all there, in a group of their own at the end.
   const archive = [...rowsIn.filter((a) => !a.working), ...rowsIn.filter((a) => a.working).map((a) => ({ ...a, collection: a.branch, branch: "Working images" }))];
@@ -257,7 +257,7 @@ export function readFamily(raw) {
       ids: [p.id],
       key: String(p.id),
       name: p.name,
-      short: p.short || shorten(p.name),
+      short: p.short || shorten(p.name, p.maiden || ""),
       sex: p.sex,
       branch: "",
       living: p.living,
@@ -333,10 +333,10 @@ export function readFamily(raw) {
     people: c.ids,
   }));
   const stories = raw.tales.map(([when, title, one, two, sources, ids, image], i) => {
-    const shown = raw.display.stories[title] || {};
+    const shown = raw.display.stories[was(title)] || {};
     return {
       n: i + 1,
-      title,
+      title: raw.display.titles?.[was(title)] || title,
       when: tidy(when),
       branch: "",
       text: [one, two],
@@ -415,7 +415,12 @@ export function readResearch(raw, family) {
   const shown = new Map(gallery.map((x) => [x.file, x]));
   const pageId = (a, file, i) => (/\.(?:jpe?g|webp|png)$/i.test(file) ? shown.get(file)?.id || `archive${a.id}_${i}` : "");
   for (const a of raw.archive)
-    for (const file of a.pages) if (shown.has(file)) shown.get(file).sources = words([...shown.get(file).sources, ...a.keys]);
+    for (const file of a.pages)
+      if (shown.has(file)) {
+        const x = shown.get(file);
+        x.sources = words([...x.sources, ...a.keys]);
+        x.people = [...new Set([...x.people, ...a.people])];
+      }
   const pages = raw.archive.flatMap((a) =>
     a.pages
       .map((file, i) => [pageId(a, file, i), file, i])
@@ -425,9 +430,9 @@ export function readResearch(raw, family) {
           id,
           file,
           a.pages.length > 1 ? `${a.title}, page ${i + 1}` : a.title,
-          [(a.collection || a.branch).replaceAll(" · ", ", "), a.rights].filter(Boolean).join(". "),
+          [a.note, a.note ? "" : (a.collection || a.branch).replaceAll(" · ", ", "), a.rights].filter(Boolean).join(a.note ? " " : ". "),
           cited[a.keys[0]]?.[2],
-          { sources: a.keys, group: a.branch, working: a.working },
+          { sources: a.keys, people: [...new Set([...family.people.filter((p) => p.images.includes(id)).map((p) => p.id), ...a.people.filter((n) => family.people.some((p) => p.id === n))])], group: a.branch, working: a.working },
         ),
       ),
   );
@@ -448,17 +453,17 @@ export function readResearch(raw, family) {
     }
   for (const book of raw.branches)
     for (const p of book.people) family.people.find((x) => x.id === p.id)?.notebooks.push(book.id);
-  const question = (title, text, people, i) => ({
+  const question = ({ title, text, people, status = "Open", result = "", next = "", sources = [] }, i) => ({
     n: i,
     url: `#records/question/${i}`,
     title,
-    status: "Open",
+    status,
     branch: "",
     text,
-    result: "",
-    next: "",
+    result,
+    next,
     people,
-    sources: [],
+    sources,
   });
   return {
     sources,
@@ -483,7 +488,7 @@ export function readResearch(raw, family) {
       })),
     })),
     notebooks: raw.branches,
-    questions: family.display.questions.map(({ title, text, people }, i) => question(title, text, people, i)),
+    questions: family.display.questions.map(question),
     log: [],
     lists: [
       ["Conflicting evidence", conflicts],

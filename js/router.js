@@ -2,6 +2,7 @@
 // An address is #page/part/part?key=value. Every visited page keeps its scroll position and its own state,
 // so Back returns to exactly the same view. The filter lives in the address and travels between pages.
 import { $, $$, html, icon } from "./dom.js";
+import { showPath } from "./path.js";
 import { SITE } from "./site.js";
 import { closePopover } from "./ui.js";
 
@@ -29,6 +30,8 @@ const path = () => location.hash.slice(1).split("?")[0];
 const rewrite = (to) => {
   history.replaceState(history.state, "", withParams(to));
   if (current) current.hash = location.hash;
+  noted();
+  if (current?.view.layout === "app") where();
 };
 const watchers = new Set();
 export const onParams = (fn) => (watchers.add(fn), () => watchers.delete(fn));
@@ -42,9 +45,88 @@ export function setParams(changes) {
 export const replace = (hash) => rewrite(hash.replace(/^#/, "").split("?")[0]);
 export const go = (hash) => {
   if (location.hash === hash) render();
-  else location.hash = hash;
+  else visit(hash);
 };
 export const here = () => location.href;
+
+// ---------- Back closes what lies on top
+/* Whatever opens over a page (a sheet, a menu, the search) is a step in the history with the address of that page: { ...state, sheet: 1 }.
+   So Back puts away the top one and nothing else. Closed any other way it takes its step along, and a link in it takes the step’s place. */
+const level = () => history.state?.sheet || 0;
+const bare = () => JSON.stringify({ ...history.state, sheet: undefined });
+let layers = []; // what is open now, the top one last
+let beneath = ""; // the state of the page they lie on
+let address = ""; // where the reader was a moment ago: a filter set in a sheet belongs to the page beneath it too
+let was = 0; // how many of the steps the reader stood on
+let returning = 0; // on the way back over a step nothing is left of
+let after = null; // where to go when that is done
+let quiet = false;
+export const noted = () => (address = location.hash);
+function visit(hash) {
+  if (returning) after = () => visit(hash);
+  else if (level()) location.replace(hash);
+  else location.hash = hash;
+}
+function look() {
+  const now = $$("dialog[open]:not(.viewer), .pop", $("#layer"));
+  layers = [...layers.filter((n) => now.includes(n)), ...now.filter((n) => !layers.includes(n))];
+  if (returning) return;
+  if (layers.length > level()) {
+    if (!level()) beneath = bare();
+    while (layers.length > level()) history.pushState({ ...history.state, sheet: level() + 1 }, "");
+    was = level();
+    noted();
+  } else if (layers.length < level()) setTimeout(tidy); // what closed it may lead somewhere
+}
+function tidy() {
+  if (returning || layers.length >= level()) return;
+  if (bare() === beneath) retreat(level() - layers.length);
+  else history.replaceState({ ...history.state, sheet: undefined }, "");
+}
+function retreat(steps) {
+  returning = setTimeout(() => {
+    history.replaceState({ ...history.state, sheet: undefined }, ""); // there was nothing to go back to
+    arrived();
+  }, 800);
+  history.go(-steps);
+}
+function arrived() {
+  clearTimeout(returning);
+  returning = 0;
+  was = level();
+  look();
+  after?.();
+  after = null;
+}
+addEventListener(
+  "popstate",
+  () => {
+    if ((was || level()) && bare() === beneath && location.hash !== address) {
+      quiet = true;
+      history.replaceState(history.state, "", address || location.pathname + location.search);
+    }
+    noted();
+    was = level();
+    if (returning) return arrived();
+    if (level() > layers.length) return retreat(level() - layers.length); // Forward: what was there is closed
+    for (const node of layers.slice(level()).reverse()) node.matches("dialog") ? node.close() : closePopover(true);
+  },
+  true,
+);
+addEventListener(
+  "hashchange",
+  (e) => {
+    if (quiet) e.stopImmediatePropagation(); // still the same page
+    quiet = false;
+  },
+  true,
+);
+addEventListener("click", (e) => {
+  const link = (level() || returning) && !e.defaultPrevented && !e.button && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) && e.target.closest?.('a[href^="#"]');
+  if (!link || link.target) return;
+  e.preventDefault();
+  go(link.getAttribute("href"));
+});
 
 // ---------- Rendering
 const kept = new Map(); // history entry -> { y, state }
@@ -55,7 +137,7 @@ const keep = () => {
   if (!current) return;
   kept.delete(current.key); // the latest stands last
   kept.set(current.key, { y: scrollY, state: current.view.leave?.() });
-  last[current.section] = { hash: current.hash, key: current.key };
+  if (!current.view.passing) last[current.section] = { hash: current.hash, key: current.key };
 };
 let resumed = null;
 // Open a section from the main navigation: its last view, with whatever filter is on now.
@@ -68,6 +150,14 @@ export function openSection(section) {
   resumed = kept.get(at.key);
   go("#" + to + (next.size ? "?" + next.toString().replaceAll("%2C", ",") : ""));
   return true;
+}
+// The name of the site: always the whole tree as it was at the start, with nobody picked and no filter on.
+// Back returns to the page it was pressed on.
+export function goHome() {
+  const there = ["", "family"].includes(path()) && !params.size;
+  for (const k of [...params.keys()]) params.delete(k);
+  if (there) current?.view.again?.();
+  else visit("#family");
 }
 // The section link of the page already open: back to its beginning.
 export const again = () => current?.view.again?.();
@@ -112,6 +202,8 @@ async function render() {
   const root = $("#view");
   const was = current;
   current = { name, view, key, section: page.section, hash: location.hash };
+  above = null;
+  noted();
   document.body.dataset.layout = view.layout;
   title = view.title?.(args, name) || "";
   if (!(same && view.update && view.update(args, memo?.state, name) !== false)) {
@@ -120,27 +212,39 @@ async function render() {
     root.removeAttribute("aria-busy");
     await view.open(root, args, memo?.state, name);
     if (current.key !== key) return;
+    where(); // before the scroll: the bar takes room of its own
     scrollTo({ top: memo?.y || 0, behavior: "instant" });
     if (was && !back) ($("h1", root) || root).focus({ preventScroll: true });
-  } else if (view.layout === "page") scrollTo({ top: memo?.y || 0, behavior: "instant" });
+  } else {
+    where();
+    if (view.layout === "page") scrollTo({ top: memo?.y || 0, behavior: "instant" });
+  }
   document.title = title ? `${title}, ${SITE.title}` : SITE.title;
   title ||= { family: "Tree", places: "Places", people: "People", stories: "Stories", records: "Records" }[page.section];
   for (const fn of watchers) fn(KEPT);
 }
 
-// "‹ Tree": the page the reader really came from, or a sensible one after a direct link.
+// A page inside a section says which list it belongs to. The bar under the menu shows the way there (js/path.js).
+let above = null;
 export const backLink = (label, hash) => {
-  const from = history.state?.from;
-  return html`<a class="backlink" href="${from?.hash || hash}" ${from ? html`data-back` : ""}>${icon("chevron-left")}<span>${from?.title || label}</span></a>`;
+  above = { label, hash };
+  if (current) queueMicrotask(where);
+  return "";
 };
+function where() {
+  if (!current) return;
+  const [name, ...args] = parse();
+  showPath({ name: pages[name] ? name : "family", args: pages[name] ? args : [], section: current.section, above, from: history.state?.from, layout: current.view.layout, root: $("#view"), title: current.view.title?.(pages[name] ? args : [], name) || "" });
+}
 document.addEventListener("click", (e) => {
   if (e.metaKey || e.ctrlKey || e.shiftKey || !e.target.closest("[data-back]")) return;
   e.preventDefault();
   history.back();
 });
 
-export function start() {
+export async function start() {
   history.scrollRestoration = "manual";
+  new MutationObserver(look).observe($("#layer"), { childList: true, subtree: true, attributeFilter: ["open"] });
   addEventListener("hashchange", () => render().catch(failed));
   // Refreshing the page returns to the same place, and so does going back from there.
   addEventListener("pagehide", () => {
@@ -156,7 +260,10 @@ export function start() {
   } catch {
     /* not available */
   }
-  return render();
+  await render();
+  // Refreshed with a sheet open
+  beneath = bare();
+  if (level()) retreat(level());
 }
 let failed = console.error;
 export const onFail = (fn) => (failed = fn);

@@ -6,6 +6,7 @@ import { countyOf, isIn } from "./geo.js";
 import { curl, own, plain, plural, words } from "./names.js";
 import { mayLive, relativeLife, relativeName, relativeText, siblingsOf } from "./people.js";
 import { questionTitle, recordTabs } from "./records.js";
+import { OVER, OVER_NOTE, reset } from "./reset.js";
 import { go } from "./router.js";
 import { SITE } from "./site.js";
 import { familiesOf } from "./stories.js";
@@ -17,7 +18,7 @@ import { kinship, recent, saved, you } from "./you.js";
 // ---------- What can be found
 /* An entry: { type, id, label, sub, url, other?, thumb?, lift, fields: [[words, weight, forgiving]] }
    `forgiving` fields also match with a letter or two wrong. In a long text, `starts`, a word counts from its first letter only. */
-const split = (text) => plain(text).split(/[^a-z0-9]+/).filter(Boolean);
+const split = (text) => plain(text).replace(/(?<=[a-z])['’‘](?=[a-z])/g, "").split(/[^a-z0-9]+/).filter(Boolean); // "Patrick's" is one word
 const field = (text, weight, forgiving, starts) => [[...new Set(split([text].flat(3).filter(Boolean).join(" ")))], weight, forgiving, starts];
 const tidy = (s) => String(s || "").replaceAll(" · ", ", ").replace(/\s*—\s*/g, ", ");
 const brief = (s, n = 110) => (s.length > n ? s.slice(0, s.lastIndexOf(" ", n)) + "…" : s);
@@ -107,7 +108,7 @@ function placeEntries() {
   const at = new Map();
   for (const s of all) at.set(s.place, [...(at.get(s.place) || []), s]);
   // Counties and states can be opened too, even when no record stops at just that.
-  for (const s of all) if (s.mapped) for (const name of [countyOf(s) && `${countyOf(s)}, ${s.state}`, s.state]) if (name && !at.has(name)) at.set(name, []);
+  for (const s of all) if (s.shown) for (const name of [countyOf(s) && `${countyOf(s)}, ${s.state}`, s.state]) if (name && !at.has(name)) at.set(name, []);
   return [...at].filter(([name]) => name).map(([name, exact]) => {
     // What its own page shows: a county counts the towns in it.
     const inside = all.filter((s) => isIn(s, name));
@@ -117,7 +118,7 @@ function placeEntries() {
     id: name,
     label: name,
     sub: [plural(here.length, "event"), span(here.map((s) => s.year))].filter(Boolean).join(", "),
-    url: here.some((s) => s.mapped) ? `#places/in/${encodeURIComponent(name)}` : "#places/unmapped",
+    url: here.some((s) => s.shown) ? `#places/in/${encodeURIComponent(name)}` : "#places/unmapped",
     count: exact.filter((s) => !s.lead).length,
     lift: Math.min(1.5, here.length / 20),
     fields: [field(name, 9, true), field([here[0].state, here[0].country], 3)],
@@ -230,8 +231,28 @@ function kinFor(query) {
   return { type: "kin", name: `${you ? "Your" : curl(own(SITE.name))} ${label}${found.length > 1 ? "s" : ""}`, items: found, top: Infinity };
 }
 
+// ---------- For someone who is lost: "reset", "start over", "help", "stuck"
+const LOST = /^(?:rese(?:t.*)?|start (?:o|a|f).*|clear.*|help( me)?|.*\bstuck)$/;
+const over = { type: "action", id: "over", label: OVER, sub: OVER_NOTE, act: reset };
+
+// ---------- For someone who wonders how we know: each word leads to the part of the page that answers it
+const HOW = [
+  ["proof", "What counts as a link", /^(?:proo(?:fs?)?|prove.*|stan(?:d.*)?|evidence)$/],
+  ["ratings", "How sure we are", /^(?:conf(?:i.*)?|(?:highly )?prob(?:a.*)?|spec(?:ul.*)?|ratings?|(?:how )?(?:sure|certain))$/],
+  ["records", "Where we looked", /^sour(?:ces?)?$/],
+  ["who", "Who did the work", /^(?:ai|a i|claude|who (?:did|made|wrote).*)$/],
+  ["help", "How you can help", /^(?:help(?: me)?|wron(?:g.*)?|mist(?:a.*)?|corr(?:ec.*)?|erro(?:r.*)?)$/],
+  ["", "What counted as proof, and what could still be wrong", /^(?:how(?: .*)?|about)$/],
+];
+function howFor(typed) {
+  const [part, sub] = HOW.find(([, , words]) => words.test(typed)) || [];
+  return sub && { type: "how", id: "how", label: "How we did this", sub, url: part ? "#how/" + part : "#how" };
+}
+
 // ---------- Finding
 const GROUPS = {
+  action: ["If you’re stuck", 1, 1],
+  how: ["About this tree", 1, 1],
   kin: ["", 8, 1],
   people: ["People", 7, 1],
   relatives: ["Relatives", 4, 0.8],
@@ -294,6 +315,14 @@ function score(entry, tokens, loose) {
 }
 const SMALL = new Set(["of", "the", "in", "and", "a", "to", "from", "at"]);
 export function find(query) {
+  const found = look(query);
+  const typed = plain(query).replace(/[^a-z0-9]+/g, " ").trim();
+  const how = howFor(typed);
+  if (how) found.groups.unshift({ type: "how", items: [how] });
+  if (LOST.test(typed)) found.groups.unshift({ type: "action", items: [over] });
+  return found;
+}
+function look(query) {
   build();
   const all = split(query);
   const main = all.filter((t) => !SMALL.has(t));
@@ -362,7 +391,7 @@ const entryOf = (type, id) => index.find((e) => e.type === type && String(e.id) 
 export function beginnings() {
   const strong = everyone.filter((p) => p.id > 1 && p.proven && isStrong(p) && !p.living);
   const most = (list, of) => list.reduce((best, x) => (!best || of(x) > of(best) ? x : best), null);
-  const far = most(strong, (p) => p.gen * 1e4 + (p.years ? 100 : 0) - p.id / 1e4);
+  const far = most(strong.filter((p) => p.birth.year), (p) => -p.birth.year);
   const told = most(strong.filter((p) => p !== far), (p) => p.stories.length * 6 + p.stops.length + p.images.length * 2);
   const place = most(index.filter((e) => e.type === "places"), (e) => e.count);
   return [
@@ -379,9 +408,9 @@ const SCOPES = [
   ["people", "People", ["kin", "people", "relatives"]],
   ["places", "Places", ["places", "events"]],
   ["stories", "Stories", ["stories"]],
-  ["records", "Records", ["documents", "images", "sources", "questions", "notes", "pages"]],
+  ["records", "Records", ["documents", "images", "sources", "questions", "notes", "pages", "how"]],
 ];
-const PICS = { people: "tree", relatives: "user-round", places: "map-pin", events: "calendar", stories: "book-open", pages: "corner-down-left", documents: "file-text", images: "image", sources: "archive", questions: "search", notes: "file-text" };
+const PICS = { action: "rotate-cw", how: "info", people: "tree", relatives: "user-round", places: "map-pin", events: "calendar", stories: "book-open", pages: "corner-down-left", documents: "file-text", images: "image", sources: "archive", questions: "search", notes: "file-text" };
 
 function palette({ title, placeholder, only, not, from = [], typed = "", onChoose, onClose }) {
   const already = $("dialog.palette");
@@ -549,7 +578,8 @@ export const openSearch = (typed) =>
     title: "Search the family",
     placeholder: "Name, place, year or record",
     onChoose(e) {
-      remember(e);
+      if (e.act) return e.act();
+      if (e.type !== "how") remember(e);
       if (imageIn(e.url)) setTimeout(() => openImage(imageIn(e.url)));
       else setTimeout(() => go(e.url));
     },

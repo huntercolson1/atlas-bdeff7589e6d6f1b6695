@@ -31,7 +31,7 @@ export function personPanel(p, { base = 1, other = 0, chart } = {}) {
     </header>
     <div class="buttons">
       <a class="btn primary" href="#person/${p.id}">Open ${HER(p)} page</a>
-      ${p.person.stops.some((s) => s.mapped) && html`<a class="btn" href="#places?person=${p.person.id}">Places</a>`}
+      ${p.person.stops.some((s) => s.shown) && html`<a class="btn" href="#places?person=${p.person.id}">Places</a>`}
       ${p.id > 1 && html`<a class="btn" href="#line/${p.id}">Follow the line</a>`}<button type="button" class="btn only" data-save aria-pressed="${String(isSaved(p))}" aria-label="${isSaved(p) ? "Remove from saved" : "Save"}" data-tip="${isSaved(p) ? "Saved" : "Save"}">${icon("bookmark")}</button>
       <button type="button" class="btn only" data-more aria-label="More" aria-haspopup="menu" data-tip="More">${icon("ellipsis")}</button>
     </div>

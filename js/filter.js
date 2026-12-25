@@ -3,9 +3,9 @@
 import { $, $$, clamp, el, html, icon, narrow } from "./dom.js";
 import { P, everyone, familyOf, levels, loadResearch, stops } from "./model.js";
 import { quietArt } from "./art.js";
-import { onParams, params, setParams } from "./router.js";
+import { onParams, params, parse, setParams } from "./router.js";
 import { countyOf } from "./geo.js";
-import { cap } from "./names.js";
+import { cap, plural } from "./names.js";
 import { SITE } from "./site.js";
 import { dialog, popover, segmented, select, sideways } from "./ui.js";
 
@@ -24,6 +24,7 @@ export function readFilter() {
     story: params.has("story"),
     picture: params.has("picture"),
     work: params.get("work") || "",
+    who: P[params.get("who")]?.person || null, // one person’s records
   };
 }
 const countyIn = (s) => (s.mapped && countyOf(s) ? `${countyOf(s)}, ${s.state}` : "");
@@ -76,12 +77,13 @@ export function matcher(skip) {
     (skip === "place" || !f.place || inPlace(p, f.place, f.how)) &&
     (!f.story || p.person.stories.length > 0) &&
     (!f.picture || p.person.images.length > 0) &&
-    (!f.work || sameWork(f.work).has(p.person));
+    (!f.work || sameWork(f.work).has(p.person)) &&
+    (skip === "who" || !f.who || p.person === f.who);
 }
 export const isFiltered = () => activeParts().length > 0;
 export const filtered = () => everyone.filter(matcher());
 export const onFilter = onParams;
-export const clearFilter = () => setParams({ family: "", sure: "", born: "", place: "", how: "", story: "", picture: "", work: "" });
+export const clearFilter = () => setParams({ family: "", sure: "", born: "", place: "", how: "", story: "", picture: "", work: "", who: "" });
 
 // Every part that is on, in words, with the change that takes it off
 export function activeParts() {
@@ -95,11 +97,14 @@ export function activeParts() {
     f.story && ["In a story", { story: "" }],
     f.picture && ["Has a picture", { picture: "" }],
     f.work && [cap(f.work), { work: "" }],
+    f.who && [P[f.who.id].short, { who: "" }],
   ].filter((x) => x && x[0]);
 }
 
 // ---------- The button
-export function filterButton() {
+/* what: () => { noun: [one, many], all, of(people) } on a page that lists something other than people.
+   of says how much of it the given people leave (a Set; null: everyone). Then the filter counts that. */
+export function filterButton(what) {
   const node = el(html`<button type="button" class="btn plain filterbtn" aria-haspopup="dialog" aria-expanded="false">${icon("list-filter")}<span>Filter</span><span class="count" hidden></span></button>`);
   const paint = () => {
     const n = activeParts().length;
@@ -107,7 +112,7 @@ export function filterButton() {
     $(".count", node).hidden = !n;
     node.setAttribute("aria-label", n ? `Filter, ${n} on` : "Filter");
   };
-  node.onclick = () => openFilter(node);
+  node.onclick = () => openFilter(node, what);
   paint();
   const stop = onFilter(() => (node.isConnected ? paint() : stop()));
   return node;
@@ -142,10 +147,15 @@ const box = html`<span class="box">${icon("check")}</span>`;
 // The list of places is redrawn on every letter; just before that it gets the options that fit.
 let moreFor;
 document.addEventListener("input", (e) => e.target.matches?.('.selectbody [aria-label="Find in Place"]') && moreFor?.(e.target.value.trim()), true);
-function content() {
+function content(what) {
   const f = readFilter();
   const node = el(html`<div class="filterbody"></div>`);
-  const count = (skip, test) => everyone.filter((p) => matcher(skip)(p) && test(p)).length;
+  const listed = what?.();
+  const count = (skip, test) => {
+    const fits = matcher(skip);
+    const some = everyone.filter((p) => fits(p) && test(p));
+    return listed ? listed.of(new Set(some.map((p) => p.person))) : some.length;
+  };
   const check = (key, value, label, n, on, swatch) =>
     html`<label class="item"><input type="checkbox" data-key="${key}" value="${value}" ${on ? html`checked` : ""}>${box}${swatch && html`<span class="swatch f${swatch}"></span>`}<span class="grow">${label}</span>${n != null && html`<span class="end">${n}</span>`}</label>`;
   const years = everyone.map((p) => p.birth.year).filter(Boolean);
@@ -161,6 +171,20 @@ function content() {
       <div class="bars" aria-hidden="true">${bins.map((n, i) => html`<i style="height:${Math.max(4, (n / top) * 100)}%" data-y="${low + i * 25}"></i>`)}</div>
       <div class="range"><span class="fill"></span><input type="range" min="${low}" max="${high}" step="25" value="${a}" aria-label="Born from"><input type="range" min="${low}" max="${high}" step="25" value="${b}" aria-label="Born until"></div></fieldset>`),
   );
+  if (parse()[0] === "records") {
+    const people = [...new Set(everyone.filter((p) => !p.living).map((p) => p.person.id))].map((id) => P[id]).sort((x, y) => x.name.localeCompare(y.name));
+    const who = select({
+      label: "Person",
+      showLabel: false,
+      searchable: true,
+      value: f.who ? String(f.who.id) : "",
+      options: [{ value: "", label: "Anyone" }, ...people.map((x) => ({ value: String(x.id), label: [x.name, x.years].filter(Boolean).join(", "), short: x.name }))],
+      onChange: (v) => setParams({ who: v }),
+    });
+    const part = el(html`<fieldset class="whose"><legend class="label">Person</legend></fieldset>`);
+    part.append(who);
+    node.prepend(part);
+  }
   const [from, to] = $$(".range input", node);
   const paintRange = () => {
     const [x, y] = [+from.value, +to.value];
@@ -211,7 +235,11 @@ function content() {
   const counties = new Map();
   for (const p of everyone) for (const name of placesOf(p, f.how)) if (/ (?:County|Parish), /.test(name)) counties.set(name, (counties.get(name) || new Set()).add(p.person));
   if (f.place && !states.has(f.place) && !counties.has(f.place)) counties.set(f.place, new Set());
-  const rowsOf = (map, more) => [...map].sort((x, y) => y[1].size - x[1].size || x[0].localeCompare(y[0])).map(([label, set]) => ({ value: label, label, count: set.size, ...more }));
+  const rowsOf = (map, more) =>
+    [...map]
+      .map(([label, set]) => ({ value: label, label, count: listed ? listed.of(set) : set.size, ...more }))
+      .filter((x) => x.count || x.value === f.place)
+      .sort((x, y) => y.count - x.count || x.label.localeCompare(y.label));
   // The list opens with the states, and with the county that is chosen. The other counties come when someone types.
   const first = [{ value: "", label: "Anywhere" }, ...rowsOf(states)];
   const every = [...first, ...rowsOf(counties, { group: "Counties" })];
@@ -233,30 +261,32 @@ function content() {
   };
   return node;
 }
-export function openFilter(anchor) {
+export function openFilter(anchor, what) {
   loadResearch().catch(() => {}); // says who has a picture
   const foot = el(html`<footer class="menufoot"><span class="soft small" role="status"></span><button type="button" class="btn plain">Clear</button></footer>`);
   const paint = () => {
-    const n = filtered().length;
-    $("span", foot).textContent = `${n} of ${everyone.length} people`;
+    const listed = what?.();
+    const some = filtered();
+    const [n, all, noun] = listed ? [listed.of(isFiltered() ? new Set(some.map((p) => p.person)) : null), listed.all, listed.noun] : [some.length, everyone.length, ["person", "people"]];
+    $("span", foot).textContent = `${n} of ${all} ${noun[1]}`;
     $("button", foot).disabled = !isFiltered();
     const done = $(".dialogfoot .primary", document);
-    if (done) done.textContent = n ? `Show ${n} ${n === 1 ? "person" : "people"}` : "No one matches";
+    if (done) done.textContent = n ? `Show ${plural(n, ...noun)}` : listed ? `No ${noun[1]} match` : "No one matches";
   };
   let stop;
   if (narrow.matches || sideways.matches) {
     const sheet = dialog({ title: "Filter", className: "filtersheet", onClose: () => stop() });
     const body = $(".dialogbody", sheet);
-    body.append(content());
+    body.append(content(what));
     sheet.append(el(html`<footer class="dialogfoot"><button type="button" class="btn">Clear</button><button type="button" class="btn primary"></button></footer>`));
     const [clear, done] = $$(".dialogfoot .btn", sheet);
-    clear.onclick = () => (clearFilter(), body.replaceChildren(content()));
+    clear.onclick = () => (clearFilter(), body.replaceChildren(content(what)));
     done.onclick = () => sheet.close();
   } else {
     const holder = el(html`<div class="filtermenu"><div class="scroll"></div></div>`);
-    $(".scroll", holder).append(content());
+    $(".scroll", holder).append(content(what));
     holder.append(foot);
-    $("button", foot).onclick = () => (clearFilter(), $(".scroll", holder).replaceChildren(content()));
+    $("button", foot).onclick = () => (clearFilter(), $(".scroll", holder).replaceChildren(content(what)));
     if (!popover(anchor, holder, { label: "Filter", align: "end", done: () => stop?.() })) return;
   }
   stop = onFilter(paint);

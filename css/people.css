@@ -231,3 +231,6 @@
   .personpage .pair, .storypage .pair { min-height: 44px; }
   .personpage .text > p .link, .personpage .sure .link { line-height: inherit; }
 }
+.personpage .about .link { display: inline-block; padding-block: 3px; line-height: 1.4; }
+/* On a phone the buttons fit on one line without this one. The menu beside it prints too. */
+@media (max-width: 480px) { .personpage .acts [data-print] { display: none; } }

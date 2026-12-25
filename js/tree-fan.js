@@ -2,7 +2,7 @@
 import { $, clamp, el, html } from "./dom.js";
 import { P, childOf, datesOf, doubt, genOf, isAbove, lineStyle, lineTo, parentsOf } from "./model.js";
 import { curl, plural } from "./names.js";
-import { countAbove } from "./tree-chart.js";
+import { countAbove, matchText } from "./tree-chart.js";
 import { familyClass, sideways, upright } from "./ui.js";
 
 const SPREAD = Math.PI; // half a circle
@@ -17,6 +17,7 @@ export function createFan(ctx) {
   const svg = $("svg", node);
   let places = new Map();
   let outer = 0;
+  let reach = 0; // rings drawn beyond what was asked for, up to the first people a filter finds
   // A phone is tall, so there the fan opens to the right. That makes it twice as large as one that opens upward.
   // On its side it is low: a small fan that opens upward, with names that can still be read.
   const small = !ctx.paper && upright.matches;
@@ -60,6 +61,10 @@ export function createFan(ctx) {
   }
 
   function update() {
+    layRings();
+    ctx.drawn?.();
+  }
+  function layRings() {
     thin = 1;
     draw();
     if (!small || ctx.depth() > 3) return;
@@ -80,7 +85,8 @@ export function createFan(ctx) {
     const above = (id) => (id && isAbove(id, base) ? genOf(id) - genOf(base) : 0);
     // As many rings as asked for, and always the ring of whoever is chosen.
     const asked = Math.max(ctx.paper ? 3 : 2, ctx.depth() + (small || low ? 0 : 1));
-    const most = ctx.paper ? Math.min(asked, 7) : Math.max(asked, above(chosen), above(ctx.other()));
+    const most = ctx.paper ? Math.min(asked, 7) : Math.max(asked, reach, above(chosen), above(ctx.other()));
+    const only = !ctx.paper && ctx.filtered(); // the numbers count matches
     // Everyone gets half of their child’s arc, unless the names of one side need more than that. The gaps in the research make room.
     // Enough for a name, the years and how sure we are, as long as there is room for that; at the least for one line.
     const needs = new Map();
@@ -156,7 +162,8 @@ export function createFan(ctx) {
           circles.push(at);
           outer = Math.max(outer, r + 20);
           const [mx, my] = at;
-          beyond = html`<g class="beyond" data-open="${id}" role="button" tabindex="-1" aria-label="Show ${plural(more, "earlier ancestor")} of ${p.first}"><circle cx="${n1(mx)}" cy="${n1(my)}" r="17"/><circle class="reach" cx="${n1(mx)}" cy="${n1(my)}" r="24"/><text class="y" font-size="13" x="${n1(mx)}" y="${n1(my + 4.5)}">+${more}</text></g>`;
+          const found = only ? countAbove(id, ctx.passes) : 0;
+          beyond = html`<g class="beyond ${only ? (found ? "hits" : "none") : ""}" data-open="${id}" role="button" tabindex="-1" aria-label="${only ? `${matchText(found, more)} of ${p.first}. Show them` : `Show ${plural(more, "earlier ancestor")} of ${p.first}`}" ${only && html`data-tip="${matchText(found, more)}"`}><circle cx="${n1(mx)}" cy="${n1(my)}" r="17"/><circle class="reach" cx="${n1(mx)}" cy="${n1(my)}" r="24"/><text class="y" font-size="13" x="${n1(mx)}" y="${n1(my + 4.5)}">${only ? found : "+" + more}</text></g>`;
         }
       }
       labels += html`<g class="cell ${cls}" data-id="${id}" role="button" tabindex="${id === (chosen || base) ? 0 : -1}" aria-label="${label}" aria-pressed="${String(id === chosen)}"><path class="zone" d="${shape}"/>${inner}</g>${beyond}`;
@@ -223,6 +230,16 @@ export function createFan(ctx) {
     node,
     update,
     plan: update,
+    lead(ids) {
+      reach = Math.min(...ids.map(genOf)) - genOf(ctx.base());
+    },
+    get open() {
+      return [reach];
+    },
+    restore([rings = 0]) {
+      reach = rings;
+    },
+    drawn: () => [...places.keys()],
     place: (id) => places.get(id),
     nearest: (x, y) => [...places].reduce((a, b) => (Math.hypot(b[1].x - x, b[1].y - y) < Math.hypot(a[1].x - x, a[1].y - y) ? b : a))[0],
     box: () => (small ? { left: -INNER, right: outer, top: -outer, bottom: outer } : { left: -outer, right: outer, top: -outer, bottom: INNER }),

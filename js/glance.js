@@ -166,24 +166,28 @@ function joined() {
   const rows = [...by(list, (x) => (x.year ? half(x.year) : 0))].sort((a, b) => b[0] - a[0]).map(([from, l]) => ({ from, names: [...by(l, (x) => x.name)].map(([name, brides]) => ({ name, brides })).sort((a, b) => a.name.localeCompare(b.name)) }));
   return { rows, list, mothers: mothers.length };
 }
-// What they did, in plain groups. An entry of the data goes to every group it has a word of; without one it stays under its own words.
+// What they did, in plain groups. An entry of the data goes to every group it has a word of; without one it stays under its own words, and many of those share a row.
 const WORK = [
-  ["Farming and land", /\b(?:farm(?!er['’]s)|planter|landowner|winegrower(?!['’]s)|smallholder|yeoman|cottager)/i],
+  ["Farming and land", /\b(?:farm(?!er['’]s)|planter|landowner|winegrower(?!['’]s)|smallholder|yeoman|cottager|overseer|patentee)/i],
   ["Homemaking", /\b(?:homemaker|housewife|keeping house)/i],
-  ["Trades", /\b(?:miller|carpenter|cabinetmaker|plasterer|silversmith|blacksmith|stonemason|tailor|weaver|shoemaker|boilermaker|barber|beautician|operating engineer)/i],
+  ["Trades", /\b(?:miller|mill owner|distiller|joiner|house-?builder|carpenter|cabinetmaker|plasterer|silversmith|blacksmith|stonemason|tailor|weaver|shoemaker|boilermaker|barber|beautician|operating engineer)/i],
   ["Railroad", /\brailroad/i],
   ["Factories", /\b(?:factory|industrial|packing house)/i],
   ["On the water", /\b(?:mariner|sailor|fisherman|midshipman)/i],
-  ["Shops and business", /\b(?:merchant|store|druggist|businessman|insurance|real estate|auctioneer|bank (?:board|clerk|cashier|teller|president))\b/i],
-  ["Teaching", /\b(?:\w*teacher|coach|professor)\b/i],
-  ["Church", /\b(?:preacher|deacon|vestryman|pastor|clergyman|lay host)/i],
-  ["Law and public office", /\b(?:attorney|lawyer|justice|judge|sheriff|juror|alderman|burgess|governor|council|clerk of|secretary of state|house of delegates|representative|selectman|deputy|town officer|board of education|surveyor|trustee)/i],
+  ["Shops and business", /\b(?:merchant|trader|store|druggist|businessman|insurance|real estate|auctioneer|bank (?:board|clerk|cashier|teller|president))\b/i],
+  ["Teaching", /\b(?:\w*teacher|coach|professor|tutor|scholar)\b/i],
+  ["Church", /\b(?:preacher|(?:arch)?deacon|vestryman|pastor|clergyman|lay host|minister|rector|bishop(?!['’]s)|doctor of divinity)/i],
+  ["Law and public office", /\b(?:attorney|lawyer|counsellor|constable|justice|judge|sheriff|juror|alderman|burgess|governor|council|clerk of|secretary of state|house of delegates|representative|selectman|deputy|town officer|board of education|surveyor|trustee)/i],
+  ["Gentry", /\b(?:gentleman|esquire)/i],
+  ["Settlers", /\b(?:settler|colonist|frontier pioneer)/i],
+  ["Indentured servants", /\bindentured/i],
 ];
 const ARMY = /\b(?:soldier|militia|army|navy)\b/i;
 // The military notes also say who did not serve, or only may have.
 const NOT_SERVED = /\bno\b[^.;]*\bservice found|\bregistered for\b|\bwidow\b|\bfurnished\b/i;
 const NOT_PROVEN = /^(?:possibl[ey]|candidate)\b|\b(?:tradition|unverified|not verified|unconfirmed|not (?:yet )?proven)\b/i;
 const SERVICE = ["Military service", "Military service, not proven", "Military records without service"];
+const OTHER = "Everything else";
 function worked() {
   const fact = (p, name) => [p.person.facts.find(([label]) => label === name)?.[1] || []].flat().map((x) => String(x).trim()).filter(Boolean);
   const rows = new Map(); // name -> { name, own, people: Map(person -> their words) }
@@ -209,7 +213,13 @@ function worked() {
       if (!groups.length) put(text, p, text, true);
     }
   }
-  const place = (row) => (row.own ? 2 : SERVICE.includes(row.name) ? 1 : 0);
+  const alone = [...rows].filter(([, row]) => row.own);
+  if (alone.length > 3)
+    for (const [key, row] of alone) {
+      rows.delete(key);
+      for (const [p, said] of row.people) for (const text of said) put(OTHER, p, text);
+    }
+  const place = (row) => (row.own || row.name === OTHER ? 2 : SERVICE.includes(row.name) ? 1 : 0);
   const order = (a, b) => place(a) - place(b) || (place(a) === 1 ? SERVICE.indexOf(a.name) - SERVICE.indexOf(b.name) : b.people.size - a.people.size) || a.name.localeCompare(b.name);
   return { known, all: dead(), rows: [...rows.values()].sort(order) };
 }
