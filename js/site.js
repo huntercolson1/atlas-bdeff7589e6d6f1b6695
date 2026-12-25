@@ -251,7 +251,7 @@ export function readFamily(raw) {
     // Where a profile has no separate date, its years say it, with the same doubt: "about 1815–1892".
     const bornOnly = /^(b\.|born|possibly|likely) ?/i.test(years);
     const [from, to = ""] = /^(d\.|died|fl\.)/i.test(years) ? [""] : bornOnly ? [years.replace(/^(b\.|(possibly |likely )?born) /i, "")] : years.split("–");
-    const event = (date, said, place) => ({ year: yearIn(date) || yearIn(said), date: dateText(date || (yearIn(said) ? said : "")), place });
+    const event = (date, said, place) => ({ year: yearIn(date) || yearIn(said), date: dateText(yearIn(said) && !yearIn(date) ? said : date || ""), place }); // "unknown" beside "after 1786" is after 1786
     return {
       id: p.id,
       ids: [p.id],
@@ -337,7 +337,7 @@ export function readFamily(raw) {
     return {
       n: i + 1,
       title: raw.display.titles?.[was(title)] || title,
-      when: tidy(when),
+      when: tidy(raw.display.whens?.[was(when)] || when),
       branch: "",
       text: [one, two],
       people: ids,

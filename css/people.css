@@ -197,7 +197,11 @@
 .lifechart .moment { font: 500 13px/18px var(--font-sans); }
 .lifechart .dot { width: 11px; height: 11px; transform: translate(-50%, -50%); border: 2px solid var(--ink); border-radius: 50%; background: var(--page); }
 
-@media (max-width: 1000px) and (min-width: 761px) { .personpage { grid-template-columns: minmax(0, 1fr) 260px; column-gap: var(--space-6); } }
+@media (max-width: 1000px) and (min-width: 761px) {
+  .personpage { grid-template-columns: minmax(0, 1fr) 260px; column-gap: var(--space-6); }
+  .personpage .acts { gap: var(--space-1); }
+  .personpage .acts [data-print] { display: none; } /* it is under More too, and this way the buttons stay on one line */
+}
 @media (max-width: 760px) {
   .personpage { display: block; }
   .personpage .acts { margin-top: var(--space-4); }

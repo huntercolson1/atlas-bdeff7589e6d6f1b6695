@@ -207,6 +207,9 @@ const FILE = new RegExp(`^(?:(?:file|see|NARA|images?) )*[\\w./*-]+\\.${FILES}[,
 // "class-of-1984.html" is "class-of-1984". An address of a page keeps all of it.
 const LOOSE_FILE = new RegExp(`(?<![\\w./:~%-])(?:[\\w-]+\\/)*([\\w&*-]+(?:\\.\\w+)*?)\\.${FILES}\\b(?![\\w/#])`, "gi");
 const EVERYDAY = [
+  // "Louisa [Unknown] Lunsford" is Louisa Lunsford, and "Mary [?Taylor] Frost" may have been a Taylor
+  [/(?<=[\p{L}.”"]) \[Unknown\](?= [\p{Lu}(])/gu, ""],
+  [/\[\?(\p{Lu}\p{L}+)\]/gu, "[$1?]"],
   // The proof standard
   [/\bCRITICAL GPS (?:AUDIT FINDING|NOTE|DISTINCTION|FINDING|CAVEAT)s?(?: \([^()]*\))?: /g, ""],
   [/\bGPS (?:AUDIT|CAVEAT|NOTE|AUDIT FINDING|AUDIT NOTE)(?: \([^()]*\))?: /g, ""],

@@ -480,7 +480,7 @@ function show(root, [id, at], saved) {
       <div class="soft vitals">${hidden ? html`<p>Living</p>` : dates.length ? dates : html`<p>${cap(p.years) || "Dates not known"}</p>`}${!hidden && workOf(p) && html`<p>${linkedWork(p)}</p>`}${!hidden && serviceOf(p) && html`<p>${serviceOf(p)}</p>`}${p.id > 1 && html`<p>${kinship(p)}</p>`}${p.id > 1 && !hidden && doubt(p) && html`<p>${p.unknown ? `We don’t know who ${own(curl(P[childOf(p.id)].first))} ${parentWord(p.id)} was` : `${doubt(p)} as the ${parentWord(p.id)} of ${curl(P[childOf(p.id)].first)}`}</p>`}</div>
     </header>
     <div class="acts buttons noprint">
-      <a class="btn primary" href="#family/${p.id}">Show in the tree</a>
+      <a class="btn primary" href="#family/${p.id}">In the tree</a>
       ${!hidden && p.person.stops.some((s) => s.shown) && html`<a class="btn" href="#places?person=${p.person.id}">Places</a>`}
       <span class="saver">${save(p)}</span>
       <button type="button" class="btn only" data-share aria-label="Share" data-tip="Share">${icon("share")}</button>

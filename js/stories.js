@@ -67,6 +67,7 @@ export const serviceOf = (p) => {
   if (!text) return "";
   let short = brief(text.replace(/\s+—\s+/g, ", ").replace(/^([^(;]*(?:\([^)]*\)[^(;]*)*);.*$/s, "$1"), 40).replace(/, DAR\b.*$/, "").replace(/[.\s]+$/, "");
   while (short.length > 110 && short.includes(", ")) short = short.slice(0, short.lastIndexOf(", "));
+  if (short.lastIndexOf("(") > short.lastIndexOf(")")) short = short.slice(0, short.lastIndexOf("(")).trim(); // never half a bracket
   return curl(cap(short));
 };
 // Work with a year of its own: "Farmer (1870)", "Farm laborer / Farm helper (1910, 1950)".

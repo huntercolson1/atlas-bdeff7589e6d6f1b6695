@@ -47,6 +47,7 @@ export async function loadFamily() {
   aside.push(...(family.aside || []));
   SITE.display = family.display;
   for (const person of family.people) {
+    if (person.maiden === "Unknown") person.maiden = "";
     person.surname = surname(person);
     if (!/\p{L}/u.test(person.surname || "")) person.surname = ""; // "Margaret [?]" has none that anyone knows
     person.first = firstName(person.name);
