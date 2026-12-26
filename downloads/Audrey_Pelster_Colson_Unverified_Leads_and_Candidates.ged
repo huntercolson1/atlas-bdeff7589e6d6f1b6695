@@ -227,16 +227,32 @@
 1 SOUR @SPM604@
 1 SOUR @SPM605@
 0 @I10@ INDI
-1 NAME Unknown /Cummins/
+1 NAME Bill Joe /Cummins/
 1 SEX M
+1 BIRT
+2 DATE 1925-06-13
+2 PLAC Hillsboro, Hill County, Texas
+1 DEAT
+2 DATE 1967-05-08
+2 PLAC Yuba County, California
+1 BURI
+2 PLAC Sierra View Memorial Park
+1 OCCU Truck driver
+1 FAMC @F10@
 1 FAMS @F5@
-1 NOTE [UNVERIFIED CANDIDATE/LEAD] Confidence: Unresolved | Supported: False | Gen: G3
-1 NOTE Research note: Unresolved. Round 6 web/obituary checks for Judy Bolles/Anderson (Marysville/Yuba Co.) and Hemet Cummins records found no open primary link; Cherl's 1944 Riverside County birth certificate or the 1942-1944 marriage recor
+1 NOTE [VERIFIED/SUPPORTED] Confidence: Confirmed | Supported: True | Gen: G3
+1 NOTE Research note: We haven’t found a marriage record for Bill and Judith. We’ve only seen the 1930 census in an index, so the page itself still needs to be read.
+1 SOUR @SSCJ1@
+1 SOUR @SSCJ3@
+1 SOUR @SSCJ4@
+1 SOUR @SSCJ5@
+1 SOUR @SSCJ6@
+1 SOUR @SSCJ8@
+1 SOUR @SSCJ14@
+1 SOUR @SSCJ15@
+1 SOUR @SSCJ16@
 1 SOUR @SScs1@
 1 SOUR @SScs3@
-1 SOUR @SScs4@
-1 SOUR @SScs11@
-1 SOUR @SSr6_1@
 0 @I11@ INDI
 1 NAME Judith Jenet /Scott/
 1 SEX F
@@ -245,17 +261,42 @@
 2 PLAC Norris / Red Oak, Latimer County, Oklahoma, USA
 1 DEAT
 2 DATE 1999-01-27
-2 PLAC Marysville (ZIP 95901), Yuba County, California, USA
+2 PLAC Bangor, Butte County, California
+1 BURI
+2 PLAC Bangor Cemetery
 1 FAMC @F11@
 1 FAMS @F5@
 1 NOTE [VERIFIED/SUPPORTED] Confidence: Highly probable | Supported: True | Gen: G3
-1 NOTE Research note: Link to c5 (Cherl Gwenn Cummins) remains highly_probable pending Cherl's 1944 birth certificate or Judy's Jan 1999 Appeal-Democrat obituary. Parents (22 & 23) are confirmed by 6 NARA NUMIDENT SS-5 records (Round 5) and n
+1 NOTE Research note: Judith is highly probable as Cherl’s mother. The 1950 census has Bill, his wife Judy and their daughter together, and Judy’s age and birthplace match Judith’s. Cherl’s birth certificate would name her mother.
 1 SOUR @SScs3@
 1 SOUR @SScs4@
 1 SOUR @SScs5@
 1 SOUR @SScs6@
 1 SOUR @SScs7@
 1 SOUR @SSr6_1@
+1 SOUR @SSCJ8@
+1 SOUR @SSCJ17@
+0 @I20@ INDI
+1 NAME James C. /Cummins/
+1 SEX M
+1 FAMS @F10@
+1 NOTE [VERIFIED/SUPPORTED] Confidence: Highly probable | Supported: True | Gen: G4
+1 NOTE Research note: We’ve only seen the 1930 census in an index. The page itself should show who else was in the house. We don’t know when or where James was born or died.
+1 SOUR @SSCJ3@
+1 SOUR @SSCJ4@
+1 SOUR @SSCJ5@
+0 @I21@ INDI
+1 NAME Lillie M. /House/
+1 SEX F
+1 FAMS @F10@
+1 NOTE [VERIFIED/SUPPORTED] Confidence: Confirmed | Supported: True | Gen: G4
+1 NOTE Research note: We don’t know when or where she was born or died.
+1 SOUR @SSCJ3@
+1 SOUR @SSCJ4@
+1 SOUR @SSCJ5@
+1 SOUR @SSCJ6@
+1 SOUR @SSCJ14@
+1 SOUR @SSCJ16@
 0 @I12@ INDI
 1 NAME Arthur Mason Linton /Sr./
 1 SEX M
@@ -4346,6 +4387,10 @@
 1 HUSB @I10@
 1 WIFE @I11@
 1 CHIL @I5@
+0 @F10@ FAM
+1 HUSB @I20@
+1 WIFE @I21@
+1 CHIL @I10@
 0 @F6@ FAM
 1 HUSB @I12@
 1 WIFE @I13@
@@ -8563,4 +8608,44 @@
 1 TITL Wörth marriages · 1850-1860
 1 NOTE URL: https://hanglberger-manfred.de/trauungen-woerth-donau-1850-1860.htm
 1 TEXT Manfred Hanglberger’s finding aid, linked by the diocesan catalogue. Derived from the same marriage book.
+0 @SSCJ1@ SOUR
+1 TITL Texas birth index: Billie Joe Cummins
+1 NOTE URL: https://www.familysearch.org/ark:/61903/1:1:V8ZH-PM8
+1 TEXT Gives his birth as June 13, 1925. The date matches his draft card.
+0 @SSCJ3@ SOUR
+1 TITL 1930 census index: Billie J. Cummins
+1 NOTE URL: https://www.familysearch.org/ark:/61903/1:1:HYGZ-XT2
+1 TEXT Lists Billie J. as a son of James C. and Lillie M. Cummins in Hall County, Texas. The page itself hasn’t been read yet.
+0 @SSCJ4@ SOUR
+1 TITL 1930 census index: Mack C. Cummins
+1 NOTE URL: https://www.familysearch.org/ark:/61903/1:1:HYGZ-ZMM
+1 TEXT Lists Mack C. as a son in the same house as Billie J. Cummins. The page itself hasn’t been read yet.
+0 @SSCJ5@ SOUR
+1 TITL Social Security record: Mack C. Cummins
+1 NOTE URL: https://www.familysearch.org/ark:/61903/1:1:6K4Q-Z5X9
+1 TEXT Names his parents as James C. Cummins and Lillie House.
+0 @SSCJ6@ SOUR
+1 TITL World War II draft card: Bill Joe Cummins
+1 NOTE URL: https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS2B-F98Q-Q
+1 TEXT He registered in Hemet, California, on June 14, 1943. The card says he was born in Hillsboro, Texas, on June 13, 1925, and worked at the Valley Laundry. His contact was Mrs. J. C. Cummins. He signed it Bill J. Cummins.
+0 @SSCJ8@ SOUR
+1 TITL 1950 census: Bill J. and Judy J. Cummins
+1 NOTE URL: https://1950census.archives.gov/
+1 TEXT Bill J. Cummins, 24, born in Texas, was a truck driver for a construction company. His wife, Judy J., 24, was born in Oklahoma. Their daughter is listed with them. Mack C. Cummins, 27, born in Texas, heads the next household and has the same job.
+0 @SSCJ14@ SOUR
+1 TITL California death index: Bill J. Cummins
+1 NOTE URL: https://www.familysearch.org/ark:/61903/1:1:VPNW-82C
+1 TEXT Died in Yuba County on May 8, 1967. Born in Texas on June 13, 1925. His mother’s maiden name was House.
+0 @SSCJ15@ SOUR
+1 TITL Appeal-Democrat, May 9, 1967, page 1
+1 NOTE URL: https://www.yuba.gov/departments/library/local_history_archives.php
+1 TEXT “Yuban First Fatality On Bullards Bar Job.” Bill Joe Cummins of Olivehurst, a truck driver, was killed at the dam the afternoon before.
+0 @SSCJ16@ SOUR
+1 TITL Appeal-Democrat, May 9, 1967, page 4
+1 NOTE URL: https://www.yuba.gov/departments/library/local_history_archives.php
+1 TEXT “Fatal Accident On Dam Project,” continued from page 1. Names his daughter, his mother, Mrs. Lillie Cummins of Hemet, his brother, Mack C. Cummins of Marysville, and six sisters.
+0 @SSCJ17@ SOUR
+1 TITL Appeal-Democrat, January 29, 1999: Judy J. Anderson
+1 NOTE URL: https://www.yuba.gov/departments/library/local_history_archives.php
+1 TEXT Says she died at her home in Bangor on January 27, 1999, and was born in Red Oak, Oklahoma. Names her mother and stepfather, Virdie and Fred Frankenhoff of Hemet.
 0 TRLR

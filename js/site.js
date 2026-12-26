@@ -167,7 +167,7 @@ function fileTitle(filename, spell, surnames) {
   close();
   return cap([year, ...parts, made].filter(Boolean).join(", "));
 }
-function wholeResearch(raw, names) {
+function wholeResearch(raw, names, living) {
   const given = raw.family || {};
   const context = given.context_essays || {};
   const notes = (x) => rowsOf(x).map((n) => (isRow(n) ? { ...n, note: text(n.note) } : { branch: "", note: text(n) }));
@@ -194,6 +194,10 @@ function wholeResearch(raw, names) {
   const archive = [...rowsIn.filter((a) => !a.working), ...rowsIn.filter((a) => a.working).map((a) => ({ ...a, collection: a.branch, branch: "Working images" }))];
   // The first notebooks hold every entry in full. Those of the sixth round name people by number, stories and relatives by title, and
   // only count links and couples. Entries stay entries; what is only counted or named becomes a plain fact.
+  // Someone living is a name here too: what happened to them, and whom they married, stays out.
+  const aliveIds = new Set(living.map((p) => p.id));
+  const aliveNames = new Set(living.flatMap((p) => [p.name, ...list(p.alt)]).map(text).filter(Boolean));
+  const isAlive = (x) => aliveIds.has(+x.id) || aliveNames.has(text(x.name));
   const notebooks = rowsOf(raw.branches).map((b, i) => {
     const entries = (key, read) => (Array.isArray(b[key]) ? b[key] : []).filter((x) => x != null).map((x) => (isRow(x) ? x : read(x)));
     const counted = (key, label) => (Array.isArray(b[key]) || !text(b[key]) ? null : [label, text(b[key])]);
@@ -207,12 +211,12 @@ function wholeResearch(raw, names) {
       note: text(b.note),
       round: +b.round || 0,
       sources: refs(b.sources),
-      people: entries("people", (id) => ({ id: numbers(id)[0] || null, name: names[numbers(id)[0]] || text(id) })),
+      people: entries("people", (id) => ({ id: numbers(id)[0] || null, name: names[numbers(id)[0]] || text(id) })).map((x) => (isAlive(x) ? { ...x, events: [], facts: [] } : x)),
       stories: entries("stories", (title) => ({ title: text(title) })),
       collateral: entries("collateral", (name) => ({ name: text(name) })),
       candidates: entries("candidates", (name) => ({ name: text(name) })),
       links: entries("links", (what) => ({ reasoning: text(what) })).filter(joins),
-      spouses: entries("spouses", (what) => ({ note: text(what) })),
+      spouses: entries("spouses", (what) => ({ note: text(what) })).filter((x) => !aliveNames.has(text(x.a)) && !aliveNames.has(text(x.b))),
       logs: entries("logs", (what) => ({ result: text(what) })),
       counted: [counted("people", "People"), counted("links", "Parents and children"), counted("spouses", "Couples"), counted("logs", "Search log"), ...unnamed].filter(Boolean),
     };
@@ -366,7 +370,7 @@ export function readFamily(raw) {
 }
 
 export function readResearch(raw, family) {
-  raw = wholeResearch(raw, Object.fromEntries(family.people.map((p) => [p.id, p.name])));
+  raw = wholeResearch(raw, Object.fromEntries(family.people.map((p) => [p.id, p.name])), family.people.filter((p) => p.living));
   const { sources: cited, detail, conflicts, dead_ends, next_steps, context_essays: context } = raw.family;
   const sources = Object.entries(cited).map(([id, [title, where, url]]) => {
     const d = detail[id] || {};
