@@ -63,6 +63,8 @@ export function createChart(ctx) {
     for (const id of [ctx.selected(), ctx.other()]) if (id && isAbove(id, ctx.base())) for (const k of lineTo(id).slice(1)) if (isAbove(k, ctx.base())) open.add(k);
   };
   const grows = (id) => !open.has(id) && parentsOf(id).length > 0; // someone with a “+12”
+  const shuts = (id) => open.has(id) && genOf(id) - genOf(ctx.base()) >= ctx.depth() && parentsOf(id).length > 0; // someone with a “–”
+  const beside = (id) => (grows(id) ? tag() : shuts(id) ? 30 : 0); // what the dates leave free for it on a phone
   const visibleParents = (id) => (open.has(id) ? parentsOf(id) : []);
 
   const leaves = (id) => visibleParents(id).reduce((n, k) => n + leaves(k), 0) || 1;
@@ -112,7 +114,7 @@ export function createChart(ctx) {
         const room = columns[d].w;
         name = Math.max(name, linesOf(curl(P[id].short), `500 15px "STIX Two Text"`, room));
         const text = secondLine(P[id]);
-        if (text) second = Math.max(second, linesOf(text, `400 13px "Hanken Grotesk"`, room - (grows(id) ? tag() : 0)));
+        if (text) second = Math.max(second, linesOf(text, `400 13px "Hanken Grotesk"`, room - beside(id)));
       }
       return Math.max(53, name * 17 + second * 15 + 21);
     };
@@ -143,7 +145,7 @@ export function createChart(ctx) {
         least[d] = Math.max(least[d] || 90, Math.min(name, 210), wide(secondLine(p, 0), `400 13px "Hanken Grotesk"`)) + 0;
         most[d] = Math.max(most[d] || 0, wide(second, `400 13px "Hanken Grotesk"`));
       }
-      const width = Math.max(wide(curl(p.short), `500 ${d < 2 && !small ? 16 : 15}px "STIX Two Text"`), second ? wide(second, `400 13px "Hanken Grotesk"`) + (small && grows(id) ? tag() : 0) : 0);
+      const width = Math.max(wide(curl(p.short), `500 ${d < 2 && !small ? 16 : 15}px "STIX Two Text"`), second ? wide(second, `400 13px "Hanken Grotesk"`) + (small ? beside(id) : 0) : 0);
       byDepth[d] = Math.max(byDepth[d] || (small ? 60 : 96), Math.min(width, small ? 250 : 210) + 6);
       for (const k of visibleParents(id)) walk(k, d + 1);
     };
@@ -297,7 +299,8 @@ export function createChart(ctx) {
       const extra = open.has(n.id) && n.d >= ctx.depth() && parentsOf(n.id).length;
       b.classList.toggle("hub", n.hub != null);
       b.classList.toggle("under", n.d > 0 && n.id % 2 === 1);
-      b.classList.toggle("grows", !!(earlier || extra));
+      b.classList.toggle("grows", !!earlier);
+      b.classList.toggle("shuts", !earlier && !!extra);
       let more = $(".more", b);
       if (earlier || extra) {
         if (!more) b.append((more = el(html`<button type="button" class="more"></button>`)));

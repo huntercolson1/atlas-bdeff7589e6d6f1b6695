@@ -52,6 +52,8 @@ const yearsText = (s) =>
     .replace(/\bbefore /g, "bef. ")
     .replace(/\bafter /g, "aft. ");
 // Someone living is a name in the tree. What the research holds about them stays out of every page, the search and the map.
+// "Unknown [First Wife of John Clement]" is the unknown first wife of John Clement
+const nameless = (name) => name.replace(/^Unknown \[(.+)\]$/, (all, who) => `Unknown ${who.replace(/\b(?:First|Second|Wife|Husband|Father|Mother)\b/g, (w) => w.toLowerCase())}`);
 const LIVING = { years: "", birth: { year: 0, date: "", place: "" }, death: { year: 0, date: "", place: "" }, where: "", burial: "", family: "", portrait: undefined, facts: [], story: "", questions: "", alternatives: [], events: [] };
 
 // ---------- The research as it arrives
@@ -70,7 +72,7 @@ function wholePerson(p, id) {
   return {
     ...p,
     id: +p.id || +id,
-    name: text(p.name) || "Name not known",
+    name: nameless(text(p.name)) || "Name not known",
     status: text(p.status) || (+id === 1 ? "Root" : NOT_RATED),
     years: text(p.years),
     place: text(p.place),
@@ -98,7 +100,7 @@ function wholeFamily(raw) {
     .map(([year, place, lon, lat, person, what, from, area, label, type]) => {
       // Half a point is no point.
       const point = [lon, lat].every((n) => n != null && n !== "" && Number.isFinite(+n));
-      return [+year || yearIn(year), text(place), point ? +lon : null, point ? +lat : null, +person, text(what), refs(from).join(" "), text(area), text(label), text(type) || "Other"];
+      return [+year || yearIn(year), text(raw.display?.places?.[place] || place), point ? +lon : null, point ? +lat : null, +person, text(what), refs(from).join(" "), text(area), text(label), text(type) || "Other"];
     })
     .filter((row) => people[row[4]] || !aside.push(`An event belongs to nobody in the tree: ${row[0] || "no year"}, ${row[1] || "no place"}, ${row[5]}`));
   const tales = rowsOf(raw.tales)
@@ -368,15 +370,18 @@ export function readResearch(raw, family) {
   const { sources: cited, detail, conflicts, dead_ends, next_steps, context_essays: context } = raw.family;
   const sources = Object.entries(cited).map(([id, [title, where, url]]) => {
     const d = detail[id] || {};
+    // Later rounds put what they found where the archive's name belongs, and name the archive under "repository"
+    const found = d.repository && d.says && where.length > 90 && where.slice(0, 60) === d.says.slice(0, 60) ? where : "";
+    const says = (found.length > (d.says || "").length ? found : d.says || "").replace(/^([^]{900,}[^\s.!?)\]”"’'])$/, (all) => all.replace(/\s+\S*$/, "…")); // some reports stop in the middle of a sentence
     return {
       id,
       title: tidy(title),
-      where: tidy(where),
+      where: tidy(found ? d.repository : where),
       url,
       branch: "",
       year: "",
       kind: "",
-      summary: d.says && d.says !== where ? d.says : "",
+      summary: says && (found || says !== where) ? says : "",
       facts: [
         ["Repository", d.repository],
         ["Where to look", d.locator && d.locator !== where ? d.locator : ""],

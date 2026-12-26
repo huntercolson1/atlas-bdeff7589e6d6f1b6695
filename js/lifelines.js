@@ -21,9 +21,11 @@ export function span(p) {
   const born = birth.year && !says(birth, "after|before") ? moment(birth.year, birth.date) : 0;
   const died = death.year && !says(death, "after|before") ? moment(death.year, death.date) : 0;
   const seen = [
+    // Born before 1800 is at least here by 1800.
+    says(birth, "before|bef") && birth.year,
     ...p.person.stops.filter((s) => s.types.some((t) => ALIVE.includes(t))).map((s) => s.year),
     // "c. 1797–after 1850" and "fl. 1822–1860" hold years that the dates themselves may not.
-    ...(String(p.years).replace(/(before|bef\.?) (c\. )?\d{4}/gi, "").match(/\b\d{4}\b/g) || []).map(Number),
+    ...(String(p.years).replace(/(before|bef\.?) (c\. )?(\d{1,2} )?([A-Z][a-z]+\.? )?(\d{1,2}, )?\d{4}/gi, "").match(/\b\d{4}\b/g) || []).map(Number),
   ].filter((y) => y && y >= Math.floor(born) && (!died || y <= died + 1));
   const known = [born, died, ...seen].filter(Boolean);
   if (!known.length) return null;

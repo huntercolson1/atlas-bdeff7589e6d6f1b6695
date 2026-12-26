@@ -337,7 +337,7 @@ function facts(p) {
     ["Maiden name", p.maiden && !p.name.endsWith(p.maiden) ? p.maiden : ""],
     ["Also recorded as", (p.aka || p.alt).filter((n) => n !== p.maiden)],
     ["Places", !p.birth.place && !p.death.place ? p.where : ""],
-    ["Buried", p.burial],
+    ["Buried", /^unknown$/i.test(p.burial) ? "" : p.burial],
     ...p.facts,
   ]
     .map(([label, value]) => [label, words([value].flat().map((v) => inWords(v)?.join(". ") || v))])

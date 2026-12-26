@@ -188,6 +188,7 @@ button.pair { width: calc(100% + 2 * var(--space-2)); text-align: left; }
   .node .name { font-size: 15px; line-height: 17px; text-wrap: balance; }
   .node .dates, .node.d3 .dates, .node.d4 .dates, .node.d5 .dates { top: calc(100% + 9px); right: 0; white-space: normal; }
   .node.grows .dates { right: var(--grow, 46px); }
+  .node.shuts .dates { right: 30px; }
   .node.hub .dates { display: inline; position: static; margin-left: 6px; white-space: nowrap; }
   .node.hub .name { display: inline; }
   .node.hub .who { white-space: nowrap; }

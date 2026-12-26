@@ -72,7 +72,7 @@ export async function loadFamily() {
   for (const p of everyone) twins.set(p.short, (twins.get(p.short) || 0) + 1);
   for (const p of everyone) if (twins.get(p.short) > 1 && !p.maiden && /\((?:—|Unknown)\)/.test(p.name)) p.person.short = `Mrs. ${p.short}`;
   for (const p of everyone) if (p.unknown && P[childOf(p.id)]) p.person.first = `${own(P[childOf(p.id)].first)} ${isMale(p.id) ? "father" : "mother"}`;
-  for (const p of everyone) if (/^Unknown (?:Father|Mother)/.test(p.name)) p.person.short = p.first;
+  for (const p of everyone) if (/^Unknown (?:father|mother|(?:first |second )?(?:wife|husband))/i.test(p.name)) p.person.short = p.first;
   if (!numbered.size) for (const id in P) tagged.set(+id, P[id].person);
   // The four grandparents name the branches.
   SITE.branches = [4, 5, 6, 7].filter((id) => P[id]).map((id) => [id, P[id].maiden || P[id].surname]);
@@ -431,7 +431,7 @@ function readStop([year, place, lon, lat, person, text, sources, , label, types]
     text: text.replace(/ \(state only\)/g, ""),
     sources: sources.split(" ").filter(Boolean),
     label,
-    types: types.split("|"),
+    types: types.split("|").map((t) => (t === "Land" ? "Property" : t)), // the research uses both words
     lead: !p.proven || ["Lead", "Probable", "Speculative"].includes(label),
     search: plain([name, year, p.name, ...p.alt, text].join(" ")),
   };

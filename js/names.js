@@ -191,6 +191,12 @@ const ROUNDS = [
    never one of the words they take out. A text that a rule can't mend is written anew in _data/plain.json. */
 const LEVEL = "(?:highly[ _]probable|probable|speculative|possible|confirmed|unresolved|conditional|proven)";
 const OPENING = [
+  // "MAJOR BREAKTHROUGH FOR AHN 47 NANCY L. MILLER (visually verified at full HD, EOI=True): …". What the record says comes after it.
+  [/^(?=(?:\S+ )?[\p{Lu}\d]{4})(?![^(]*(?:ELIMINATION|NEGATIVE|DISPROVE))[^():]*\([^()]*\bEOI=True\): /u, ""],
+  [/^(?:Directly|Visually) verified(?: at full (?:HD|resolution))? \([^()]*\bEOI=True\): /, ""],
+  [/^Direct EOI of (?:the )?(?=original)/, "The "],
+  [/^Direct EOI of /, ""],
+  [/^Direct EOI (?=\p{Ll}+s )/u, "The original page "],
   [/^\(Standardized from [^()]*\) ?/i, ""], // a note between two versions of the data
   [/^Resolved \(CHECK_THIS #\d+\)(?:: |\. )/i, ""],
   [/^\(?(?:GPS )?(?:RIGOR )?(?:CORRECTION|CAVEAT)\)?: /, ""],
@@ -207,6 +213,10 @@ const FILE = new RegExp(`^(?:(?:file|see|NARA|images?) )*[\\w./*-]+\\.${FILES}[,
 // "class-of-1984.html" is "class-of-1984". An address of a page keeps all of it.
 const LOOSE_FILE = new RegExp(`(?<![\\w./:~%-])(?:[\\w-]+\\/)*([\\w&*-]+(?:\\.\\w+)*?)\\.${FILES}\\b(?![\\w/#])`, "gi");
 const EVERYDAY = [
+  [/ ?\bNewspaper text read through OCR\./g, ""],
+  [/ ?\([^()]*\bEOI=True\)/g, ""],
+  [/\bEOI (?=audit|check|scan)/g, ""],
+  [/\bAHN \d+(?:\/\d+)* (?=\p{Lu})/gu, ""],
   // "Louisa [Unknown] Lunsford" is Louisa Lunsford, and "Mary [?Taylor] Frost" may have been a Taylor
   [/(?<=[\p{L}.”"]) \[Unknown\](?= [\p{Lu}(])/gu, ""],
   [/\[\?(\p{Lu}\p{L}+)\]/gu, "[$1?]"],

@@ -469,15 +469,18 @@ export const personRow = (p, { note, href = "#person/" + p.id, className = "" } 
 export const familyClass = (id) => (familyOf(id) ? "f" + (((familyOf(id) - 1) % 4) + 1) : "");
 export const personLink = (id, text) => html`<a class="name link" href="#person/${id}">${curl(text || P[id].name)}</a>`;
 // Some sources have their whole report where the archive's name belongs. A list shows the name, and the source's own page has the rest.
+// A few have the researcher's own notes there ("Visually verified at full HD", "BREAKTHROUGH FOR AHN 47"), which a list leaves out.
+const NOTES = /\b(?:EOI|AHN|HD)\b|\b(?:confirm|establish|verify)ing\b|^(?:Visually|Directly|Direct high|Corroborat|Documents |Completes |Exhaustive|Invaluable|Exclusion|Systematic|Surviving clerk|Three independent|Judicial opinion)|^(?:Find )?(?:[\p{Lu}\d#%&'’]+[ ,-]+){2}[\p{Lu}\d]{3,}/u;
 const keeper = (where) => {
   const text = String(where || "");
+  if (NOTES.test(text)) return "";
   if (text.length <= 90) return text;
-  const name = text.split(/ \(|[.;:] /)[0];
+  const name = text.split(/ \(|(?<!\b(?:St|U\.S|Dept|Co|No|pp?|\p{Lu}))[.;:] /u)[0];
   return name.length <= 140 ? name : name.slice(0, 120).replace(/[\s,/]+\S*$/, "") + "…";
 };
 export const sourceList = (keys) => {
   const found = [...new Set(keys)].map((k) => research.byId?.[k]).filter(Boolean);
-  return html`<ul class="sources">${found.map((s) => html`<li><a class="link" href="#records/source/${s.id}">${s.title}</a><span class="soft small">${keeper(s.where)}</span></li>`)}</ul>`;
+  return html`<ul class="sources">${found.map((s) => html`<li><a class="link" href="#records/source/${s.id}">${s.title}</a>${keeper(s.where) && html`<span class="soft small">${keeper(s.where)}</span>`}</li>`)}</ul>`;
 };
 export const sourceFold = (keys) => {
   const n = new Set(keys).size;
