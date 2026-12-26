@@ -1,17 +1,18 @@
-# Audrey Lee Pelster Colson — Family History Research Summary (Round 9)
+# Audrey Lee Pelster Colson — Family History Research Summary (Round 10)
 
-**As of:** 2026-12-25 · **Version:** `round9-family` · **GPS & Privacy Audit:** 0 errors, 0 SSNs, living-relative privacy scrubbed (`#48`/`#88`).
+**As of:** 2026-12-25 · **Version:** `round10-family` · **GPS & Privacy Audit:** 0 errors, 0 SSNs, all `CHECK_THIS.md` scan repairs & #120–#132 resolved.
 
-## Key Metrics (Round 8 → Round 9)
-| Metric | Round 8 | Round 9 | Change |
+## Key Metrics (Round 9 → Round 10)
+| Metric | Round 9 | Round 10 | Change |
 |---|---:|---:|---:|
-| Total Ahnentafel Ancestor Slots Recorded | 180 | **183** | +3 |
-| **Supported Ancestors** (`Confirmed` + `Highly probable`) | 132 | **135** | **+3** (+115 over Codex) |
-| **Fully Confirmed Ancestors** (every link `Confirmed`) | 53 | **53** | +0 |
-| Verified Sources & Archival Citations | 643 | **693** | +50 |
-| Geographic Timeline Stops | 218 | **230** | +12 |
-| Documentary Stories (`tales.json`) | 35 | **38** | +3 |
-| Archive Entries (`archive.json`) | 648 | **678** | +30 curated PD scans (649–678) |
+| Total Ahnentafel Ancestor Slots Recorded | 183 | **187** | +4 |
+| **Supported Ancestors** (`Confirmed` + `Highly probable`) | 135 | **136** | **+1** (+116 over Codex) |
+| **Fully Confirmed Ancestors** | 53 | **53** | +0 |
+| Deepest Supported Generation | G10 | **G11 (c. 1685 VA — `2528` William Clement Sr.)** | **+1 gen!** |
+| Verified Sources & Archival Citations | 693 | **739** | +46 |
+| Geographic Timeline Stops | 230 | **238** | +8 |
+| Documentary Stories (`tales.json`) | 38 | **41** | +3 |
+| Archive Entries (`archive.json`) | 678 | **692** | +14 curated PD/CC scans (`679–692`) + 10 repaired in place |
 
 ## Ancestors Identified by Generation
 | Gen | Possible | Supported | Fully Confirmed | Unproven Leads | % Supported |
@@ -26,3 +27,4 @@
 | G8 | 256 | **13** | 2 | 6 | 5.08% |
 | G9 | 512 | **6** | 0 | 6 | 1.17% |
 | G10 | 1024 | **4** | 0 | 5 | 0.39% |
+| G11 | 2048 | **1** | 0 | 3 | 0.05% |

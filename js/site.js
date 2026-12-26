@@ -404,6 +404,7 @@ export function readResearch(raw, family) {
   const gallery = Object.entries(raw.plates).map(([id, p]) =>
     image(id, `scans/context/${p.filename}`, p.title.replaceAll(" — ", ", "), p.attribution, p.source_url, {
       kind: "Photograph or map",
+      ...(p.people && { people: p.people, sources: p.sources || [] }), // the site’s own, in _data/ours.json
     }),
   );
   const crops = Object.entries(family.display.scans).filter(([, key]) => cited[key]).map(([id, key]) =>

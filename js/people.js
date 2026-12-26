@@ -7,14 +7,14 @@
    #people/tree       older links to the tree
    #people/candidates older links to possible ancestors: one of them, or the open questions under Records */
 import { $, $$, calm, el, html, icon, say } from "./dom.js";
-import { P, datesOf, everyone, familyOf, genOf, isMale, isStrong, levelText, levels, loadResearch, relatives, research, thumbOf, smallOf } from "./model.js";
+import { P, datesOf, everyone, familyOf, genOf, isMale, isStrong, levelText, levels, loadResearch, loadTexts, relatives, research, texts, thumbOf, smallOf } from "./model.js";
 import { cap, curl, placeName, plain, plural, words } from "./names.js";
 import { quietArt } from "./art.js";
 import { createGlance } from "./glance.js";
 import { filterButton, filterChips, isFiltered, matcher, nothingLeft, onFilter } from "./filter.js";
 import { params, setParams, swap } from "./router.js";
 import { SITE } from "./site.js";
-import { empty, familyClass, personLink, searchField, select, sourceFold } from "./ui.js";
+import { awaiting, empty, familyClass, personLink, searchField, select, sourceFold } from "./ui.js";
 import { imageUrl } from "./viewer.js";
 import { recent, saved, toggleSaved, isSaved } from "./you.js";
 
@@ -160,7 +160,8 @@ function ties(r) {
     for (const x of main.replace(/ *\([^)]*\)/g, "").split(/, (?=[a-z -]+ of )| \/ (?=[a-z -]+ of )|\. | · /)) read(x);
     if (aside && main.includes("#")) read(aside.split(/[,)]/)[0]);
   }
-  const doubt = r.relation.match(/^\W*(?:possible connection|possible|probable|candidate|reported|unverified)\b/i)?.[0].toLowerCase() || "";
+  // A relation the site is less sure of than the research says so in _data/display.json, by name.
+  const doubt = SITE.display.doubts?.[relativeName(r)] || r.relation.match(/^\W*(?:possible connection|possible|probable|candidate|reported|unverified)\b/i)?.[0].toLowerCase() || "";
   const result = { people: [...found].map((id) => P[id]), list, doubt: /probable/.test(doubt) ? "probable" : doubt ? "possible" : "" };
   tied.set(r, result);
   return result;
@@ -219,7 +220,7 @@ export const siblingsOf = (person) => {
 // Written out plainly: no abbreviations, no shouting, and nobody described by what they are to the starting person.
 const relationText = (r) =>
   cap(
-    r.relation
+    (r.said || r.relation)
       .replace(/ \((?:\d+x |2x )?(?:maternal |paternal )?(?:great-)+(?:uncle|aunt)\)/gi, "")
       .replace(/; family-reported (?:maternal|paternal) (?:uncle|aunt) of [^;]*/i, "")
       .replace(/([\p{L}.]+) \((\d{1,4})\)/gu, (m, word, id) => (P[id]?.name.includes(word) ? word : m))
@@ -596,7 +597,11 @@ export default {
     if (sub === "names") return surnames(root);
     if (sub === "saved") return keepsakes(root);
     if (sub === "glance") return overview(root, memo);
-    if ((sub === "kin" || sub === "relative") && relatives.length) return kin(root, memo ? null : relatives[sub === "kin" ? n - 1 : n]);
+    if ((sub === "kin" || sub === "relative") && relatives.length) {
+      const draw = () => kin(root, memo ? null : relatives[sub === "kin" ? n - 1 : n]);
+      // The plain wording comes with the long texts.
+      return texts.ready ? draw() : awaiting(root, el(html`<div class="page"><h1 class="title" tabindex="-1">People</h1></div>`), loadTexts().catch(console.warn)).then((here) => here && draw());
+    }
     return people(root);
   },
   update: () => false,

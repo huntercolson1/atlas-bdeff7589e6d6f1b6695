@@ -511,7 +511,8 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
         loading--;
         n.busy = false;
         if (over) return;
-        if (nodes.get(next) === n && level(n.spot, false) > Math.max(n.level, 0)) ((n.want = level(n.spot, false)), waiting.add(next));
+        // One that failed waits for its next try in load(). Asked for at once it fails at once, and that never ends.
+        if (!n.missed && nodes.get(next) === n && level(n.spot, false) > Math.max(n.level, 0)) ((n.want = level(n.spot, false)), waiting.add(next));
         pump();
       });
     }
@@ -541,6 +542,7 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
   async function load(n) {
     const { item, w, h } = n.spot;
     const want = n.want;
+    n.missed = false;
     try {
       if (want === SCAN) {
         if (n.level < PREVIEW) show(n, await picture(item.thumbnail), PREVIEW);
@@ -554,6 +556,7 @@ export function createWall(root, { items, onOpen, saved, by, onArrange } = {}) {
       show(n, await picture(src || item.small).catch(() => picture(item.thumbnail)), src ? TINY : SMALL);
     } catch {
       // Try once more later. The paper stays, and opening it still works.
+      n.missed = true;
       const times = (failed.get(item.id) || 0) + 1;
       failed.set(item.id, times);
       if (times < 3) setTimeout(() => !over && nodes.get(item.id) === n && (waiting.add(item.id), pump()), 1500 * times);

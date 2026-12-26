@@ -32,6 +32,7 @@
   .handline .hand { overflow: visible; }
   .handline .hand a { width: auto; flex-wrap: wrap; }
   .handline .cut, .handline .cut.roomy { width: min(100%, 34px * var(--a)); height: auto; }
+  .handline.passage .hand .cut { width: min(100%, 5in, 3in * var(--a)); min-width: 0; }
   .printqr { width: 0.62in; height: 0.62in; fill: var(--ink); }
 
   /* Lists closer together than a finger needs them, and nothing left alone at the foot of a page */

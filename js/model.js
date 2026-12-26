@@ -109,7 +109,9 @@ const toldHere = (raw, { stories }) => [...stories, ...(raw.added || []).map((s)
 function retelling(story, more) {
   const { parts = [], of = "" } = story.added ? story : more?.[story.n] || {};
   const text = parts.length ? parts.flatMap((part) => [part.title, part.text]).filter(Boolean) : story.text;
-  return { text, was: story.text, parts, of };
+  // The sources of the parts come first, in the order the story uses them.
+  const sources = [...new Set([...parts.flatMap((part) => part.sources || []), ...(story.sources || [])])];
+  return { text, was: story.text, parts, of, sources };
 }
 
 // ---------- The long texts: lives, notes, stories, and why a link is believed
@@ -130,7 +132,7 @@ export function loadTexts() {
         const { text, search } = readStop(row, n);
         Object.assign(stops[n], { text, search });
       });
-      whole.relatives.forEach(({ notes }, i) => (relatives[i].notes = notes));
+      whole.relatives.forEach(({ notes, relation }, i) => Object.assign(relatives[i], { notes, said: relation }));
       const told = toldHere(raw, whole);
       for (const story of stories) Object.assign(story, retelling(told.find((s) => s.n === story.n), raw.more));
       if (research.ready) citePeople();

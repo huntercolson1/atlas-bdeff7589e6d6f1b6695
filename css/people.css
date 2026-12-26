@@ -224,6 +224,8 @@
   .personpage .chain li > details > summary .tag { grid-area: 1 / 3 / 3 / 4; }
   .personpage .plain li { padding: 8px 0; }
 }
+.handline.passage .hand a { display: block; width: auto; }
+.handline.passage .hand .cut { display: block; height: auto; width: min(100%, 640px, var(--full), 460px * var(--a)); min-width: var(--least, 0); }
 @media (pointer: coarse) and (min-width: 761px) { .personpage .chain li > details > summary { min-height: 48px; } .personpage .lineage .name { line-height: 44px; } }
 @media print {
   .personpage { display: block; }

@@ -41,7 +41,7 @@ export function figure(image, { sizes = "(max-width: 760px) 50vw, 720px" } = {})
   const [w, h] = sizeOf(image.file);
   const thumb = thumbOf(image.file);
   const small = Math.min(w, isRibbon(image.file) ? 1400 : 720);
-  return html`<figure class="${isRibbon(image.file) ? "wide" : ""}" style="--w:${w};--h:${h}"><a href="${imageUrl(image.id)}" aria-label="Open the picture: ${curl(image.title)}"><img src="${thumb}" ${w > small * 1.2 && w <= 2400 && html`srcset="${thumb} ${small}w, ${image.file} ${w}w" sizes="${sizes}"`} width="${w}" height="${h}" alt="" loading="lazy" decoding="async"></a><figcaption><span>${curl(image.title)}</span>${image.caption && html`<span class="soft small">${curl(image.caption)}</span>`}</figcaption></figure>`;
+  return html`<figure class="${isRibbon(image.file) ? "wide" : /^photo/i.test(image.kind || "") ? "photo" : ""}" style="--w:${w};--h:${h}"><a href="${imageUrl(image.id)}" aria-label="Open the picture: ${curl(image.title)}"><img src="${thumb}" ${w > small * 1.2 && w <= 2400 && html`srcset="${thumb} ${small}w, ${image.file} ${w}w" sizes="${sizes}"`} width="${w}" height="${h}" alt="" loading="lazy" decoding="async"></a><figcaption><span>${curl(image.title)}</span>${image.caption && html`<span class="soft small">${curl(image.caption)}</span>`}</figcaption></figure>`;
 }
 
 // ---------- What someone did, in the words of the data
@@ -187,6 +187,8 @@ export function strip(image, i, { caption = "" } = {}) {
   // The box reaches a little into the lines above and below. A whole line on a tilted page needs more, unless someone living may stand beside it.
   const cut = cutOf(lines, i);
   const roomy = !form && !cut.close;
+  // A piece of several lines is a passage: it's shown as wide as the text, not as high as one line.
+  const passage = !form && (width * w) / (height * h) < 9;
   const top = y + height * (roomy ? -0.08 : 0.06) - cut.lean;
   const tall = height * (roomy ? 1.3 : 0.9) + 2 * cut.lean;
   const pieces = (form ? (work ? [form.name, form.work] : [form.long]) : [[0, 1]]).map(([from, to]) => {
@@ -194,9 +196,9 @@ export function strip(image, i, { caption = "" } = {}) {
     // The window, seen from a picture that shows this part of the page
     const seen = (part) =>
       `--a:${((wide * w) / (tall * h)).toFixed(3)};--iw:${((part.wide / wide) * 100).toFixed(2)}%;--il:${(((part.left - left) / wide) * 100).toFixed(2)}%;--it:${(((part.top - top) / tall) * 100).toFixed(2)}%`;
-    return html`<span class="cut ${roomy ? "roomy" : ""}" style="${seen(cut)}"><img src="thumbs/lines/${image.file.replace(/\.\w+$/, "")}-${i}.webp" data-scan="${image.file}" data-window="${seen({ left: 0, top: 0, wide: 1 })}" width="${Math.round(cut.wide * w)}" height="${Math.round(cut.tall * h)}" alt="" loading="lazy" decoding="async"></span>`;
+    return html`<span class="cut ${roomy ? "roomy" : ""}" style="${seen(cut)}${passage && `;--full:${Math.round(wide * w)}px${wide * w > 2000 ? ";--least:640px" : ""}`}"><img src="thumbs/lines/${image.file.replace(/\.\w+$/, "")}-${i}.webp" data-scan="${image.file}" data-window="${seen({ left: 0, top: 0, wide: 1 })}" width="${Math.round(cut.wide * w)}" height="${Math.round(cut.tall * h)}" alt="" loading="lazy" decoding="async"></span>`;
   });
-  return html`<figure class="handline"><div class="hand" tabindex="0" role="group" aria-label="The line on the page"><a href="${imageUrl(image.id)}" aria-label="Open the page: ${curl(image.title)}">${pieces}</a></div><figcaption><span lang="${language}">${curl(said)}</span>${line.english && html`<span>${curl(line.english)}</span>`}${caption && html`<span>${curl(caption)}</span>`}<span class="soft small">Read by computer. Check it against the image.</span></figcaption></figure>`;
+  return html`<figure class="handline ${passage && "passage"}"><div class="hand" tabindex="0" role="group" aria-label="The line on the page"><a href="${imageUrl(image.id)}" aria-label="Open the page: ${curl(image.title)}">${pieces}</a></div><figcaption><span lang="${language}">${curl(said)}</span>${line.english && html`<span>${curl(line.english)}</span>`}${caption && html`<span>${curl(caption)}</span>`}<span class="soft small">Read by computer. Check it against the image.</span></figcaption></figure>`;
 }
 
 // ---------- The list
@@ -246,6 +248,15 @@ const eventsIn = (s) => {
 const FEW = 12;
 /* A retelling from _data/more.json, in its own order. Each part may carry one picture, or one line cut out of a page. */
 function retold(s, tell) {
+  // The title of another story, in quotes, leads to it.
+  const titled = new Map(stories.filter((other) => other !== s).map((other) => [curl(other.title), other]));
+  // A long title may be cut before its colon: “Father and son in the Union Army” for “…: Henry and Joseph Brooks”.
+  for (const [title, other] of [...titled]) if (title.includes(": ") && !titled.has(title.split(": ")[0])) titled.set(title.split(": ")[0], other);
+  const named = (quote) => titled.get(quote.slice(1, -1).replace(/[.,]$/, ""));
+  const say = (text) => {
+    const bits = curl(text).split(/(“[^”]+”)/);
+    return bits.some((bit, i) => i % 2 && named(bit)) ? bits.map((bit, i) => (i % 2 && named(bit) ? html`“<a class="link" href="${named(bit).url}">${bit.slice(1, -1)}</a>”` : tell(bit))) : tell(text);
+  };
   const shown = new Set();
   const paged = [...research.images, ...(research.gallery || [])];
   const parts = s.parts.map((part) => {
@@ -254,7 +265,7 @@ function retold(s, tell) {
     const fresh = image && !shown.has(mark);
     if (fresh) shown.add(mark);
     const show = !fresh ? "" : (part.line != null && strip(image, part.line, { caption: part.caption })) || figure(part.caption ? { ...image, title: part.caption, caption: "" } : image);
-    return html`<section class="told">${part.title && html`<h2 class="heading">${curl(part.title)}</h2>`}<div class="reading">${String(part.text || "").split(/\n+/).filter(Boolean).map((t) => html`<p>${tell(t)}</p>`)}</div>${show}${part.sources?.length > 0 && sourceFold(part.sources)}</section>`;
+    return html`<section class="told">${part.title && html`<h2 class="heading">${curl(part.title)}</h2>`}<div class="reading">${String(part.text || "").split(/\n+/).filter(Boolean).map((t) => html`<p>${say(t)}</p>`)}</div>${show}${part.links?.length > 0 && html`<ul class="plain seen">${part.links.map((l) => html`<li><a class="link" href="${l.url}" target="_blank" rel="noopener">${curl(l.title)}</a></li>`)}</ul>`}${part.sources?.length > 0 && sourceFold(part.sources)}</section>`;
   });
   return { parts, used: new Set([...shown].map((m) => m.slice(0, m.lastIndexOf(" ")))) };
 }

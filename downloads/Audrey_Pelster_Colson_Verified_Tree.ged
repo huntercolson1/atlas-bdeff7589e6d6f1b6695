@@ -1,7 +1,7 @@
 0 HEAD
 1 SOUR ANTIGRAVITY_GENEALOGY
-2 VERS Round9
-2 NAME Audrey Pelster Colson Verified Tree (Round 9)
+2 VERS Round10
+2 NAME Audrey Pelster Colson Verified Tree (Round 10)
 1 DATE 25 DEC 2026
 1 GEDC
 2 VERS 5.5.1
@@ -9,7 +9,7 @@
 1 CHAR UTF-8
 1 SUBM @SUBM1@
 0 @SUBM1@ SUBM
-1 NAME Private Family Research Archive (Audrey Family History - Round 9)
+1 NAME Private Family Research Archive (Audrey Family History - Round 10)
 0 @I1@ INDI
 1 NAME Audrey Lee Pelster /Colson/
 1 SEX F
@@ -318,7 +318,7 @@
 1 BURI
 2 PLAC St. Cecilia Cemetery, Independence, Kentucky (memorial index)
 1 OCCU Winegrower’s son, farm laborer (1924), Kentucky farmer (1950)
-1 NOTE Ahnentafel #14 | Confidence: Confirmed | Supported: True. Born 20 June 1896 in the Danube vineyard village of Kruckenberg, Bavaria, Alois Obermeier served in III. Battalion, 9. Kompagnie, 11th Bavarian Infantry Regiment ('von der Tann', Regensburg) alongside neighbors from Rettenbach, Kiefenholz, Zeitldorn, Hagenau, and Wiesenfelden—and appears as 'schwer verwundet' (severely wounded) on Verlustlisten Bayern 315 (9 Nov 1916, p. 16151), which lists no dat
+1 NOTE Ahnentafel #14 | Confidence: Confirmed | Supported: True. Born 20 June 1896 in Kruckenberg, Bavaria, Alois Obermeier was preceded to Covington, Kentucky by THREE sisters who sailed as children to St. Walburg Monastery—Theres (age 13, 1904), Anna / Mother M. Hilda (age 12, 1905), and Franziska / Sister Mildred (age 11, 1910). Serving in III. Battalion, 9. Kompagnie, 11th Bavarian Infantry Regiment alongside Danube village neighbors, Alois appears as 'schw
 1 SOUR @S_a24@
 1 SOUR @S_a24b@
 1 SOUR @S_a24i@
@@ -360,6 +360,10 @@
 1 SOUR @S_SR7B_03@
 1 SOUR @S_SR7B_06@
 1 SOUR @S_SR7B_07@
+1 SOUR @S_SR10D_01@
+1 SOUR @S_SR10D_02@
+1 SOUR @S_SR10D_06@
+1 SOUR @S_SR10D_13@
 1 FAMC @F14@
 1 FAMS @F7@
 0 @I15@ INDI
@@ -1442,12 +1446,12 @@
 2 DATE 1820-05-17 (1917 DC; 1820-05-27 per tree lead)
 2 PLAC Kingdom of Bavaria (Rheinpfalz)
 1 DEAT
-2 DATE 1917-02-22
+2 DATE 22 Feb 1917
 2 PLAC 2436 S. 11th St., St. Joseph, Buchanan County, Missouri
 1 BURI
 2 PLAC Mount Mora Cemetery, St. Joseph, Buchanan County, Missouri (24 Feb 1917)
 1 OCCU Retired household
-1 NOTE Ahnentafel #69 | Confidence: Highly probable | Supported: True. Bavarian-born wife of John Casper Koerner (68) whose 1880 St. Joseph census (Dw. 349, 'Koronel Elizabeth', 60) confirms both of her parents (138/139) were born in Bavaria; lived with daughter Amelia Sandusky and died 24 February 1917, buried beside John Casper at Mount Mora Cemetery.
+1 NOTE Ahnentafel #69 | Confidence: Highly probable | Supported: True. Bavarian-born wife of John Casper Koerner (68) whose 1880 St. Joseph census (Dw. 349, 'Koronel Elizabeth', 60) confirms both of her parents (138/139) were born in Bavaria; lived with daughter Amelia Sandusky and died 22 February 1917 (buried 24 February beside John Casper at Mount Mora Cemetery), buried beside John Casper at Mount Mora Cemetery.
 1 SOUR @S_PK505@
 1 SOUR @S_PK511@
 1 SOUR @S_PK515@
@@ -1669,7 +1673,7 @@
 2 DATE c. 1820 (1820-06-22 per lead)
 2 PLAC Virginia (now West Virginia per lead)
 1 DEAT
-2 DATE after 1860 (1902-01-20 per lead)
+2 DATE after Jul 1880
 2 PLAC Iowa or western U.S.
 1 OCCU Farmer
 1 NOTE Ahnentafel #78 | Confidence: Confirmed | Supported: True. Born about 1820 in Virginia, Benjamin T. Davis migrated westward with his brother James C. Davis (born c. 1819 Virginia), settling in Marion County, Iowa, by November 1847, when he married Eliza Jane Clement. In 1850 he farmed in Marion County ($800 real estate) right next door to James C. Davis and two doors from Blackburn McGrew, and by June 1860 had expanded his Liberty Township farm to $3,500 
@@ -1687,6 +1691,11 @@
 1 SOUR @S_R8C_S13@
 1 SOUR @S_R9A_S11@
 1 SOUR @S_R9A_S12@
+1 SOUR @S_R10A_S01@
+1 SOUR @S_R10C_S03@
+1 SOUR @S_R10C_S04@
+1 SOUR @S_R10C_S05@
+1 SOUR @S_R10C_S06@
 1 FAMS @F39@
 0 @I79@ INDI
 1 NAME Eliza Jane /Clement/
@@ -1695,7 +1704,7 @@
 2 DATE c. 1832
 2 PLAC Illinois
 1 DEAT
-2 DATE after 1860 (c. 1863 per lead)
+2 DATE between 1862 and 1867 (c. 1863)
 2 PLAC Marion County, Iowa
 1 OCCU Homemaker
 1 NOTE Ahnentafel #79 | Confidence: Highly probable | Supported: True. Born about 1832 in Illinois, Eliza Jane Clement married Benjamin T. Davis on 25 November 1847 in Marion County, Iowa. In September 1850 she lived at age 18 with Benjamin and infant Daniel W. just twenty dwellings from Francis and Prudence Clemens (whose younger children were likewise born in Illinois), and by 1860 she was raising five Iowa-born children—Daniel W., Lucinda, Susanna, Anabelle, and J
@@ -1711,6 +1720,7 @@
 1 SOUR @S_PMG720@
 1 SOUR @S_PMG721@
 1 SOUR @S_PM615@
+1 SOUR @S_R10A_S01@
 1 FAMC @F79@
 1 FAMS @F39@
 0 @I88@ INDI
@@ -2285,10 +2295,10 @@
 2 DATE c. 1797–1799
 2 PLAC Pendleton County, Kentucky
 1 DEAT
-2 DATE after 1850 (conflicting: Prudence listed widowed in 1856, yet a Francis Clement 63 KY w/ Charity appears 5 houses away in 1860)
+2 DATE 8 Apr 1869
 2 PLAC Marion County, Iowa
 1 OCCU Pioneer farmer (320 acres patented Dec 1850); inaugural Judge of Election, Liberty Precinct, Marion County, Iowa
-1 NOTE Ahnentafel #158 | Confidence: Confirmed | Supported: True. Born c. 1798 in Kentucky to Benjamin Clement Jr. and Lucy Bailey (married 1796 in Bourbon County, KY), Francis married Prudence Shaw in Pendleton County, KY (5 Jul 1821) and moved to Liberty Township, Marion County, Iowa in 1846, where he served as one of three inaugural Judges of Election for Liberty Precinct (1881 History, p. 373). On 20 December 1850 at Fairfield, Francis patented 320 acres in 
+1 NOTE Ahnentafel #158 | Confidence: Confirmed | Supported: True. Born c. 1798 in Kentucky to Benjamin Clement Jr. and Lucy Bailey, Francis married Prudence Shaw in Pendleton County, KY (5 Jul 1821) and settled in Liberty Township, Marion County, Iowa in 1846, serving as inaugural Judge of Election and patenting 320 acres on 20 December 1850 on the exact same day and via the same warrant assignor (Wilhelmus Bogart) as son-in-law Benjamin T. Davis (78). Between 1
 1 SOUR @S_PM627@
 1 SOUR @S_PM628@
 1 SOUR @S_PM631@
@@ -2304,6 +2314,7 @@
 1 SOUR @S_R8C_S07@
 1 SOUR @S_R8C_S08@
 1 SOUR @S_R8C_S13@
+1 SOUR @S_R10A_S01@
 1 FAMC @F158@
 1 FAMS @F79@
 0 @I159@ INDI
@@ -2450,7 +2461,7 @@
 2 DATE 10 Jun 1879
 2 PLAC Bradysville (Bradyville), Adams County, Ohio
 1 OCCU Farmer
-1 NOTE Ahnentafel #208 | Confidence: Highly probable | Supported: True. Kentucky-born War of 1812 veteran who appears on the official Battle of the Thames Roll of Honor (Bennett H. Young, 1903, p. 220) in Capt. James Simpson's [Sympson's] Clark County Company, Col. John Donaldson's 2nd Regiment, 1st Brigade—reinforcing Col. Richard M. Johnson's 550 men in the decisive 15-minute swamp fight of 5 October 1813 in Upper Canada where Tecumseh fell (ranked musician on pensi
+1 NOTE Ahnentafel #208 | Confidence: Highly probable | Supported: True. Kentucky-born War of 1812 veteran who appears on the official Battle of the Thames Roll of Honor (Bennett H. Young, 1903, printed p. 218) in Capt. James Simpson's [Sympson's] Clark County Company, Col. John Donaldson's 2nd Regiment, 1st Brigade—reinforcing Col. Richard M. Johnson's 550 men in the decisive 15-minute swamp fight of 5 October 1813 in Upper Canada where Tecumseh fell (ranked musician 
 1 SOUR @S_SB22@
 1 SOUR @S_SB4@
 1 SOUR @S_SB23@
@@ -2501,7 +2512,7 @@
 2 DATE c. 1750s (est.)
 2 PLAC Bavaria
 1 OCCU Winegrower (vinitor) in Kruckenberg
-1 NOTE Ahnentafel #224 | Confidence: Confirmed | Supported: True. Winegrower (vinitor) in Kruckenberg on the south-facing Danube granite slopes below Schloss Wörth, confirmed as father of Joseph Obermeier (b. 30 Jan 1782) in the 19 August 1810 Wörth an der Donau marriage register.
+1 NOTE Ahnentafel #224 | Confidence: Confirmed | Supported: True. Winegrower (vinitor) in Kruckenberg on the south-facing Danube granite slopes below Schloss Wörth, confirmed as father of Joseph Obermeier (b. 30 Jan 1782) in the 13 August 1810 Wörth an der Donau marriage register.
 1 SOUR @S_SMAT_W10_1810@
 1 SOUR @S_SR7B_08@
 1 FAMS @F112@
@@ -2535,7 +2546,7 @@
 1 BIRT
 2 DATE c. 1750s–1760s (est.)
 2 PLAC Pfatter (Pfätter), Bavaria
-1 NOTE Ahnentafel #227 | Confidence: Confirmed | Supported: True. Daughter of Pfatter half-farmer (Halbbauer) Georg Auerer (Generation 8) and wife of Auburg farmer Stephan Dratzl, confirmed in daughter Elisabeth Dratzl's 19 August 1810 Wörth marriage entry.
+1 NOTE Ahnentafel #227 | Confidence: Confirmed | Supported: True. Daughter of Pfatter half-farmer (Halbbauer) Georg Auerer (Generation 8) and wife of Auburg farmer Stephan Dratzl, confirmed in daughter Elisabeth Dratzl's 13 August 1810 Wörth marriage entry.
 1 SOUR @S_SMAT_W10_1810@
 1 SOUR @S_SR7B_08@
 1 FAMC @F227@
@@ -2864,9 +2875,9 @@
 2 DATE c. 1730s (est.)
 2 PLAC Bavaria
 1 DEAT
-2 DATE before 19 Aug 1810
+2 DATE before 13 Aug 1810
 1 OCCU Winegrower (vinitor) in Hofdorf
-1 NOTE Ahnentafel #450 | Confidence: Confirmed | Supported: True. One of Audrey's two earliest 100%-confirmed ancestors (Generation 8, born c. 1730s): winegrower (vinitor) in the Danube vineyard village of Hofdorf under the Prince-Bishopric of Regensburg (Hochstift Regensburg), named as deceased grandfather in the 19 August 1810 Wörth an der Donau marriage register.
+1 NOTE Ahnentafel #450 | Confidence: Confirmed | Supported: True. One of Audrey's two earliest 100%-confirmed ancestors (Generation 8, born c. 1730s): winegrower (vinitor) in the Danube vineyard village of Hofdorf under the Prince-Bishopric of Regensburg (Hochstift Regensburg), named as deceased grandfather in the 13 August 1810 Wörth an der Donau marriage register.
 1 SOUR @S_SMAT_W10_1810@
 1 SOUR @S_SR7B_08@
 1 FAMS @F225@
@@ -2877,9 +2888,9 @@
 2 DATE c. 1730s (est.)
 2 PLAC Bavaria
 1 DEAT
-2 DATE before 19 Aug 1810
+2 DATE before 13 Aug 1810
 1 OCCU Half-farmer (1/2 colonus / Halbbauer) in Pfatter
-1 NOTE Ahnentafel #454 | Confidence: Confirmed | Supported: True. One of Audrey's two earliest 100%-confirmed ancestors (Generation 8, born c. 1730s): half-farmer (Halbbauer / 1/2 colonus) in the fertile Gäuboden village of Pfatter just across the Danube from Wörth, named in the 19 August 1810 Wörth an der Donau marriage register.
+1 NOTE Ahnentafel #454 | Confidence: Confirmed | Supported: True. One of Audrey's two earliest 100%-confirmed ancestors (Generation 8, born c. 1730s): half-farmer (Halbbauer / 1/2 colonus) in the fertile Gäuboden village of Pfatter just across the Danube from Wörth, named in the 13 August 1810 Wörth an der Donau marriage register.
 1 SOUR @S_SMAT_W10_1810@
 1 SOUR @S_SR7B_08@
 1 FAMS @F227@
@@ -3022,19 +3033,49 @@
 2 DATE 1780 (will dated 30 Mar 1780)
 2 PLAC Pittsylvania County, Virginia
 1 OCCU Colonial Virginia planter, militia captain, and Revolutionary War gunpowder/saltpetre manufacturer (Staunton River)
-1 NOTE Ahnentafel #1264 | Confidence: Highly probable | Supported: True. Colonial Virginia planter and militia captain who stands at Generation 10 as a Highly probable Supported ancestor. In September 1758, the Virginia General Assembly (Hening's Statutes, Vol. 7, p. 226) paid Benjamin Clement £3 for caring for a wounded soldier during the French and Indian War. At the outbreak of the American Revolution, Purdie's Virginia Gazette (16 June 1775, Supp. p. 2) documented 
+1 NOTE Ahnentafel #1264 | Confidence: Highly probable | Supported: True. Son of King William & Amelia County planter William Clement Sr. (2528, Generation 11), Benjamin Clement patented 400 acres on Bent Run in Amelia County (16 Jun 1738) adjoining his father’s exact Echols neighbors before founding the Clement Hill plantation on Sycamore Creek and the Staunton River in Pittsylvania County (three original LVA patents: 129 ac. in 1741, 529 ac. in 1755, and 606 ac. under
 1 SOUR @S_R9A_S06@
 1 SOUR @S_R9A_S07@
 1 SOUR @S_R9A_S08@
 1 SOUR @S_R9A_S09@
 1 SOUR @S_R9A_S10@
+1 SOUR @S_R10B_S01@
+1 SOUR @S_R10B_S02@
+1 SOUR @S_R10B_S03@
+1 SOUR @S_R10B_S04@
+1 SOUR @S_R10B_S05@
+1 SOUR @S_R10B_S06@
+1 SOUR @S_R10B_S07@
+1 SOUR @S_R10B_S08@
+1 SOUR @S_R10B_S09@
+1 FAMC @F1264@
 1 FAMS @F632@
 0 @I1265@ INDI
 1 NAME Susannah /Hill/
 1 SEX F
 1 NOTE Ahnentafel #1265 | Confidence: Highly probable | Supported: True. Wife of Capt. Benjamin Clement I (1264) in Pittsylvania County, Virginia (will dated 30 March 1780, Will Book 11, pp. 115–116).
 1 SOUR @S_R9A_S10@
+1 SOUR @S_R10B_S09@
+1 SOUR @S_R10B_S10@
+1 SOUR @S_R10B_S11@
 1 FAMS @F632@
+0 @I2528@ INDI
+1 NAME William Clement /Sr./
+1 SEX M
+1 BIRT
+2 DATE c. 1685 (est.)
+2 PLAC Virginia
+1 DEAT
+2 DATE 1760 (will dated 18 Feb 1760)
+2 PLAC Amelia County, Virginia
+1 OCCU Colonial Virginia planter (1,625+ acres on Appomattox River & Bent Run) and Justice on the Amelia County Commission of the Peace
+1 NOTE Ahnentafel #2528 | Confidence: Highly probable | Supported: True. Audrey’s deepest Supported ancestor (Generation 11 — 9th-great-grandfather): original Library of Virginia land patents trace 'William Clements of King William County' from St. John’s Parish (Patents No. 14:289, 25 Aug 1731) to 1,625 acres along the Appomattox River and Bent Run in Amelia County (9 Aug 1735 & 5 Jun 1736, adjoining William & Joseph Echols, Jacob Seay, and Paul Pigg). Two years later
+1 SOUR @S_R10B_S01@
+1 SOUR @S_R10B_S02@
+1 SOUR @S_R10B_S03@
+1 SOUR @S_R10B_S04@
+1 SOUR @S_R10B_S09@
+1 FAMS @F1264@
 0 @F1@ FAM
 1 HUSB @I2@
 1 WIFE @I3@
@@ -3078,6 +3119,9 @@
 1 HUSB @I24@
 1 WIFE @I25@
 1 CHIL @I12@
+0 @F1264@ FAM
+1 HUSB @I2528@
+1 CHIL @I1264@
 0 @F13@ FAM
 1 HUSB @I26@
 1 WIFE @I27@
@@ -3339,7 +3383,7 @@
 1 TEXT Audrey identified Richard Earl Pelster and Cherl Gwenn Cummins as her paternal grandparents. Hunter relayed her confirmation on December 24, 2026.
 0 @S_BIO_S01@ SOUR
 1 TITL Thomas W. Connelly, History of the Seventieth Ohio Regiment, From Its Organization to Its Mustering Out (Cincinnati: Peak Bros., 1902)
-1 TEXT Internet Archive (historyofseventi00conn) · pp. 187, 195, 333, 335 (plus Atlanta Campaign narrative May-Aug 1864). Eyewitness regimental history by Co. G veteran T. W. Connelly. Documents the 70th OVI through Snake Creek Gap, Resaca, Dallas
+1 TEXT Internet Archive (historyofseventi00conn) · printed pp. 99, 103, 177–178 (IA leaves 187, 195, 333, 335) (plus Atlanta Campaign narrative May-Aug 1864). Eyewitness regimental history by Co. G veteran T. W. Connelly. Documents the 70th OVI th
 1 NOTE URL: https://archive.org/details/historyofseventi00conn/page/187/mode/1up
 0 @S_BIO_S02@ SOUR
 1 TITL Official Roster of the Soldiers of the State of Ohio in the War of the Rebellion, 1861-1866, Vol. VI (70th OVI, Company G)
@@ -3351,11 +3395,11 @@
 1 NOTE URL: https://archive.org/details/ohiowarroster09howerich/page/n696/mode/1up
 0 @S_BIO_S04@ SOUR
 1 TITL Evening Bulletin (Maysville, Kentucky), 28 June 1888, p. 3 - Henry Brooks Pension Notice
-1 TEXT Kentucky Digital Newspaper Program via Internet Archive (xt7k3j392183) · p. 3 (leaf n2). Reports: 'Mr. Henry Brooks of Fern Leaf and Alfred N. Myers of Augusta have been granted pensions.' Directly anchors Henry Brooks's Civil War invalid p
+1 TEXT Kentucky Digital Newspaper Program via Internet Archive (xt7k3j392183) · p. 3 (leaf n2). Reports: 'HENRY BROOKS, of Fern, Leaf and Alfred N. Myers of Augusta have been granted pensions.' Directly anchors Henry Brooks's Civil War invalid pen
 1 NOTE URL: https://archive.org/details/xt7k3j392183
 0 @S_BIO_S05@ SOUR
 1 TITL Daily Public Ledger (Maysville, Kentucky), Friday, 13 July 1906, p. 1 - Death Notice of Henry Brooks
-1 TEXT Kentucky Digital Newspaper Program via Internet Archive (xt7gxd0qt975) · p. 1, col. 1. Newly discovered primary newspaper confirmation of Henry Brooks's death: 'The venerable Henry Brooks, 91, died this week at his home at Dover.' Confirms 
+1 TEXT Kentucky Digital Newspaper Program via Internet Archive (xt7gxd0qt975) · p. 1, col. 1. Newly discovered primary newspaper confirmation of Henry Brooks's death: 'The venerable Henry Brooks, aged 91 (p. 3, col. 1), died this week at his home 
 1 NOTE URL: https://archive.org/details/xt7gxd0qt975
 0 @S_BIO_S15@ SOUR
 1 TITL V. B. Young, Esq., An Outline History of Bath County, Kentucky (1946, incorporating 1876 Centennial History)
@@ -3804,6 +3848,70 @@
 1 TITL Collaborative Genealogical & Secondary County-Record Leads (WikiTree / FamilySearch / TNGenWeb Sumner Co. Deeds & Marion Co. Probate Books C–D)
 1 TEXT WikiTree, FamilySearch, TNGenWeb Sumner County · Sumner Co., TN Deed Books 3 (pp. 443–444, 522) & 12 (p. 343); Marion Co., IA Probate Books C (1854) & D (11 Feb / 1 Jul 1857, p. 193); Henry Co., KY Alexander McGrew estate (1821–1824) & Mose
 1 NOTE URL: https://www.tngenweb.org/sumner/
+0 @S_R10A_S01@ SOUR
+1 TITL 1860 & 1870 U.S. Federal Censuses — Liberty Township, Marion County, Iowa (Francis & Prudence Clement Separation, Charity Pyeatt, and Benjamin T. Davis)
+1 TEXT NARA M653 Roll 335 (12 Jun 1860, pp. 39–40, Dw. 268 Prudence Clemens 53 PA $3,000 RE; Dw. 273 Frances Clement 63 KY $2,000 RE w/ wife Charity 42 OH & son William H. 1 IA) & NARA M593 Roll 409 (18 Jul 1870, p. 14, Dw. 91 Benjamin Davis 49 VA
+1 NOTE URL: https://archive.org/details/populationschedu335wash/page/n42/mode/1up
+0 @S_R10B_S01@ SOUR
+1 TITL The Virginia Gazette (Williamsburg: Alexander Purdie), 11 August 1775, No. 28, p. 1, col. 1 — Signed Letter of Charles Lynch (Manchester, 5 Aug 1775) Crediting Partner 'Mr. Benjamin Clement' as First in Virginia to Attempt Gunpowder Manufac
+1 TEXT Internet Archive (per_virginia-gazette-weekly-advertiser_the-virginia-gazette_1775-08-11_28, public domain 1775) · 11 August 1775, No. 28, p. 1, col. 1 (EOI=True). Original 1775 Williamsburg newspaper letter signed by Charles Lynch (dated M
+1 NOTE URL: https://archive.org/details/per_virginia-gazette-weekly-advertiser_the-virginia-gazette_1775-08-11_28/page/n0/mode/1up
+0 @S_R10B_S02@ SOUR
+1 TITL Library of Virginia, Land Office Patents No. 14 (1728–1732), p. 289 — Patent to Charles Oaks (25 August 1731), 54 Acres in St. John's Parish, King William County, Adjoining William Clements & John Pemberton
+1 TEXT Library of Virginia, Archives (Land Office Patents Reel 11, public domain 1731) · Patents No. 14, p. 289 (LVA TIF 011_0865.tif; EOI=True). Original colonial Virginia patent sealed by Lt. Gov. William Gooch on 25 August 1731 granting 54 acre
+1 NOTE URL: https://image.lva.virginia.gov/cgi-bin/GetLONN.pl?first=289&last=&g_p=P14&collection=LO
+0 @S_R10B_S03@ SOUR
+1 TITL Library of Virginia, Land Office Patents No. 16 (1735), p. 130 — Patent to William Clements (9 August 1735), 400 Acres in Amelia County on the Lower Side of Little Creek
+1 TEXT Library of Virginia, Archives (Land Office Patents Reel 14, public domain 1735) · Patents No. 16, p. 130 (LVA TIF 014_0128.tif; EOI=True). Original royal patent sealed by Lt. Gov. William Gooch on 9 August 1735 granting 400 acres in newly e
+1 NOTE URL: https://image.lva.virginia.gov/cgi-bin/GetLONN.pl?first=130&last=&g_p=P16&collection=LO
+0 @S_R10B_S04@ SOUR
+1 TITL Library of Virginia, Land Office Patents No. 17 (1735–1738), p. 114 — Patent to 'William Clements of King William County' (5 June 1736), 1,225 Acres in Amelia County on the South Side of Appomattox River & Bent Run
+1 TEXT Library of Virginia, Archives (Land Office Patents Reel 15, public domain 1736) · Patents No. 17, p. 114 (LVA TIF 015_0137.tif; EOI=True). Foundational original colonial patent sealed by Lt. Gov. William Gooch on 5 June 1736 granting 1,225 
+1 NOTE URL: https://image.lva.virginia.gov/cgi-bin/GetLONN.pl?first=114&last=&g_p=P17&collection=LO
+0 @S_R10B_S05@ SOUR
+1 TITL Library of Virginia, Land Office Patents No. 18 (1738–1739), p. 19 — Patent to Benjamin Clemments (16 June 1738), 400 Acres in Amelia County upon the Branches of Bent Run Adjoining William & Joseph Echols
+1 TEXT Library of Virginia, Archives (Land Office Patents Reel 16, public domain 1738) · Patents No. 18, p. 19 (LVA TIF 016_0037.tif; EOI=True). Key primary link between 1264 Capt. Benjamin Clement I and 2528 William Clement Sr.: original royal pa
+1 NOTE URL: https://image.lva.virginia.gov/cgi-bin/GetLONN.pl?first=19&last=&g_p=P18&collection=LO
+0 @S_R10B_S06@ SOUR
+1 TITL Library of Virginia, Land Office Patents No. 28 (1746–1749), p. 134 — Patent to William Clement, Junr. (20 August 1747), 74 Acres in Amelia County on the Head of Bent Run Adjoining Jacob Seay & Clements Line
+1 TEXT Library of Virginia, Archives (Land Office Patents Reel 26, public domain 1747) · Patents No. 28, p. 134 (LVA TIF 026_0151.tif; EOI=True). Original royal patent sealed 20 August 1747 granting 74 acres on the head of Bent Run, Amelia County,
+1 NOTE URL: https://image.lva.virginia.gov/cgi-bin/GetLONN.pl?first=134&last=&g_p=P28&collection=LO
+0 @S_R10B_S07@ SOUR
+1 TITL Library of Virginia, Land Office Patents No. 19 (1739–1741), p. 1123 — Founding Patent of 'Clement Hill' to Benjamin Clements (20 August 1741), 129 Acres in Brunswick County on South Side of Staunton River & Both Sides of Sycamore Creek
+1 TEXT Library of Virginia, Archives (Land Office Patents Reel 17, public domain 1741) · Patents No. 19, p. 1123 (LVA TIF 017_0575.tif; EOI=True). Founding patent of the Clement Hill estate: original royal patent sealed by Lt. Gov. William Gooch o
+1 NOTE URL: https://image.lva.virginia.gov/cgi-bin/GetLONN.pl?first=1123&last=&g_p=P19&collection=LO
+0 @S_R10B_S08@ SOUR
+1 TITL Library of Virginia, Land Office Patents No. 31 (1751–1756), pp. 750–751 — Inclusive Patent to Benjamin Clements (10 September 1755), 529 Acres in Lunenburg County on Staunton River & Sycamore Creek Incorporating His 20 August 1741 Patent
+1 TEXT Library of Virginia, Archives (Land Office Patents Reel 29, public domain 1755) · Patents No. 31, pp. 750–751 (LVA TIF 029_0381.tif; EOI=True). Original inclusive patent sealed by Lt. Gov. Robert Dinwiddie on 10 September 1755 granting 529 
+1 NOTE URL: https://image.lva.virginia.gov/cgi-bin/GetLONN.pl?first=750&last=&g_p=P31&collection=LO
+0 @S_R10B_S09@ SOUR
+1 TITL Library of Virginia, Land Office Patents No. 40 (1771–1772), p. 677 — Patent to Benjamin Clement (20 June 1772, Sealed by Lord Dunmore), 606 Acres in Pittsylvania County on South Side of Staunton River & Sycamore Creek
+1 TEXT Library of Virginia, Archives (Land Office Patents Reel 39, public domain 1772) · Patents No. 40, p. 677 (LVA TIF 039_0355.tif; EOI=True). Late colonial patent sealed by Virginia's last royal governor, John Murray, Earl of Dunmore, on 20 Ju
+1 NOTE URL: https://image.lva.virginia.gov/cgi-bin/GetLONN.pl?first=677&last=&g_p=P40&collection=LO
+0 @S_R10B_S10@ SOUR
+1 TITL U.S. Bureau of the Census, Heads of Families at the First Census of the United States Taken in the Year 1790: Records of the State Enumerations 1782 to 1785, Virginia (Washington: GPO, 1908), pp. 41 & 99 — Pittsylvania County (1782 Isaac Cl
+1 TEXT Internet Archive (headsoffamiliesa00unit_2, public domain 1908) · p. 41 (leaf 88, 1782) & p. 99 (leaf 205, 1785) (EOI=True). Official 1908 GPO publication of original Virginia state enumerations: in 1782 (p. 41), son 'Clements, Isaac' heads
+1 NOTE URL: https://archive.org/details/headsoffamiliesa00unit_2/page/99/mode/1up
+0 @S_R10B_S11@ SOUR
+1 TITL The Parish Register of Christ Church, Middlesex County, Va., from 1653 to 1812 (Richmond: National Society of the Colonial Dames of America in Virginia, 1897), p. 81 — Marriage of Isaack Hill & Margaret Jenings (28 July 1708)
+1 TEXT Internet Archive (parishregisterof00chri, public domain 1897) · p. 81 (leaf 88; EOI=True). Published verbatim colonial parish register entry on p. 81: 'Isaack Hill & Margtt Jenings ye 28th of July 1708.' Proves the exact marriage date and p
+1 NOTE URL: https://archive.org/details/parishregisterof00chri/page/81/mode/1up
+0 @S_R10C_S03@ SOUR
+1 TITL 1880 U.S. Federal Census — Liberty Township, Marion County, Iowa (ED 124, p. 26B: Benjamin T. Davis, Virginia / Father VA / Mother VA)
+1 TEXT National Archives and Records Administration (NARA T9, Roll 354) via Internet Archive (10thcensus0354unit) · NARA T9 Roll 354, Liberty Twp, Marion Co., IA, ED 124, p. 26B (IA Leaf n593), enumerated 30 June 1880, Dw. 224/Fam. 224, lines 3-8.
+1 NOTE URL: https://archive.org/details/10thcensus0354unit/page/n593/mode/1up
+0 @S_R10C_S04@ SOUR
+1 TITL 1880 U.S. Federal Census — Liberty Township, Marion County, Iowa (ED 124, p. 16D & p. 4D: Joseph B. Davis [VA / Father VA / Mother VA] & Disambiguation of TN-Born Hampton Davis Family)
+1 TEXT National Archives and Records Administration (NARA T9, Roll 354) via Internet Archive (10thcensus0354unit) · NARA T9 Roll 354, Liberty Twp, Marion Co., IA, ED 124, p. 16D (IA Leaf n583, 21 Jun 1880, Dw. 137-139) & p. 4D (IA Leaf n571, Dw. 3
+1 NOTE URL: https://archive.org/details/10thcensus0354unit/page/n583/mode/1up
+0 @S_R10C_S05@ SOUR
+1 TITL 1856 Iowa State Census (Liberty Twp, Marion Co., IA) & 1850 U.S. Census Complete Davis Audit of Brown County, Illinois
+1 TEXT IAGenWeb Marion County Census Transcriptions (1856 Liberty Twp) & Illinois Genealogy Trails (1850 Brown County, IL complete census) · 1856 IA State Census, Marion Co., Liberty Twp, pp. 354 (Fam. 126 Joseph Davis) & 398-400 (Fam. 120 B. F./B
+1 NOTE URL: https://iagenweb.org/census/marion/1856-ia-marion-liberty.txt
+0 @S_R10C_S06@ SOUR
+1 TITL 1820 & 1830 U.S. Federal Censuses — Cabell County, Virginia (Complete Alphabetical Davis Audits) plus 1820/1830 Greenup & 1830 Lawrence Counties, Kentucky
+1 TEXT National Archives and Records Administration (M33-130, M19-190, M33-21, M19-37, M19-38) via Internet Archive · 1820 Cabell VA (M33-130, p. 818, Leaf n163); 1830 Cabell VA (M19-190, pp. 10-12, Leaves n23-n27); 1820 Greenup KY (M33-21, n144-1
+1 NOTE URL: https://archive.org/details/populationsc18300190unit/page/n23/mode/1up
 0 @S_R7DSH01@ SOUR
 1 TITL 1850 U.S. Census — Civil District 5, DeKalb County, Tennessee (NARA M432 Roll 876, n284-n285)
 1 TEXT NARA / Internet Archive · ev/1850_tn_dekalb_n284.jpg, ev/1850_tn_dekalb_n285.jpg (pp. 78-78b / stamped 155-156, Dw. 1102). Directly enumerates widowed Milly Stricklen (34, NC) with children John (14 TN), Mary A. (12 TN), America A. (7 TN), 
@@ -4016,7 +4124,7 @@
 1 NOTE URL: https://archive.org/details/statutesatlargeb07virg/page/226/mode/1up
 0 @S_R9A_S09@ SOUR
 1 TITL The Virginia Gazette (Williamsburg: Alexander Purdie), 16 June 1775, Supplement p. 2 — Contemporary Report on Major Charles Lynch's Bedford/Staunton River Gunpowder Mill and Saltpetre Manufactory
-1 TEXT Internet Archive (per_virginia-gazette-weekly-advertiser_the-virginia-gazette_1775-06-16_20, public domain 1775) · 16 June 1775, Supplement p. 2 (leaf 5, col. 1 bottom). Original 1775 Williamsburg newspaper dispatch reporting that Major Cha
+1 TEXT Purdie's Virginia Gazette (16 June 1775, Supp. p. 2) · Reports Major Charles Lynch's Bedford gunpowder/saltpetre mill; partner 'Mr. Benjamin Clement' is named explicitly in Lynch's follow-up letter published in Purdie's Virginia Gazette of 
 1 NOTE URL: https://archive.org/details/per_virginia-gazette-weekly-advertiser_the-virginia-gazette_1775-06-16_20/page/n5/mode/1up
 0 @S_R9A_S10@ SOUR
 1 TITL Pittsylvania County, Virginia Will Book 11 (Vol. 2), pp. 115-116 (Will of Capt. Benjamin Clement I, 30 Mar 1780); Pittsylvania Marriage Bond (17 Apr 1786, Benjamin Clement & Sarah Bailey, surety Joshua Abston); Montgomery Co., VA Marriage B
@@ -4599,8 +4707,8 @@
 1 TEXT Bischöfliches Zentralarchiv Regensburg via Matricula Online (human-retrieved) · Pondorf 034, p. 124, scan 64, Entry 5. Georgius Hofmann, born 16 Jan 1903 at 9:30 a.m., baptized same day at Pondorf; legitimate son of Jacobus Hofmann, tailor 
 1 NOTE URL: https://data.matricula-online.eu/de/deutschland/regensburg/pondorf_donau/Pondorf+034/?pg=64
 0 @S_SMAT_W10_1810@ SOUR
-1 TITL Wörth an der Donau 010, Marriage of Joseph Obermair & Elisabeth Dratzl (19 Aug 1810, p. 203)
-1 TEXT Bischöfliches Zentralarchiv Regensburg via Matricula Online (human-retrieved) · Wörth-Donau 010, p. 203, scan 108. 19 Aug 1810: Josephus (b. 30 Jan 1782), legitimate son of Laurentius Obermair, winegrower in Kruckenberg, and wife Magdalena 
+1 TITL Wörth an der Donau 010, Marriage of Joseph Obermair & Elisabeth Dratzl (13 Aug 1810, p. 203)
+1 TEXT Bischöfliches Zentralarchiv Regensburg via Matricula Online (human-retrieved) · Wörth-Donau 010, p. 203, scan 108. 13 Aug 1810: Josephus (b. 30 Jan 1782), legitimate son of Laurentius Obermair, winegrower in Kruckenberg, and wife Magdalena 
 1 NOTE URL: https://data.matricula-online.eu/de/deutschland/regensburg/woerth_donau/Woerth-Donau+010/?pg=108
 0 @S_SMAT_W10_1834@ SOUR
 1 TITL Wörth an der Donau 010, Marriage of Martin Schütz & Anna Maria Stangl (22 Sep 1834, p. 297)
@@ -4722,6 +4830,22 @@
 1 TITL Missouri Certificate of Death, Susanah McGrew (29 December 1938)
 1 TEXT Missouri State Archives (Missouri Digital Heritage) · Jackson County, Independence, File No. 43316, Reg. No. 362. Susanah McGrew, widow of Francis M. McGrew, b. 4 Feb 1854 Marion Co., Iowa, age 84y 10m 25d, res. 1334 S. Spring St., Independ
 1 NOTE URL: https://www.sos.mo.gov/images/archives/deathcerts/1938/1938_00043324.PDF
+0 @S_SR10D_01@ SOUR
+1 TITL NARA T715 Roll 613, Frame 405, S.S. Rotterdam Passenger Manifest (29 Aug 1905), List C, Line 18 — Anna Obermaier (Mother M. Hilda Obermeier, OSB) with 1935–1936 Naturalization Verification Stamp
+1 TEXT National Archives and Records Administration (RG 85) via Statue of Liberty–Ellis Island Foundation (JFWC-VJS) · T715 Roll 613, Frame 405, Second Cabin List C, Line 18; sailed Rotterdam 19 Aug 1905, arrived New York 29 Aug 1905; Ellis Island
+1 NOTE URL: https://www.statueofliberty.org/arrival-details/?id=JFWC-VJS
+0 @S_SR10D_02@ SOUR
+1 TITL NARA T715 Roll 493, Frame 180, S.S. Noordam Passenger Manifest (13 Sep 1904), List D, Line 30 — Theres Obermeier (Third Obermeier Sister Bound for St. Walburg)
+1 TEXT National Archives and Records Administration (RG 85) via Statue of Liberty–Ellis Island Foundation (JN9W-T6V) · T715 Roll 493, Frame 180, Second Cabin List D, Line 30; sailed Rotterdam 3 Sep 1904, arrived New York 13 Sep 1904; Ellis Island 
+1 NOTE URL: https://www.statueofliberty.org/arrival-details/?id=JN9W-T6V
+0 @S_SR10D_06@ SOUR
+1 TITL 1940 U.S. Federal Census, Kenton County, Kentucky, ED 59-71 (St. Walburg Convent / Villa Madonna, Amsterdam Rd.) & ED 59-45 (St. Walburg Convent, 116 E. 12th St., Covington)
+1 TEXT National Archives and Records Administration (T627 Rolls 1324–1325) · 1940 Census, Kenton Co. KY: ED 59-71 Sheets 2A–2B (m-t0627-01325-00354..00355.jpg, 11 Apr 1940) & ED 59-45 Sheet 1A (m-t0627-01324-00634.jpg, 11 Apr 1940). Documents the 
+1 NOTE URL: https://1940census.archives.gov/
+0 @S_SR10D_13@ SOUR
+1 TITL Sanctuary Villa Hills Local History — 'The Sanctuary Story: Moving to the Country, The Journey of the Benedictine Sisters of St. Walburg Monastery'
+1 TEXT Sanctuary Village / Villa Hills Historical Summary · sanctuaryvillahillsky.com/the-sanctuary-story. Preserves the famous local oral history that Mother Hilda Obermeier went personally to First Federal Savings and Loan Association of Covingt
+1 NOTE URL: https://sanctuaryvillahillsky.com/the-sanctuary-story
 0 @S_SR6B1@ SOUR
 1 TITL NARA AAD NUMIDENT SS-5 Application: Violia Mae (Brooks) Linton (SSN number withheld)
 1 TEXT National Archives and Records Administration (NARA AAD), RG 47, Series 5057 · dt=3430 (SS-5 K-L), rid=4775633, Cycle June 1972. Signed 'Viola Linton' (captured as Violia Mae Linton). Born 31 Dec 1899 in Bourbon [County], Kentucky. Father: C
@@ -4999,13 +5123,11 @@
 1 TEXT CaliforniaBirthIndex.org · Record 11066274. Damian S. Pelster, male, born 1970 in Orange County, California; mother's maiden surname Cummins.
 1 NOTE URL: https://californiabirthindex.org/birth/damian_s_pelster_born_1970_11066274
 0 @S_Scummins7@ SOUR
-1 TITL Nevada Union High School Alumni Directory — Class of 1984
-1 TEXT Nevada Union High School Alumni Website (Grass Valley, California) · class-of-1984.html. Lists Rhea Pelster in Nevada Union High School Class of 1984 (Grass Valley, Nevada County, CA); verified via search index (direct curl returned HTTP 40
-1 NOTE URL: https://nevadaunionhighschool.org/class-of-1984.html
+1 TITL Nevada County, California alumni listing (living relatives; school and graduation years withheld for privacy)
+1 TEXT Corroborates shared California upbringing of Rhea and Tara Pelster; specific high school, graduation years, and personal details withheld for living-person privacy.
 0 @S_Scummins8@ SOUR
-1 TITL Nevada Union High School Alumni Directory — Class of 1986
-1 TEXT Nevada Union High School Alumni Website (Grass Valley, California) · class-of-1986.html. Lists Tara Pelster in Nevada Union High School Class of 1986 (Grass Valley, Nevada County, CA); verified via search index (direct curl returned HTTP 40
-1 NOTE URL: https://nevadaunionhighschool.org/class-of-1986.html
+1 TITL Nevada County, California alumni listing (living relatives; school and graduation years withheld for privacy)
+1 TEXT Corroborates shared California upbringing of Rhea and Tara Pelster; specific high school, graduation years, and personal details withheld for living-person privacy.
 0 @S_Scummins9@ SOUR
 1 TITL Obituary of Willard Conrad Pelster (1915–2002)
 1 TEXT Long Beach Press-Telegram via Legacy.com · Legacy.com ID 27995484 (Nov 2002). Willard Conrad Pelster, b. 5 April 1915 St. Joseph, MO, d. 5 November 2002 Crescent City, CA, 54-year resident of Norwalk, CA; survived by daughter Roberta Elexon
