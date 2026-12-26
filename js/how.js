@@ -39,7 +39,7 @@ function start() {
 }
 
 function step() {
-  return html`<p>Most of the work is one question, asked over and over: who were this person’s parents? For somebody born after about 1840 it usually went like this.</p>
+  return html`<p>To go back a generation, we had to find out who somebody’s parents were. For somebody born after about 1840 it usually went like this.</p>
     <ol>
       <li>Find them as an adult in the census. The government counts everyone every ten years and keeps the pages closed for 72 years, so 1950 is the newest one we can read. It gives ages, birthplaces, jobs and everybody in the house.</li>
       <li>Go back ten years at a time until they’re a child in somebody’s house. From 1880 on, the census says how each person was related to the head of the house. The pages from 1850 to 1870 have everyone’s name but leave that out. Before 1850 only the head of the house is named, and the others are a count by age.</li>
@@ -118,7 +118,7 @@ function proof() {
       <li><b>Deal with the ones that don’t fit.</b> When two records disagree, the person’s page says so.</li>
       <li><b>Write down the reasoning.</b> Every link between a child and a parent has a note that says why we think it’s right. It’s under “How sure we are” on each page.</li>
     </ol>
-    <p>The first part is where this tree falls short. We only used records that are free and online. Some wills and certificates are still in a courthouse or behind a paid account, and for a lot of the older ones we’ve read a typed copy and haven’t seen the page itself.</p>`;
+    <p>We haven’t finished the first part. We only used records that are free and online. Some wills and certificates are still in a courthouse or behind a paid account, and for a lot of the older ones we’ve read a typed copy and haven’t seen the page itself.</p>`;
 }
 
 function ratings() {
@@ -128,7 +128,7 @@ function ratings() {
       const here = all.filter((p) => p.status === l);
       return html`<tr><th scope="row"><a class="link" href="#people?sure=${slug(l)}">${l}</a><span class="rec-line ${lineStyle(here[0])}" aria-hidden="true"></span></th><td>${MEANS[l] || levelText(l)}</td><td class="n">${here.length.toLocaleString("en-US")}</td></tr>`;
     })}</tbody></table>
-    <p>In the tree, a solid line is confirmed or highly probable, a thin line is probable, and a dashed line is a guess we’re still working on. One weak link makes everything behind it uncertain, so a person’s page shows every step on the way down to today.</p>
+    <p>In the tree, a solid line is confirmed or highly probable, a thin line is probable, and a dashed line is a guess we’re still working on. A person’s page shows every step from them down to today, so you can see which ones we’re less sure of.</p>
     <p><a class="link" href="#records/coverage">How much of the tree is confirmed</a></p>`;
 }
 const MEANS = {
