@@ -1,6 +1,6 @@
 0 HEAD
 1 SOUR AUDREY_FAMILY_TREE
-2 NAME Verified/Supported Ancestral Tree
+2 NAME Verified/Supported Ancestral Tree (Round 14)
 1 GEDC
 2 VERS 5.5.1
 2 FORM LINEAGE-LINKED
@@ -1263,6 +1263,8 @@
 1 SOUR @SSL6_10@
 1 SOUR @SBIO_S15@
 1 SOUR @SBIO_S16@
+1 SOUR @SSR14B_10@
+1 SOUR @SSR14B_11@
 0 @I51@ INDI
 1 NAME Lydia /Mitchell/
 1 SEX F
@@ -1515,6 +1517,12 @@
 1 SOUR @SR12D_S06@
 1 SOUR @SR12D_S07@
 1 SOUR @SSR11E_01@
+1 SOUR @SR14A_S01@
+1 SOUR @SR14A_S03@
+1 SOUR @SR14A_S04@
+1 SOUR @SR14A_S05@
+1 SOUR @SR14A_S06@
+1 SOUR @SR14A_S07@
 0 @I65@ INDI
 1 NAME Maria Elizabeth /Lange/
 1 SEX F
@@ -1535,6 +1543,11 @@
 1 SOUR @SSPK607@
 1 SOUR @SSPK616@
 1 SOUR @SSPK606@
+1 SOUR @SR14A_S04@
+1 SOUR @SR14A_S05@
+1 SOUR @SR14A_S06@
+1 SOUR @SR14A_S07@
+1 SOUR @SR14A_S08@
 0 @I68@ INDI
 1 NAME John Casper /Koerner/
 1 SEX M
@@ -2067,6 +2080,8 @@
 1 SOUR @SSL6_10@
 1 SOUR @SSL6_14@
 1 SOUR @SSL6_15@
+1 SOUR @SSR14B_09@
+1 SOUR @SSR14B_10@
 0 @I101@ INDI
 1 NAME Elizabeth /Reid/
 1 SEX F
@@ -2159,6 +2174,7 @@
 2 DATE reported 21 Dec 1887
 2 PLAC Adams County, Ohio (reported)
 1 OCCU farm owner (1860)
+1 FAMC @F111@
 1 FAMS @F55@
 1 NOTE [VERIFIED/SUPPORTED] Confidence: Confirmed | Supported: True | Gen: G6
 1 NOTE Research note: 1850 census gives birthplace Ohio whereas 1870 gives Virginia; not yet located in 1880 Sprigg or Huntington Township strips (checked). Maiden name Katy Emeline Boyles and 21 Dec 1887 death await primary vital/probate con
@@ -2172,6 +2188,8 @@
 1 SOUR @SR9B_S06@
 1 SOUR @SR9B_S07@
 1 SOUR @SR9B_S08@
+1 SOUR @SSR14B_12@
+1 SOUR @SSR14B_15@
 0 @I112@ INDI
 1 NAME Joseph /Obermeier/
 1 SEX M
@@ -2779,6 +2797,50 @@
 1 SOUR @SR11C_S07@
 1 SOUR @SR11C_S10@
 1 SOUR @SR12A_S08@
+0 @I222@ INDI
+1 NAME Thomas C. /Boyles/
+1 SEX M
+1 BIRT
+2 DATE reported Jul 1774 (1830 age 50-60)
+2 PLAC reported Maryland
+1 DEAT
+2 DATE reported 19 Oct 1866
+2 PLAC Sprigg Township, Adams County, Ohio
+1 BURI
+2 PLAC reported Presbyterian Church Cemetery, Sprigg Township, Adams County, Ohio
+1 OCCU farmer
+1 FAMS @F111@
+1 NOTE [VERIFIED/SUPPORTED] Confidence: Highly probable | Supported: True | Gen: G7
+1 NOTE Research note: Primary proof directly naming Emeline as daughter of Thomas & Anna Boyles (such as Thomas Boyles's 1866 estate settlement or Emeline's 1839 marriage consent) has not yet been inspected; link kept speculative.
+1 SOUR @SSB24@
+1 SOUR @SSB25@
+1 SOUR @SSB33@
+1 SOUR @SR9B_S05@
+1 SOUR @SR9B_S06@
+1 SOUR @SR9B_S07@
+1 SOUR @SR9B_S08@
+1 SOUR @SSR14B_12@
+1 SOUR @SSR14B_13@
+1 SOUR @SSR14B_15@
+0 @I223@ INDI
+1 NAME Anna Bonar /(Bonner)/
+1 SEX F
+1 BIRT
+2 DATE about 1780 (1830 age 50-60)
+2 PLAC reported Pennsylvania
+1 DEAT
+2 DATE reported 27 Mar 1858
+2 PLAC Sprigg Township, Adams County, Ohio
+1 FAMS @F111@
+1 NOTE [VERIFIED/SUPPORTED] Confidence: Highly probable | Supported: True | Gen: G7
+1 NOTE Research note: Direct primary record naming Emeline as her daughter not yet inspected; link kept speculative.
+1 SOUR @SSB24@
+1 SOUR @SSB25@
+1 SOUR @SR9B_S05@
+1 SOUR @SR9B_S06@
+1 SOUR @SR9B_S08@
+1 SOUR @SSR14B_12@
+1 SOUR @SSR14B_13@
 0 @I224@ INDI
 1 NAME Lorenz /Obermeier/
 1 SEX M
@@ -3006,7 +3068,7 @@
 2 DATE c. 1765 (est.)
 2 PLAC Virginia
 1 DEAT
-2 DATE before 1818 (deceased by 11 May 1822 deed)
+2 DATE between 1810 and 1818 (alive 1810 Botetourt census; deceased by 11 May 1822 deed
 1 FAMC @F294@
 1 FAMS @F147@
 1 NOTE [VERIFIED/SUPPORTED] Confidence: Highly probable | Supported: True | Gen: G8
@@ -3015,6 +3077,9 @@
 1 SOUR @SR9A_S01@
 1 SOUR @SR9A_S02@
 1 SOUR @SR9A_S05@
+1 SOUR @SSR14B_07@
+1 SOUR @SSR14B_01@
+1 SOUR @SSR14B_03@
 0 @I316@ INDI
 1 NAME Benjamin Clement /Jr./
 1 SEX M
@@ -3267,15 +3332,21 @@
 1 BIRT
 2 DATE c. 1738 (est.)
 1 DEAT
-2 DATE 5 Mar 1790 (drowned by accident)
-2 PLAC Botetourt County, Virginia
+2 DATE 4 Mar 1790 (drowned by accident)
+2 PLAC Glade Creek, Botetourt County, Virginia
 1 FAMS @F294@
-1 NOTE [VERIFIED/SUPPORTED] Confidence: Highly probable | Supported: True | Gen: G9
+1 NOTE [VERIFIED/SUPPORTED] Confidence: Confirmed | Supported: True | Gen: G9
 1 SOUR @SR8C_S12@
 1 SOUR @SR9A_S01@
 1 SOUR @SR9A_S02@
 1 SOUR @SR9A_S03@
 1 SOUR @SR9A_S04@
+1 SOUR @SSR14B_01@
+1 SOUR @SSR14B_02@
+1 SOUR @SSR14B_03@
+1 SOUR @SSR14B_04@
+1 SOUR @SSR14B_05@
+1 SOUR @SSR14B_06@
 0 @I632@ INDI
 1 NAME Benjamin Clement /Sr./
 1 SEX M
@@ -3645,6 +3716,10 @@
 1 HUSB @I208@
 1 WIFE @I209@
 1 CHIL @I104@
+0 @F111@ FAM
+1 HUSB @I222@
+1 WIFE @I223@
+1 CHIL @I111@
 0 @F112@ FAM
 1 HUSB @I224@
 1 WIFE @I225@
@@ -4756,6 +4831,41 @@
 1 PUBL BSB MDZ (bsb10346372–bsb10346423), NARA M432/M653/M593 via Internet Archive, and Northwest Missouri Genealogical Society (nwmogenealogy.org)
 1 NOTE URL: https://nwmogenealogy.org/270-1845-1913-death-notices
 1 TEXT No copyrighted scans saved; summarizes exhaustive negative searches establishing that (a) Kürner occurs ONLY twice in 23 years of Pfalz Beilagen (1843 Johann Kaspar Kürner & 1845 Martin/August Kürner, both Haßloch), (b) elder John Keller (5
+0 @SR14A_S01@ SOUR
+1 TITL NARA Access to Archival Databases (AAD) — German, French, and Swiss Passenger Records, ca. 1820–ca. 1912 (dt=3160) & Manifest Header Records, 1820–1912 (dt=3279): Multi-Port Audit (New York, New Orleans, Baltimore, Philadelphia) for Pelster
+1 PUBL National Archives and Records Administration (NARA AAD, Records of the Immigration and Naturalization Service / Balch Institute Germans to America Data Files, RG 85), Public Domain
+1 NOTE URL: https://aad.archives.gov/aad/fielded-search.jsp?dt=3160&cat=GP44&tf=F&bc=,sl
+1 TEXT NARA AAD Series dt=3160 (German, French, and Swiss Passenger Records) and dt=3279 (Manifest Header Records, confirmed covering NY, New Orleans [2,193 manifests], Baltimore [1,681 manifests], and Philadelphia [1,089 manifests] from 7 Jan 184
+0 @SR14A_S03@ SOUR
+1 TITL NARA M237 Roll 192, Manifest #9406 (Bremen Steamship SS Weser, Bremen & Southampton to New York, Arrived 16 May 1859) — Visual Disambiguation Ruling Out Bernh. Pelster (32 & 20) of Steinfurt, Westphalia
+1 PUBL National Archives and Records Administration (RG 36), via Internet Archive (passengerlistsoo0192unix), Public Domain
+1 NOTE URL: https://archive.org/details/passengerlistsoo0192unix/page/n21/mode/1up
+1 TEXT NARA M237 Roll 192 (May 16–June 13, 1859), Manifest #9406, Bremen Steam Ship Weser (Master J. H. Gätjen, from Bremen & Southampton, sworn 16 May 1859), leaves n19 (master's oath & header) and n21 (lines 142–143: Bernh. Pelster, 32, male, fa
+0 @SR14A_S04@ SOUR
+1 TITL 1860 U.S. Federal Census, McLean Township, Shelby County, Ohio (M653 Roll 1036) — Full 28-Page Township Sweep (leaves n51–n78) & Crisp Scans of John H. Pelster (Dw. 559), Henry Sherman (Dw. 400), and Immediate Neighbors
+1 PUBL National Archives and Records Administration (M653 Roll 1036), via Internet Archive (populationschedu1036unix), Public Domain
+1 NOTE URL: https://archive.org/details/populationschedu1036unix/page/n77/mode/1up
+1 TEXT 1860 U.S. Census, McLean Twp., Shelby Co., OH, P.O. Sidney (E. M. Green, Asst. Marshal), M653 Roll 1036, pp. 49–76 (IA leaves n51–n78), Dw. 352–570. Visually verified 100% of township households: Dw. 559/Fam. 559 (p. 75, stamped 316, leaf n
+0 @SR14A_S05@ SOUR
+1 TITL 1870 U.S. Federal Census, McLean & Franklin Townships (P.O. Loramies), Shelby County, Ohio (M593 Roll 1267) — Henry Pelster (Naturalized Citizen, Dw. 156), Antony Rethman (Dw. 155), Bernard & Catharina Rethman (Dw. 198), Henry & John Sherma
+1 PUBL National Archives and Records Administration (M593 Roll 1267), via Internet Archive (populationschedu1267unit), Public Domain
+1 NOTE URL: https://archive.org/details/populationschedu1267unit/page/n335/mode/1up
+1 TEXT 1870 U.S. Census, Shelby Co., OH (R. A. Richardson, Asst. Marshal, P.O. Loramies), M593 Roll 1267: (1) McLean Twp., p. 19 (stamped 569, leaf n335, 29 Aug 1870): Dw. 155 Antony Rethman (28, Oldenburg, m. Apr 1870) & Mary (25, OH); Dw. 156 He
+0 @SR14A_S06@ SOUR
+1 TITL Verna Geer Taglieber & Shelby County Genealogical Society, 1870 Shelby County, Ohio Census Index
+1 PUBL Greene County Public Library (Ohio), via Internet Archive (1870shelbycounty0000vari)
+1 NOTE URL: https://archive.org/details/1870shelbycounty0000vari
+1 TEXT Finding aid only; no scan placed in ev/ (only Public Domain NARA M593 scans archived in ev/).
+0 @SR14A_S07@ SOUR
+1 TITL R. Sutton & Co., History of Shelby County, Ohio (Philadelphia, 1883) — McLean Township, Berlin (Loramie P.O.), Miami & Erie Canal, St. Michael's Church History & Engraving, and Pelster & Sherman Biographies
+1 PUBL Google Books / Internet Archive (oh-shelby-1883-sutton), Public Domain (1883)
+1 NOTE URL: https://archive.org/details/oh-shelby-1883-sutton/page/n272/mode/1up
+1 TEXT R. Sutton & Co., History of Shelby County, Ohio (Philadelphia, PA: R. Sutton & Co., 1883), pp. 257–258 (IA leaves n263–n264: McLean Twp., Berlin/Loramie P.O., Miami & Erie Canal, Rev. Henry Muckerheide of Oldenburg 1857–1863, St. Michael's 
+0 @SR14A_S08@ SOUR
+1 TITL Oldenburgische Gesellschaft für Familienkunde (OGF), Auswanderer aus dem (Groß)Herzogtum Oldenburg — Dümmerlohausen/Damme Lange & Tagen Queries
+1 PUBL Oldenburgische Gesellschaft für Familienkunde e.V. (auswanderer-oldenburg.de)
+1 NOTE URL: https://www.auswanderer-oldenburg.de/
+1 TEXT OGF Auswanderer-Oldenburg database queries (26 Dec 2026) for Pelster, Tagen, Auf der Tagen, and Lange of Dümmerlohausen/Damme (14 records I102387–I102400, I142227, I149851–I149853, documenting Bremen -> New Orleans sailings aboard Itzstein 
 0 @SR7DSH01@ SOUR
 1 TITL 1850 U.S. Census — Civil District 5, DeKalb County, Tennessee (NARA M432 Roll 876, n284-n285)
 1 PUBL NARA / Internet Archive
@@ -5267,6 +5377,11 @@
 1 PUBL NARA M33 reel 86, Internet Archive
 1 NOTE URL: https://archive.org/details/populationsc18200086unit/page/n18/mode/1up
 1 TEXT NARA M33 reel 86, Internet Archive · n14-n55 (Sprigg Twp n18-n24). Proves William Brooks was NOT yet in Sprigg Township in 1820 alongside Elijah Kimble & Abraham Watson (n20); documents Robert Brooks (n19), Marcus Brooks (n21), Thomas Vane 
+0 @SSB33@ SOUR
+1 TITL 1840 U.S. census, Sprigg Township, Adams County, Ohio (complete 11-page township survey)
+1 PUBL NARA M704 reel 375, Internet Archive
+1 NOTE URL: https://archive.org/details/populationsc18400375unit/page/n97/mode/1up
+1 TEXT NARA M704 reel 375, Internet Archive · pp. 46-56 (n97-n117 odd); tally on n119. Confirms Thomas Boyles & Aaron Gutridge (n101), John Guthridge (n103), William/Henry/Squire B. Brooks (n105), Isaac Brooks (n107), Joseph Brooks (n109), and Cha
 0 @SSB4@ SOUR
 1 TITL 1850 U.S. census, Sprigg Township, Adams County, Ohio, dwelling 518, lines 1-4
 1 PUBL NARA M432, Internet Archive
@@ -6212,6 +6327,71 @@
 1 PUBL National Archives and Records Administration (NARA M19, Roll 181), via Internet Archive (populationsc18300181unit)
 1 NOTE URL: https://archive.org/details/populationsc18300181unit/page/n588/mode/1up
 1 TEXT Direct high-resolution visual verification of both 1830 Warren Co. entries cleanly separates the two contemporary Virginia-born Archibald Bains: (1) p. 302 (n588) line 9 OUR 364/365 'Archabald Bane' (2 M 10-15 [exact 10-yr advance from 2 M 
+0 @SSR14B_01@ SOUR
+1 TITL Botetourt County, Virginia Coroners' Inquisitions — Inquisition on the Body of George Clear (verso: 'George Clair'), 5 March 1790 (original 2-page manuscript)
+1 PUBL Library of Virginia (LVA), Richmond, VA — Coroners' Inquisitions Digital Collection (Botetourt County, 1785-1854)
+1 NOTE URL: https://rosetta.virginiamemory.com/delivery/DeliveryManagerServlet?dps_pid=IE4151260
+1 TEXT Inquisition taken in Botetourt County, VA on Friday, 5 March 1790 before Justices of the Peace Jas. Robinson and Jas. Mason upon view of the body of George Clear lying dead at the house of John Depew. Twelve sworn jurors (Wm. Norvell, John 
+0 @SSR14B_02@ SOUR
+1 TITL Virginia Land Office Grant to George Clear, Assignee of Augustin Hackworth (20 acres on Glade Creek, Botetourt County), 31 July 1798 (surveyed 29 April 1785)
+1 PUBL Library of Virginia (LVA), Richmond, VA — Land Office Grants
+1 NOTE URL: http://image.lva.virginia.gov/cgi-bin/GetLONN.pl?first=349&last=&g_p=G38&collection=LO
+1 TEXT Gov. James Wood grants to 'George Clear Assignee of Augustin Hackworth' 20 acres in Botetourt County on the waters of Glade Creek, by virtue of Military Warrant No. 1191 issued 1 November 1780 under the King of Great Britain's Proclamation 
+0 @SSR14B_03@ SOUR
+1 TITL Virginia Land Office Grant to Thomas Clear, 'Heir at Law to George Clear deceased' (380 acres on Glade Creek, Botetourt County), 28 May 1798 (Treasury Warrant #11,213, 4 March 1782)
+1 PUBL Library of Virginia (LVA), Richmond, VA — Land Office Grants
+1 NOTE URL: http://image.lva.virginia.gov/cgi-bin/GetLONN.pl?first=277&last=&g_p=G38&collection=LO
+1 TEXT Gov. James Wood grants 'unto Thomas Clear Heir at Law to George Clear deceased' 380 acres in Botetourt County on the waters of Glade Creek, a branch of Roanoke River, by virtue of part of Land Office Treasury Warrant No. 11,213 issued 4 Mar
+0 @SSR14B_04@ SOUR
+1 TITL Virginia Land Office Grant to John Depew (900 acres on Glade Creek adjoining John Kesler and 'the Heirs of George Clear deceased'), 4 August 1796
+1 PUBL Library of Virginia (LVA), Richmond, VA — Land Office Grants
+1 NOTE URL: http://image.lva.virginia.gov/cgi-bin/GetLONN.pl?first=726&last=&g_p=G34&collection=LO
+1 TEXT Gov. Robert Brooke grants to John Depew 900 acres on Glade Creek (inclusive survey 31 July 1794), 'Joining the lands of John Kesler, the Heirs of George Clear deceased — Dishman — Beckner, John McCreary and the land of James Goodman.' Visua
+0 @SSR14B_05@ SOUR
+1 TITL Virginia Land Office Grant to John Miller, Assignee of William Cox (300 acres on Glade Creek 'joining the land of George Clear'), 20 May 1794 (surveyed 29 June 1787)
+1 PUBL Library of Virginia (LVA), Richmond, VA — Land Office Grants
+1 NOTE URL: http://image.lva.virginia.gov/cgi-bin/GetLONN.pl?first=162&last=&g_p=G30&collection=LO
+1 TEXT Gov. Henry Lee grants to 'John Miller, Assignee of William Cox' 300 acres on Glade Creek, a branch of Roanoke River, by survey dated 29 June 1787 (Treasury Warrant No. 16,658), explicitly 'joining the land of George Clear.' Directly documen
+0 @SSR14B_06@ SOUR
+1 TITL Botetourt County, Virginia Wills & Administrations Index — George Clear Inventory & Appraisement, recorded 14 September 1790 (plus Jacob Cook 1811 LVA Grant & Botetourt 1784/1796 Clear grants)
+1 PUBL Library of Virginia (LVA) Online Catalog (Alma/Primo)
+1 NOTE URL: https://lva.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma990005311000205756&vid=01LVA_INST:01LVA
+1 TEXT Sharpens prior citation of George Clear's Botetourt estate from 'Will Book A pp. 115ff.' to exact LVA catalog entry: Botetourt County Will Book A, pp. 289-290, Inventory & Appraisement of George Clear recorded 14 September 1790. Also docume
+0 @SSR14B_07@ SOUR
+1 TITL 1810 U.S. Federal Census — Botetourt County, Virginia: John Clear (AHN 294) & Jacob Clair (disambiguation)
+1 PUBL NARA Microfilm M252, Roll 66 / Internet Archive (populationschedu0066unix)
+1 NOTE URL: https://archive.org/details/populationschedu0066unix/page/n597/mode/1up
+1 TEXT First-ever census record located for AHN 294 John Clare/Clear: 'Clear, John' in 1810 Botetourt County, VA (ms. p. 613) heading a household with 1 male 45+ (born <=1765), 2 males 10-16, 2 females under 10 (fitting daughter AHN 147 Elizabeth 
+0 @SSR14B_09@ SOUR
+1 TITL Report of the Adjutant General of the State of Kentucky: Soldiers of the War of 1812 (Frankfort, KY: E. Polk Johnson, 1891), pp. 106-107 — Capt. George Pugh's Company, Scott's Regiment, Kentucky Militia (William Manley & James Manley)
+1 PUBL Internet Archive (reportofadjutant01kent leaf n115 [p. 106] & kentuckysoldier00reporich leaf n116 [p. 107])
+1 NOTE URL: https://archive.org/details/reportofadjutant01kent/page/n115/mode/1up
+1 TEXT Official Kentucky Adjutant General roster proving both William Manley and James Manley (AHN 100) served side-by-side as Privates in Captain George Pugh's Company, Scott's 1st Regiment Kentucky Militia from August 15, 1812 to October 15, 181
+0 @SSR14B_10@ SOUR
+1 TITL Richard H. Collins, History of Kentucky, Vol. II (Covington, KY: Collins & Co., 1874), pp. 46-47 — Bath County Formation (1811), Slate Creek, Owingsville & War of 1812 Olympian Springs Camp
+1 PUBL Internet Archive (collinshistorica02coll)
+1 NOTE URL: https://archive.org/details/collinshistorica02coll/page/n57/mode/1up
+1 TEXT Documents Bath County's creation from Montgomery County on 15 January 1811 (explaining why AHN 100 James Manley appears in 1810 Montgomery Co. and 1820-1870 Bath Co. without moving), the fertile limestone belt west of Slate Creek (where Jam
+0 @SSR14B_11@ SOUR
+1 TITL 1880 U.S. Federal Census Audit — Bath County (Owingsville ED 3 & Pokeville ED 4) & Franklin County (Peaks Mill Precinct), Kentucky (121 leaves audited; Alfred Manley on T9-402 n615)
+1 PUBL NARA Microfilm T9, Rolls 402 (Bath) & 414 (Franklin) / Internet Archive (10thcensus0402unit & 10thcensus0414unit)
+1 NOTE URL: https://archive.org/details/10thcensus0402unit/page/n615/mode/1up
+1 TEXT Visual 121-page audit of 1880 Owingsville Precinct ED 3 (n578-n621), Precinct 4 Pokeville ED 4 (n622-n665), and Peaks Mill Precinct, Franklin Co. (n330-n362) located collateral Bath Co. farmer Alfred Manley (32, KY/KY/KY, wife Ann 34, dau. 
+0 @SSR14B_12@ SOUR
+1 TITL 1820 U.S. Federal Census — Ohio County, Virginia (now WV): Thomas Boyls (AHN 222) & County Header (Salathiel Curtis's Division)
+1 PUBL NARA Microfilm M33, Roll 140 / Internet Archive (populationsc18200140unit)
+1 NOTE URL: https://archive.org/details/populationsc18200140unit/page/n29/mode/1up
+1 TEXT BREAKTHROUGH PRIMARY LOCATION OF AHN 222 THOMAS C. BOYLES IN OHIO COUNTY, VIRGINIA: Despite being omitted from several online indexes, full visual page-by-page inspection of all 1820 Ohio County 'B' pages (n28-n34) located 'Boyls, Thomas' o
+0 @SSR14B_13@ SOUR
+1 TITL Boyd Crumrine, History of Washington County, Pennsylvania (Philadelphia: L. H. Everts & Co., 1882), p. 745 — Donegal Township: William Bonar (Candidate AHN 446) & 'Quarrel' Patent
+1 PUBL Internet Archive (historyofwashing00crum)
+1 NOTE URL: https://archive.org/details/historyofwashing00crum/page/n856/mode/1up
+1 TEXT Documents Scotch-Irish pioneer William Bonar in Donegal Township, Washington County, PA (immediately across the Virginia state line from Ohio County, VA): 'William Bonar was of Scotch-Irish descent. On Jan. 28, 1797, he purchased one hundre
+0 @SSR14B_15@ SOUR
+1 TITL Nelson W. Evans & Emmons B. Stivers, A History of Adams County, Ohio (West Union, OH: E. B. Stivers, 1900), pp. 718 & 766 — Margaret Boyle (dau. of Thomas Boyle, Manchester Presbyterian Elder) & Vane Family of Sprigg Twp
+1 PUBL Internet Archive (ahistoryadamsco00stivgoog)
+1 NOTE URL: https://archive.org/details/ahistoryadamsco00stivgoog/page/n829/mode/1up
+1 TEXT Page 718 (James H. Connor sketch, previously unscanned in Round 9B R9B_S06) explicitly states: 'James Connor married Margaret Boyle, a daughter of Thomas Boyle, for many years an elder in the Presbyterian Church at Manchester,' and records 
 0 @SSR6B1@ SOUR
 1 TITL NARA AAD NUMIDENT SS-5 Application: Violia Mae (Brooks) Linton (SSN number withheld)
 1 PUBL National Archives and Records Administration (NARA AAD), RG 47, Series 5057

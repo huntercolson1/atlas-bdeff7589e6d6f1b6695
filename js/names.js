@@ -318,6 +318,7 @@ const EVERYDAY = [
   [/ ?\((?:human-retrieved|local (?:copies|PDFs) audited(?: offline)?|inspected offline from [^()]*)\)/g, ""], [/(\bimages? \d+) \(local\)/g, "$1"],
   [/\bread exhaustively\b/g, "read in full"], [/\b(?:Stewart )Audit\b/g, "Stewart check"],
   [/\bdt=(\d)/g, "file $1"], [/\brid=(\d)/g, "record $1"],
+  [/\bthe (?:exact )?household slot for\b/gi, "which fits"],
   [/\bslot (?=\d+\b)/g, ""],
   [/,?\[(?:number |SSN )?(?:withheld|redacted)\](?=,)/gi, ""],
   // Heavy words

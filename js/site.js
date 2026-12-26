@@ -53,7 +53,7 @@ const yearsText = (s) =>
     .replace(/\bafter /g, "aft. ");
 // Someone living is a name in the tree. What the research holds about them stays out of every page, the search and the map.
 // "Unknown [First Wife of John Clement]" is the unknown first wife of John Clement
-const nameless = (name) => name.replace(/^Unknown \[(.+)\]$/, (all, who) => `Unknown ${who.replace(/\b(?:First|Second|Wife|Husband|Father|Mother)\b/g, (w) => w.toLowerCase())}`);
+const nameless = (name) => name.replace(/^Unknown \[(.+)\]$/, (all, who) => `Unknown ${who.replace(/\b(?:First|Second|Wife|Husband|Father|Mother)\b/g, (w) => w.toLowerCase())}`).replace(/\s*\((?:possible|probable|candidate)\b.*\)$/i, ""); // "(Candidate Father of …)" is a note, not a name
 const LIVING = { years: "", birth: { year: 0, date: "", place: "" }, death: { year: 0, date: "", place: "" }, where: "", burial: "", family: "", portrait: undefined, facts: [], story: "", questions: "", alternatives: [], events: [] };
 
 // ---------- The research as it arrives
@@ -264,7 +264,7 @@ export function readFamily(raw) {
       branch: "",
       living: p.living,
       years: yearsText(years),
-      birth: event(p.birth_date, from, p.birth_place),
+      birth: event(p.birth_date, from, (p.birth_place || "").replace(/ \([^()]*\bper \p{Lu}\p{L}+ \d{4}\)$/u, "")), // who says so belongs to the sources
       death: event(p.death_date, to, p.death_place),
       where: (p.place || "").replace(/ · likely$/, " (likely)").replace(/ · /g, " and "),
       burial: p.burial,

@@ -138,7 +138,7 @@ input:checked ~ .switch::after, [aria-checked="true"] > .switch::after { transfo
 .pair { display: flex; flex-wrap: wrap; align-items: baseline; align-content: center; justify-content: space-between; column-gap: var(--space-3); min-height: var(--row-h); margin: 0 calc(-1 * var(--space-2)); padding: 5px var(--space-2); border-radius: var(--r); }
 .pair .name { min-width: 0; }
 @media (hover: hover) { a.pair:hover, button.pair:hover { background: var(--quiet); } }
-.pair > :last-child { flex: none; font-size: var(--ts); line-height: var(--ts-lh); color: var(--ink-soft); }
+.pair > :last-child { flex: 0 1 auto; /* long dates wrap instead of running over the edge */ font-size: var(--ts); line-height: var(--ts-lh); color: var(--ink-soft); }
 .sheet { border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; background: var(--page); box-shadow: var(--float); }
 .sheet .grip { display: block; width: 36px; height: 5px; margin: 8px auto; border-radius: 3px; background: #d8d6cf; }
 

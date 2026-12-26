@@ -171,8 +171,8 @@
   .recpage.rec-gallery { padding-top: var(--space-3); }
   .recpage.rec-gallery .title { font-size: 24px; line-height: 32px; }
   .recpage.rec-gallery .rec-bar { display: flex; }
-  .recpage.rec-gallery .rec-picks { flex: 1; }
-  .recpage.rec-gallery .rec-count { margin: 0; }
+  .recpage.rec-gallery .rec-picks { flex: 1 0 160px; }
+  .recpage.rec-gallery .rec-count { flex: 0 1 auto; min-width: 0; margin: 0; text-align: right; text-wrap: balance; } /* a long count wraps, the field keeps its width */
   .recpage .rec-grid, .recpage .rec-grid.small { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-3); }
   .recpage .rec-rows > li { display: block; padding: var(--space-3) 0; }
   .recpage .rec-beside, .recpage .rec-whom { padding-top: 4px; }
